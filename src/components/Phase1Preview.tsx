@@ -1,9 +1,19 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { CalculatorModal } from "@/components/CalculatorModal";
 import { MathText } from "@/components/MathText";
 import type { OptionKey } from "@/models/Question";
+
+const EXAM_DURATION_SECONDS = 2 * 60 * 60; // 2-hour UTME timer
+
+function formatTimeRemaining(totalSeconds: number): string {
+  const clamped = Math.max(0, Math.floor(totalSeconds));
+  const hrs = Math.floor(clamped / 3600);
+  const mins = Math.floor((clamped % 3600) / 60);
+  const secs = clamped % 60;
+  return [hrs, mins, secs].map((v) => String(v).padStart(2, "0")).join(":");
+}
 
 export interface PreviewQuestion {
   sourceHash: string;
@@ -76,6 +86,25 @@ export function Phase1Preview({
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [showDataBadge, setShowDataBadge] = useState(false);
+  const [secondsLeft, setSecondsLeft] = useState(EXAM_DURATION_SECONDS);
+  const deadlineRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    deadlineRef.current = Date.now() + EXAM_DURATION_SECONDS * 1000;
+    const tick = () => {
+      if (!deadlineRef.current) return;
+      const remaining = Math.max(
+        0,
+        Math.ceil((deadlineRef.current - Date.now()) / 1000)
+      );
+      setSecondsLeft(remaining);
+    };
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const isLowTime = secondsLeft <= 300;
+  const formattedTime = formatTimeRemaining(secondsLeft);
 
   const questions = useMemo(
     () => questionsBySubject[activeSubject] ?? [],
@@ -257,9 +286,25 @@ export function Phase1Preview({
 
         {/* Bottom Time Remaining Card */}
         <div className="pt-5">
-          <div className="rounded-2xl bg-[#eff6ff] px-4 py-3.5 flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-full bg-[#dbeafe] text-[#2563eb] flex items-center justify-center shrink-0">
-              <div className="w-6 h-6 rounded-full border-2 border-[#2563eb] flex items-center justify-center">
+          <div
+            className={`rounded-2xl px-4 py-3.5 flex items-center gap-3.5 transition-colors ${
+              isLowTime
+                ? "bg-red-50 border border-red-200"
+                : "bg-[#eff6ff]"
+            }`}
+          >
+            <div
+              className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 ${
+                isLowTime
+                  ? "bg-red-100 text-red-600"
+                  : "bg-[#dbeafe] text-[#2563eb]"
+              }`}
+            >
+              <div
+                className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                  isLowTime ? "border-red-600" : "border-[#2563eb]"
+                }`}
+              >
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -275,8 +320,12 @@ export function Phase1Preview({
               <div className="text-[11px] font-medium text-gray-700">
                 Time Remaining
               </div>
-              <div className="text-xl font-extrabold tracking-tight text-gray-900 tabular-nums leading-tight">
-                02:00:00
+              <div
+                className={`text-xl font-extrabold tracking-tight tabular-nums leading-tight ${
+                  isLowTime ? "text-red-700" : "text-gray-900"
+                }`}
+              >
+                {formattedTime}
               </div>
             </div>
           </div>
@@ -373,6 +422,17 @@ export function Phase1Preview({
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
+              <div
+                className={`lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold tabular-nums ${
+                  isLowTime
+                    ? "bg-red-50 text-red-700 border border-red-200"
+                    : "bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe]"
+                }`}
+                aria-label="Time Remaining"
+              >
+                <span>{formattedTime}</span>
+              </div>
+
               <button
                 type="button"
                 onClick={() => setCalculatorOpen(true)}
