@@ -144,9 +144,26 @@ export function NextRankedExamCountdown({
 
   if (exams === null) {
     return variant === "compact" ? (
-      <div className="h-14 rounded-xl bg-white/70 animate-pulse" />
+      <div className="rounded-xl bg-white/85 border border-[#bfdbfe]/60 px-3 py-2.5 space-y-1.5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="h-2.5 w-24 rounded skeleton-shimmer-blue" />
+          <div className="h-3 w-14 rounded skeleton-shimmer-blue" />
+        </div>
+        <div className="h-3 w-36 rounded skeleton-shimmer" />
+      </div>
     ) : (
-      <div className="h-20 rounded-2xl bg-white border border-gray-200/80 animate-pulse" />
+      <div className="rounded-2xl bg-white border border-gray-200/80 px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div className="space-y-2 flex-1 min-w-[200px]">
+          <div className="h-4 w-36 rounded-full skeleton-shimmer-blue" />
+          <div className="h-4 w-56 rounded-md skeleton-shimmer" />
+          <div className="h-3 w-40 rounded-md skeleton-shimmer" />
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="w-12 h-12 rounded-xl skeleton-shimmer-blue" />
+          ))}
+        </div>
+      </div>
     );
   }
 

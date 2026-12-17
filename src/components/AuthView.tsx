@@ -208,27 +208,35 @@ export function AuthView({
       </header>
 
       <main className="flex-1 flex items-center justify-center px-4 py-8">
-        <div className="w-full max-w-lg bg-white border border-gray-200/80 rounded-2xl shadow-sm p-6 sm:p-8 space-y-6">
+        <div className="w-full max-w-lg bg-white border border-gray-200/80 rounded-2xl shadow-sm p-6 sm:p-8 space-y-6 animate-scale-in">
           {screen === "profile" && createdUser ? (
-            <ProfileForm
-              user={createdUser}
-              availableSubjects={availableSubjects}
-              title={`Welcome, ${createdUser.displayName}!`}
-              subtitle="Optional profile setup — add your UTME combination now or skip and set it before your first mock."
-              submitLabel="Save & Go to Dashboard"
-              onSaved={() => {
-                router.push("/");
-                router.refresh();
-              }}
-              onSkip={() => {
-                router.push("/");
-                router.refresh();
-              }}
-            />
+            <div key="profile" className="animate-fade-up">
+              <ProfileForm
+                user={createdUser}
+                availableSubjects={availableSubjects}
+                title={`Welcome, ${createdUser.displayName}!`}
+                subtitle="Optional profile setup — add your UTME combination now or skip and set it before your first mock."
+                submitLabel="Save & Go to Dashboard"
+                onSaved={() => {
+                  router.push("/");
+                  router.refresh();
+                }}
+                onSkip={() => {
+                  router.push("/");
+                  router.refresh();
+                }}
+              />
+            </div>
           ) : (
             <>
               {(screen === "login" || screen === "signup") && (
-                <div className="grid grid-cols-2 rounded-full bg-[#f3f4f6] p-1">
+                <div className="relative grid grid-cols-2 rounded-full bg-[#f3f4f6] p-1">
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-[#2563eb] shadow-2xs transition-transform duration-300 ease-out ${
+                      screen === "signup" ? "translate-x-full" : "translate-x-0"
+                    }`}
+                  />
                   <button
                     type="button"
                     onClick={() => {
@@ -236,9 +244,9 @@ export function AuthView({
                       setInfo(null);
                       setScreen("login");
                     }}
-                    className={`py-2 rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+                    className={`relative z-10 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors duration-200 cursor-pointer ${
                       screen === "login"
-                        ? "bg-[#2563eb] text-white shadow-2xs"
+                        ? "text-white"
                         : "text-gray-600 hover:text-gray-900"
                     }`}
                   >
@@ -251,9 +259,9 @@ export function AuthView({
                       setInfo(null);
                       setScreen("signup");
                     }}
-                    className={`py-2 rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+                    className={`relative z-10 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors duration-200 cursor-pointer ${
                       screen === "signup"
-                        ? "bg-[#2563eb] text-white shadow-2xs"
+                        ? "text-white"
                         : "text-gray-600 hover:text-gray-900"
                     }`}
                   >
@@ -263,19 +271,22 @@ export function AuthView({
               )}
 
               {error && (
-                <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
+                <div
+                  key={error}
+                  className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700 animate-shake"
+                >
                   {error}
                 </div>
               )}
 
               {info && (
-                <div className="rounded-xl border border-[#bfdbfe] bg-[#eff6ff] px-3.5 py-2.5 text-xs font-medium text-[#1d4ed8]">
+                <div className="rounded-xl border border-[#bfdbfe] bg-[#eff6ff] px-3.5 py-2.5 text-xs font-medium text-[#1d4ed8] animate-fade-up">
                   {info}
                 </div>
               )}
 
               {screen === "login" && (
-                <form onSubmit={handleLogin} className="space-y-4">
+                <form key="login" onSubmit={handleLogin} className="space-y-4 animate-fade-up">
                   <div>
                     <h1 className="text-xl font-extrabold text-gray-900">
                       Sign in to scrimm edu
@@ -339,15 +350,18 @@ export function AuthView({
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-50 text-white text-sm font-bold shadow-xs cursor-pointer transition-colors"
+                    className="pressable w-full py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-50 text-white text-sm font-bold shadow-xs cursor-pointer flex items-center justify-center gap-2"
                   >
+                    {loading && (
+                      <span className="w-4 h-4 rounded-full border-2 border-white/40 border-t-white animate-spin" />
+                    )}
                     {loading ? "Signing in..." : "Login"}
                   </button>
                 </form>
               )}
 
               {screen === "signup" && (
-                <form onSubmit={handleSignup} className="space-y-4">
+                <form key="signup" onSubmit={handleSignup} className="space-y-4 animate-fade-up">
                   <div>
                     <h1 className="text-xl font-extrabold text-gray-900">
                       Create your account
@@ -448,15 +462,18 @@ export function AuthView({
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-50 text-white text-sm font-bold shadow-xs cursor-pointer transition-colors"
+                    className="pressable w-full py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-50 text-white text-sm font-bold shadow-xs cursor-pointer flex items-center justify-center gap-2"
                   >
+                    {loading && (
+                      <span className="w-4 h-4 rounded-full border-2 border-white/40 border-t-white animate-spin" />
+                    )}
                     {loading ? "Creating account..." : "Create Account"}
                   </button>
                 </form>
               )}
 
               {screen === "forgot" && (
-                <form onSubmit={handleForgotPassword} className="space-y-4">
+                <form key="forgot" onSubmit={handleForgotPassword} className="space-y-4 animate-fade-up">
                   <div>
                     <h1 className="text-xl font-extrabold text-gray-900">
                       Reset your password
@@ -500,7 +517,7 @@ export function AuthView({
               )}
 
               {screen === "reset" && (
-                <form onSubmit={handleResetPassword} className="space-y-4">
+                <form key="reset" onSubmit={handleResetPassword} className="space-y-4 animate-fade-up">
                   <div>
                     <h1 className="text-xl font-extrabold text-gray-900">
                       Choose a new password

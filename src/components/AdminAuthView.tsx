@@ -39,7 +39,7 @@ export function AdminAuthView() {
 
   return (
     <main className="min-h-dvh bg-[#0b0f19] text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6">
-      <div className="w-full max-w-md space-y-6">
+      <div className="w-full max-w-md space-y-6 animate-scale-in">
         <div className="text-center space-y-1.5">
           <Link href="/admin/login" className="inline-flex items-center gap-2.5">
             <ScrimmLogoMark size="lg" />
@@ -71,7 +71,10 @@ export function AdminAuthView() {
           </div>
 
           {error && (
-            <div className="rounded-xl border border-red-500/40 bg-red-950/50 px-3.5 py-2.5 text-xs font-semibold text-red-200">
+            <div
+              key={error}
+              className="rounded-xl border border-red-500/40 bg-red-950/50 px-3.5 py-2.5 text-xs font-semibold text-red-200 animate-shake"
+            >
               {error}
             </div>
           )}
