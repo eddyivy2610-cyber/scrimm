@@ -788,22 +788,22 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
   };
 
   return (
-    <div className="min-h-dvh bg-[#f7f8fa] text-gray-900 flex flex-col lg:flex-row">
-      {/* Grouped Control Room Sidebar */}
-      <aside className="w-full lg:w-68 bg-white border-b lg:border-b-0 lg:border-r border-gray-200/80 p-4 flex flex-col justify-between gap-4 shrink-0 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto">
+    <div className="min-h-dvh bg-[#fafafa] text-neutral-950 flex flex-col lg:flex-row">
+      {/* Grouped Control Room Sidebar — Monochrome Black & White */}
+      <aside className="w-full lg:w-68 bg-white border-b lg:border-b-0 lg:border-r border-neutral-200 p-4 flex flex-col justify-between gap-4 shrink-0 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto">
         <div className="space-y-4">
-          <div className="flex items-center justify-between pb-2 border-b border-gray-100">
+          <div className="flex items-center justify-between pb-3 border-b border-neutral-200">
             <Link href="/admin" className="inline-flex items-baseline gap-0.5">
-              <span className="text-xl font-extrabold tracking-tight text-gray-900">
+              <span className="text-xl font-extrabold tracking-tight text-black">
                 scrimm
               </span>
-              <sub className="text-xs font-extrabold text-[#2563eb] ml-0.5">
+              <sub className="text-xs font-extrabold text-neutral-500 ml-0.5 uppercase tracking-wider">
                 admin
               </sub>
             </Link>
             <Link
               href="/"
-              className="text-xs font-semibold text-[#2563eb] hover:underline"
+              className="text-xs font-semibold text-neutral-600 hover:text-black hover:underline"
             >
               Student App →
             </Link>
@@ -813,7 +813,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
             {navGroups.map((group, gi) => (
               <div key={gi} className="space-y-1">
                 {group.heading && (
-                  <div className="px-3 text-[10px] font-extrabold uppercase tracking-wider text-gray-400">
+                  <div className="px-3 text-[10px] font-extrabold uppercase tracking-wider text-neutral-400">
                     {group.heading}
                   </div>
                 )}
@@ -827,22 +827,17 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                         onClick={() => setActiveModule(item.id)}
                         className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                           active
-                            ? "bg-[#eff6ff] text-[#1d4ed8]"
-                            : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                            ? "bg-black text-white"
+                            : "text-neutral-600 hover:bg-neutral-100 hover:text-black"
                         }`}
                       >
                         <span>{item.label}</span>
                         {item.badge !== undefined && item.badge > 0 && (
                           <span
                             className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
-                              item.id === "user_reports" && openFlagsCount > 0
-                                ? "bg-amber-100 text-amber-800"
-                                : item.id === "attempt_monitoring" &&
-                                    activeSessionsCount > 0
-                                  ? "bg-emerald-100 text-emerald-800"
-                                  : active
-                                    ? "bg-[#dbeafe] text-[#1d4ed8]"
-                                    : "bg-gray-100 text-gray-600"
+                              active
+                                ? "bg-white/20 text-white"
+                                : "bg-neutral-100 text-neutral-700"
                             }`}
                           >
                             {item.badge}
@@ -857,16 +852,16 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
           </nav>
         </div>
 
-        <div className="hidden lg:block rounded-xl bg-[#f8fbff] border border-[#dbeafe] p-3 text-xs space-y-1">
+        <div className="hidden lg:block rounded-xl bg-neutral-50 border border-neutral-200 p-3 text-xs space-y-1">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-bold text-gray-900 truncate">
+            <span className="font-bold text-black truncate">
               {admin.fullName}
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-[#2563eb] text-white text-[10px] font-bold shrink-0">
+            <span className="px-2 py-0.5 rounded-full bg-black text-white text-[10px] font-bold shrink-0">
               {ADMIN_ROLE_LABELS[admin.adminRole ?? "super_admin"]}
             </span>
           </div>
-          <div className="text-[11px] text-gray-500 truncate">{admin.email}</div>
+          <div className="text-[11px] text-neutral-500 truncate">{admin.email}</div>
         </div>
       </aside>
 
@@ -874,155 +869,152 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
       <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-gray-900">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-black tracking-tight">
               {currentModuleLabel}
             </h1>
-            <p className="text-xs sm:text-sm text-gray-500">
+            <p className="text-xs sm:text-sm text-neutral-500">
               Scrimm Edu Central Control Room — Content, Exam Operations &amp; Platform Administration.
             </p>
           </div>
           <button
             type="button"
             onClick={refresh}
-            className="px-4 py-2 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 cursor-pointer"
+            className="px-4 py-2 rounded-xl border border-neutral-300 bg-white hover:bg-neutral-100 text-xs font-bold text-black cursor-pointer"
           >
             Refresh
           </button>
         </header>
 
         {notice && (
-          <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs sm:text-sm text-emerald-800 font-medium">
+          <div className="rounded-xl bg-neutral-900 text-white px-4 py-3 text-xs sm:text-sm font-medium">
             {notice}
           </div>
         )}
         {error && (
-          <div className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs sm:text-sm text-red-700 font-medium">
+          <div className="rounded-xl bg-white border-2 border-black px-4 py-3 text-xs sm:text-sm text-black font-semibold">
             {error}
           </div>
         )}
 
-        {/* 1. OVERVIEW */}
+        {/* 1. OVERVIEW — Metrics Overview Hero + Admin Shortcuts */}
         {activeModule === "overview" && (
           <div className="space-y-6">
-            {/* System Overview KPIs */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {[
-                {
-                  label: "Registered students",
-                  value: platform?.metrics.registeredStudents ?? students.length,
-                  target: "students" as AdminModule,
-                },
-                {
-                  label: "Available examinations",
-                  value: rankedExams.length,
-                  target: "ranked_exams" as AdminModule,
-                },
-                {
-                  label: "Question bank",
-                  value: questionsTotal,
-                  target: "questions" as AdminModule,
-                },
-                {
-                  label: "Active test sessions",
-                  value: activeSessionsCount,
-                  target: "attempt_monitoring" as AdminModule,
-                },
-              ].map((stat) => (
+            {/* Metrics Overview Banner (replaces hero banner) */}
+            <section className="rounded-2xl bg-black text-white p-6 sm:p-7 space-y-5 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-widest text-neutral-400">
+                    System Overview
+                  </div>
+                  <h2 className="text-lg sm:text-xl font-extrabold text-white mt-0.5">
+                    Platform Metrics &amp; Live Activity
+                  </h2>
+                </div>
                 <button
-                  key={stat.label}
                   type="button"
-                  onClick={() => setActiveModule(stat.target)}
-                  className="text-left bg-white border border-gray-200/80 hover:border-[#2563eb] rounded-2xl p-5 shadow-2xs transition-colors cursor-pointer"
+                  onClick={() => setActiveModule("attempt_monitoring")}
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-bold cursor-pointer transition-colors"
                 >
-                  <div className="text-2xl sm:text-3xl font-extrabold text-gray-900 tabular-nums">
-                    {stat.value.toLocaleString()}
-                  </div>
-                  <div className="text-xs font-semibold text-gray-500 mt-1">
-                    {stat.label}
-                  </div>
-                </button>
-              ))}
-            </div>
-
-            {/* Live Examination Activity + Quick Actions */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-              <div className="lg:col-span-7 bg-white border border-gray-200/80 rounded-2xl p-5 shadow-2xs flex flex-col justify-between gap-4">
-                <div className="flex items-center justify-between gap-2">
-                  <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-gray-400">
-                      Examination activity
-                    </div>
-                    <h2 className="text-base font-extrabold text-gray-900 mt-0.5">
-                      Current activity
-                    </h2>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    Live
+                  <span className="w-2 h-2 rounded-full bg-black animate-pulse" />
+                  <span>
+                    Live: {activeSessionsCount}{" "}
+                    {activeSessionsCount === 1 ? "student" : "students"} testing
                   </span>
-                </div>
-
-                <div className="rounded-xl bg-[#f8fbff] border border-[#dbeafe] p-4 flex items-center justify-between gap-4">
-                  <div>
-                    <div className="text-2xl font-extrabold text-[#1d4ed8] tabular-nums">
-                      {activeSessionsCount}{" "}
-                      <span className="text-sm font-bold text-gray-700">
-                        {activeSessionsCount === 1 ? "student" : "students"}
-                      </span>
-                    </div>
-                    <p className="text-xs text-gray-600 mt-0.5">
-                      Currently taking examinations across Mock &amp; Ranked sittings.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setActiveModule("attempt_monitoring")}
-                    className="px-4 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold shrink-0 cursor-pointer"
-                  >
-                    Monitor Live →
-                  </button>
-                </div>
+                </button>
               </div>
 
-              <div className="lg:col-span-5 bg-white border border-gray-200/80 rounded-2xl p-5 shadow-2xs space-y-3">
-                <div className="text-xs font-bold uppercase tracking-wider text-gray-400">
-                  Quick actions
-                </div>
-                <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                {[
+                  {
+                    label: "Registered students",
+                    value: platform?.metrics.registeredStudents ?? students.length,
+                    target: "students" as AdminModule,
+                  },
+                  {
+                    label: "Available examinations",
+                    value: rankedExams.length,
+                    target: "ranked_exams" as AdminModule,
+                  },
+                  {
+                    label: "Question bank",
+                    value: questionsTotal,
+                    target: "questions" as AdminModule,
+                  },
+                  {
+                    label: "Active test sessions",
+                    value: activeSessionsCount,
+                    target: "attempt_monitoring" as AdminModule,
+                  },
+                ].map((stat) => (
                   <button
+                    key={stat.label}
                     type="button"
-                    onClick={() => setActiveModule("ranked_exams")}
-                    className="rounded-xl border border-[#bfdbfe] bg-[#eff6ff] hover:bg-[#dbeafe] text-[#1d4ed8] p-3 text-left text-xs font-bold cursor-pointer"
+                    onClick={() => setActiveModule(stat.target)}
+                    className="text-left rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 p-4 transition-colors cursor-pointer"
                   >
-                    Create Exam →
+                    <div className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
+                      {stat.value.toLocaleString()}
+                    </div>
+                    <div className="text-xs font-medium text-neutral-300 mt-1">
+                      {stat.label}
+                    </div>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => {
+                ))}
+              </div>
+            </section>
+
+            {/* Admin Shortcuts Row (4 crisp monochrome cards) */}
+            <section className="space-y-2.5">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-neutral-500">
+                Admin Shortcuts
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {[
+                  {
+                    title: "Create Exam",
+                    desc: "Configure ranked or mock exams",
+                    onClick: () => setActiveModule("ranked_exams"),
+                  },
+                  {
+                    title: "Add Questions",
+                    desc: "Manual entry or bulk /data import",
+                    onClick: () => {
                       setActiveModule("questions");
                       setCreatingQuestionOpen(true);
-                    }}
-                    className="rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-gray-800 p-3 text-left text-xs font-bold cursor-pointer"
-                  >
-                    Add Questions →
-                  </button>
+                    },
+                  },
+                  {
+                    title: "Schedule Exam",
+                    desc: "Morning & Evening WAT sittings",
+                    onClick: () => setActiveModule("schedule"),
+                  },
+                  {
+                    title: "Manage Users",
+                    desc: "Students, roles & moderation",
+                    onClick: () => setActiveModule("students"),
+                  },
+                ].map((shortcut) => (
                   <button
+                    key={shortcut.title}
                     type="button"
-                    onClick={() => setActiveModule("schedule")}
-                    className="rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-gray-800 p-3 text-left text-xs font-bold cursor-pointer"
+                    onClick={shortcut.onClick}
+                    className="text-left bg-white border border-neutral-200 hover:border-black rounded-2xl p-4 sm:p-5 transition-colors flex items-center justify-between gap-3 cursor-pointer shadow-2xs"
                   >
-                    Schedule Exam →
+                    <div className="space-y-0.5 min-w-0">
+                      <div className="text-sm font-extrabold text-black">
+                        {shortcut.title}
+                      </div>
+                      <div className="text-xs text-neutral-500 truncate">
+                        {shortcut.desc}
+                      </div>
+                    </div>
+                    <span className="text-base font-bold text-black shrink-0">
+                      →
+                    </span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveModule("students")}
-                    className="rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-gray-800 p-3 text-left text-xs font-bold cursor-pointer"
-                  >
-                    Manage Users →
-                  </button>
-                </div>
+                ))}
               </div>
-            </div>
+            </section>
 
             {/* System Alerts & Recent Audit */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -1031,8 +1023,8 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                   System Alerts
                 </h2>
                 <div className="space-y-2 text-xs">
-                  <div className="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 flex items-center justify-between gap-2">
-                    <span className="text-amber-900 font-medium">
+                  <div className="rounded-xl bg-neutral-100 border border-neutral-300 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <span className="text-neutral-900 font-medium">
                       {openFlagsCount} open AI disagreement{" "}
                       {openFlagsCount === 1 ? "flag" : "flags"} awaiting review
                     </span>
@@ -1044,8 +1036,8 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                       Review →
                     </button>
                   </div>
-                  <div className="rounded-xl bg-blue-50 border border-blue-200 px-3.5 py-2.5 flex items-center justify-between gap-2">
-                    <span className="text-blue-900 font-medium">
+                  <div className="rounded-xl bg-neutral-100 border border-neutral-300 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <span className="text-neutral-900 font-medium">
                       AI Engine: {platform?.aiStatus.model ?? "loading"} (
                       {platform?.aiStatus.configured
                         ? "Live API key configured"
@@ -1055,7 +1047,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                     <button
                       type="button"
                       onClick={() => setActiveModule("ai_config")}
-                      className="font-bold text-[#1d4ed8] hover:underline cursor-pointer"
+                      className="font-bold text-black hover:underline cursor-pointer"
                     >
                       Configure →
                     </button>
@@ -1071,7 +1063,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                   <button
                     type="button"
                     onClick={() => setActiveModule("audit_logs")}
-                    className="text-xs font-semibold text-[#2563eb] hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-black hover:underline cursor-pointer"
                   >
                     See all →
                   </button>
@@ -1088,7 +1080,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                         className="py-2 flex items-center justify-between gap-2 text-xs"
                       >
                         <span className="truncate">
-                          <strong className="text-[#1d4ed8]">{log.action}</strong>{" "}
+                          <strong className="text-black">{log.action}</strong>{" "}
                           — {log.reason}
                         </span>
                         <span className="text-[11px] text-gray-400 shrink-0">
@@ -1144,7 +1136,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                   </select>
                   <button
                     type="submit"
-                    className="rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold px-4 py-2 cursor-pointer"
+                    className="rounded-xl bg-black hover:bg-neutral-800 text-white text-xs font-bold px-4 py-2 cursor-pointer"
                   >
                     Create Subject
                   </button>
@@ -1167,7 +1159,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                 >
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-md bg-blue-50 text-[#1d4ed8] text-[10px] font-extrabold">
+                      <span className="px-2 py-0.5 rounded-md bg-neutral-100 text-black text-[10px] font-extrabold">
                         {s.code}
                       </span>
                       <span className="font-bold text-sm text-gray-900">
@@ -1250,7 +1242,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                 <button
                   type="button"
                   onClick={() => setCreatingQuestionOpen(true)}
-                  className="px-4 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-full bg-black hover:bg-neutral-800 text-white text-xs font-bold cursor-pointer"
                 >
                   + Add Question
                 </button>
@@ -1273,7 +1265,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                 >
                   <div className="space-y-1 flex-1 min-w-[240px]">
                     <div className="flex items-center gap-2 flex-wrap text-[11px]">
-                      <span className="font-bold text-[#1d4ed8]">
+                      <span className="font-bold text-black">
                         {q.subject} {q.year}
                       </span>
                       <span className="px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 font-semibold">
@@ -1285,7 +1277,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                             ? "bg-red-50 text-red-700"
                             : q.difficulty === "easy"
                               ? "bg-emerald-50 text-emerald-700"
-                              : "bg-blue-50 text-blue-700"
+                              : "bg-neutral-100 text-neutral-800"
                         }`}
                       >
                         {q.difficulty}
@@ -1299,7 +1291,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                         </span>
                       )}
                       {q.aiFlagged && (
-                        <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">
+                        <span className="px-2 py-0.5 rounded-full bg-neutral-900 text-white font-bold">
                           AI Flagged
                         </span>
                       )}
@@ -1313,7 +1305,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                     <button
                       type="button"
                       onClick={() => setPreviewQuestion(q)}
-                      className="px-3 py-1.5 rounded-lg border border-blue-200 bg-blue-50/50 hover:bg-blue-50 text-[#1d4ed8] text-xs font-semibold cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg border border-neutral-300 bg-neutral-100/50 hover:bg-neutral-100 text-black text-xs font-semibold cursor-pointer"
                     >
                       Preview
                     </button>
@@ -1562,8 +1554,8 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2 border-t border-gray-100">
-                <div className="rounded-xl bg-[#f8fbff] border border-[#dbeafe] p-3.5 space-y-2">
-                  <div className="text-xs font-bold text-[#1d4ed8]">
+                <div className="rounded-xl bg-neutral-50 border border-neutral-200 p-3.5 space-y-2">
+                  <div className="text-xs font-bold text-black">
                     Morning Sitting (Africa/Lagos)
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -1597,8 +1589,8 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#f8fbff] border border-[#dbeafe] p-3.5 space-y-2">
-                  <label className="flex items-center justify-between text-xs font-bold text-[#1d4ed8]">
+                <div className="rounded-xl bg-neutral-50 border border-neutral-200 p-3.5 space-y-2">
+                  <label className="flex items-center justify-between text-xs font-bold text-black">
                     <span>Evening Sitting (Africa/Lagos)</span>
                     <input
                       type="checkbox"
@@ -1643,7 +1635,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
               <button
                 type="submit"
                 disabled={creatingExam}
-                className="px-5 py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+                className="px-5 py-2.5 rounded-full bg-black hover:bg-neutral-800 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
               >
                 {creatingExam ? "Creating..." : "Schedule & Publish Ranked Exam"}
               </button>
@@ -1665,7 +1657,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                         <span className="font-bold text-sm text-gray-900">
                           {exam.title}
                         </span>
-                        <span className="px-2 py-0.5 rounded-full bg-blue-50 text-[#1d4ed8] text-[10px] font-bold uppercase">
+                        <span className="px-2 py-0.5 rounded-full bg-neutral-100 text-black text-[10px] font-bold uppercase">
                           {exam.status}
                         </span>
                         <span className="text-[11px] text-gray-500">
@@ -1695,7 +1687,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                           onClick={() => void handleUpdateExamStatus(exam.id, st)}
                           className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold capitalize cursor-pointer ${
                             exam.status === st
-                              ? "bg-[#2563eb] text-white cursor-default"
+                              ? "bg-black text-white cursor-default"
                               : "border border-gray-200 bg-white hover:bg-gray-50 text-gray-700"
                           }`}
                         >
@@ -1720,7 +1712,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
               <button
                 type="button"
                 onClick={() => setActiveModule("ranked_exams")}
-                className="px-4 py-1.5 rounded-full bg-[#2563eb] text-white text-xs font-bold cursor-pointer"
+                className="px-4 py-1.5 rounded-full bg-black text-white text-xs font-bold cursor-pointer"
               >
                 + Schedule New Exam
               </button>
@@ -1734,7 +1726,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                 <div key={exam.id} className="p-4 space-y-2">
                   <div className="font-bold text-sm text-gray-900">
                     {exam.title}{" "}
-                    <span className="text-[11px] font-semibold text-[#1d4ed8] uppercase ml-1">
+                    <span className="text-[11px] font-semibold text-black uppercase ml-1">
                       ({exam.status})
                     </span>
                   </div>
@@ -1742,9 +1734,9 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                     {exam.windows.map((w) => (
                       <div
                         key={w.id}
-                        className="rounded-xl bg-[#f8fbff] border border-[#dbeafe] p-3 text-xs space-y-0.5"
+                        className="rounded-xl bg-neutral-50 border border-neutral-200 p-3 text-xs space-y-0.5"
                       >
-                        <div className="font-bold text-[#1d4ed8] capitalize">
+                        <div className="font-bold text-black capitalize">
                           {w.sitting} Sitting
                         </div>
                         <div className="text-gray-700">
@@ -1768,14 +1760,14 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
         {/* 8. LEADERBOARD MANAGEMENT */}
         {activeModule === "leaderboards" && (
           <div className="space-y-4">
-            <div className="rounded-xl bg-blue-50 border border-blue-200 px-4 py-3 text-xs text-blue-900 flex flex-wrap items-center justify-between gap-2">
+            <div className="rounded-xl bg-neutral-100 border border-neutral-300 px-4 py-3 text-xs text-neutral-900 flex flex-wrap items-center justify-between gap-2">
               <span>
                 Leaderboards are derived directly from immutable server-graded attempts. To remove a suspicious entry, invalidate the attempt in Attempt Monitoring.
               </span>
               <button
                 type="button"
                 onClick={() => setActiveModule("attempt_monitoring")}
-                className="font-bold text-[#1d4ed8] hover:underline cursor-pointer"
+                className="font-bold text-black hover:underline cursor-pointer"
               >
                 Go to Attempt Monitoring →
               </button>
@@ -1797,7 +1789,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                       onClick={() => setAttemptFilter(st)}
                       className={`px-3.5 py-1.5 rounded-full text-xs font-semibold capitalize cursor-pointer ${
                         attemptFilter === st
-                          ? "bg-[#2563eb] text-white"
+                          ? "bg-black text-white"
                           : "text-gray-600 hover:text-gray-900"
                       }`}
                     >
@@ -1881,7 +1873,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                                     ? "bg-red-100 text-red-700"
                                     : a.status === "in_progress"
                                       ? "bg-emerald-100 text-emerald-700"
-                                      : "bg-blue-50 text-[#1d4ed8]"
+                                      : "bg-neutral-100 text-black"
                                 }`}
                               >
                                 {a.status === "in_progress" ? "Active" : a.status}
@@ -1889,7 +1881,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                             </td>
                             <td className="px-4 py-3">
                               {suspiciousFast ? (
-                                <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">
+                                <span className="px-2 py-0.5 rounded-full bg-neutral-900 text-white text-[10px] font-bold">
                                   Fast High Score
                                 </span>
                               ) : a.invalidation ? (
@@ -2060,7 +2052,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                   key={r}
                   className="bg-white border border-gray-200/80 rounded-2xl p-4 space-y-1 shadow-2xs"
                 >
-                  <div className="text-xs font-extrabold text-[#1d4ed8]">
+                  <div className="text-xs font-extrabold text-black">
                     {ADMIN_ROLE_LABELS[r]}
                   </div>
                   <p className="text-[11px] text-gray-600 leading-relaxed">
@@ -2100,7 +2092,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                       ))}
                     </select>
                   ) : (
-                    <span className="px-3 py-1 rounded-full bg-blue-50 text-[#1d4ed8] text-xs font-bold">
+                    <span className="px-3 py-1 rounded-full bg-neutral-100 text-black text-xs font-bold">
                       {ADMIN_ROLE_LABELS[a.adminRole ?? "super_admin"]}
                     </span>
                   )}
@@ -2128,10 +2120,10 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                       <span className="px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 font-semibold">
                         Stored: {flag.storedOption}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">
+                      <span className="px-2 py-0.5 rounded-full bg-neutral-900 text-white font-bold">
                         AI Suggested: {flag.aiSuggestedOption}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-blue-50 text-[#1d4ed8] text-[10px] font-bold uppercase">
+                      <span className="px-2 py-0.5 rounded-full bg-neutral-100 text-black text-[10px] font-bold uppercase">
                         {flag.status}
                       </span>
                     </div>
@@ -2147,7 +2139,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                       <button
                         type="button"
                         onClick={() => void handleResolveFlag(flag, "resolved", true)}
-                        className="px-3.5 py-1.5 rounded-lg bg-[#2563eb] text-white text-xs font-bold cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-lg bg-black text-white text-xs font-bold cursor-pointer"
                       >
                         Accept AI Answer ({flag.aiSuggestedOption})
                       </button>
@@ -2248,7 +2240,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                 />
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold cursor-pointer"
+                  className="px-5 py-2 rounded-full bg-black hover:bg-neutral-800 text-white text-xs font-bold cursor-pointer"
                 >
                   Publish Notice
                 </button>
@@ -2271,7 +2263,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                         <span className="font-bold text-sm text-gray-900">
                           {a.title}
                         </span>
-                        <span className="px-2 py-0.5 rounded-full bg-blue-50 text-[#1d4ed8] text-[10px] font-bold uppercase">
+                        <span className="px-2 py-0.5 rounded-full bg-neutral-100 text-black text-[10px] font-bold uppercase">
                           {a.audience}
                         </span>
                         <span
@@ -2306,7 +2298,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
             <h2 className="text-sm font-extrabold text-gray-900">
               AI Explanation Controls
             </h2>
-            <div className="rounded-xl bg-[#f8fbff] border border-[#dbeafe] p-3.5 text-xs space-y-1">
+            <div className="rounded-xl bg-neutral-50 border border-neutral-200 p-3.5 text-xs space-y-1">
               <div>
                 <strong>Active Model (AI_MODEL):</strong> {platform.aiStatus.model}
               </div>
@@ -2411,7 +2403,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
                   className="p-4 flex flex-wrap items-start justify-between gap-2 text-xs"
                 >
                   <div className="space-y-0.5">
-                    <div className="font-bold text-[#1d4ed8]">
+                    <div className="font-bold text-black">
                       {log.action}{" "}
                       <span className="text-gray-500 font-normal">
                         ({log.targetType}: {log.targetId})
@@ -2571,7 +2563,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-[#2563eb] text-white text-xs font-bold cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-black text-white text-xs font-bold cursor-pointer"
               >
                 Save Question
               </button>
@@ -2585,7 +2577,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-xl w-full p-5 space-y-4 max-h-[90dvh] overflow-y-auto shadow-xl">
             <div className="flex items-center justify-between border-b border-gray-100 pb-2">
-              <div className="text-xs font-extrabold text-[#1d4ed8]">
+              <div className="text-xs font-extrabold text-black">
                 Student Preview • {previewQuestion.subject} {previewQuestion.year}
               </div>
               <button
@@ -2737,7 +2729,7 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-[#2563eb] text-white text-xs font-bold cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-black text-white text-xs font-bold cursor-pointer"
               >
                 Save Changes
               </button>

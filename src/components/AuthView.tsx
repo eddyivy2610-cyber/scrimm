@@ -61,7 +61,15 @@ export function AuthView({
         setError(data.error ?? "Invalid email or password.");
         return;
       }
-      router.push("/");
+      const params = new URLSearchParams(window.location.search);
+      const nextParam = params.get("next");
+      const safeNext =
+        nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//")
+          ? nextParam
+          : data.user.role === "admin"
+            ? "/admin"
+            : "/";
+      router.push(safeNext);
       router.refresh();
     } catch {
       setError("Network error while signing in.");
