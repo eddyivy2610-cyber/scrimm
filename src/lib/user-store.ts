@@ -359,6 +359,34 @@ export async function findUserById(userId: string): Promise<PublicUser | null> {
   return record ? record.user : null;
 }
 
+export async function findUsersByIds(
+  userIds: string[]
+): Promise<Map<string, PublicUser>> {
+  ensureDevFallbackAllowed();
+  const map = new Map<string, PublicUser>();
+  const uniqueIds = [...new Set(userIds.filter(Boolean))];
+  if (uniqueIds.length === 0) return map;
+
+  if (isDbConfigured()) {
+    await connectDB();
+    const docs = await User.find({ _id: { $in: uniqueIds } }).lean();
+    for (const doc of docs) {
+      const sanitized = sanitizeMongoUser(doc);
+      map.set(sanitized.id, sanitized);
+    }
+    return map;
+  }
+
+  const users = readDevUsers();
+  const idSet = new Set(uniqueIds);
+  for (const u of users) {
+    if (idSet.has(u.id)) {
+      map.set(u.id, sanitizeDevUser(u));
+    }
+  }
+  return map;
+}
+
 export async function updateUserProfile(
   userId: string,
   updates: {

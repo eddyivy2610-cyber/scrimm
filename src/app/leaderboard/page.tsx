@@ -7,22 +7,7 @@ import { getAuthenticatedUser } from "@/lib/auth-guard";
 async function LeaderboardLoader() {
   await connection();
   const user = await getAuthenticatedUser();
-
-  return (
-    <LeaderboardView
-      viewer={
-        user
-          ? {
-              id: user.id,
-              displayName: user.displayName,
-              subjects: user.subjectCombination,
-              targetScore: user.targetScore,
-              leaderboardOptOut: user.leaderboardOptOut,
-            }
-          : null
-      }
-    />
-  );
+  return <LeaderboardView isAuthenticated={Boolean(user)} />;
 }
 
 export default function LeaderboardPage() {

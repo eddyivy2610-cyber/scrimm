@@ -4,6 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useMemo, useState } from "react";
 import {
+  ExamResultView,
+  type GradedAttemptSummary,
+} from "@/components/ExamResultView";
+import {
   ExamSetupModal,
   type ExamSetupSelection,
 } from "@/components/ExamSetupModal";
@@ -13,21 +17,42 @@ import {
   type PreviewQuestion,
 } from "@/components/Phase1Preview";
 import { ProfileForm } from "@/components/ProfileForm";
-import { getKeepGoingTopFive, type LeaderboardViewer } from "@/lib/leaderboard";
+import {
+  formatDurationCompact,
+  type LeaderboardRow,
+} from "@/lib/leaderboard-shared";
 import type { PublicUser } from "@/lib/user-store";
+import type { OptionKey } from "@/models/Question";
 
 type NavSection =
   | "home"
   | "results"
   | "leaderboard"
   | "questions"
+  | "result_detail"
   | "bookmarks"
   | "settings";
 
 interface HomeDashboardProps {
   initialUser: PublicUser | null;
+  initialAttempts: GradedAttemptSummary[];
+  initialTopEntries: LeaderboardRow[];
+  initialCurrentUserRank: LeaderboardRow | null;
   questionsBySubject: Record<string, PreviewQuestion[]>;
   subjects: string[];
+}
+
+interface ActiveServerExam {
+  attemptId: string;
+  sessionToken?: string;
+  deadlineAt?: string;
+  subjects: string[];
+  questionsBySubject: Record<string, PreviewQuestion[]>;
+  savedAnswers: Record<string, OptionKey>;
+  reviewAnswersMap?: Record<
+    string,
+    { correctOption: OptionKey; explanation: string }
+  >;
 }
 
 function getUserInitials(name: string): string {
@@ -44,11 +69,16 @@ function getFirstName(fullName: string, fallback: string): string {
 
 export function HomeDashboard({
   initialUser,
+  initialAttempts,
+  initialTopEntries,
+  initialCurrentUserRank,
   questionsBySubject,
   subjects,
 }: HomeDashboardProps) {
   const router = useRouter();
   const [user, setUser] = useState<PublicUser | null>(initialUser);
+  const [attempts, setAttempts] =
+    useState<GradedAttemptSummary[]>(initialAttempts);
   const [section, setSection] = useState<NavSection>("home");
   const [selectedSubject, setSelectedSubject] = useState<string>(
     subjects[0] ?? "English"
@@ -57,6 +87,10 @@ export function HomeDashboard({
   const [examFieldLabel, setExamFieldLabel] = useState<string | undefined>(
     undefined
   );
+  const [activeExam, setActiveExam] = useState<ActiveServerExam | null>(null);
+  const [selectedResult, setSelectedResult] =
+    useState<GradedAttemptSummary | null>(null);
+  const [examError, setExamError] = useState<string | null>(null);
   const [setupModalOpen, setSetupModalOpen] = useState(false);
   const [authGateReason, setAuthGateReason] = useState<string | null>(null);
   const [testMode, setTestMode] = useState<"test" | "practice" | "review">(
@@ -69,10 +103,39 @@ export function HomeDashboard({
     initialUser?.bookmarkedQuestionIds ?? []
   );
 
+  const groupQuestionsBySubject = (
+    list: PreviewQuestion[],
+    orderedSubjects: string[]
+  ) => {
+    const grouped: Record<string, PreviewQuestion[]> = {};
+    for (const s of orderedSubjects) grouped[s] = [];
+    for (const q of list) {
+      if (!grouped[q.subject]) grouped[q.subject] = [];
+      grouped[q.subject].push(q);
+    }
+    return grouped;
+  };
+
+  const refreshAttempts = async () => {
+    if (!user) return;
+    try {
+      const res = await fetch("/api/exams/attempts", { cache: "no-store" });
+      if (res.ok) {
+        const data = (await res.json()) as {
+          attempts?: GradedAttemptSummary[];
+        };
+        if (data.attempts) setAttempts(data.attempts);
+      }
+    } catch {
+      // Non-blocking refresh
+    }
+  };
+
   const openQuestionsPreview = (
     subj?: string,
     mode: "test" | "practice" | "review" = "practice"
   ) => {
+    setActiveExam(null);
     setExamSubjects(subjects);
     setExamFieldLabel(undefined);
     if (subj && subjects.includes(subj)) {
@@ -85,6 +148,7 @@ export function HomeDashboard({
 
   const openMockSetup = () => {
     setMobileNavOpen(false);
+    setExamError(null);
     if (!user) {
       setAuthGateReason(
         "Sign in or create a free account to start a full UTME mock exam."
@@ -95,32 +159,150 @@ export function HomeDashboard({
   };
 
   const handleStartConfiguredMock = async (selection: ExamSetupSelection) => {
+    setSetupModalOpen(false);
+    setExamError(null);
     const fieldName =
       selection.field.charAt(0).toUpperCase() + selection.field.slice(1);
-    setExamSubjects(selection.subjects);
-    setExamFieldLabel(fieldName);
-    setSelectedSubject(selection.subjects[0] ?? "English");
-    setTestMode("test");
-    setSetupModalOpen(false);
-    setSection("questions");
 
-    if (user && selection.subjects.length > 0) {
-      try {
-        const res = await fetch("/api/profile", {
+    try {
+      const res = await fetch("/api/exams/mock/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          field: selection.field,
+          subjects: selection.subjects,
+        }),
+      });
+      const data = (await res.json()) as {
+        attemptId?: string;
+        sessionToken?: string;
+        subjects?: string[];
+        deadlineAt?: string;
+        savedAnswers?: Record<string, OptionKey>;
+        questions?: PreviewQuestion[];
+        error?: string;
+      };
+      if (!res.ok || !data.attemptId || !data.questions) {
+        setExamError(data.error ?? "Unable to start mock exam.");
+        return;
+      }
+
+      const orderedSubjs = data.subjects ?? selection.subjects;
+      setActiveExam({
+        attemptId: data.attemptId,
+        sessionToken: data.sessionToken,
+        deadlineAt: data.deadlineAt,
+        subjects: orderedSubjs,
+        questionsBySubject: groupQuestionsBySubject(data.questions, orderedSubjs),
+        savedAnswers: data.savedAnswers ?? {},
+      });
+      setExamSubjects(orderedSubjs);
+      setExamFieldLabel(fieldName);
+      setSelectedSubject(orderedSubjs[0] ?? "English");
+      setTestMode("test");
+      setSection("questions");
+
+      // Sync profile combination in background
+      if (user && selection.subjects.length > 0) {
+        fetch("/api/profile", {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             field: selection.field,
             subjectCombination: selection.subjects,
           }),
-        });
-        if (res.ok) {
-          const data = (await res.json()) as { user?: PublicUser };
-          if (data.user) setUser(data.user);
-        }
-      } catch {
-        // Non-blocking profile sync
+        })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d: { user?: PublicUser } | null) => {
+            if (d?.user) setUser(d.user);
+          })
+          .catch(() => undefined);
       }
+    } catch {
+      setExamError("Network error while starting mock exam.");
+    }
+  };
+
+  const openAttemptById = async (attemptId: string, directReview = false) => {
+    setExamError(null);
+    try {
+      const res = await fetch(`/api/exams/attempts/${attemptId}`, {
+        cache: "no-store",
+      });
+      const data = (await res.json()) as {
+        attempt?: GradedAttemptSummary & {
+          answers?: Record<string, OptionKey>;
+          deadlineAt?: string;
+          sessionToken?: string;
+          field?: string | null;
+        };
+        questions?: Array<
+          PreviewQuestion & { correctOption?: OptionKey; explanation?: string }
+        >;
+        reviewAllowed?: boolean;
+        error?: string;
+      };
+      if (!res.ok || !data.attempt || !data.questions) {
+        setExamError(data.error ?? "Unable to load attempt.");
+        return;
+      }
+
+      const orderedSubjs = data.attempt.subjects;
+      const grouped = groupQuestionsBySubject(data.questions, orderedSubjs);
+
+      if (data.attempt.status === "in_progress") {
+        setActiveExam({
+          attemptId: data.attempt.id,
+          sessionToken: data.attempt.sessionToken,
+          deadlineAt: data.attempt.deadlineAt,
+          subjects: orderedSubjs,
+          questionsBySubject: grouped,
+          savedAnswers: data.attempt.answers ?? {},
+        });
+        setExamSubjects(orderedSubjs);
+        setSelectedSubject(orderedSubjs[0] ?? "English");
+        setTestMode("test");
+        setSection("questions");
+        return;
+      }
+
+      const reviewMap: Record<
+        string,
+        { correctOption: OptionKey; explanation: string }
+      > = {};
+      for (const q of data.questions) {
+        if (q.correctOption) {
+          reviewMap[q.sourceHash] = {
+            correctOption: q.correctOption,
+            explanation: q.explanation ?? "",
+          };
+        }
+      }
+
+      const summary: GradedAttemptSummary = {
+        ...data.attempt,
+        reviewAllowed: Boolean(data.reviewAllowed),
+      };
+      setSelectedResult(summary);
+      setActiveExam({
+        attemptId: data.attempt.id,
+        subjects: orderedSubjs,
+        questionsBySubject: grouped,
+        savedAnswers: data.attempt.answers ?? {},
+        reviewAnswersMap: reviewMap,
+      });
+
+      if (directReview && summary.reviewAllowed) {
+        setExamSubjects(orderedSubjs);
+        setSelectedSubject(orderedSubjs[0] ?? "English");
+        setTestMode("review");
+        setSection("questions");
+      } else {
+        setSection("result_detail");
+      }
+      void refreshAttempts();
+    } catch {
+      setExamError("Network error while loading exam attempt.");
     }
   };
 
@@ -166,20 +348,28 @@ export function HomeDashboard({
     return subjects.filter((s) => s.toLowerCase().includes(q));
   }, [subjects, searchQuery]);
 
-  const leaderboardViewer = useMemo<LeaderboardViewer | null>(() => {
-    if (!user) return null;
-    return {
-      id: user.id,
-      displayName: user.displayName,
-      subjects: user.subjectCombination,
-      targetScore: user.targetScore,
-      leaderboardOptOut: user.leaderboardOptOut,
-    };
-  }, [user]);
+  const keepGoingRows = useMemo<LeaderboardRow[]>(() => {
+    if (!user || user.leaderboardOptOut || !initialCurrentUserRank) {
+      return initialTopEntries.slice(0, 5);
+    }
+    const topFour = initialTopEntries.slice(0, 4);
+    if (topFour.some((r) => r.userId === initialCurrentUserRank.userId)) {
+      return initialTopEntries.slice(0, 5);
+    }
+    return [...topFour, initialCurrentUserRank];
+  }, [user, initialTopEntries, initialCurrentUserRank]);
 
-  const topFiveStudents = useMemo(
-    () => getKeepGoingTopFive("week", leaderboardViewer),
-    [leaderboardViewer]
+  const activeInProgressAttempt = useMemo(
+    () => attempts.find((a) => a.status === "in_progress") ?? null,
+    [attempts]
+  );
+
+  const completedAttempts = useMemo(
+    () =>
+      attempts.filter(
+        (a) => a.status === "submitted" || a.status === "auto_submitted"
+      ),
+    [attempts]
   );
 
   const bookmarkedQuestions = useMemo(() => {
@@ -228,20 +418,55 @@ export function HomeDashboard({
     </div>
   );
 
+  if (section === "result_detail" && selectedResult) {
+    return (
+      <ExamResultView
+        result={selectedResult}
+        onReviewAnswers={() => {
+          if (!activeExam) return;
+          setExamSubjects(activeExam.subjects);
+          setSelectedSubject(activeExam.subjects[0] ?? "English");
+          setTestMode("review");
+          setSection("questions");
+        }}
+        onBackHome={() => {
+          setSection("home");
+          void refreshAttempts();
+        }}
+      />
+    );
+  }
+
   if (section === "questions") {
+    const activeQs = activeExam?.questionsBySubject ?? questionsBySubject;
+    const activeSubjs = activeExam?.subjects ?? examSubjects;
     return (
       <>
         <Phase1Preview
-          questionsBySubject={questionsBySubject}
-          subjects={examSubjects}
+          key={`${activeExam?.attemptId ?? "practice"}-${testMode}`}
+          questionsBySubject={activeQs}
+          subjects={activeSubjs}
           initialSubject={selectedSubject}
           initialMode={testMode}
           fieldLabel={examFieldLabel}
           isAuthenticated={Boolean(user)}
           initialBookmarkedKeys={user ? bookmarks : []}
+          attemptId={testMode === "test" ? activeExam?.attemptId : undefined}
+          sessionToken={
+            testMode === "test" ? activeExam?.sessionToken : undefined
+          }
+          deadlineAt={testMode === "test" ? activeExam?.deadlineAt : undefined}
+          initialAnswers={activeExam?.savedAnswers}
+          reviewAnswersMap={
+            testMode === "review" ? activeExam?.reviewAnswersMap : undefined
+          }
+          onExamSubmitted={(id) => void openAttemptById(id, false)}
           onToggleBookmark={handleToggleBookmark}
           onRequireAuth={(reason) => setAuthGateReason(reason)}
-          onBackHome={() => setSection("home")}
+          onBackHome={() => {
+            setSection("home");
+            void refreshAttempts();
+          }}
         />
         {authPromptModal}
       </>
@@ -612,6 +837,36 @@ export function HomeDashboard({
           <div className="max-w-6xl mx-auto space-y-6">
             {section === "home" ? (
               <>
+                {examError && (
+                  <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-700">
+                    {examError}
+                  </div>
+                )}
+
+                {user && activeInProgressAttempt && (
+                  <section className="rounded-2xl bg-[#eff6ff] border border-[#93c5fd] px-5 py-4 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+                    <div>
+                      <div className="text-sm font-extrabold text-[#1d4ed8]">
+                        Mock Exam In Progress
+                      </div>
+                      <p className="text-xs text-gray-700 mt-0.5">
+                        {activeInProgressAttempt.subjects.join(" · ")} — your
+                        server timer is still running. Resume where you left
+                        off.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void openAttemptById(activeInProgressAttempt.id)
+                      }
+                      className="px-5 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold shadow-xs cursor-pointer"
+                    >
+                      Resume Exam →
+                    </button>
+                  </section>
+                )}
+
                 {/* Hero Banner */}
                 <section
                   className="relative overflow-hidden rounded-2xl px-6 sm:px-10 py-7 sm:py-8 shadow-xs border border-[#bfdbfe]/80"
@@ -863,40 +1118,72 @@ export function HomeDashboard({
                     </div>
 
                     {user ? (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          openQuestionsPreview("Mathematics", "review")
-                        }
-                        className="w-full text-left bg-white hover:border-[#3b82f6] border border-gray-200/80 rounded-2xl p-4 sm:p-5 shadow-2xs transition-all flex items-center justify-between gap-4 cursor-pointer"
-                      >
-                        <div className="flex items-center gap-4 min-w-0">
-                          <div className="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                            <svg
-                              viewBox="0 0 24 24"
-                              fill="currentColor"
-                              className="w-6 h-6"
+                      completedAttempts.length > 0 ? (
+                        <div className="space-y-2.5">
+                          {completedAttempts.slice(0, 2).map((att) => (
+                            <button
+                              key={att.id}
+                              type="button"
+                              onClick={() => void openAttemptById(att.id)}
+                              className="w-full text-left bg-white hover:border-[#3b82f6] border border-gray-200/80 rounded-2xl p-4 sm:p-5 shadow-2xs transition-all flex items-center justify-between gap-4 cursor-pointer"
                             >
-                              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm4.71 8.29-5.25 5.25a1 1 0 0 1-1.41 0l-2.5-2.5a1 1 0 1 1 1.41-1.41l1.8 1.79 4.54-4.54a1 1 0 0 1 1.41 1.41Z" />
-                            </svg>
-                          </div>
-                          <div className="min-w-0">
-                            <div className="text-sm sm:text-base font-bold text-gray-900 truncate">
-                              Mathematics Practice Test
+                              <div className="flex items-center gap-4 min-w-0">
+                                <div className="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                  <svg
+                                    viewBox="0 0 24 24"
+                                    fill="currentColor"
+                                    className="w-6 h-6"
+                                  >
+                                    <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm4.71 8.29-5.25 5.25a1 1 0 0 1-1.41 0l-2.5-2.5a1 1 0 1 1 1.41-1.41l1.8 1.79 4.54-4.54a1 1 0 0 1 1.41 1.41Z" />
+                                  </svg>
+                                </div>
+                                <div className="min-w-0">
+                                  <div className="text-sm sm:text-base font-bold text-gray-900 truncate">
+                                    {att.mode === "ranked"
+                                      ? "Ranked Exam"
+                                      : "Mock Exam"}{" "}
+                                    · {att.subjects.join(", ")}
+                                  </div>
+                                  <div className="text-xs text-gray-500 mt-0.5">
+                                    {att.status === "auto_submitted"
+                                      ? "Auto-Submitted"
+                                      : "Completed"}{" "}
+                                    · {formatDurationCompact(att.timeTakenSeconds)}
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="flex items-center gap-3 shrink-0">
+                                <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs sm:text-sm tabular-nums">
+                                  {att.category === "full_mock"
+                                    ? `${att.score}/${att.maxScore}`
+                                    : `${att.percentage}%`}
+                                </span>
+                                <span className="text-gray-400 text-lg">›</span>
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="w-full bg-white border border-gray-200/80 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+                          <div>
+                            <div className="text-sm font-bold text-gray-900">
+                              No completed exams yet
                             </div>
                             <div className="text-xs text-gray-500 mt-0.5">
-                              Completed · 18 Dec, 2026
+                              Take your first timed mock exam to see per-subject
+                              scores and review answers here.
                             </div>
                           </div>
+                          <button
+                            type="button"
+                            onClick={openMockSetup}
+                            className="px-5 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold shrink-0 cursor-pointer"
+                          >
+                            Start a Mock Exam
+                          </button>
                         </div>
-
-                        <div className="flex items-center gap-3 shrink-0">
-                          <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs sm:text-sm">
-                            85%
-                          </span>
-                          <span className="text-gray-400 text-lg">›</span>
-                        </div>
-                      </button>
+                      )
                     ) : (
                       <div className="w-full bg-white border border-gray-200/80 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
                         <div>
@@ -952,58 +1239,68 @@ export function HomeDashboard({
                       </button>
                     </div>
 
-                    <div className="space-y-1.5">
-                      {topFiveStudents.map((student, idx) => {
-                        const showGap =
-                          idx === 4 && student.isCurrentUser && student.rank > 5;
-                        return (
-                          <React.Fragment key={student.id}>
-                            {showGap && (
-                              <div className="text-center text-[10px] leading-none text-gray-400 tracking-widest py-0.5">
-                                •••
-                              </div>
-                            )}
-                            <div
-                              className={`flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-xs ${
-                                student.isCurrentUser
-                                  ? "bg-[#2563eb] text-white font-bold shadow-2xs"
-                                  : "bg-white/85 text-gray-800 border border-[#dbeafe]"
-                              }`}
-                            >
-                              <div className="flex items-center gap-2 min-w-0">
-                                <span
-                                  className={`w-5 text-[11px] font-extrabold tabular-nums shrink-0 ${
-                                    student.isCurrentUser
-                                      ? "text-blue-100"
-                                      : "text-[#2563eb]"
-                                  }`}
-                                >
-                                  #{student.rank}
-                                </span>
-                                <span className="truncate font-semibold">
-                                  {student.name}
-                                </span>
-                              </div>
-                              <span
-                                className={`tabular-nums font-bold shrink-0 ${
+                    {keepGoingRows.length > 0 ? (
+                      <div className="space-y-1.5">
+                        {keepGoingRows.map((student, idx) => {
+                          const showGap =
+                            idx === 4 &&
+                            student.isCurrentUser &&
+                            student.rank > 5;
+                          return (
+                            <React.Fragment key={student.userId}>
+                              {showGap && (
+                                <div className="text-center text-[10px] leading-none text-gray-400 tracking-widest py-0.5">
+                                  •••
+                                </div>
+                              )}
+                              <div
+                                className={`flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-xs ${
                                   student.isCurrentUser
-                                    ? "text-white"
-                                    : "text-gray-700"
+                                    ? "bg-[#2563eb] text-white font-bold shadow-2xs"
+                                    : "bg-white/85 text-gray-800 border border-[#dbeafe]"
                                 }`}
                               >
-                                {student.score}/400
-                              </span>
-                            </div>
-                          </React.Fragment>
-                        );
-                      })}
-                    </div>
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <span
+                                    className={`w-5 text-[11px] font-extrabold tabular-nums shrink-0 ${
+                                      student.isCurrentUser
+                                        ? "text-blue-100"
+                                        : "text-[#2563eb]"
+                                    }`}
+                                  >
+                                    #{student.rank}
+                                  </span>
+                                  <span className="truncate font-semibold">
+                                    {student.displayName}
+                                  </span>
+                                </div>
+                                <span
+                                  className={`tabular-nums font-bold shrink-0 ${
+                                    student.isCurrentUser
+                                      ? "text-white"
+                                      : "text-gray-700"
+                                  }`}
+                                >
+                                  {student.score}/{student.maxScore}
+                                </span>
+                              </div>
+                            </React.Fragment>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <div className="rounded-xl bg-white/80 border border-[#dbeafe] p-3.5 text-xs text-gray-600 leading-relaxed">
+                        No rankings available yet. Complete a timed mock exam to
+                        appear on the weekly board!
+                      </div>
+                    )}
                   </div>
                 </section>
               </>
             ) : section === "leaderboard" ? (
               <LeaderboardView
-                viewer={leaderboardViewer}
+                isAuthenticated={Boolean(user)}
+                availableSubjects={subjects}
                 onStartTest={openMockSetup}
               />
             ) : section === "settings" ? (
@@ -1146,11 +1443,51 @@ export function HomeDashboard({
                     </div>
                   </>
                 ) : (
-                  <>
-                    <p className="text-sm text-gray-600">
-                      Your completed mock exams and practice test scores will
-                      appear here.
-                    </p>
+                  <div className="space-y-4">
+                    {completedAttempts.length > 0 ? (
+                      <div className="space-y-2.5">
+                        {completedAttempts.map((att) => (
+                          <button
+                            key={att.id}
+                            type="button"
+                            onClick={() => void openAttemptById(att.id)}
+                            className="w-full text-left p-4 rounded-xl border border-gray-200 hover:border-[#3b82f6] flex flex-wrap items-center justify-between gap-3 cursor-pointer transition-colors"
+                          >
+                            <div>
+                              <div className="text-sm font-bold text-gray-900">
+                                {att.mode === "ranked"
+                                  ? "Ranked Examination"
+                                  : "Mock Examination"}{" "}
+                                · {att.subjects.join(", ")}
+                              </div>
+                              <div className="text-xs text-gray-500 mt-0.5">
+                                {att.status === "auto_submitted"
+                                  ? "Auto-Submitted"
+                                  : "Submitted"}{" "}
+                                · Time:{" "}
+                                {formatDurationCompact(att.timeTakenSeconds)}
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-3">
+                              <span className="px-3 py-1 rounded-full bg-[#eff6ff] text-[#1d4ed8] font-bold text-xs tabular-nums">
+                                {att.category === "full_mock"
+                                  ? `${att.score}/${att.maxScore}`
+                                  : `${att.percentage}%`}
+                              </span>
+                              <span className="text-xs font-semibold text-[#2563eb]">
+                                View →
+                              </span>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-sm text-gray-600">
+                        Your completed mock exams and ranked examination scores
+                        will appear here.
+                      </p>
+                    )}
+
                     <div className="pt-2 flex gap-3">
                       <button
                         type="button"
@@ -1167,7 +1504,7 @@ export function HomeDashboard({
                         Take a Mock Exam
                       </button>
                     </div>
-                  </>
+                  </div>
                 )}
               </section>
             )}

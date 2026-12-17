@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getHiddenRankedQuestionHashes } from "@/lib/exam-store";
 import { checkPracticeAnswer } from "@/lib/question-bank";
 import { OPTION_KEYS, type OptionKey } from "@/models/Question";
 
@@ -26,13 +27,15 @@ export async function POST(request: Request) {
       );
     }
 
+    const hiddenHashes = await getHiddenRankedQuestionHashes();
     const result = await checkPracticeAnswer(
       questionKey,
-      selected as OptionKey
+      selected as OptionKey,
+      hiddenHashes
     );
     if (!result) {
       return NextResponse.json(
-        { error: "Question not found." },
+        { error: "Question not found or currently locked for a ranked exam." },
         { status: 404 }
       );
     }

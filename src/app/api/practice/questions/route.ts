@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getHiddenRankedQuestionHashes } from "@/lib/exam-store";
 import { getPracticeQuestions } from "@/lib/question-bank";
 
 export async function GET(request: Request) {
@@ -10,6 +11,11 @@ export async function GET(request: Request) {
       ? Number(rawYear)
       : "all";
 
-  const data = await getPracticeQuestions({ subject, year });
+  const hiddenHashes = await getHiddenRankedQuestionHashes();
+  const data = await getPracticeQuestions({
+    subject,
+    year,
+    excludeHashes: hiddenHashes,
+  });
   return NextResponse.json(data);
 }

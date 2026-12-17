@@ -65,6 +65,15 @@ interface Phase1PreviewProps {
   fieldLabel?: string;
   isAuthenticated?: boolean;
   initialBookmarkedKeys?: string[];
+  attemptId?: string;
+  sessionToken?: string;
+  deadlineAt?: string;
+  initialAnswers?: Record<string, OptionKey>;
+  reviewAnswersMap?: Record<
+    string,
+    { correctOption: OptionKey; explanation: string }
+  >;
+  onExamSubmitted?: (attemptId: string) => void;
   onToggleBookmark?: (sourceHash: string) => void;
   onRequireAuth?: (reason: string) => void;
   onBackHome?: () => void;
@@ -86,6 +95,12 @@ export function Phase1Preview({
   fieldLabel,
   isAuthenticated = false,
   initialBookmarkedKeys,
+  attemptId,
+  sessionToken,
+  deadlineAt,
+  initialAnswers,
+  reviewAnswersMap,
+  onExamSubmitted,
   onToggleBookmark,
   onRequireAuth,
   onBackHome,
@@ -104,7 +119,26 @@ export function Phase1Preview({
   );
   const [selectedByHash, setSelectedByHash] = useState<
     Record<string, OptionKey>
-  >({});
+  >(() => {
+    const merged: Record<string, OptionKey> = { ...(initialAnswers ?? {}) };
+    if (typeof window !== "undefined" && attemptId) {
+      try {
+        const cached = window.localStorage.getItem(`scrimm_attempt_${attemptId}`);
+        if (cached) {
+          const parsed = JSON.parse(cached) as Record<string, OptionKey>;
+          Object.assign(merged, parsed);
+        }
+      } catch {
+        // Ignore storage read errors
+      }
+    }
+    return merged;
+  });
+  const [saveState, setSaveState] = useState<
+    "idle" | "saving" | "saved" | "offline"
+  >("idle");
+  const [submitting, setSubmitting] = useState(false);
+  const [sessionConflict, setSessionConflict] = useState<string | null>(null);
   const [feedbackByHash, setFeedbackByHash] = useState<
     Record<string, PracticeFeedback>
   >({});
@@ -123,11 +157,62 @@ export function Phase1Preview({
   );
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [secondsLeft, setSecondsLeft] = useState(EXAM_DURATION_SECONDS);
-  const deadlineRef = useRef<number | null>(null);
+  const [secondsLeft, setSecondsLeft] = useState(() => {
+    if (deadlineAt) {
+      return Math.max(
+        0,
+        Math.ceil((new Date(deadlineAt).getTime() - Date.now()) / 1000)
+      );
+    }
+    return EXAM_DURATION_SECONDS;
+  });
+  const deadlineRef = useRef<number | null>(
+    deadlineAt ? new Date(deadlineAt).getTime() : null
+  );
+  const submittedRef = useRef(false);
+  const answersRef = useRef<Record<string, OptionKey>>(selectedByHash);
 
   useEffect(() => {
-    deadlineRef.current = Date.now() + EXAM_DURATION_SECONDS * 1000;
+    answersRef.current = selectedByHash;
+  }, [selectedByHash]);
+
+  const submitServerAttempt = async () => {
+    if (!attemptId || submittedRef.current) return;
+    submittedRef.current = true;
+    setSubmitting(true);
+    try {
+      const res = await fetch(`/api/exams/attempts/${attemptId}/submit`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sessionToken,
+          answers: answersRef.current,
+        }),
+      });
+      if (res.ok) {
+        try {
+          window.localStorage.removeItem(`scrimm_attempt_${attemptId}`);
+        } catch {
+          // Ignore storage cleanup errors
+        }
+        onExamSubmitted?.(attemptId);
+      } else {
+        submittedRef.current = false;
+      }
+    } catch {
+      submittedRef.current = false;
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  useEffect(() => {
+    if (sessionMode !== "test") return;
+    if (!deadlineRef.current) {
+      deadlineRef.current = deadlineAt
+        ? new Date(deadlineAt).getTime()
+        : Date.now() + EXAM_DURATION_SECONDS * 1000;
+    }
     const tick = () => {
       if (!deadlineRef.current) return;
       const remaining = Math.max(
@@ -135,10 +220,43 @@ export function Phase1Preview({
         Math.ceil((deadlineRef.current - Date.now()) / 1000)
       );
       setSecondsLeft(remaining);
+      if (remaining === 0 && attemptId && !submittedRef.current) {
+        void submitServerAttempt();
+      }
     };
+    tick();
     const id = window.setInterval(tick, 1000);
     return () => window.clearInterval(id);
-  }, []);
+  });
+
+  // Sync autosave when browser reconnects after offline period
+  useEffect(() => {
+    if (!attemptId || !sessionToken || sessionMode !== "test") return;
+    const onOnline = async () => {
+      setSaveState("saving");
+      try {
+        const res = await fetch(`/api/exams/attempts/${attemptId}/autosave`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            sessionToken,
+            answers: answersRef.current,
+          }),
+        });
+        if (res.ok) {
+          const data = (await res.json()) as { autoSubmitted?: boolean };
+          setSaveState("saved");
+          if (data.autoSubmitted) {
+            onExamSubmitted?.(attemptId);
+          }
+        }
+      } catch {
+        setSaveState("offline");
+      }
+    };
+    window.addEventListener("online", onOnline);
+    return () => window.removeEventListener("online", onOnline);
+  }, [attemptId, sessionToken, sessionMode, onExamSubmitted]);
 
   const isLowTime = isLowTimeRemaining(secondsLeft);
   const formattedTime = formatTimeRemaining(secondsLeft);
@@ -200,10 +318,52 @@ export function Phase1Preview({
       return;
     }
 
-    setSelectedByHash((prev) => ({
-      ...prev,
+    const nextAnswers: Record<string, OptionKey> = {
+      ...selectedByHash,
       [question.sourceHash]: optKey,
-    }));
+    };
+    setSelectedByHash(nextAnswers);
+
+    if (sessionMode === "test" && attemptId && sessionToken) {
+      try {
+        window.localStorage.setItem(
+          `scrimm_attempt_${attemptId}`,
+          JSON.stringify(nextAnswers)
+        );
+      } catch {
+        // Ignore storage quota errors
+      }
+      setSaveState("saving");
+      try {
+        const res = await fetch(`/api/exams/attempts/${attemptId}/autosave`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            sessionToken,
+            answers: { [question.sourceHash]: optKey },
+          }),
+        });
+        if (res.status === 409) {
+          const err = (await res.json()) as { error?: string };
+          setSessionConflict(
+            err.error ?? "This exam is active in another session."
+          );
+          return;
+        }
+        if (res.ok) {
+          const data = (await res.json()) as { autoSubmitted?: boolean };
+          setSaveState("saved");
+          if (data.autoSubmitted) {
+            onExamSubmitted?.(attemptId);
+          }
+        } else {
+          setSaveState("offline");
+        }
+      } catch {
+        setSaveState("offline");
+      }
+      return;
+    }
 
     if (sessionMode === "practice") {
       setCheckingHash(question.sourceHash);
@@ -584,23 +744,32 @@ export function Phase1Preview({
                 <span className="sm:hidden">Calc</span>
               </button>
 
-              {sessionMode !== "practice" && (
+              {sessionMode === "test" && attemptId && (
+                <span className="hidden md:inline-flex items-center px-2.5 py-1 rounded-full bg-gray-100 text-[11px] font-semibold text-gray-600">
+                  {saveState === "saving"
+                    ? "Saving..."
+                    : saveState === "saved"
+                      ? "Saved"
+                      : saveState === "offline"
+                        ? "Offline · Saved locally"
+                        : "Autosave on"}
+                </span>
+              )}
+
+              {sessionMode === "test" && (
                 <button
                   type="button"
-                  onClick={() =>
-                    setSessionMode((m) => (m === "test" ? "review" : "test"))
-                  }
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow-2xs cursor-pointer transition-colors ${
-                    sessionMode === "review"
-                      ? "bg-[#eff6ff] border border-[#93c5fd] text-[#1d4ed8] hover:bg-[#dbeafe]"
-                      : "bg-[#2563eb] hover:bg-[#1d4ed8] text-white"
-                  }`}
+                  disabled={submitting}
+                  onClick={() => {
+                    if (attemptId) {
+                      void submitServerAttempt();
+                    } else {
+                      setSessionMode("review");
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow-2xs cursor-pointer transition-colors bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-50 text-white"
                 >
-                  <span>
-                    {sessionMode === "review"
-                      ? "Back to Test"
-                      : "Submit & Review"}
-                  </span>
+                  <span>{submitting ? "Submitting..." : "Submit Exam"}</span>
                 </button>
               )}
 
@@ -760,6 +929,11 @@ export function Phase1Preview({
                   </div>
 
                   {/* Option Cards matching reference */}
+                  {sessionConflict && (
+                    <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-semibold text-red-700">
+                      {sessionConflict}
+                    </div>
+                  )}
                   <div className="space-y-2">
                     {OPTION_LIST.map((optKey) => {
                       const isSelected =
@@ -769,14 +943,19 @@ export function Phase1Preview({
                         sessionMode === "practice"
                           ? feedbackByHash[currentQuestion.sourceHash]
                           : undefined;
+                      const reviewKey = isReview
+                        ? reviewAnswersMap?.[currentQuestion.sourceHash]
+                        : undefined;
+                      const resolvedCorrectOption =
+                        practiceFeedback?.correctOption ??
+                        reviewKey?.correctOption;
                       const isLocked =
                         isReview || Boolean(practiceFeedback);
-                      const isCorrectChoice =
-                        practiceFeedback?.correctOption === optKey;
+                      const isCorrectChoice = resolvedCorrectOption === optKey;
                       const isWrongSelected =
-                        Boolean(practiceFeedback) &&
+                        Boolean(resolvedCorrectOption) &&
                         isSelected &&
-                        !practiceFeedback?.isCorrect;
+                        resolvedCorrectOption !== optKey;
 
                       return (
                         <button
@@ -857,6 +1036,8 @@ export function Phase1Preview({
                       isAuthenticated={isAuthenticated}
                       explanationText={
                         feedbackByHash[currentQuestion.sourceHash]?.explanation ||
+                        reviewAnswersMap?.[currentQuestion.sourceHash]
+                          ?.explanation ||
                         undefined
                       }
                     />

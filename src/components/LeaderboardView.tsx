@@ -1,281 +1,385 @@
 "use client";
 
 import Link from "next/link";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
-  getRankedLeaderboard,
-  type LeaderboardTimeframe,
-  type LeaderboardViewer,
-} from "@/lib/leaderboard";
+  formatDurationCompact,
+  type LeaderboardBoard,
+  type LeaderboardPeriod,
+  type LeaderboardResponse,
+} from "@/lib/leaderboard-shared";
+import type { ExamCategory } from "@/models/RankedExam";
 
 interface LeaderboardViewProps {
-  viewer?: LeaderboardViewer | null;
+  isAuthenticated?: boolean;
+  availableSubjects?: string[];
   onStartTest?: () => void;
 }
 
 export function LeaderboardView({
-  viewer = null,
+  isAuthenticated = false,
+  availableSubjects = ["English", "Mathematics", "Physics", "Chemistry", "Biology"],
   onStartTest,
 }: LeaderboardViewProps) {
-  const [timeframe, setTimeframe] = useState<LeaderboardTimeframe>("week");
-  const [subjectFilter, setSubjectFilter] = useState<string>("ALL");
+  const [board, setBoard] = useState<LeaderboardBoard>("official");
+  const [category, setCategory] = useState<ExamCategory>("full_mock");
+  const [period, setPeriod] = useState<LeaderboardPeriod>("weekly");
+  const [subject, setSubject] = useState<string>("all");
 
-  const entries = useMemo(() => {
-    const list = getRankedLeaderboard(timeframe, viewer);
-    const filtered =
-      subjectFilter === "ALL"
-        ? list
-        : list
-            .filter((e) => e.subjects.includes(subjectFilter))
-            .map((e, idx) => ({ ...e, rank: idx + 1 }));
+  const [data, setData] = useState<LeaderboardResponse | null>(null);
+  const [reloadTick, setReloadTick] = useState(0);
+  const [loadedKey, setLoadedKey] = useState<string>("");
+  const [error, setError] = useState<string | null>(null);
 
-    // Guests get public top 5 view only (no user name included)
-    return viewer ? filtered : filtered.slice(0, 5);
-  }, [timeframe, subjectFilter, viewer]);
+  const requestKey = `${board}|${category}|${period}|${subject}|${reloadTick}`;
+  const loading = loadedKey !== requestKey;
 
-  const topThree = entries.slice(0, 3);
-  const currentUser = viewer
-    ? entries.find((e) => e.isCurrentUser) ?? null
-    : null;
+  useEffect(() => {
+    let cancelled = false;
+    const params = new URLSearchParams({
+      board,
+      category,
+      period,
+    });
+    if (category === "subject" && subject !== "all") {
+      params.set("subject", subject);
+    }
+
+    fetch(`/api/leaderboard?${params.toString()}`, {
+      cache: "no-store",
+    })
+      .then(async (res) => {
+        const json = (await res.json()) as LeaderboardResponse & {
+          error?: string;
+        };
+        if (cancelled) return;
+        if (!res.ok) {
+          setError(json.error ?? "Unable to load leaderboard.");
+          setData(null);
+        } else {
+          setError(null);
+          setData(json);
+        }
+        setLoadedKey(requestKey);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setError("Network error while loading leaderboard. Please try again.");
+        setData(null);
+        setLoadedKey(requestKey);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [board, category, period, subject, requestKey]);
+
+  const entries = data?.entries ?? [];
+  const currentUserEntry = data?.currentUserEntry ?? null;
+  const userOutsideTopList =
+    currentUserEntry !== null &&
+    !entries.some((e) => e.userId === currentUserEntry.userId);
+
+  const formatScore = (row: {
+    score: number;
+    maxScore: number;
+    percentage: number;
+  }) => {
+    if (period === "all_time" || category === "subject") {
+      return `${row.percentage}%`;
+    }
+    return `${row.score}/${row.maxScore}`;
+  };
 
   return (
     <div className="space-y-6">
-      {/* Header & Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      {/* Header & Board Selector */}
+      <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-gray-900">Leaderboard</h1>
           <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
-            {viewer
-              ? "Top UTME mock scores and weekly study rankings"
-              : "Top 5 UTME performers this period"}
+            {board === "official"
+              ? "Official rankings from first started ranked examination attempts."
+              : "Personal Best rankings from highest eligible timed test scores."}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-full bg-white border border-gray-200 p-1">
-            {(
-              [
-                { id: "week", label: "This Week" },
-                { id: "month", label: "This Month" },
-                { id: "all", label: "All Time" },
-              ] as const
-            ).map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setTimeframe(tab.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                  timeframe === tab.id
-                    ? "bg-[#2563eb] text-white"
-                    : "text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          <select
-            aria-label="Filter by subject"
-            value={subjectFilter}
-            onChange={(e) => setSubjectFilter(e.target.value)}
-            className="bg-white border border-gray-200 rounded-full px-3.5 py-2 text-xs font-semibold text-gray-700 outline-none focus:border-[#2563eb] cursor-pointer"
+        {/* Official / Personal Best Selector */}
+        <div className="inline-flex rounded-full bg-white border border-gray-200 p-1 shadow-2xs">
+          <button
+            type="button"
+            onClick={() => setBoard("official")}
+            className={`px-4 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+              board === "official"
+                ? "bg-[#2563eb] text-white"
+                : "text-gray-600 hover:text-gray-900"
+            }`}
           >
-            <option value="ALL">All Combinations</option>
-            <option value="MAT">Mathematics</option>
-            <option value="PHY">Physics</option>
-            <option value="CHM">Chemistry</option>
-            <option value="BIO">Biology</option>
-          </select>
+            Official
+          </button>
+          <button
+            type="button"
+            onClick={() => setBoard("personal_best")}
+            className={`px-4 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+              board === "personal_best"
+                ? "bg-[#2563eb] text-white"
+                : "text-gray-600 hover:text-gray-900"
+            }`}
+          >
+            Personal Best
+          </button>
         </div>
       </div>
 
-      {/* Top 3 Podium Cards */}
-      {topThree.length > 0 && (
-        <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {topThree.map((entry) => {
-            const isFirst = entry.rank === 1;
-            return (
-              <div
-                key={entry.id}
-                className={`rounded-2xl p-5 border transition-all ${
-                  isFirst
-                    ? "bg-gradient-to-br from-[#eff6ff] to-[#dbeafe] border-[#93c5fd] shadow-xs"
-                    : "bg-white border-gray-200/80 shadow-2xs"
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span
-                    className={`inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-extrabold ${
-                      isFirst
-                        ? "bg-[#2563eb] text-white"
-                        : entry.rank === 2
-                          ? "bg-slate-200 text-slate-800"
-                          : "bg-blue-100 text-[#1d4ed8]"
-                    }`}
-                  >
-                    #{entry.rank}
-                  </span>
-                  <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
-                    {entry.accuracy}% accuracy
-                  </span>
-                </div>
+      {/* Filters Row: Category (Full Mock / Subject), Period (Weekly / All-Time), Subject Selector */}
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-gray-200/80 rounded-2xl p-3.5 shadow-2xs">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex rounded-full bg-[#f3f4f6] p-1">
+            <button
+              type="button"
+              onClick={() => setCategory("full_mock")}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                category === "full_mock"
+                  ? "bg-white text-[#1d4ed8] shadow-2xs"
+                  : "text-gray-600 hover:text-gray-900"
+              }`}
+            >
+              Full Mock
+            </button>
+            <button
+              type="button"
+              onClick={() => setCategory("subject")}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                category === "subject"
+                  ? "bg-white text-[#1d4ed8] shadow-2xs"
+                  : "text-gray-600 hover:text-gray-900"
+              }`}
+            >
+              Subject
+            </button>
+          </div>
 
-                <div className="mt-4 flex items-center gap-3">
-                  <div
-                    className={`w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ${
-                      isFirst
-                        ? "bg-[#1e3a8a] text-white"
-                        : "bg-[#eff6ff] text-[#1d4ed8]"
-                    }`}
-                  >
-                    {entry.initials}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-sm font-bold text-gray-900 truncate">
-                      {entry.name}
-                    </div>
-                    <div className="text-[11px] text-gray-500">
-                      {entry.subjects}
-                    </div>
-                  </div>
-                </div>
+          {category === "subject" && (
+            <select
+              aria-label="Filter by subject"
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+              className="bg-white border border-gray-200 rounded-full px-3.5 py-1.5 text-xs font-semibold text-gray-700 outline-none focus:border-[#2563eb] cursor-pointer"
+            >
+              <option value="all">All Subjects</option>
+              {availableSubjects.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
 
-                <div className="mt-4 pt-3 border-t border-gray-200/70 flex items-baseline justify-between">
-                  <span className="text-xs text-gray-500">
-                    {entry.testsCompleted} tests completed
-                  </span>
-                  <span className="text-lg font-extrabold text-gray-900 tabular-nums">
-                    {entry.score}
-                    <span className="text-xs font-semibold text-gray-500">
-                      /400
-                    </span>
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </section>
+        <div className="inline-flex rounded-full bg-[#f3f4f6] p-1">
+          <button
+            type="button"
+            onClick={() => setPeriod("weekly")}
+            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+              period === "weekly"
+                ? "bg-[#2563eb] text-white"
+                : "text-gray-600 hover:text-gray-900"
+            }`}
+          >
+            Weekly
+          </button>
+          <button
+            type="button"
+            onClick={() => setPeriod("all_time")}
+            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+              period === "all_time"
+                ? "bg-[#2563eb] text-white"
+                : "text-gray-600 hover:text-gray-900"
+            }`}
+          >
+            All-Time
+          </button>
+        </div>
+      </div>
+
+      {/* Loading Skeleton */}
+      {loading && (
+        <div className="space-y-4">
+          <div className="h-20 rounded-2xl bg-white border border-gray-200/80 p-4 animate-pulse" />
+          <div className="bg-white border border-gray-200/80 rounded-2xl p-4 space-y-3">
+            {[1, 2, 3, 4, 5].map((n) => (
+              <div key={n} className="h-10 rounded-xl bg-gray-100 animate-pulse" />
+            ))}
+          </div>
+        </div>
       )}
 
-      {/* Current User Highlight Banner (signed in only) */}
-      {viewer ? (
-        currentUser && (
-          <section className="rounded-2xl bg-[#eff6ff] border border-[#bfdbfe] px-5 py-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#2563eb] text-white text-xs font-bold flex items-center justify-center">
-                #{currentUser.rank}
-              </div>
+      {/* Error State */}
+      {!loading && error && (
+        <div className="bg-white border border-red-200 rounded-2xl p-6 text-center space-y-3">
+          <p className="text-sm font-semibold text-red-700">{error}</p>
+          <button
+            type="button"
+            onClick={() => setReloadTick((n) => n + 1)}
+            className="px-4 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold cursor-pointer"
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
+      {/* Loaded Content */}
+      {!loading && !error && (
+        <>
+          {/* Current User Standing (if signed in and ranked, especially outside Top 50) */}
+          {isAuthenticated ? (
+            currentUserEntry && (
+              <section className="rounded-2xl bg-[#eff6ff] border border-[#bfdbfe] px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[#2563eb] text-white text-xs font-bold flex items-center justify-center">
+                    #{currentUserEntry.rank}
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-gray-900">
+                      Your Current Standing
+                      {userOutsideTopList ? " (Outside Top 50)" : ""}
+                    </div>
+                    <div className="text-xs text-gray-600">
+                      Score: {formatScore(currentUserEntry)} · Time:{" "}
+                      {formatDurationCompact(currentUserEntry.timeTakenSeconds)}{" "}
+                      · {currentUserEntry.attemptsCount}{" "}
+                      {board === "official" ? "exams" : "attempts"}
+                    </div>
+                  </div>
+                </div>
+                {onStartTest && (
+                  <button
+                    type="button"
+                    onClick={onStartTest}
+                    className="px-5 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold cursor-pointer transition-colors"
+                  >
+                    Take a Test →
+                  </button>
+                )}
+              </section>
+            )
+          ) : (
+            <section className="rounded-2xl bg-[#eff6ff] border border-[#bfdbfe] px-5 py-4 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="text-sm font-bold text-gray-900">
-                  Your Current Standing
+                  Public Top 5 Preview
                 </div>
                 <div className="text-xs text-gray-600">
-                  Best Score: {currentUser.score}/400 · {currentUser.accuracy}%
-                  average accuracy
+                  Sign in or create a free account to compete and view the full
+                  Top 50 leaderboard.
                 </div>
               </div>
-            </div>
-
-            {onStartTest && (
-              <button
-                type="button"
-                onClick={onStartTest}
-                className="px-5 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold cursor-pointer transition-colors"
+              <Link
+                href="/auth"
+                className="px-5 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold transition-colors"
               >
-                Take a Test to Climb →
-              </button>
-            )}
-          </section>
-        )
-      ) : (
-        <section className="rounded-2xl bg-[#eff6ff] border border-[#bfdbfe] px-5 py-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div className="text-sm font-bold text-gray-900">
-              Want to see your rank on the leaderboard?
-            </div>
-            <div className="text-xs text-gray-600">
-              Sign in or create a free account to compete and track your mock
-              scores.
-            </div>
-          </div>
-          <Link
-            href="/auth"
-            className="px-5 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold transition-colors"
-          >
-            Login / Sign Up →
-          </Link>
-        </section>
-      )}
+                Login / Sign Up →
+              </Link>
+            </section>
+          )}
 
-      {/* Rankings Table */}
-      <section className="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-2xs">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-gray-100 bg-gray-50/70 text-[11px] uppercase tracking-wider text-gray-500">
-                <th className="py-3 px-4 sm:px-6 font-semibold">Rank</th>
-                <th className="py-3 px-4 font-semibold">Candidate</th>
-                <th className="py-3 px-4 font-semibold hidden sm:table-cell">
-                  Subjects
-                </th>
-                <th className="py-3 px-4 font-semibold">Accuracy</th>
-                <th className="py-3 px-4 sm:px-6 font-semibold text-right">
-                  UTME Score
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100 text-sm">
-              {entries.map((entry) => (
-                <tr
-                  key={entry.id}
-                  className={
-                    entry.isCurrentUser
-                      ? "bg-[#eff6ff]/70 font-semibold"
-                      : "hover:bg-gray-50/70"
-                  }
+          {/* Empty State — never fabricate fake rankings */}
+          {entries.length === 0 ? (
+            <section className="bg-white border border-gray-200/80 rounded-2xl p-8 sm:p-10 text-center space-y-3 shadow-2xs">
+              <div className="mx-auto w-12 h-12 rounded-full bg-[#eff6ff] text-[#2563eb] flex items-center justify-center">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="w-6 h-6"
                 >
-                  <td className="py-3.5 px-4 sm:px-6 font-bold text-gray-700 tabular-nums">
-                    #{entry.rank}
-                  </td>
-                  <td className="py-3.5 px-4">
-                    <div className="flex items-center gap-3">
-                      <div
-                        className={`w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center shrink-0 ${
+                  <path d="M18 4h-2V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v1H6a2 2 0 0 0-2 2v2a4 4 0 0 0 4 4h.2A5 5 0 0 0 11 14.9V18H8v2h8v-2h-3v-3.1A5 5 0 0 0 15.8 12h.2a4 4 0 0 0 4-4V6a2 2 0 0 0-2-2ZM6 8V6h2v4a2 2 0 0 1-2-2Zm12 0a2 2 0 0 1-2 2V6h2v2Z" />
+                </svg>
+              </div>
+              <h2 className="text-base font-extrabold text-gray-900">
+                No rankings available yet
+              </h2>
+              <p className="text-xs sm:text-sm text-gray-500 max-w-md mx-auto">
+                {period === "all_time"
+                  ? "All-Time rankings require at least 3 distinct completed examinations. Complete timed exams to qualify."
+                  : "Be among the first to complete this week's examination."}
+              </p>
+              {onStartTest && (
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={onStartTest}
+                    className="px-5 py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold cursor-pointer"
+                  >
+                    Start a Mock Exam →
+                  </button>
+                </div>
+              )}
+            </section>
+          ) : (
+            <section className="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-2xs">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-gray-100 bg-gray-50/70 text-[11px] uppercase tracking-wider text-gray-500">
+                      <th className="py-3 px-4 sm:px-6 font-semibold">Rank</th>
+                      <th className="py-3 px-4 font-semibold">Candidate</th>
+                      <th className="py-3 px-4 font-semibold">Time Taken</th>
+                      <th className="py-3 px-4 font-semibold">
+                        {board === "official" ? "Exams" : "Attempts"}
+                      </th>
+                      <th className="py-3 px-4 sm:px-6 font-semibold text-right">
+                        Score
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100 text-sm">
+                    {entries.map((entry) => (
+                      <tr
+                        key={entry.userId}
+                        className={
                           entry.isCurrentUser
-                            ? "bg-[#2563eb] text-white"
-                            : "bg-gray-100 text-gray-700"
-                        }`}
+                            ? "bg-[#eff6ff]/80 font-semibold"
+                            : "hover:bg-gray-50/70"
+                        }
                       >
-                        {entry.initials}
-                      </div>
-                      <div>
-                        <div className="text-gray-900 font-semibold">
-                          {entry.name}
-                        </div>
-                        <div className="text-[11px] text-gray-500 sm:hidden">
-                          {entry.subjects}
-                        </div>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="py-3.5 px-4 text-xs text-gray-500 hidden sm:table-cell">
-                    {entry.subjects}
-                  </td>
-                  <td className="py-3.5 px-4">
-                    <span className="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">
-                      {entry.accuracy}%
-                    </span>
-                  </td>
-                  <td className="py-3.5 px-4 sm:px-6 text-right font-extrabold text-gray-900 tabular-nums">
-                    {entry.score} / 400
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+                        <td className="py-3.5 px-4 sm:px-6 font-bold text-gray-700 tabular-nums">
+                          #{entry.rank}
+                        </td>
+                        <td className="py-3.5 px-4">
+                          <div className="flex items-center gap-3">
+                            <div
+                              className={`w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center shrink-0 ${
+                                entry.isCurrentUser
+                                  ? "bg-[#2563eb] text-white"
+                                  : "bg-gray-100 text-gray-700"
+                              }`}
+                            >
+                              {entry.initials}
+                            </div>
+                            <span className="text-gray-900 font-semibold">
+                              {entry.displayName}
+                              {entry.isCurrentUser ? " (You)" : ""}
+                            </span>
+                          </div>
+                        </td>
+                        <td className="py-3.5 px-4 text-xs text-gray-600 tabular-nums">
+                          {formatDurationCompact(entry.timeTakenSeconds)}
+                        </td>
+                        <td className="py-3.5 px-4 text-xs text-gray-600 tabular-nums">
+                          {entry.attemptsCount}
+                        </td>
+                        <td className="py-3.5 px-4 sm:px-6 text-right font-extrabold text-gray-900 tabular-nums">
+                          {formatScore(entry)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+        </>
+      )}
     </div>
   );
 }

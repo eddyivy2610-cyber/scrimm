@@ -18,6 +18,11 @@ export interface ClientQuestion {
   options: Record<OptionKey, string>;
 }
 
+export interface ServerGradedQuestion extends ClientQuestion {
+  correctOption: OptionKey;
+  explanation: string;
+}
+
 function isDbConfigured(): boolean {
   return Boolean(process.env.MONGODB_URI && process.env.MONGODB_URI.trim());
 }
@@ -25,15 +30,19 @@ function isDbConfigured(): boolean {
 /**
  * Loads active questions (never including correctOption) from MongoDB Atlas
  * when configured, or from local /data in non-production dev preview.
+ * Optionally excludes question hashes reserved by scheduled/open ranked exams.
  */
 export async function getPracticeQuestions(filters?: {
   subject?: string;
   year?: number | "all";
+  excludeHashes?: Set<string>;
 }): Promise<{
   questions: ClientQuestion[];
   years: number[];
   subjects: string[];
 }> {
+  const excluded = filters?.excludeHashes;
+
   if (isDbConfigured()) {
     await connectDB();
     const query: Record<string, unknown> = { isActive: true };
@@ -42,6 +51,9 @@ export async function getPracticeQuestions(filters?: {
     }
     if (filters?.year && filters.year !== "all") {
       query.year = filters.year;
+    }
+    if (excluded && excluded.size > 0) {
+      query.sourceHash = { $nin: [...excluded] };
     }
 
     const [docs, allSubjects, allYears] = await Promise.all([
@@ -96,7 +108,11 @@ export async function getPracticeQuestions(filters?: {
   const passageMap = new Map(report.passages.map((p) => [p.sourceKey, p]));
   const subjects = Object.keys(report.bySubject).sort();
 
-  const matchingSubject = report.validQuestions.filter((q) =>
+  const visible = report.validQuestions.filter((q) =>
+    excluded && excluded.size > 0 ? !excluded.has(q.sourceHash) : true
+  );
+
+  const matchingSubject = visible.filter((q) =>
     filters?.subject && filters.subject !== "all"
       ? q.subject === filters.subject
       : true
@@ -136,16 +152,122 @@ export async function getPracticeQuestions(filters?: {
 }
 
 /**
+ * Loads ordered questions by `sourceHash` for server grading or active exam rendering.
+ * Never expose `ServerGradedQuestion` to the browser during an active exam.
+ */
+export async function getQuestionsByHashes(
+  hashes: string[],
+  includeAnswers = false
+): Promise<Array<ClientQuestion | ServerGradedQuestion>> {
+  if (hashes.length === 0) return [];
+
+  if (isDbConfigured()) {
+    await connectDB();
+    const query = Question.find({ sourceHash: { $in: hashes } });
+    if (includeAnswers) {
+      query.select("+correctOption +explanation");
+    }
+    const docs = await query.lean();
+
+    const passageIds = [
+      ...new Set(
+        docs
+          .map((d) => (d.passageId ? String(d.passageId) : null))
+          .filter((v): v is string => Boolean(v))
+      ),
+    ];
+    const passages = passageIds.length
+      ? await Passage.find({ _id: { $in: passageIds } }).lean()
+      : [];
+    const passageMap = new Map(passages.map((p) => [String(p._id), p]));
+
+    const byHash = new Map<string, ClientQuestion | ServerGradedQuestion>();
+    for (const d of docs) {
+      const passage = d.passageId ? passageMap.get(String(d.passageId)) : null;
+      const base: ClientQuestion = {
+        sourceHash: d.sourceHash,
+        sourceId: d.sourceId ?? undefined,
+        subject: d.subject,
+        year: d.year,
+        topic: d.topic,
+        questionType: d.questionType,
+        passageTitle: passage?.title ?? undefined,
+        passageBody: passage?.body ?? undefined,
+        instruction: d.instruction,
+        prompt: d.prompt,
+        imageUrl: d.imageUrl ?? null,
+        options: d.options,
+      };
+      if (includeAnswers && d.correctOption) {
+        byHash.set(d.sourceHash, {
+          ...base,
+          correctOption: d.correctOption,
+          explanation: d.explanation ?? "",
+        });
+      } else {
+        byHash.set(d.sourceHash, base);
+      }
+    }
+
+    return hashes
+      .map((h) => byHash.get(h))
+      .filter((q): q is ClientQuestion | ServerGradedQuestion => Boolean(q));
+  }
+
+  const report = inspectDataDirectory();
+  const passageMap = new Map(report.passages.map((p) => [p.sourceKey, p]));
+  const byHash = new Map(report.validQuestions.map((q) => [q.sourceHash, q]));
+
+  const results: Array<ClientQuestion | ServerGradedQuestion> = [];
+  for (const h of hashes) {
+    const q = byHash.get(h);
+    if (!q) continue;
+    const passage = q.passageSourceKey
+      ? passageMap.get(q.passageSourceKey)
+      : undefined;
+    const base: ClientQuestion = {
+      sourceHash: q.sourceHash,
+      sourceId: q.sourceId,
+      subject: q.subject,
+      year: q.year,
+      topic: q.topic,
+      questionType: q.questionType,
+      passageTitle: passage?.title,
+      passageBody: passage?.body,
+      instruction: q.instruction,
+      prompt: q.prompt,
+      imageUrl: q.imageUrl,
+      options: q.options,
+    };
+    if (includeAnswers) {
+      results.push({
+        ...base,
+        correctOption: q.correctOption,
+        explanation: q.explanation ?? "",
+      });
+    } else {
+      results.push(base);
+    }
+  }
+  return results;
+}
+
+/**
  * Checks a single practice answer on the server for instant practice feedback.
  */
 export async function checkPracticeAnswer(
   sourceHash: string,
-  selectedOption: OptionKey
+  selectedOption: OptionKey,
+  hiddenHashes?: Set<string>
 ): Promise<{
   isCorrect: boolean;
   correctOption: OptionKey;
   explanation: string;
 } | null> {
+  if (hiddenHashes && hiddenHashes.has(sourceHash)) {
+    return null;
+  }
+
   if (isDbConfigured()) {
     await connectDB();
     const doc = await Question.findOne({ sourceHash, isActive: true })
