@@ -2,7 +2,16 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import { hasAdminPermission } from "@/lib/admin-permissions";
 import {
+  createAnnouncementForAdmin,
+  createSubjectForAdmin,
+  getPlatformSnapshot,
+  updatePlatformConfigForAdmin,
+  updateSubjectForAdmin,
+} from "@/lib/admin-platform";
+import {
+  createQuestionForAdmin,
   listQuestionsForAdmin,
   updateQuestionForAdmin,
 } from "@/lib/admin-questions";
@@ -35,13 +44,23 @@ const TEST_Q_OVERRIDES = path.join(
   os.tmpdir(),
   `scrimm-test-admin-qov-${process.pid}-${Date.now()}.json`
 );
+const TEST_PLATFORM_STORE = path.join(
+  os.tmpdir(),
+  `scrimm-test-admin-platform-${process.pid}-${Date.now()}.json`
+);
 
 process.env.SCRIMM_DEV_EXAM_STORE_FILE = TEST_EXAM_STORE;
 process.env.SCRIMM_DEV_AI_STORE_FILE = TEST_AI_STORE;
 process.env.SCRIMM_DEV_QUESTION_OVERRIDES_FILE = TEST_Q_OVERRIDES;
+process.env.SCRIMM_PLATFORM_STORE_FILE = TEST_PLATFORM_STORE;
 
 function cleanup() {
-  for (const f of [TEST_EXAM_STORE, TEST_AI_STORE, TEST_Q_OVERRIDES]) {
+  for (const f of [
+    TEST_EXAM_STORE,
+    TEST_AI_STORE,
+    TEST_Q_OVERRIDES,
+    TEST_PLATFORM_STORE,
+  ]) {
     if (fs.existsSync(f)) fs.unlinkSync(f);
   }
 }
@@ -173,5 +192,54 @@ describe("Phase 5: Scrimm Admin (Ranked Exams, Questions, AI Flags, Moderation &
     });
     const logs = await listAuditLogs(10);
     expect(logs.some((l) => l.action === "RECALCULATE_LEADERBOARD")).toBe(true);
+  });
+
+  it("enforces role-based admin permissions and supports subjects, manual questions with difficulty, announcements & platform config", async () => {
+    expect(hasAdminPermission("super_admin", "manage_admins")).toBe(true);
+    expect(hasAdminPermission("academic_admin", "manage_questions")).toBe(true);
+    expect(hasAdminPermission("academic_admin", "manage_admins")).toBe(false);
+    expect(hasAdminPermission("analyst", "invalidate_attempts")).toBe(false);
+    expect(hasAdminPermission("moderator", "manage_students")).toBe(true);
+
+    const subj = await createSubjectForAdmin({
+      adminId: "admin-1",
+      name: "Economics",
+      code: "ECO",
+      field: "commercial",
+    });
+    expect(subj.code).toBe("ECO");
+    const archived = await updateSubjectForAdmin({
+      adminId: "admin-1",
+      subjectId: subj.id,
+      patch: { isArchived: true },
+    });
+    expect(archived?.isArchived).toBe(true);
+
+    const manual = await createQuestionForAdmin({
+      adminId: "admin-1",
+      subject: "Mathematics",
+      year: 2026,
+      topic: "Algebra",
+      difficulty: "hard",
+      prompt: "Solve $3x - 9 = 0$.",
+      options: { A: "1", B: "2", C: "3", D: "4" },
+      correctOption: "C",
+    });
+    expect(manual.difficulty).toBe("hard");
+
+    const ann = await createAnnouncementForAdmin({
+      adminId: "admin-1",
+      title: "Ranked Mock Opens Saturday",
+      body: "Morning sitting opens at 9:00 AM WAT.",
+      audience: "students",
+    });
+    expect(ann.isPublished).toBe(true);
+
+    const cfg = await updatePlatformConfigForAdmin({
+      adminId: "admin-1",
+      patch: { mockDurationMinutes: 120, aiEnabledInReview: true },
+    });
+    expect(cfg.mockDurationMinutes).toBe(120);
+    expect(getPlatformSnapshot().announcements).toHaveLength(1);
   });
 });

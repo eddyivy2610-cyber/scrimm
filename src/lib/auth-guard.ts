@@ -1,4 +1,8 @@
 import { NextResponse } from "next/server";
+import {
+  hasAdminPermission,
+  type AdminPermission,
+} from "@/lib/admin-permissions";
 import { getSessionPayload } from "@/lib/auth";
 import { findUserWithTokenVersion, type PublicUser } from "@/lib/user-store";
 
@@ -49,6 +53,28 @@ export async function requireAdmin(): Promise<
       user: null,
       response: NextResponse.json(
         { error: "Forbidden: administrator access required." },
+        { status: 403, headers: { "Cache-Control": "no-store" } }
+      ),
+    };
+  }
+  return { user: auth.user, response: null };
+}
+
+export async function requireAdminPermission(
+  permission: AdminPermission
+): Promise<
+  { user: PublicUser; response: null } | { user: null; response: NextResponse }
+> {
+  const auth = await requireAdmin();
+  if (!auth.user) return auth;
+
+  if (!hasAdminPermission(auth.user.adminRole, permission)) {
+    return {
+      user: null,
+      response: NextResponse.json(
+        {
+          error: `Forbidden: requires '${permission}' administrator permission.`,
+        },
         { status: 403, headers: { "Cache-Control": "no-store" } }
       ),
     };

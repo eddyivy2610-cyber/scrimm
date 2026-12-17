@@ -51,6 +51,12 @@ const QuestionSchema = new Schema(
       default: "",
       trim: true,
     },
+    difficulty: {
+      type: String,
+      enum: ["easy", "medium", "hard"],
+      default: "medium",
+      index: true,
+    },
     questionType: {
       type: String,
       enum: ["objective", "comprehension", "cloze"],

@@ -1,5 +1,8 @@
-import { updateQuestionForAdmin } from "@/lib/admin-questions";
-import { requireAdmin } from "@/lib/auth-guard";
+import {
+  updateQuestionForAdmin,
+  type QuestionDifficulty,
+} from "@/lib/admin-questions";
+import { requireAdminPermission } from "@/lib/auth-guard";
 import { assertSameOrigin, noStoreJson } from "@/lib/security";
 import type { OptionKey } from "@/models/Question";
 
@@ -10,7 +13,7 @@ export async function PATCH(
   const csrfError = assertSameOrigin(request);
   if (csrfError) return csrfError;
 
-  const auth = await requireAdmin();
+  const auth = await requireAdminPermission("manage_questions");
   if (auth.response) return auth.response;
 
   const { sourceHash } = await context.params;
@@ -18,6 +21,8 @@ export async function PATCH(
     prompt?: string;
     instruction?: string;
     topic?: string;
+    difficulty?: QuestionDifficulty;
+    imageUrl?: string | null;
     options?: Partial<Record<OptionKey, string>>;
     correctOption?: OptionKey;
     explanation?: string;
@@ -39,6 +44,8 @@ export async function PATCH(
         prompt: body.prompt,
         instruction: body.instruction,
         topic: body.topic,
+        difficulty: body.difficulty,
+        imageUrl: body.imageUrl,
         options: body.options,
         correctOption: body.correctOption,
         explanation: body.explanation,

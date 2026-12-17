@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import type { AdminRole } from "@/lib/admin-permissions";
 import {
   DUMMY_PASSWORD_HASH,
   hashPassword,
@@ -16,12 +17,17 @@ export type StudyField = "science" | "arts" | "commercial";
 export const MAX_FAILED_LOGIN_ATTEMPTS = 5;
 export const LOCKOUT_DURATION_MS = 15 * 60 * 1000; // 15 minutes
 
+export type AccountStatus = "active" | "suspended";
+
 export interface PublicUser {
   id: string;
   fullName: string;
   email: string;
   displayName: string;
   role: UserRole;
+  adminRole?: AdminRole | null;
+  accountStatus?: AccountStatus;
+  suspendedReason?: string;
   phone: string;
   field: StudyField | null;
   subjectCombination: string[];
@@ -101,6 +107,9 @@ function sanitizeDevUser(u: StoredDevUser): PublicUser {
     email: u.email,
     displayName: u.displayName,
     role: u.role,
+    adminRole: u.adminRole ?? (u.role === "admin" ? "super_admin" : null),
+    accountStatus: u.accountStatus ?? "active",
+    suspendedReason: u.suspendedReason ?? "",
     phone: u.phone,
     field: u.field,
     subjectCombination: u.subjectCombination,
@@ -117,6 +126,9 @@ function sanitizeMongoUser(doc: {
   email: string;
   displayName: string;
   role: string;
+  adminRole?: string | null;
+  accountStatus?: string | null;
+  suspendedReason?: string | null;
   phone?: string | null;
   field?: string | null;
   subjectCombination?: string[];
@@ -125,12 +137,18 @@ function sanitizeMongoUser(doc: {
   bookmarkedQuestionIds?: string[];
   createdAt?: Date;
 }): PublicUser {
+  const role: UserRole = doc.role === "admin" ? "admin" : "candidate";
   return {
     id: String(doc._id),
     fullName: doc.fullName,
     email: doc.email,
     displayName: doc.displayName,
-    role: doc.role === "admin" ? "admin" : "candidate",
+    role,
+    adminRole:
+      (doc.adminRole as AdminRole | null) ??
+      (role === "admin" ? "super_admin" : null),
+    accountStatus: doc.accountStatus === "suspended" ? "suspended" : "active",
+    suspendedReason: doc.suspendedReason ?? "",
     phone: doc.phone ?? "",
     field:
       doc.field === "science" ||
@@ -602,4 +620,136 @@ export async function resetPasswordWithToken(
   users[idx].tokenVersion = (users[idx].tokenVersion ?? 0) + 1;
   writeDevUsers(users);
   return true;
+}
+
+/**
+ * Lists users for Scrimm Admin (students or administrators) with search & status filters.
+ */
+export async function listUsersForAdmin(filters?: {
+  role?: UserRole | "all";
+  status?: AccountStatus | "all";
+  search?: string;
+  limit?: number;
+}): Promise<{ users: PublicUser[]; total: number }> {
+  ensureDevFallbackAllowed();
+  const max = filters?.limit ?? 100;
+  const q = filters?.search?.trim().toLowerCase() ?? "";
+
+  if (isDbConfigured()) {
+    await connectDB();
+    const query: Record<string, unknown> = {};
+    if (filters?.role && filters.role !== "all") query.role = filters.role;
+    if (filters?.status && filters.status !== "all") {
+      query.accountStatus = filters.status;
+    }
+    if (q) {
+      query.$or = [
+        { fullName: { $regex: q, $options: "i" } },
+        { displayName: { $regex: q, $options: "i" } },
+        { email: { $regex: q, $options: "i" } },
+      ];
+    }
+    const [docs, total] = await Promise.all([
+      User.find(query).sort({ createdAt: -1 }).limit(max).lean(),
+      User.countDocuments(query),
+    ]);
+    return {
+      users: docs.map((d) => sanitizeMongoUser(d)),
+      total,
+    };
+  }
+
+  const all = readDevUsers().map(sanitizeDevUser);
+  const filtered = all
+    .filter((u) => {
+      if (filters?.role && filters.role !== "all" && u.role !== filters.role) {
+        return false;
+      }
+      if (
+        filters?.status &&
+        filters.status !== "all" &&
+        (u.accountStatus ?? "active") !== filters.status
+      ) {
+        return false;
+      }
+      if (
+        q &&
+        !u.fullName.toLowerCase().includes(q) &&
+        !u.displayName.toLowerCase().includes(q) &&
+        !u.email.toLowerCase().includes(q)
+      ) {
+        return false;
+      }
+      return true;
+    })
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+
+  return { users: filtered.slice(0, max), total: filtered.length };
+}
+
+/**
+ * Suspends or reactivates a student account without ever deleting exam history.
+ * Suspending increments `tokenVersion` to immediately revoke active sessions.
+ */
+export async function updateUserAccountStatus(input: {
+  userId: string;
+  accountStatus: AccountStatus;
+  reason: string;
+}): Promise<PublicUser | null> {
+  ensureDevFallbackAllowed();
+  const reason = input.reason.trim();
+
+  if (isDbConfigured()) {
+    await connectDB();
+    const user = await User.findById(input.userId);
+    if (!user) return null;
+    user.accountStatus = input.accountStatus;
+    user.suspendedReason = input.accountStatus === "suspended" ? reason : "";
+    if (input.accountStatus === "suspended") {
+      user.tokenVersion = (user.tokenVersion ?? 0) + 1;
+    }
+    await user.save();
+    return sanitizeMongoUser(user);
+  }
+
+  const users = readDevUsers();
+  const idx = users.findIndex((u) => u.id === input.userId);
+  if (idx < 0) return null;
+  users[idx].accountStatus = input.accountStatus;
+  users[idx].suspendedReason = input.accountStatus === "suspended" ? reason : "";
+  if (input.accountStatus === "suspended") {
+    users[idx].tokenVersion = (users[idx].tokenVersion ?? 0) + 1;
+  }
+  writeDevUsers(users);
+  return sanitizeDevUser(users[idx]);
+}
+
+/**
+ * Assigns or updates an administrator's granular role (Super Admin only).
+ */
+export async function updateUserAdminRole(input: {
+  userId: string;
+  role: UserRole;
+  adminRole: AdminRole | null;
+}): Promise<PublicUser | null> {
+  ensureDevFallbackAllowed();
+
+  if (isDbConfigured()) {
+    await connectDB();
+    const user = await User.findById(input.userId);
+    if (!user) return null;
+    user.role = input.role;
+    user.adminRole = input.role === "admin" ? input.adminRole ?? "analyst" : null;
+    await user.save();
+    return sanitizeMongoUser(user);
+  }
+
+  const users = readDevUsers();
+  const idx = users.findIndex((u) => u.id === input.userId);
+  if (idx < 0) return null;
+  users[idx].role = input.role;
+  users[idx].adminRole =
+    input.role === "admin" ? input.adminRole ?? "analyst" : null;
+  writeDevUsers(users);
+  return sanitizeDevUser(users[idx]);
 }

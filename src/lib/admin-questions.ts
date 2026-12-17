@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { inspectDataDirectory } from "@/lib/data-importer";
@@ -5,12 +6,15 @@ import { connectDB } from "@/lib/db";
 import { appendAuditLog } from "@/lib/exam-store";
 import { OPTION_KEYS, Question, type OptionKey } from "@/models/Question";
 
+export type QuestionDifficulty = "easy" | "medium" | "hard";
+
 export interface AdminQuestionItem {
   sourceHash: string;
   sourceId?: string;
   subject: string;
   year: number;
   topic: string;
+  difficulty: QuestionDifficulty;
   questionType: "objective" | "comprehension" | "cloze";
   instruction: string;
   prompt: string;
@@ -25,14 +29,19 @@ export interface AdminQuestionItem {
 }
 
 interface DevQuestionOverride {
+  subject?: string;
+  year?: number;
   prompt?: string;
   instruction?: string;
   topic?: string;
+  difficulty?: QuestionDifficulty;
+  imageUrl?: string | null;
   options?: Record<OptionKey, string>;
   correctOption?: OptionKey;
   explanation?: string;
   isActive?: boolean;
   aiFlagged?: boolean;
+  isManual?: boolean;
 }
 
 function isDbConfigured(): boolean {
@@ -126,6 +135,10 @@ export async function listQuestionsForAdmin(filters?: {
         subject: d.subject,
         year: d.year,
         topic: d.topic ?? "",
+        difficulty:
+          d.difficulty === "easy" || d.difficulty === "hard"
+            ? d.difficulty
+            : "medium",
         questionType: d.questionType as "objective" | "comprehension" | "cloze",
         instruction: d.instruction ?? "",
         prompt: d.prompt,
@@ -148,27 +161,53 @@ export async function listQuestionsForAdmin(filters?: {
   const report = inspectDataDirectory();
   const overrides = readDevOverrides();
 
-  const all: AdminQuestionItem[] = report.validQuestions.map((q) => {
-    const ov = overrides[q.sourceHash] ?? {};
-    return {
-      sourceHash: q.sourceHash,
-      sourceId: q.sourceId,
-      subject: q.subject,
-      year: q.year,
-      topic: ov.topic ?? q.topic ?? "",
-      questionType: q.questionType,
-      instruction: ov.instruction ?? q.instruction ?? "",
-      prompt: ov.prompt ?? q.prompt,
-      imageUrl: q.imageUrl,
-      options: ov.options ?? q.options,
-      correctOption: ov.correctOption ?? q.correctOption,
-      explanation: ov.explanation ?? q.explanation ?? "",
+  const baseHashes = new Set(report.validQuestions.map((q) => q.sourceHash));
+  const manualItems: AdminQuestionItem[] = Object.entries(overrides)
+    .filter(([hash, ov]) => ov.isManual && !baseHashes.has(hash))
+    .map(([hash, ov]) => ({
+      sourceHash: hash,
+      subject: ov.subject ?? "English",
+      year: ov.year ?? new Date().getFullYear(),
+      topic: ov.topic ?? "",
+      difficulty: ov.difficulty ?? "medium",
+      questionType: "objective" as const,
+      instruction: ov.instruction ?? "",
+      prompt: ov.prompt ?? "",
+      imageUrl: ov.imageUrl ?? null,
+      options: ov.options ?? { A: "", B: "", C: "", D: "" },
+      correctOption: ov.correctOption ?? "A",
+      explanation: ov.explanation ?? "",
       isActive: ov.isActive ?? true,
       aiFlagged: ov.aiFlagged ?? false,
       aiFlagReason: "",
       aiSuggestedOption: null,
-    };
-  });
+    }));
+
+  const all: AdminQuestionItem[] = [
+    ...manualItems,
+    ...report.validQuestions.map((q) => {
+      const ov = overrides[q.sourceHash] ?? {};
+      return {
+        sourceHash: q.sourceHash,
+        sourceId: q.sourceId,
+        subject: q.subject,
+        year: q.year,
+        topic: ov.topic ?? q.topic ?? "",
+        difficulty: ov.difficulty ?? "medium",
+        questionType: q.questionType,
+        instruction: ov.instruction ?? q.instruction ?? "",
+        prompt: ov.prompt ?? q.prompt,
+        imageUrl: ov.imageUrl !== undefined ? ov.imageUrl : q.imageUrl,
+        options: ov.options ?? q.options,
+        correctOption: ov.correctOption ?? q.correctOption,
+        explanation: ov.explanation ?? q.explanation ?? "",
+        isActive: ov.isActive ?? true,
+        aiFlagged: ov.aiFlagged ?? false,
+        aiFlagReason: "",
+        aiSuggestedOption: null,
+      };
+    }),
+  ];
 
   const subjects = [...new Set(all.map((q) => q.subject))].sort();
   const years = [...new Set(all.map((q) => q.year))].sort((a, b) => b - a);
@@ -209,6 +248,8 @@ export async function updateQuestionForAdmin(input: {
     prompt?: string;
     instruction?: string;
     topic?: string;
+    difficulty?: QuestionDifficulty;
+    imageUrl?: string | null;
     options?: Partial<Record<OptionKey, string>>;
     correctOption?: OptionKey;
     explanation?: string;
@@ -243,6 +284,8 @@ export async function updateQuestionForAdmin(input: {
     if (patch.prompt !== undefined) $set.prompt = patch.prompt.trim();
     if (patch.instruction !== undefined) $set.instruction = patch.instruction.trim();
     if (patch.topic !== undefined) $set.topic = patch.topic.trim();
+    if (patch.difficulty !== undefined) $set.difficulty = patch.difficulty;
+    if (patch.imageUrl !== undefined) $set.imageUrl = patch.imageUrl;
     if (patch.correctOption !== undefined) $set.correctOption = patch.correctOption;
     if (patch.explanation !== undefined) $set.explanation = patch.explanation.trim();
     if (patch.isActive !== undefined) $set.isActive = Boolean(patch.isActive);
@@ -283,6 +326,10 @@ export async function updateQuestionForAdmin(input: {
       subject: updated.subject,
       year: updated.year,
       topic: updated.topic ?? "",
+      difficulty:
+        updated.difficulty === "easy" || updated.difficulty === "hard"
+          ? updated.difficulty
+          : "medium",
       questionType: updated.questionType as "objective" | "comprehension" | "cloze",
       instruction: updated.instruction ?? "",
       prompt: updated.prompt,
@@ -321,6 +368,8 @@ export async function updateQuestionForAdmin(input: {
       ? { instruction: patch.instruction.trim() }
       : {}),
     ...(patch.topic !== undefined ? { topic: patch.topic.trim() } : {}),
+    ...(patch.difficulty !== undefined ? { difficulty: patch.difficulty } : {}),
+    ...(patch.imageUrl !== undefined ? { imageUrl: patch.imageUrl } : {}),
     ...(patch.correctOption !== undefined
       ? { correctOption: patch.correctOption }
       : {}),
@@ -360,15 +409,132 @@ export async function updateQuestionForAdmin(input: {
     subject: base.subject,
     year: base.year,
     topic: next.topic ?? base.topic ?? "",
+    difficulty: next.difficulty ?? "medium",
     questionType: base.questionType,
     instruction: next.instruction ?? base.instruction ?? "",
     prompt: next.prompt ?? base.prompt,
-    imageUrl: base.imageUrl,
+    imageUrl: next.imageUrl !== undefined ? next.imageUrl : base.imageUrl,
     options: nextOptions,
     correctOption: next.correctOption ?? base.correctOption,
     explanation: next.explanation ?? base.explanation ?? "",
     isActive: next.isActive ?? true,
     aiFlagged: next.aiFlagged ?? false,
+    aiFlagReason: "",
+    aiSuggestedOption: null,
+  };
+}
+
+/**
+ * Manually creates a new question in the Question Bank (with difficulty, optional image, and AuditLog).
+ */
+export async function createQuestionForAdmin(input: {
+  adminId: string;
+  subject: string;
+  year: number;
+  topic?: string;
+  difficulty?: QuestionDifficulty;
+  instruction?: string;
+  prompt: string;
+  imageUrl?: string | null;
+  options: Record<OptionKey, string>;
+  correctOption: OptionKey;
+  explanation?: string;
+}): Promise<AdminQuestionItem> {
+  const prompt = input.prompt.trim();
+  const subject = input.subject.trim();
+  if (!subject || !prompt) {
+    throw new Error("Subject and question prompt are required.");
+  }
+  if (!OPTION_KEYS.includes(input.correctOption)) {
+    throw new Error("Correct option must be A, B, C, or D.");
+  }
+  for (const k of OPTION_KEYS) {
+    if (!input.options[k]?.trim()) {
+      throw new Error(`Option ${k} is required.`);
+    }
+  }
+
+  const difficulty: QuestionDifficulty =
+    input.difficulty === "easy" || input.difficulty === "hard"
+      ? input.difficulty
+      : "medium";
+
+  const sourceHash = crypto
+    .createHash("sha256")
+    .update(
+      `${subject.toLowerCase()}|${input.year}|${prompt.toLowerCase()}|${Date.now()}`
+    )
+    .digest("hex");
+
+  const cleanedOptions: Record<OptionKey, string> = {
+    A: input.options.A.trim(),
+    B: input.options.B.trim(),
+    C: input.options.C.trim(),
+    D: input.options.D.trim(),
+  };
+
+  if (isDbConfigured()) {
+    await connectDB();
+    await Question.create({
+      sourceHash,
+      sourceFile: "admin-manual",
+      subject,
+      year: input.year,
+      topic: input.topic?.trim() ?? "",
+      difficulty,
+      questionType: "objective",
+      instruction: input.instruction?.trim() ?? "",
+      prompt,
+      imageUrl: input.imageUrl?.trim() || null,
+      options: cleanedOptions,
+      correctOption: input.correctOption,
+      explanation: input.explanation?.trim() ?? "",
+      isActive: true,
+    });
+  } else {
+    const overrides = readDevOverrides();
+    overrides[sourceHash] = {
+      isManual: true,
+      subject,
+      year: input.year,
+      topic: input.topic?.trim() ?? "",
+      difficulty,
+      instruction: input.instruction?.trim() ?? "",
+      prompt,
+      imageUrl: input.imageUrl?.trim() || null,
+      options: cleanedOptions,
+      correctOption: input.correctOption,
+      explanation: input.explanation?.trim() ?? "",
+      isActive: true,
+      aiFlagged: false,
+    };
+    writeDevOverrides(overrides);
+  }
+
+  await appendAuditLog({
+    adminId: input.adminId,
+    action: "CREATE_QUESTION",
+    targetType: "Question",
+    targetId: sourceHash,
+    reason: `Added manual ${subject} (${input.year}) question`,
+    after: { subject, year: input.year, difficulty, correctOption: input.correctOption },
+  });
+
+  return {
+    sourceHash,
+    subject,
+    year: input.year,
+    topic: input.topic?.trim() ?? "",
+    difficulty,
+    questionType: "objective",
+    instruction: input.instruction?.trim() ?? "",
+    prompt,
+    imageUrl: input.imageUrl?.trim() || null,
+    options: cleanedOptions,
+    correctOption: input.correctOption,
+    explanation: input.explanation?.trim() ?? "",
+    isActive: true,
+    aiFlagged: false,
     aiFlagReason: "",
     aiSuggestedOption: null,
   };

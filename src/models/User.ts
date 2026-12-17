@@ -30,6 +30,28 @@ const UserSchema = new Schema(
       enum: ["candidate", "admin"],
       default: "candidate",
     },
+    adminRole: {
+      type: String,
+      enum: [
+        "super_admin",
+        "academic_admin",
+        "examination_admin",
+        "moderator",
+        "analyst",
+        null,
+      ],
+      default: null,
+    },
+    accountStatus: {
+      type: String,
+      enum: ["active", "suspended"],
+      default: "active",
+      index: true,
+    },
+    suspendedReason: {
+      type: String,
+      default: "",
+    },
     consentAcceptedAt: {
       type: Date,
       required: true,
