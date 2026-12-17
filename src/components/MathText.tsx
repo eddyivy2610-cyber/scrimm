@@ -8,15 +8,62 @@ interface MathTextProps {
   className?: string;
 }
 
-const TOKEN_REGEX = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g;
+const MATH_TOKEN_REGEX = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g;
+const INLINE_FORMAT_REGEX = /(<u>[^<\n]+?<\/u>|\*\*[^*\n]+?\*\*|\*[^*\n]+?\*)/gi;
 
 /**
- * Renders plain prose interleaved with inline ($...$) and display ($$...$$) KaTeX math.
+ * Safely renders inline English/prose emphasis (`*italics*`, `**bold**`, and
+ * `<u>underlined</u>` for JAMB Oral English & Lexis target words) as React nodes.
+ */
+function renderInlineProse(segment: string, keyPrefix: string): React.ReactNode {
+  const tokens = segment.split(INLINE_FORMAT_REGEX);
+  return tokens.map((tok, i) => {
+    const key = `${keyPrefix}-${i}`;
+    if (!tok) return null;
+
+    if (
+      tok.length > 7 &&
+      tok.slice(0, 3).toLowerCase() === "<u>" &&
+      tok.slice(-4).toLowerCase() === "</u>"
+    ) {
+      return (
+        <span
+          key={key}
+          className="underline decoration-2 underline-offset-2 font-semibold"
+        >
+          {tok.slice(3, -4)}
+        </span>
+      );
+    }
+
+    if (tok.startsWith("**") && tok.endsWith("**") && tok.length > 4) {
+      return (
+        <strong key={key} className="font-bold">
+          {tok.slice(2, -2)}
+        </strong>
+      );
+    }
+
+    if (tok.startsWith("*") && tok.endsWith("*") && tok.length > 2) {
+      return (
+        <em key={key} className="italic font-medium">
+          {tok.slice(1, -1)}
+        </em>
+      );
+    }
+
+    return <React.Fragment key={key}>{tok}</React.Fragment>;
+  });
+}
+
+/**
+ * Renders prose with safe inline formatting (`*italic*`, `**bold**`, `<u>underline</u>`)
+ * interleaved with inline (`$...$`) and display (`$$...$$`) KaTeX math.
  */
 export function MathText({ text, className = "" }: MathTextProps) {
   if (!text) return null;
 
-  const parts = text.split(TOKEN_REGEX);
+  const parts = text.split(MATH_TOKEN_REGEX);
 
   return (
     <span className={className}>
@@ -51,7 +98,11 @@ export function MathText({ text, className = "" }: MathTextProps) {
           );
         }
 
-        return <React.Fragment key={idx}>{part}</React.Fragment>;
+        return (
+          <React.Fragment key={idx}>
+            {renderInlineProse(part, `p-${idx}`)}
+          </React.Fragment>
+        );
       })}
     </span>
   );
