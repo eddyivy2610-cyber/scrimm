@@ -185,14 +185,25 @@ export function AuthView({
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f6f8] text-gray-900 flex flex-col">
-      <header className="bg-white border-b border-gray-200/80 px-4 sm:px-8 py-4">
+    <div className="relative min-h-screen text-gray-900 flex flex-col overflow-x-hidden">
+      {/* Full-bleed Nigerian CBT Exam Hall Background + Atmospheric Overlay */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 -z-20 bg-cover bg-center bg-no-repeat scale-[1.02]"
+        style={{ backgroundImage: "url('/auth-cbt-bg.jpg')" }}
+      />
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 -z-10 bg-gradient-to-br from-[#0f172a]/70 via-[#1e3a8a]/50 to-[#0f172a]/75 backdrop-blur-[2px]"
+      />
+
+      <header className="bg-white/15 backdrop-blur-md border-b border-white/20 px-4 sm:px-8 py-4">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
             <ScrimmLogoMark size="md" />
-            <span className="text-xl font-extrabold tracking-tight text-gray-900 leading-none">
+            <span className="text-xl font-extrabold tracking-tight text-white leading-none drop-shadow-xs">
               scrimm
-              <sub className="text-[#2563eb] text-xs font-extrabold ml-0.5">
+              <sub className="text-[#93c5fd] text-xs font-extrabold ml-0.5">
                 edu
               </sub>
             </span>
@@ -200,7 +211,7 @@ export function AuthView({
 
           <Link
             href="/"
-            className="text-xs font-semibold text-[#2563eb] hover:text-[#1d4ed8]"
+            className="pressable px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold text-white backdrop-blur-sm"
           >
             ← Back to Dashboard
           </Link>
@@ -208,7 +219,7 @@ export function AuthView({
       </header>
 
       <main className="flex-1 flex items-center justify-center px-4 py-8">
-        <div className="w-full max-w-lg bg-white border border-gray-200/80 rounded-2xl shadow-sm p-6 sm:p-8 space-y-6 animate-scale-in">
+        <div className="w-full max-w-lg bg-white/80 backdrop-blur-xl border border-white/55 ring-1 ring-white/40 rounded-3xl shadow-[0_24px_60px_-15px_rgba(15,23,42,0.5)] p-6 sm:p-8 space-y-6 animate-scale-in">
           {screen === "profile" && createdUser ? (
             <div key="profile" className="animate-fade-up">
               <ProfileForm
@@ -230,7 +241,7 @@ export function AuthView({
           ) : (
             <>
               {(screen === "login" || screen === "signup") && (
-                <div className="relative grid grid-cols-2 rounded-full bg-[#f3f4f6] p-1">
+                <div className="relative grid grid-cols-2 rounded-full bg-slate-900/10 backdrop-blur-sm border border-white/40 p-1">
                   <span
                     aria-hidden="true"
                     className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-[#2563eb] shadow-2xs transition-transform duration-300 ease-out ${
@@ -306,7 +317,7 @@ export function AuthView({
                       value={loginEmail}
                       onChange={(e) => setLoginEmail(e.target.value)}
                       placeholder="you@gmail.com"
-                      className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb]"
+                      className="w-full rounded-xl border border-white/70 bg-white/75 focus:bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#2563eb]/15 transition-all duration-200"
                     />
                   </label>
 
@@ -335,7 +346,7 @@ export function AuthView({
                         value={loginPassword}
                         onChange={(e) => setLoginPassword(e.target.value)}
                         placeholder="Enter your password"
-                        className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 pr-16 text-sm outline-none focus:border-[#2563eb]"
+                        className="w-full rounded-xl border border-white/70 bg-white/75 focus:bg-white px-3.5 py-2.5 pr-16 text-sm outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#2563eb]/15 transition-all duration-200"
                       />
                       <button
                         type="button"
@@ -381,7 +392,7 @@ export function AuthView({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="e.g. Chidinma Okafor"
-                      className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb]"
+                      className="w-full rounded-xl border border-white/70 bg-white/75 focus:bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#2563eb]/15 transition-all duration-200"
                     />
                     <span className="block text-[11px] text-gray-400">
                       Letters, spaces, hyphens, and apostrophes only.
@@ -398,7 +409,7 @@ export function AuthView({
                       value={signupEmail}
                       onChange={(e) => setSignupEmail(e.target.value)}
                       placeholder="you@gmail.com"
-                      className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb]"
+                      className="w-full rounded-xl border border-white/70 bg-white/75 focus:bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#2563eb]/15 transition-all duration-200"
                     />
                     <span className="block text-[11px] text-gray-400">
                       Use a real, verifiable email address (disposable emails are blocked).
@@ -417,7 +428,7 @@ export function AuthView({
                         value={signupPassword}
                         onChange={(e) => setSignupPassword(e.target.value)}
                         placeholder="Minimum 8 characters"
-                        className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 pr-16 text-sm outline-none focus:border-[#2563eb]"
+                        className="w-full rounded-xl border border-white/70 bg-white/75 focus:bg-white px-3.5 py-2.5 pr-16 text-sm outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#2563eb]/15 transition-all duration-200"
                       />
                       <button
                         type="button"
@@ -439,7 +450,7 @@ export function AuthView({
                       value={displayName}
                       onChange={(e) => setDisplayName(e.target.value)}
                       placeholder="e.g. Chidinma O."
-                      className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb]"
+                      className="w-full rounded-xl border border-white/70 bg-white/75 focus:bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#2563eb]/15 transition-all duration-200"
                     />
                     <span className="block text-[11px] text-gray-400">
                       2–30 characters (letters, numbers, spaces, dots, hyphens, underscores). Reserved names are not allowed.
@@ -493,7 +504,7 @@ export function AuthView({
                       value={forgotEmail}
                       onChange={(e) => setForgotEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb]"
+                      className="w-full rounded-xl border border-white/70 bg-white/75 focus:bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#2563eb]/15 transition-all duration-200"
                     />
                   </label>
 
@@ -536,7 +547,7 @@ export function AuthView({
                       required
                       value={resetToken}
                       onChange={(e) => setResetToken(e.target.value)}
-                      className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-xs font-mono outline-none focus:border-[#2563eb]"
+                      className="w-full rounded-xl border border-white/70 bg-white/75 focus:bg-white px-3.5 py-2.5 text-xs font-mono outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#2563eb]/15 transition-all duration-200"
                     />
                   </label>
 
@@ -550,7 +561,7 @@ export function AuthView({
                       minLength={8}
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
-                      className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb]"
+                      className="w-full rounded-xl border border-white/70 bg-white/75 focus:bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#2563eb]/15 transition-all duration-200"
                     />
                   </label>
 

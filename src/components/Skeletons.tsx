@@ -140,18 +140,27 @@ export function LeaderboardPageSkeleton() {
 
 export function AuthPageSkeleton() {
   return (
-    <div className="min-h-screen bg-[#f5f6f8] flex flex-col">
-      <header className="bg-white border-b border-gray-200/80 px-4 sm:px-8 py-4">
+    <div className="relative min-h-screen flex flex-col overflow-x-hidden">
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 -z-20 bg-cover bg-center bg-no-repeat scale-[1.02]"
+        style={{ backgroundImage: "url('/auth-cbt-bg.jpg')" }}
+      />
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 -z-10 bg-gradient-to-br from-[#0f172a]/70 via-[#1e3a8a]/50 to-[#0f172a]/75 backdrop-blur-[2px]"
+      />
+      <header className="bg-white/15 backdrop-blur-md border-b border-white/20 px-4 sm:px-8 py-4">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl skeleton-shimmer" />
-            <div className="h-5 w-24 rounded-lg skeleton-shimmer" />
+            <div className="w-9 h-9 rounded-xl bg-white/20 animate-pulse" />
+            <div className="h-5 w-24 rounded-lg bg-white/20 animate-pulse" />
           </div>
-          <div className="h-4 w-28 rounded-md skeleton-shimmer" />
+          <div className="h-7 w-32 rounded-full bg-white/20 animate-pulse" />
         </div>
       </header>
       <main className="flex-1 flex items-center justify-center px-4 py-8">
-        <div className="w-full max-w-lg bg-white border border-gray-200/80 rounded-2xl shadow-sm p-6 sm:p-8 space-y-5">
+        <div className="w-full max-w-lg bg-white/80 backdrop-blur-xl border border-white/55 rounded-3xl shadow-2xl p-6 sm:p-8 space-y-5">
           <div className="h-10 rounded-full skeleton-shimmer" />
           <div className="space-y-2">
             <div className="h-6 w-44 rounded-lg skeleton-shimmer" />
