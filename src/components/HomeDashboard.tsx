@@ -1,6 +1,10 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import {
+  ExamSetupModal,
+  type ExamSetupSelection,
+} from "@/components/ExamSetupModal";
 import { LeaderboardView } from "@/components/LeaderboardView";
 import {
   Phase1Preview,
@@ -29,6 +33,11 @@ export function HomeDashboard({
   const [selectedSubject, setSelectedSubject] = useState<string>(
     subjects[0] ?? "English"
   );
+  const [examSubjects, setExamSubjects] = useState<string[]>(subjects);
+  const [examFieldLabel, setExamFieldLabel] = useState<string | undefined>(
+    undefined
+  );
+  const [setupModalOpen, setSetupModalOpen] = useState(false);
   const [testMode, setTestMode] = useState<"test" | "review">("test");
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -37,12 +46,30 @@ export function HomeDashboard({
     subj?: string,
     mode: "test" | "review" = "test"
   ) => {
+    setExamSubjects(subjects);
+    setExamFieldLabel(undefined);
     if (subj && subjects.includes(subj)) {
       setSelectedSubject(subj);
     }
     setTestMode(mode);
     setSection("questions");
     setMobileNavOpen(false);
+  };
+
+  const openMockSetup = () => {
+    setSetupModalOpen(true);
+    setMobileNavOpen(false);
+  };
+
+  const handleStartConfiguredMock = (selection: ExamSetupSelection) => {
+    const fieldName =
+      selection.field.charAt(0).toUpperCase() + selection.field.slice(1);
+    setExamSubjects(selection.subjects);
+    setExamFieldLabel(fieldName);
+    setSelectedSubject(selection.subjects[0] ?? "English");
+    setTestMode("test");
+    setSetupModalOpen(false);
+    setSection("questions");
   };
 
   const filteredSubjects = useMemo(() => {
@@ -57,9 +84,10 @@ export function HomeDashboard({
     return (
       <Phase1Preview
         questionsBySubject={questionsBySubject}
-        subjects={subjects}
+        subjects={examSubjects}
         initialSubject={selectedSubject}
         initialMode={testMode}
+        fieldLabel={examFieldLabel}
         onBackHome={() => setSection("home")}
       />
     );
@@ -238,7 +266,7 @@ export function HomeDashboard({
           </p>
           <button
             type="button"
-            onClick={() => openQuestionsPreview()}
+            onClick={openMockSetup}
             className="mt-3 w-full bg-[#2563eb] hover:bg-[#1d4ed8] transition-colors text-white font-bold text-xs py-2 px-4 rounded-full cursor-pointer shadow-xs"
           >
             Get Started
@@ -391,7 +419,7 @@ export function HomeDashboard({
                     <div className="pt-1">
                       <button
                         type="button"
-                        onClick={() => openQuestionsPreview()}
+                        onClick={openMockSetup}
                         className="inline-flex items-center gap-2 bg-[#2563eb] hover:bg-[#1d4ed8] transition-colors text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-full shadow-xs cursor-pointer"
                       >
                         <span>Start a Practice Test</span>
@@ -484,8 +512,8 @@ export function HomeDashboard({
                   {[
                     {
                       title: "Take a Test",
-                      subtitle: "Start practicing now",
-                      onClick: () => openQuestionsPreview(),
+                      subtitle: "Choose field & subjects",
+                      onClick: openMockSetup,
                       icon: (
                         <div className="w-8 h-8 rounded-full bg-[#2563eb] text-white flex items-center justify-center">
                           <svg
@@ -737,7 +765,7 @@ export function HomeDashboard({
                 </section>
               </>
             ) : section === "leaderboard" ? (
-              <LeaderboardView onStartTest={() => openQuestionsPreview()} />
+              <LeaderboardView onStartTest={openMockSetup} />
             ) : (
               <section className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 space-y-3">
                 <h1 className="text-xl font-extrabold text-gray-900 capitalize">
@@ -776,6 +804,13 @@ export function HomeDashboard({
           </div>
         </main>
       </div>
+
+      <ExamSetupModal
+        open={setupModalOpen}
+        availableSubjects={subjects}
+        onClose={() => setSetupModalOpen(false)}
+        onStart={handleStartConfiguredMock}
+      />
     </div>
   );
 }

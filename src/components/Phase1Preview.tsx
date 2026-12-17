@@ -8,6 +8,11 @@ import { QuestionImageCanvas } from "@/components/QuestionImageCanvas";
 import type { OptionKey } from "@/models/Question";
 
 const EXAM_DURATION_SECONDS = 2 * 60 * 60; // 2-hour UTME timer
+export const LOW_TIME_THRESHOLD_SECONDS = 5 * 60; // Turns red in final 5 minutes
+
+export function isLowTimeRemaining(secondsLeft: number): boolean {
+  return secondsLeft <= LOW_TIME_THRESHOLD_SECONDS;
+}
 
 function formatTimeRemaining(totalSeconds: number): string {
   const clamped = Math.max(0, Math.floor(totalSeconds));
@@ -57,6 +62,7 @@ interface Phase1PreviewProps {
   subjects: string[];
   initialSubject?: string;
   initialMode?: "test" | "review";
+  fieldLabel?: string;
   onBackHome?: () => void;
 }
 
@@ -67,6 +73,7 @@ export function Phase1Preview({
   subjects,
   initialSubject,
   initialMode = "test",
+  fieldLabel,
   onBackHome,
 }: Phase1PreviewProps) {
   const [sessionMode, setSessionMode] = useState<"test" | "review">(
@@ -108,7 +115,7 @@ export function Phase1Preview({
     return () => window.clearInterval(id);
   }, []);
 
-  const isLowTime = secondsLeft <= 300;
+  const isLowTime = isLowTimeRemaining(secondsLeft);
   const formattedTime = formatTimeRemaining(secondsLeft);
 
   const questions = useMemo(
@@ -297,20 +304,20 @@ export function Phase1Preview({
           <div
             className={`rounded-2xl px-3.5 py-2.5 flex items-center gap-3 transition-colors ${
               isLowTime
-                ? "bg-red-50 border border-red-200"
+                ? "bg-red-50 border border-red-300 shadow-2xs"
                 : "bg-[#eff6ff]"
             }`}
           >
             <div
               className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
                 isLowTime
-                  ? "bg-red-100 text-red-600"
+                  ? "bg-red-600 text-white animate-pulse"
                   : "bg-[#dbeafe] text-[#2563eb]"
               }`}
             >
               <div
                 className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                  isLowTime ? "border-red-600" : "border-[#2563eb]"
+                  isLowTime ? "border-white" : "border-[#2563eb]"
                 }`}
               >
                 <svg
@@ -324,17 +331,24 @@ export function Phase1Preview({
                 </svg>
               </div>
             </div>
-            <div>
-              <div
-                className={`text-[10px] font-medium ${
-                  isLowTime ? "text-red-700" : "text-gray-700"
-                }`}
-              >
-                Time Remaining
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-1">
+                <span
+                  className={`text-[10px] font-semibold ${
+                    isLowTime ? "text-red-700" : "text-gray-700"
+                  }`}
+                >
+                  Time Remaining
+                </span>
+                {isLowTime && (
+                  <span className="text-[9px] font-bold uppercase tracking-wide text-red-600">
+                    Low
+                  </span>
+                )}
               </div>
               <div
                 className={`text-lg font-extrabold tracking-tight tabular-nums leading-tight ${
-                  isLowTime ? "text-red-700" : "text-gray-900"
+                  isLowTime ? "text-red-600" : "text-gray-900"
                 }`}
               >
                 {formattedTime}
@@ -436,6 +450,7 @@ export function Phase1Preview({
                   )}
                 </div>
                 <p className="text-xs text-gray-500">
+                  {fieldLabel ? `${fieldLabel} · ` : ""}
                   {questions.length} Questions · 2 Hours · Keys A–D, N, P
                 </p>
               </div>
@@ -445,11 +460,14 @@ export function Phase1Preview({
               <div
                 className={`lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold tabular-nums ${
                   isLowTime
-                    ? "bg-red-50 text-red-700 border border-red-200"
+                    ? "bg-red-50 text-red-600 border border-red-300"
                     : "bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe]"
                 }`}
                 aria-label="Time Remaining"
               >
+                {isLowTime && (
+                  <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+                )}
                 <span>{formattedTime}</span>
               </div>
 
