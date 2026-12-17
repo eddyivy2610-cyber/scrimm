@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
+import { NextRankedExamCountdown } from "@/components/NextRankedExamCountdown";
 import {
   formatDurationCompact,
   type LeaderboardBoard,
@@ -130,6 +131,9 @@ export function LeaderboardView({
           </button>
         </div>
       </div>
+
+      {/* Next Ranked Exam Countdown */}
+      <NextRankedExamCountdown variant="banner" />
 
       {/* Filters Row: Category (Full Mock / Subject), Period (Weekly / All-Time), Subject Selector */}
       <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-gray-200/80 rounded-2xl p-3.5 shadow-2xs">

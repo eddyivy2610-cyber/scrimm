@@ -12,6 +12,7 @@ import {
   type ExamSetupSelection,
 } from "@/components/ExamSetupModal";
 import { LeaderboardView } from "@/components/LeaderboardView";
+import { NextRankedExamCountdown } from "@/components/NextRankedExamCountdown";
 import {
   Phase1Preview,
   type PreviewQuestion,
@@ -1238,6 +1239,8 @@ export function HomeDashboard({
                         See all →
                       </button>
                     </div>
+
+                    <NextRankedExamCountdown variant="compact" />
 
                     {keepGoingRows.length > 0 ? (
                       <div className="space-y-1.5">
