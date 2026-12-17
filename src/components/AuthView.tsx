@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { ProfileForm } from "@/components/ProfileForm";
 import { ScrimmLogoMark } from "@/components/ScrimmLogoMark";
@@ -86,11 +86,34 @@ function MailIcon() {
   );
 }
 
+const GOOGLE_ERROR_MESSAGES: Record<string, string> = {
+  google_not_configured:
+    "Google sign-in is not configured on this server yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in your environment variables, or continue with email below.",
+  google_cancelled:
+    "Google sign-in was cancelled. You can try again or continue with email.",
+  google_state: "Your Google sign-in session expired. Please try again.",
+  google_unverified_email:
+    "Your Google account email must be verified before signing in.",
+  google_invalid_email:
+    "This Google account email domain is not eligible. Please use a standard verifiable email.",
+  google_rate_limited:
+    "Too many Google sign-in attempts. Please wait a few minutes and try again.",
+  account_suspended:
+    "Your account has been suspended. Please contact support for assistance.",
+  google_failed:
+    "Could not complete Google sign-in. Please try again or use email.",
+};
+
 export function AuthView({
   availableSubjects,
   initialTab = "login",
 }: AuthViewProps) {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const initialErrorCode = searchParams.get("error");
+  const initialError = initialErrorCode
+    ? (GOOGLE_ERROR_MESSAGES[initialErrorCode] ?? null)
+    : null;
   const [screen, setScreen] = useState<AuthScreen>(
     initialTab === "signup" ? "signup_choice" : "login_choice"
   );
@@ -115,7 +138,8 @@ export function AuthView({
 
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [googleLoading, setGoogleLoading] = useState(false);
+  const [error, setError] = useState<string | null>(initialError);
   const [info, setInfo] = useState<string | null>(null);
 
   useEffect(() => {
@@ -133,9 +157,15 @@ export function AuthView({
 
   const handleGoogleContinue = () => {
     setError(null);
-    setInfo(
-      "Google sign-in is coming soon. Please continue with your email address below."
-    );
+    setInfo(null);
+    setGoogleLoading(true);
+    const params = new URLSearchParams(window.location.search);
+    const nextParam = params.get("next");
+    const target =
+      nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//")
+        ? `/api/auth/google?next=${encodeURIComponent(nextParam)}`
+        : "/api/auth/google";
+    window.location.assign(target);
   };
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -444,11 +474,18 @@ export function AuthView({
                     <div className="space-y-3.5">
                       <button
                         type="button"
+                        disabled={googleLoading}
                         onClick={handleGoogleContinue}
-                        className="pressable w-full h-11 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-sm font-bold shadow-xs flex items-center justify-center gap-2.5 cursor-pointer"
+                        className="pressable w-full h-11 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-60 text-white text-sm font-bold shadow-xs flex items-center justify-center gap-2.5 cursor-pointer"
                       >
-                        <GoogleIcon />
-                        Continue with Google
+                        {googleLoading ? (
+                          <span className="w-4 h-4 rounded-full border-2 border-white/40 border-t-white animate-spin" />
+                        ) : (
+                          <GoogleIcon />
+                        )}
+                        {googleLoading
+                          ? "Redirecting to Google..."
+                          : "Continue with Google"}
                       </button>
 
                       <div className="relative flex items-center py-1">
@@ -497,11 +534,18 @@ export function AuthView({
                     <div className="space-y-3.5">
                       <button
                         type="button"
+                        disabled={googleLoading}
                         onClick={handleGoogleContinue}
-                        className="pressable w-full h-11 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-sm font-bold shadow-xs flex items-center justify-center gap-2.5 cursor-pointer"
+                        className="pressable w-full h-11 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-60 text-white text-sm font-bold shadow-xs flex items-center justify-center gap-2.5 cursor-pointer"
                       >
-                        <GoogleIcon />
-                        Continue with Google
+                        {googleLoading ? (
+                          <span className="w-4 h-4 rounded-full border-2 border-white/40 border-t-white animate-spin" />
+                        ) : (
+                          <GoogleIcon />
+                        )}
+                        {googleLoading
+                          ? "Redirecting to Google..."
+                          : "Continue with Google"}
                       </button>
 
                       <div className="relative flex items-center py-1">

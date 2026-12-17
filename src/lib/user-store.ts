@@ -10,6 +10,7 @@ import {
   type UserRole,
 } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
+import { validateDisplayName, validateFullName } from "@/lib/validation";
 import { User } from "@/models/User";
 
 export type StudyField = "science" | "arts" | "commercial";
@@ -44,6 +45,8 @@ export type AuthAttemptResult =
 
 interface StoredDevUser extends PublicUser {
   passwordHash: string;
+  googleId?: string | null;
+  emailVerified?: boolean;
   consentAcceptedAt: string;
   passwordResetTokenHash: string | null;
   passwordResetExpiresAt: string | null;
@@ -752,4 +755,166 @@ export async function updateUserAdminRole(input: {
     input.role === "admin" ? input.adminRole ?? "analyst" : null;
   writeDevUsers(users);
   return sanitizeDevUser(users[idx]);
+}
+
+function deriveSafeGoogleNames(rawName: string, email: string): {
+  fullName: string;
+  displayName: string;
+} {
+  const cleanFull = rawName.replace(/\s+/g, " ").trim().slice(0, 80);
+  const fullCheck = validateFullName(cleanFull);
+  const safeFullName = fullCheck.valid ? cleanFull : "UTME Candidate";
+
+  const candidateDisplay = cleanFull
+    .replace(/[^A-Za-z0-9 ._-]+/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 30);
+  const displayCheck = validateDisplayName(candidateDisplay);
+  if (displayCheck.valid) {
+    return { fullName: safeFullName, displayName: candidateDisplay };
+  }
+
+  const emailLocal = (email.split("@")[0] ?? "")
+    .replace(/[^A-Za-z0-9._-]+/g, "")
+    .slice(0, 24);
+  const emailDisplayCheck = validateDisplayName(emailLocal);
+  if (emailDisplayCheck.valid) {
+    return { fullName: safeFullName, displayName: emailLocal };
+  }
+
+  const suffix = crypto.randomInt(1000, 9999);
+  return { fullName: safeFullName, displayName: `Candidate ${suffix}` };
+}
+
+export type GoogleSignInResult =
+  | { status: "ok"; user: PublicUser; tokenVersion: number; isNewUser: boolean }
+  | { status: "suspended" };
+
+/**
+ * Finds an existing candidate by Google ID or verified email, or provisions
+ * a new verified candidate account using safe non-reserved names.
+ */
+export async function findOrCreateGoogleUser(input: {
+  googleId: string;
+  email: string;
+  fullName: string;
+}): Promise<GoogleSignInResult> {
+  ensureDevFallbackAllowed();
+  const normalizedEmail = input.email.trim().toLowerCase();
+  const now = new Date();
+
+  if (isDbConfigured()) {
+    await connectDB();
+    const existing = await User.findOne({
+      $or: [{ googleId: input.googleId }, { email: normalizedEmail }],
+    });
+
+    if (existing) {
+      if (existing.accountStatus === "suspended") {
+        return { status: "suspended" };
+      }
+      let dirty = false;
+      if (!existing.googleId) {
+        existing.googleId = input.googleId;
+        dirty = true;
+      }
+      if (!existing.emailVerified) {
+        existing.emailVerified = true;
+        dirty = true;
+      }
+      if (dirty) {
+        await existing.save();
+      }
+      return {
+        status: "ok",
+        user: sanitizeMongoUser(existing),
+        tokenVersion: existing.tokenVersion ?? 0,
+        isNewUser: false,
+      };
+    }
+
+    const { fullName, displayName } = deriveSafeGoogleNames(
+      input.fullName,
+      normalizedEmail
+    );
+    const randomPassword = crypto.randomBytes(32).toString("hex");
+    const created = await User.create({
+      fullName,
+      email: normalizedEmail,
+      passwordHash: hashPassword(randomPassword),
+      displayName,
+      role: "candidate",
+      googleId: input.googleId,
+      emailVerified: true,
+      consentAcceptedAt: now,
+      failedLoginAttempts: 0,
+      lockoutUntil: null,
+      tokenVersion: 0,
+    });
+
+    return {
+      status: "ok",
+      user: sanitizeMongoUser(created),
+      tokenVersion: 0,
+      isNewUser: true,
+    };
+  }
+
+  const users = readDevUsers();
+  const existingIdx = users.findIndex(
+    (u) => u.googleId === input.googleId || u.email === normalizedEmail
+  );
+  if (existingIdx >= 0) {
+    const existing = users[existingIdx];
+    if (existing.accountStatus === "suspended") {
+      return { status: "suspended" };
+    }
+    existing.googleId = existing.googleId ?? input.googleId;
+    existing.emailVerified = true;
+    writeDevUsers(users);
+    return {
+      status: "ok",
+      user: sanitizeDevUser(existing),
+      tokenVersion: existing.tokenVersion ?? 0,
+      isNewUser: false,
+    };
+  }
+
+  const { fullName, displayName } = deriveSafeGoogleNames(
+    input.fullName,
+    normalizedEmail
+  );
+  const newUser: StoredDevUser = {
+    id: crypto.randomUUID(),
+    fullName,
+    email: normalizedEmail,
+    displayName,
+    role: "candidate",
+    phone: "",
+    field: null,
+    subjectCombination: [],
+    targetScore: null,
+    leaderboardOptOut: false,
+    bookmarkedQuestionIds: [],
+    createdAt: now.toISOString(),
+    passwordHash: hashPassword(crypto.randomBytes(32).toString("hex")),
+    googleId: input.googleId,
+    emailVerified: true,
+    consentAcceptedAt: now.toISOString(),
+    passwordResetTokenHash: null,
+    passwordResetExpiresAt: null,
+    failedLoginAttempts: 0,
+    lockoutUntil: null,
+    tokenVersion: 0,
+  };
+  users.push(newUser);
+  writeDevUsers(users);
+
+  return {
+    status: "ok",
+    user: sanitizeDevUser(newUser),
+    tokenVersion: 0,
+    isNewUser: true,
+  };
 }

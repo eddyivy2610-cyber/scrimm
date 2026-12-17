@@ -60,6 +60,12 @@ const UserSchema = new Schema(
       type: Boolean,
       default: false,
     },
+    googleId: {
+      type: String,
+      default: null,
+      sparse: true,
+      unique: true,
+    },
     emailVerificationTokenHash: {
       type: String,
       default: null,
