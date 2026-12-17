@@ -2,12 +2,16 @@ import React from "react";
 
 interface ScrimmLogoMarkProps {
   size?: "sm" | "md" | "lg";
+  variant?: "default" | "white";
 }
 
 /**
  * Renders the tightly cropped official Scrimm brand emblem with zero excess whitespace.
  */
-export function ScrimmLogoMark({ size = "md" }: ScrimmLogoMarkProps) {
+export function ScrimmLogoMark({
+  size = "md",
+  variant = "default",
+}: ScrimmLogoMarkProps) {
   const boxClass =
     size === "sm"
       ? "w-7 h-7 rounded-lg"
@@ -23,7 +27,9 @@ export function ScrimmLogoMark({ size = "md" }: ScrimmLogoMarkProps) {
       <img
         src="/scrimm-logo.png"
         alt="scrimm logo"
-        className="w-full h-full object-contain"
+        className={`w-full h-full object-contain ${
+          variant === "white" ? "brightness-0 invert" : ""
+        }`}
       />
     </span>
   );

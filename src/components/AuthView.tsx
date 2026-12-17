@@ -305,9 +305,7 @@ export function AuthView({
         {/* Top Brand */}
         <div className="relative z-10">
           <Link href="/" className="inline-flex items-center gap-2.5">
-            <span className="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center">
-              <ScrimmLogoMark size="sm" />
-            </span>
+            <ScrimmLogoMark size="md" variant="white" />
             <span className="text-xl font-extrabold tracking-tight text-white leading-none">
               scrimm
               <sub className="text-[#93c5fd] text-xs font-extrabold ml-0.5">
