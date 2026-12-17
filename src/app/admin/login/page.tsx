@@ -17,7 +17,7 @@ export default function AdminLoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-dvh bg-[#fafafa] flex items-center justify-center text-xs text-neutral-500">
+        <div className="min-h-dvh bg-[#0b0f19] flex items-center justify-center text-xs text-slate-400">
           Loading Scrimm Admin...
         </div>
       }

@@ -792,22 +792,22 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
   };
 
   return (
-    <div className="min-h-dvh bg-[#fafafa] text-neutral-950 flex flex-col lg:flex-row">
-      {/* Grouped Control Room Sidebar — Monochrome Black & White */}
-      <aside className="w-full lg:w-68 bg-white border-b lg:border-b-0 lg:border-r border-neutral-200 p-4 flex flex-col justify-between gap-4 shrink-0 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto">
+    <div className="min-h-dvh bg-[#0b0f19] text-slate-100 flex flex-col lg:flex-row [&_input]:bg-[#0b0f19] [&_input]:text-slate-100 [&_input]:border-slate-700 [&_select]:bg-[#0b0f19] [&_select]:text-slate-100 [&_select]:border-slate-700 [&_textarea]:bg-[#0b0f19] [&_textarea]:text-slate-100 [&_textarea]:border-slate-700">
+      {/* Grouped Control Room Sidebar — Dark Theme */}
+      <aside className="w-full lg:w-68 bg-[#111827] border-b lg:border-b-0 lg:border-r border-slate-800 p-4 flex flex-col justify-between gap-4 shrink-0 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto">
         <div className="space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-neutral-200">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
             <Link href="/admin" className="inline-flex items-baseline gap-0.5">
-              <span className="text-xl font-extrabold tracking-tight text-black">
+              <span className="text-xl font-extrabold tracking-tight text-white">
                 scrimm
               </span>
-              <sub className="text-xs font-extrabold text-neutral-500 ml-0.5 uppercase tracking-wider">
+              <sub className="text-xs font-extrabold text-[#60a5fa] ml-0.5 uppercase tracking-wider">
                 admin
               </sub>
             </Link>
             <Link
               href="/"
-              className="text-xs font-semibold text-neutral-600 hover:text-black hover:underline"
+              className="text-xs font-semibold text-slate-400 hover:text-white hover:underline"
             >
               Student App →
             </Link>
@@ -835,7 +835,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                           [groupKey]: !(prev[groupKey] ?? hasActiveChild),
                         }))
                       }
-                      className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-neutral-500 hover:bg-neutral-100 hover:text-black transition-colors cursor-pointer"
+                      className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-slate-400 hover:bg-slate-800/80 hover:text-white transition-colors cursor-pointer"
                     >
                       <span>{group.heading}</span>
                       <svg
@@ -880,8 +880,8 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                             }}
                             className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                               active
-                                ? "bg-black text-white"
-                                : "text-neutral-600 hover:bg-neutral-100 hover:text-black"
+                                ? "bg-[#2563eb] text-white"
+                                : "text-slate-300 hover:bg-slate-800 hover:text-white"
                             }`}
                           >
                             <span>{item.label}</span>
@@ -889,8 +889,8 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                               <span
                                 className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
                                   active
-                                    ? "bg-white/20 text-white"
-                                    : "bg-neutral-100 text-neutral-700"
+                                    ? "bg-[#111827]/20 text-white"
+                                    : "bg-slate-800 text-slate-300"
                                 }`}
                               >
                                 {item.badge}
@@ -907,17 +907,17 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
           </nav>
         </div>
 
-        <div className="hidden lg:block rounded-xl bg-neutral-50 border border-neutral-200 p-3 text-xs space-y-2">
+        <div className="hidden lg:block rounded-xl bg-[#0b0f19] border border-slate-800 p-3 text-xs space-y-2">
           <div className="space-y-0.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-bold text-black truncate">
+              <span className="font-bold text-white truncate">
                 {admin.fullName}
               </span>
-              <span className="px-2 py-0.5 rounded-full bg-black text-white text-[10px] font-bold shrink-0">
+              <span className="px-2 py-0.5 rounded-full bg-[#2563eb] text-white text-[10px] font-bold shrink-0">
                 {ADMIN_ROLE_LABELS[admin.adminRole ?? "super_admin"]}
               </span>
             </div>
-            <div className="text-[11px] text-neutral-500 truncate">{admin.email}</div>
+            <div className="text-[11px] text-slate-400 truncate">{admin.email}</div>
           </div>
           <button
             type="button"
@@ -926,7 +926,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
               router.push("/admin/login");
               router.refresh();
             }}
-            className="w-full py-1.5 rounded-lg border border-neutral-300 bg-white hover:bg-black hover:text-white text-[11px] font-bold text-neutral-800 transition-colors cursor-pointer"
+            className="w-full py-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-[11px] font-bold text-slate-200 transition-colors cursor-pointer"
           >
             Sign out
           </button>
@@ -937,29 +937,29 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
       <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-black tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
               {currentModuleLabel}
             </h1>
-            <p className="text-xs sm:text-sm text-neutral-500">
+            <p className="text-xs sm:text-sm text-slate-400">
               Scrimm Edu Central Control Room — Content, Exam Operations &amp; Platform Administration.
             </p>
           </div>
           <button
             type="button"
             onClick={refresh}
-            className="px-4 py-2 rounded-xl border border-neutral-300 bg-white hover:bg-neutral-100 text-xs font-bold text-black cursor-pointer"
+            className="px-4 py-2 rounded-xl border border-slate-700 bg-[#111827] hover:bg-slate-800 text-xs font-bold text-slate-100 cursor-pointer"
           >
             Refresh
           </button>
         </header>
 
         {notice && (
-          <div className="rounded-xl bg-neutral-900 text-white px-4 py-3 text-xs sm:text-sm font-medium">
+          <div className="rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 px-4 py-3 text-xs sm:text-sm font-medium">
             {notice}
           </div>
         )}
         {error && (
-          <div className="rounded-xl bg-white border-2 border-black px-4 py-3 text-xs sm:text-sm text-black font-semibold">
+          <div className="rounded-xl bg-red-950/60 border border-red-500/40 px-4 py-3 text-xs sm:text-sm text-red-200 font-semibold">
             {error}
           </div>
         )}
@@ -968,10 +968,10 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
         {activeModule === "overview" && (
           <div className="space-y-6">
             {/* Metrics Overview Banner (replaces hero banner) */}
-            <section className="rounded-2xl bg-black text-white p-6 sm:p-7 space-y-5 shadow-xs">
+            <section className="rounded-2xl bg-gradient-to-br from-[#111827] via-[#151e32] to-[#0f172a] border border-slate-800 text-white p-6 sm:p-7 space-y-5 shadow-lg">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-widest text-neutral-400">
+                  <div className="text-[11px] font-bold uppercase tracking-widest text-[#60a5fa]">
                     System Overview
                   </div>
                   <h2 className="text-lg sm:text-xl font-extrabold text-white mt-0.5">
@@ -981,9 +981,9 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                 <button
                   type="button"
                   onClick={() => setActiveModule("attempt_monitoring")}
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-bold cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 text-xs font-bold cursor-pointer transition-colors"
                 >
-                  <span className="w-2 h-2 rounded-full bg-black animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   <span>
                     Live: {activeSessionsCount}{" "}
                     {activeSessionsCount === 1 ? "student" : "students"} testing
@@ -1018,12 +1018,12 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                     key={stat.label}
                     type="button"
                     onClick={() => setActiveModule(stat.target)}
-                    className="text-left rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 p-4 transition-colors cursor-pointer"
+                    className="text-left rounded-xl bg-[#0b0f19]/80 hover:bg-[#0b0f19] border border-slate-800 hover:border-[#3b82f6]/60 p-4 transition-colors cursor-pointer"
                   >
                     <div className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
                       {stat.value.toLocaleString()}
                     </div>
-                    <div className="text-xs font-medium text-neutral-300 mt-1">
+                    <div className="text-xs font-medium text-slate-400 mt-1">
                       {stat.label}
                     </div>
                   </button>
@@ -1031,9 +1031,9 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
               </div>
             </section>
 
-            {/* Admin Shortcuts Row (4 crisp monochrome cards) */}
+            {/* Admin Shortcuts Row */}
             <section className="space-y-2.5">
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-neutral-500">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
                 Admin Shortcuts
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1066,17 +1066,17 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                     key={shortcut.title}
                     type="button"
                     onClick={shortcut.onClick}
-                    className="text-left bg-white border border-neutral-200 hover:border-black rounded-2xl p-4 sm:p-5 transition-colors flex items-center justify-between gap-3 cursor-pointer shadow-2xs"
+                    className="text-left bg-[#111827] border border-slate-800 hover:border-[#3b82f6] rounded-2xl p-4 sm:p-5 transition-colors flex items-center justify-between gap-3 cursor-pointer"
                   >
                     <div className="space-y-0.5 min-w-0">
-                      <div className="text-sm font-extrabold text-black">
+                      <div className="text-sm font-extrabold text-white">
                         {shortcut.title}
                       </div>
-                      <div className="text-xs text-neutral-500 truncate">
+                      <div className="text-xs text-slate-400 truncate">
                         {shortcut.desc}
                       </div>
                     </div>
-                    <span className="text-base font-bold text-black shrink-0">
+                    <span className="text-base font-bold text-[#60a5fa] shrink-0">
                       →
                     </span>
                   </button>
@@ -1086,13 +1086,13 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
 
             {/* System Alerts & Recent Audit */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-              <div className="bg-white border border-gray-200/80 rounded-2xl p-5 space-y-3">
-                <h2 className="text-sm font-extrabold text-gray-900">
+              <div className="bg-[#111827] border border-slate-700/80 rounded-2xl p-5 space-y-3">
+                <h2 className="text-sm font-extrabold text-white">
                   System Alerts
                 </h2>
                 <div className="space-y-2 text-xs">
-                  <div className="rounded-xl bg-neutral-100 border border-neutral-300 px-3.5 py-2.5 flex items-center justify-between gap-2">
-                    <span className="text-neutral-900 font-medium">
+                  <div className="rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <span className="text-slate-200 font-medium">
                       {openFlagsCount} open AI disagreement{" "}
                       {openFlagsCount === 1 ? "flag" : "flags"} awaiting review
                     </span>
@@ -1104,8 +1104,8 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                       Review →
                     </button>
                   </div>
-                  <div className="rounded-xl bg-neutral-100 border border-neutral-300 px-3.5 py-2.5 flex items-center justify-between gap-2">
-                    <span className="text-neutral-900 font-medium">
+                  <div className="rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <span className="text-slate-200 font-medium">
                       AI Engine: {platform?.aiStatus.model ?? "loading"} (
                       {platform?.aiStatus.configured
                         ? "Live API key configured"
@@ -1115,7 +1115,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                     <button
                       type="button"
                       onClick={() => setActiveModule("ai_config")}
-                      className="font-bold text-black hover:underline cursor-pointer"
+                      className="font-bold text-[#60a5fa] hover:underline cursor-pointer"
                     >
                       Configure →
                     </button>
@@ -1123,35 +1123,35 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                 </div>
               </div>
 
-              <div className="bg-white border border-gray-200/80 rounded-2xl p-5 space-y-3">
+              <div className="bg-[#111827] border border-slate-700/80 rounded-2xl p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-extrabold text-gray-900">
+                  <h2 className="text-sm font-extrabold text-white">
                     Recent Audit Trail
                   </h2>
                   <button
                     type="button"
                     onClick={() => setActiveModule("audit_logs")}
-                    className="text-xs font-semibold text-black hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-[#60a5fa] hover:underline cursor-pointer"
                   >
                     See all →
                   </button>
                 </div>
                 {auditLogs.length === 0 ? (
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-slate-400">
                     No administrative actions recorded yet.
                   </p>
                 ) : (
-                  <div className="divide-y divide-gray-100">
+                  <div className="divide-y divide-slate-800">
                     {auditLogs.slice(0, 5).map((log) => (
                       <div
                         key={log.id}
                         className="py-2 flex items-center justify-between gap-2 text-xs"
                       >
                         <span className="truncate">
-                          <strong className="text-black">{log.action}</strong>{" "}
+                          <strong className="text-[#60a5fa]">{log.action}</strong>{" "}
                           — {log.reason}
                         </span>
-                        <span className="text-[11px] text-gray-400 shrink-0">
+                        <span className="text-[11px] text-slate-500 shrink-0">
                           {formatLagosDateTime(log.createdAt)}
                         </span>
                       </div>
@@ -1169,9 +1169,9 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
             {can("manage_subjects") && (
               <form
                 onSubmit={handleCreateSubject}
-                className="bg-white border border-gray-200/80 rounded-2xl p-5 space-y-3 shadow-2xs"
+                className="bg-[#111827] border border-slate-700/80 rounded-2xl p-5 space-y-3 shadow-2xs"
               >
-                <h2 className="text-sm font-extrabold text-gray-900">
+                <h2 className="text-sm font-extrabold text-white">
                   Add New Subject
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -1181,21 +1181,21 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                     value={newSubjName}
                     onChange={(e) => setNewSubjName(e.target.value)}
                     placeholder="Subject name (e.g. Economics)"
-                    className="rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                    className="rounded-xl border border-slate-700 px-3 py-2 text-xs"
                   />
                   <input
                     type="text"
                     value={newSubjCode}
                     onChange={(e) => setNewSubjCode(e.target.value)}
                     placeholder="Code (e.g. ECO)"
-                    className="rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                    className="rounded-xl border border-slate-700 px-3 py-2 text-xs"
                   />
                   <select
                     value={newSubjField}
                     onChange={(e) =>
                       setNewSubjField(e.target.value as StoredSubject["field"])
                     }
-                    className="rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                    className="rounded-xl border border-slate-700 px-3 py-2 text-xs"
                   >
                     <option value="all">All Fields</option>
                     <option value="science">Science</option>
@@ -1204,7 +1204,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   </select>
                   <button
                     type="submit"
-                    className="rounded-xl bg-black hover:bg-neutral-800 text-white text-xs font-bold px-4 py-2 cursor-pointer"
+                    className="rounded-xl bg-[#2563eb] hover:bg-[#3b82f6] text-white text-xs font-bold px-4 py-2 cursor-pointer"
                   >
                     Create Subject
                   </button>
@@ -1214,12 +1214,12 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   value={newSubjDesc}
                   onChange={(e) => setNewSubjDesc(e.target.value)}
                   placeholder="Short syllabus description (optional)"
-                  className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                  className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
                 />
               </form>
             )}
 
-            <div className="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-gray-100">
+            <div className="bg-[#111827] border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-slate-800">
               {(platform?.subjects ?? []).map((s) => (
                 <div
                   key={s.id}
@@ -1227,13 +1227,13 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                 >
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-md bg-neutral-100 text-black text-[10px] font-extrabold">
+                      <span className="px-2 py-0.5 rounded-md bg-slate-800 text-[#60a5fa] text-[10px] font-extrabold">
                         {s.code}
                       </span>
-                      <span className="font-bold text-sm text-gray-900">
+                      <span className="font-bold text-sm text-white">
                         {s.name}
                       </span>
-                      <span className="text-[11px] text-gray-500 capitalize">
+                      <span className="text-[11px] text-slate-400 capitalize">
                         ({s.field})
                       </span>
                       {s.isCompulsory && (
@@ -1242,20 +1242,20 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                         </span>
                       )}
                       {s.isArchived && (
-                        <span className="px-2 py-0.5 rounded-full bg-gray-100 text-gray-500 text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[10px] font-bold">
                           Archived
                         </span>
                       )}
                     </div>
                     {s.description && (
-                      <p className="text-xs text-gray-500">{s.description}</p>
+                      <p className="text-xs text-slate-400">{s.description}</p>
                     )}
                   </div>
                   {can("manage_subjects") && !s.isCompulsory && (
                     <button
                       type="button"
                       onClick={() => void handleToggleSubjectArchive(s)}
-                      className="px-3 py-1.5 rounded-lg border border-gray-200 text-xs font-semibold hover:bg-gray-50 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg border border-slate-700 text-xs font-semibold hover:bg-slate-800 cursor-pointer"
                     >
                       {s.isArchived ? "Restore" : "Archive"}
                     </button>
@@ -1269,12 +1269,12 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
         {/* 3. QUESTION BANK */}
         {activeModule === "questions" && (
           <div className="space-y-4">
-            <div className="bg-white border border-gray-200/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="bg-[#111827] border border-slate-700/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
                 <select
                   value={qSubject}
                   onChange={(e) => setQSubject(e.target.value)}
-                  className="rounded-xl border border-gray-200 px-3 py-1.5 text-xs"
+                  className="rounded-xl border border-slate-700 px-3 py-1.5 text-xs"
                 >
                   <option value="all">All Subjects</option>
                   {activeSubjects.map((s) => (
@@ -1290,7 +1290,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                       e.target.value as "all" | "active" | "disabled" | "flagged"
                     )
                   }
-                  className="rounded-xl border border-gray-200 px-3 py-1.5 text-xs"
+                  className="rounded-xl border border-slate-700 px-3 py-1.5 text-xs"
                 >
                   <option value="all">All Status</option>
                   <option value="active">Published</option>
@@ -1302,7 +1302,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   value={qSearch}
                   onChange={(e) => setQSearch(e.target.value)}
                   placeholder="Search question or topic..."
-                  className="rounded-xl border border-gray-200 px-3 py-1.5 text-xs w-56"
+                  className="rounded-xl border border-slate-700 px-3 py-1.5 text-xs w-56"
                 />
               </div>
 
@@ -1310,7 +1310,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                 <button
                   type="button"
                   onClick={() => setCreatingQuestionOpen(true)}
-                  className="px-4 py-2 rounded-full bg-black hover:bg-neutral-800 text-white text-xs font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-full bg-[#2563eb] hover:bg-[#3b82f6] text-white text-xs font-bold cursor-pointer"
                 >
                   + Add Question
                 </button>
@@ -1318,14 +1318,14 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   type="button"
                   disabled={importing}
                   onClick={() => void handleTriggerImport()}
-                  className="px-4 py-2 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-xs font-bold text-gray-800 cursor-pointer"
+                  className="px-4 py-2 rounded-full border border-slate-700 bg-[#111827] hover:bg-slate-800 text-xs font-bold text-slate-200 cursor-pointer"
                 >
                   {importing ? "Importing..." : "Bulk Import /data"}
                 </button>
               </div>
             </div>
 
-            <div className="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-gray-100">
+            <div className="bg-[#111827] border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-slate-800">
               {questions.map((q) => (
                 <div
                   key={q.sourceHash}
@@ -1333,10 +1333,10 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                 >
                   <div className="space-y-1 flex-1 min-w-[240px]">
                     <div className="flex items-center gap-2 flex-wrap text-[11px]">
-                      <span className="font-bold text-black">
+                      <span className="font-bold text-[#60a5fa]">
                         {q.subject} {q.year}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 font-semibold">
+                      <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold">
                         Key: {q.correctOption}
                       </span>
                       <span
@@ -1345,13 +1345,13 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                             ? "bg-red-50 text-red-700"
                             : q.difficulty === "easy"
                               ? "bg-emerald-50 text-emerald-700"
-                              : "bg-neutral-100 text-neutral-800"
+                              : "bg-slate-800 text-slate-300"
                         }`}
                       >
                         {q.difficulty}
                       </span>
                       {q.topic && (
-                        <span className="text-gray-500">• {q.topic}</span>
+                        <span className="text-slate-400">• {q.topic}</span>
                       )}
                       {!q.isActive && (
                         <span className="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold">
@@ -1364,7 +1364,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                         </span>
                       )}
                     </div>
-                    <p className="text-xs sm:text-sm text-gray-800 line-clamp-2">
+                    <p className="text-xs sm:text-sm text-slate-200 line-clamp-2">
                       {q.prompt}
                     </p>
                   </div>
@@ -1373,14 +1373,14 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                     <button
                       type="button"
                       onClick={() => setPreviewQuestion(q)}
-                      className="px-3 py-1.5 rounded-lg border border-neutral-300 bg-neutral-100/50 hover:bg-neutral-100 text-black text-xs font-semibold cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800/50 hover:bg-slate-800 text-[#60a5fa] text-xs font-semibold cursor-pointer"
                     >
                       Preview
                     </button>
                     <button
                       type="button"
                       onClick={() => setEditingQuestion(q)}
-                      className="px-3 py-1.5 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 text-xs font-semibold cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg border border-slate-700 bg-[#111827] hover:bg-slate-800 text-xs font-semibold cursor-pointer"
                     >
                       Edit
                     </button>
@@ -1404,17 +1404,17 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
 
         {/* 4. PRACTICE EXAMINATIONS CONFIG */}
         {activeModule === "practice_exams" && platform && (
-          <div className="bg-white border border-gray-200/80 rounded-2xl p-5 space-y-4 shadow-2xs max-w-2xl">
-            <h2 className="text-sm font-extrabold text-gray-900">
+          <div className="bg-[#111827] border border-slate-700/80 rounded-2xl p-5 space-y-4 shadow-2xs max-w-2xl">
+            <h2 className="text-sm font-extrabold text-white">
               Practice Examination Defaults
             </h2>
             <div className="space-y-3 text-xs">
-              <label className="flex items-center justify-between gap-4 p-3 rounded-xl border border-gray-100">
+              <label className="flex items-center justify-between gap-4 p-3 rounded-xl border border-slate-800">
                 <div>
-                  <div className="font-bold text-gray-900">
+                  <div className="font-bold text-white">
                     Enable instant feedback by default
                   </div>
-                  <div className="text-gray-500">
+                  <div className="text-slate-400">
                     Practice tests never contribute to Official or Personal Best leaderboards.
                   </div>
                 </div>
@@ -1431,7 +1431,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
               </label>
 
               <label className="block space-y-1">
-                <span className="font-bold text-gray-700">
+                <span className="font-bold text-slate-300">
                   Default questions per practice session
                 </span>
                 <input
@@ -1445,7 +1445,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                       "Updated default practice question count"
                     )
                   }
-                  className="w-40 rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                  className="w-40 rounded-xl border border-slate-700 px-3 py-2 text-xs"
                 />
               </label>
             </div>
@@ -1454,16 +1454,16 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
 
         {/* 5. FULL MOCK EXAMINATIONS CONFIG */}
         {activeModule === "full_mock" && platform && (
-          <div className="bg-white border border-gray-200/80 rounded-2xl p-5 space-y-4 shadow-2xs max-w-2xl">
-            <h2 className="text-sm font-extrabold text-gray-900">
+          <div className="bg-[#111827] border border-slate-700/80 rounded-2xl p-5 space-y-4 shadow-2xs max-w-2xl">
+            <h2 className="text-sm font-extrabold text-white">
               JAMB UTME Full Mock Configuration
             </h2>
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-slate-400">
               Use of English is always compulsory. Each chosen subject is normalized to 100 marks (total 400).
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <label className="space-y-1">
-                <span className="font-bold text-gray-700">Duration (minutes)</span>
+                <span className="font-bold text-slate-300">Duration (minutes)</span>
                 <input
                   type="number"
                   defaultValue={platform.config.mockDurationMinutes}
@@ -1473,11 +1473,11 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                       "Updated Full Mock duration"
                     )
                   }
-                  className="w-full rounded-xl border border-gray-200 px-3 py-2"
+                  className="w-full rounded-xl border border-slate-700 px-3 py-2"
                 />
               </label>
               <label className="space-y-1">
-                <span className="font-bold text-gray-700">English Questions</span>
+                <span className="font-bold text-slate-300">English Questions</span>
                 <input
                   type="number"
                   defaultValue={platform.config.mockEnglishCount}
@@ -1487,11 +1487,11 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                       "Updated Full Mock English count"
                     )
                   }
-                  className="w-full rounded-xl border border-gray-200 px-3 py-2"
+                  className="w-full rounded-xl border border-slate-700 px-3 py-2"
                 />
               </label>
               <label className="space-y-1">
-                <span className="font-bold text-gray-700">
+                <span className="font-bold text-slate-300">
                   Questions per Elective Subject
                 </span>
                 <input
@@ -1503,11 +1503,11 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                       "Updated Full Mock elective count"
                     )
                   }
-                  className="w-full rounded-xl border border-gray-200 px-3 py-2"
+                  className="w-full rounded-xl border border-slate-700 px-3 py-2"
                 />
               </label>
               <label className="space-y-1">
-                <span className="font-bold text-gray-700">Max Subjects</span>
+                <span className="font-bold text-slate-300">Max Subjects</span>
                 <input
                   type="number"
                   min={1}
@@ -1519,7 +1519,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                       "Updated Full Mock max subjects"
                     )
                   }
-                  className="w-full rounded-xl border border-gray-200 px-3 py-2"
+                  className="w-full rounded-xl border border-slate-700 px-3 py-2"
                 />
               </label>
             </div>
@@ -1531,29 +1531,29 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
           <div className="space-y-6">
             <form
               onSubmit={handleCreateRankedExam}
-              className="bg-white border border-gray-200/80 rounded-2xl p-5 space-y-4 shadow-2xs"
+              className="bg-[#111827] border border-slate-700/80 rounded-2xl p-5 space-y-4 shadow-2xs"
             >
-              <h2 className="text-sm font-extrabold text-gray-900">
+              <h2 className="text-sm font-extrabold text-white">
                 Create Ranked Examination
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 <label className="block space-y-1">
-                  <span className="text-xs font-semibold text-gray-700">Title</span>
+                  <span className="text-xs font-semibold text-slate-300">Title</span>
                   <input
                     type="text"
                     required
                     value={examTitle}
                     onChange={(e) => setExamTitle(e.target.value)}
                     placeholder="e.g. Week 1 UTME Ranked Mock"
-                    className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                    className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
                   />
                 </label>
                 <label className="block space-y-1">
-                  <span className="text-xs font-semibold text-gray-700">Type</span>
+                  <span className="text-xs font-semibold text-slate-300">Type</span>
                   <select
                     value={examCategory}
                     onChange={(e) => setExamCategory(e.target.value as ExamCategory)}
-                    className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                    className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
                   >
                     <option value="full_mock">Full Mock (400 marks)</option>
                     <option value="subject">Subject Exam (%)</option>
@@ -1561,13 +1561,13 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                 </label>
                 {examCategory === "subject" && (
                   <label className="block space-y-1">
-                    <span className="text-xs font-semibold text-gray-700">
+                    <span className="text-xs font-semibold text-slate-300">
                       Subject
                     </span>
                     <select
                       value={examSubject}
                       onChange={(e) => setExamSubject(e.target.value)}
-                      className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                      className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
                     >
                       {activeSubjects.map((s) => (
                         <option key={s.id} value={s.name}>
@@ -1578,7 +1578,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   </label>
                 )}
                 <label className="block space-y-1">
-                  <span className="text-xs font-semibold text-gray-700">
+                  <span className="text-xs font-semibold text-slate-300">
                     Duration (min)
                   </span>
                   <input
@@ -1587,11 +1587,11 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                     max={240}
                     value={examDuration}
                     onChange={(e) => setExamDuration(Number(e.target.value))}
-                    className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                    className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
                   />
                 </label>
                 <label className="block space-y-1">
-                  <span className="text-xs font-semibold text-gray-700">
+                  <span className="text-xs font-semibold text-slate-300">
                     Questions
                   </span>
                   <input
@@ -1600,11 +1600,11 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                     max={180}
                     value={examQuestionCount}
                     onChange={(e) => setExamQuestionCount(Number(e.target.value))}
-                    className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                    className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
                   />
                 </label>
                 <label className="block space-y-1">
-                  <span className="text-xs font-semibold text-gray-700">
+                  <span className="text-xs font-semibold text-slate-300">
                     Initial Status
                   </span>
                   <select
@@ -1612,7 +1612,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                     onChange={(e) =>
                       setExamStatus(e.target.value as RankedExamStatus)
                     }
-                    className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                    className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
                   >
                     <option value="scheduled">Scheduled (Countdown Active)</option>
                     <option value="open">Open Immediately</option>
@@ -1621,44 +1621,44 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                 </label>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2 border-t border-gray-100">
-                <div className="rounded-xl bg-neutral-50 border border-neutral-200 p-3.5 space-y-2">
-                  <div className="text-xs font-bold text-black">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2 border-t border-slate-800">
+                <div className="rounded-xl bg-[#0f172a] border border-slate-800 p-3.5 space-y-2">
+                  <div className="text-xs font-bold text-[#60a5fa]">
                     Morning Sitting (Africa/Lagos)
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <label className="text-[11px] text-gray-600 space-y-1">
+                    <label className="text-[11px] text-slate-400 space-y-1">
                       <span>Opens</span>
                       <input
                         type="datetime-local"
                         value={morningOpen}
                         onChange={(e) => setMorningOpen(e.target.value)}
-                        className="w-full rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-[11px]"
+                        className="w-full rounded-lg border border-slate-700 bg-[#111827] px-2 py-1.5 text-[11px]"
                       />
                     </label>
-                    <label className="text-[11px] text-gray-600 space-y-1">
+                    <label className="text-[11px] text-slate-400 space-y-1">
                       <span>Latest Start</span>
                       <input
                         type="datetime-local"
                         value={morningLatest}
                         onChange={(e) => setMorningLatest(e.target.value)}
-                        className="w-full rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-[11px]"
+                        className="w-full rounded-lg border border-slate-700 bg-[#111827] px-2 py-1.5 text-[11px]"
                       />
                     </label>
-                    <label className="text-[11px] text-gray-600 space-y-1">
+                    <label className="text-[11px] text-slate-400 space-y-1">
                       <span>Closes</span>
                       <input
                         type="datetime-local"
                         value={morningClose}
                         onChange={(e) => setMorningClose(e.target.value)}
-                        className="w-full rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-[11px]"
+                        className="w-full rounded-lg border border-slate-700 bg-[#111827] px-2 py-1.5 text-[11px]"
                       />
                     </label>
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-neutral-50 border border-neutral-200 p-3.5 space-y-2">
-                  <label className="flex items-center justify-between text-xs font-bold text-black">
+                <div className="rounded-xl bg-[#0f172a] border border-slate-800 p-3.5 space-y-2">
+                  <label className="flex items-center justify-between text-xs font-bold text-[#60a5fa]">
                     <span>Evening Sitting (Africa/Lagos)</span>
                     <input
                       type="checkbox"
@@ -1668,31 +1668,31 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   </label>
                   {includeEvening && (
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                      <label className="text-[11px] text-gray-600 space-y-1">
+                      <label className="text-[11px] text-slate-400 space-y-1">
                         <span>Opens</span>
                         <input
                           type="datetime-local"
                           value={eveningOpen}
                           onChange={(e) => setEveningOpen(e.target.value)}
-                          className="w-full rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-[11px]"
+                          className="w-full rounded-lg border border-slate-700 bg-[#111827] px-2 py-1.5 text-[11px]"
                         />
                       </label>
-                      <label className="text-[11px] text-gray-600 space-y-1">
+                      <label className="text-[11px] text-slate-400 space-y-1">
                         <span>Latest Start</span>
                         <input
                           type="datetime-local"
                           value={eveningLatest}
                           onChange={(e) => setEveningLatest(e.target.value)}
-                          className="w-full rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-[11px]"
+                          className="w-full rounded-lg border border-slate-700 bg-[#111827] px-2 py-1.5 text-[11px]"
                         />
                       </label>
-                      <label className="text-[11px] text-gray-600 space-y-1">
+                      <label className="text-[11px] text-slate-400 space-y-1">
                         <span>Closes</span>
                         <input
                           type="datetime-local"
                           value={eveningClose}
                           onChange={(e) => setEveningClose(e.target.value)}
-                          className="w-full rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-[11px]"
+                          className="w-full rounded-lg border border-slate-700 bg-[#111827] px-2 py-1.5 text-[11px]"
                         />
                       </label>
                     </div>
@@ -1703,15 +1703,15 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
               <button
                 type="submit"
                 disabled={creatingExam}
-                className="px-5 py-2.5 rounded-full bg-black hover:bg-neutral-800 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+                className="px-5 py-2.5 rounded-full bg-[#2563eb] hover:bg-[#3b82f6] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
               >
                 {creatingExam ? "Creating..." : "Schedule & Publish Ranked Exam"}
               </button>
             </form>
 
-            <div className="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-gray-100">
+            <div className="bg-[#111827] border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-slate-800">
               {rankedExams.length === 0 ? (
-                <div className="p-6 text-xs text-gray-500">
+                <div className="p-6 text-xs text-slate-400">
                   No ranked examinations created yet.
                 </div>
               ) : (
@@ -1722,17 +1722,17 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-bold text-sm text-gray-900">
+                        <span className="font-bold text-sm text-white">
                           {exam.title}
                         </span>
-                        <span className="px-2 py-0.5 rounded-full bg-neutral-100 text-black text-[10px] font-bold uppercase">
+                        <span className="px-2 py-0.5 rounded-full bg-slate-800 text-[#60a5fa] text-[10px] font-bold uppercase">
                           {exam.status}
                         </span>
-                        <span className="text-[11px] text-gray-500">
+                        <span className="text-[11px] text-slate-400">
                           {exam.totalQuestions} Qs • {exam.durationMinutes} min
                         </span>
                       </div>
-                      <div className="text-[11px] text-gray-500">
+                      <div className="text-[11px] text-slate-400">
                         Participants: {exam.stats.total} ({exam.stats.submitted}{" "}
                         submitted, {exam.stats.inProgress} active,{" "}
                         {exam.stats.invalidated} invalidated)
@@ -1755,8 +1755,8 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                           onClick={() => void handleUpdateExamStatus(exam.id, st)}
                           className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold capitalize cursor-pointer ${
                             exam.status === st
-                              ? "bg-black text-white cursor-default"
-                              : "border border-gray-200 bg-white hover:bg-gray-50 text-gray-700"
+                              ? "bg-[#2563eb] text-white cursor-default"
+                              : "border border-slate-700 bg-[#111827] hover:bg-slate-800 text-slate-300"
                           }`}
                         >
                           {st}
@@ -1772,29 +1772,29 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
 
         {/* 7. EXAMINATION SCHEDULE */}
         {activeModule === "schedule" && (
-          <div className="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-gray-100">
+          <div className="bg-[#111827] border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-slate-800">
             <div className="p-4 flex items-center justify-between">
-              <div className="text-sm font-extrabold text-gray-900">
+              <div className="text-sm font-extrabold text-white">
                 Morning &amp; Evening Sitting Schedule (Africa/Lagos)
               </div>
               <button
                 type="button"
                 onClick={() => setActiveModule("ranked_exams")}
-                className="px-4 py-1.5 rounded-full bg-black text-white text-xs font-bold cursor-pointer"
+                className="px-4 py-1.5 rounded-full bg-[#2563eb] text-white text-xs font-bold cursor-pointer"
               >
                 + Schedule New Exam
               </button>
             </div>
             {rankedExams.length === 0 ? (
-              <div className="p-6 text-xs text-gray-500">
+              <div className="p-6 text-xs text-slate-400">
                 No sittings scheduled yet.
               </div>
             ) : (
               rankedExams.map((exam) => (
                 <div key={exam.id} className="p-4 space-y-2">
-                  <div className="font-bold text-sm text-gray-900">
+                  <div className="font-bold text-sm text-white">
                     {exam.title}{" "}
-                    <span className="text-[11px] font-semibold text-black uppercase ml-1">
+                    <span className="text-[11px] font-semibold text-[#60a5fa] uppercase ml-1">
                       ({exam.status})
                     </span>
                   </div>
@@ -1802,18 +1802,18 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                     {exam.windows.map((w) => (
                       <div
                         key={w.id}
-                        className="rounded-xl bg-neutral-50 border border-neutral-200 p-3 text-xs space-y-0.5"
+                        className="rounded-xl bg-[#0f172a] border border-slate-800 p-3 text-xs space-y-0.5"
                       >
-                        <div className="font-bold text-black capitalize">
+                        <div className="font-bold text-[#60a5fa] capitalize">
                           {w.sitting} Sitting
                         </div>
-                        <div className="text-gray-700">
+                        <div className="text-slate-300">
                           Opens: {formatLagosDateTime(w.opensAt)} WAT
                         </div>
-                        <div className="text-gray-600">
+                        <div className="text-slate-400">
                           Latest start: {formatLagosDateTime(w.latestStartAt)} WAT
                         </div>
-                        <div className="text-gray-600">
+                        <div className="text-slate-400">
                           Closes: {formatLagosDateTime(w.closesAt)} WAT
                         </div>
                       </div>
@@ -1828,14 +1828,14 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
         {/* 8. LEADERBOARD MANAGEMENT */}
         {activeModule === "leaderboards" && (
           <div className="space-y-4">
-            <div className="rounded-xl bg-neutral-100 border border-neutral-300 px-4 py-3 text-xs text-neutral-900 flex flex-wrap items-center justify-between gap-2">
+            <div className="rounded-xl bg-slate-800 border border-slate-700 px-4 py-3 text-xs text-slate-200 flex flex-wrap items-center justify-between gap-2">
               <span>
                 Leaderboards are derived directly from immutable server-graded attempts. To remove a suspicious entry, invalidate the attempt in Attempt Monitoring.
               </span>
               <button
                 type="button"
                 onClick={() => setActiveModule("attempt_monitoring")}
-                className="font-bold text-black hover:underline cursor-pointer"
+                className="font-bold text-[#60a5fa] hover:underline cursor-pointer"
               >
                 Go to Attempt Monitoring →
               </button>
@@ -1848,7 +1848,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
         {activeModule === "attempt_monitoring" && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex rounded-full bg-white border border-gray-200 p-1">
+              <div className="inline-flex rounded-full bg-[#111827] border border-slate-700 p-1">
                 {(["all", "in_progress", "submitted", "invalidated"] as const).map(
                   (st) => (
                     <button
@@ -1857,8 +1857,8 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                       onClick={() => setAttemptFilter(st)}
                       className={`px-3.5 py-1.5 rounded-full text-xs font-semibold capitalize cursor-pointer ${
                         attemptFilter === st
-                          ? "bg-black text-white"
-                          : "text-gray-600 hover:text-gray-900"
+                          ? "bg-[#2563eb] text-white"
+                          : "text-slate-400 hover:text-white"
                       }`}
                     >
                       {st.replace("_", " ")}
@@ -1866,20 +1866,20 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   )
                 )}
               </div>
-              <span className="text-xs text-gray-500">
+              <span className="text-xs text-slate-400">
                 Admins can inspect &amp; invalidate with a mandatory reason; student answers &amp; scores cannot be manually edited.
               </span>
             </div>
 
-            <div className="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-2xs">
+            <div className="bg-[#111827] border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xs">
               {filteredAttempts.length === 0 ? (
-                <div className="p-6 text-xs text-gray-500">
+                <div className="p-6 text-xs text-slate-400">
                   No examination sessions match this filter.
                 </div>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-gray-50 border-b border-gray-100 text-gray-500">
+                    <thead className="bg-[#0f172a] border-b border-slate-800 text-slate-400">
                       <tr>
                         <th className="px-4 py-3 font-semibold">Student</th>
                         <th className="px-4 py-3 font-semibold">Examination</th>
@@ -1891,7 +1891,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                         <th className="px-4 py-3 font-semibold text-right">Action</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-100">
+                    <tbody className="divide-y divide-slate-800">
                       {filteredAttempts.map((a) => {
                         const remSec =
                           a.status === "in_progress"
@@ -1910,10 +1910,10 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                         return (
                           <tr key={a.id}>
                             <td className="px-4 py-3">
-                              <div className="font-bold text-gray-900">
+                              <div className="font-bold text-white">
                                 {a.userDisplayName}
                               </div>
-                              <div className="text-[11px] text-gray-400">
+                              <div className="text-[11px] text-slate-500">
                                 {a.userEmail ?? ""}
                               </div>
                             </td>
@@ -1926,7 +1926,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                             <td className="px-4 py-3 capitalize">
                               {a.sitting ?? "—"}
                             </td>
-                            <td className="px-4 py-3 text-gray-600">
+                            <td className="px-4 py-3 text-slate-400">
                               {formatLagosDateTime(a.startedAt)}
                             </td>
                             <td className="px-4 py-3 tabular-nums font-semibold">
@@ -1941,7 +1941,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                                     ? "bg-red-100 text-red-700"
                                     : a.status === "in_progress"
                                       ? "bg-emerald-100 text-emerald-700"
-                                      : "bg-neutral-100 text-black"
+                                      : "bg-slate-800 text-[#60a5fa]"
                                 }`}
                               >
                                 {a.status === "in_progress" ? "Active" : a.status}
@@ -1957,7 +1957,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                                   {a.invalidation.reason}
                                 </span>
                               ) : (
-                                <span className="text-gray-400">Normal</span>
+                                <span className="text-slate-500">Normal</span>
                               )}
                             </td>
                             <td className="px-4 py-3 text-right">
@@ -1989,13 +1989,13 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
         {/* 10. STUDENTS */}
         {activeModule === "students" && (
           <div className="space-y-4">
-            <div className="bg-white border border-gray-200/80 rounded-2xl p-4 flex flex-wrap items-center gap-3">
+            <div className="bg-[#111827] border border-slate-700/80 rounded-2xl p-4 flex flex-wrap items-center gap-3">
               <input
                 type="search"
                 value={studentSearch}
                 onChange={(e) => setStudentSearch(e.target.value)}
                 placeholder="Search by name, display name, or email..."
-                className="rounded-xl border border-gray-200 px-3 py-1.5 text-xs w-72"
+                className="rounded-xl border border-slate-700 px-3 py-1.5 text-xs w-72"
               />
               <select
                 value={studentStatus}
@@ -2004,7 +2004,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                     e.target.value as "all" | "active" | "suspended"
                   )
                 }
-                className="rounded-xl border border-gray-200 px-3 py-1.5 text-xs"
+                className="rounded-xl border border-slate-700 px-3 py-1.5 text-xs"
               >
                 <option value="all">All Accounts</option>
                 <option value="active">Active</option>
@@ -2012,15 +2012,15 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
               </select>
             </div>
 
-            <div className="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-2xs">
+            <div className="bg-[#111827] border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xs">
               {students.length === 0 ? (
-                <div className="p-6 text-xs text-gray-500">
+                <div className="p-6 text-xs text-slate-400">
                   No student accounts found.
                 </div>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-gray-50 border-b border-gray-100 text-gray-500">
+                    <thead className="bg-[#0f172a] border-b border-slate-800 text-slate-400">
                       <tr>
                         <th className="px-4 py-3 font-semibold">Student</th>
                         <th className="px-4 py-3 font-semibold">Email (Admin Only)</th>
@@ -2031,21 +2031,21 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                         <th className="px-4 py-3 font-semibold text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-100">
+                    <tbody className="divide-y divide-slate-800">
                       {students.map((s) => {
                         const isSuspended = s.accountStatus === "suspended";
                         return (
                           <tr key={s.id}>
                             <td className="px-4 py-3">
-                              <div className="font-bold text-gray-900">
+                              <div className="font-bold text-white">
                                 {s.fullName}
                               </div>
-                              <div className="text-[11px] text-gray-500">
+                              <div className="text-[11px] text-slate-400">
                                 @{s.displayName}
                               </div>
                             </td>
-                            <td className="px-4 py-3 text-gray-600">{s.email}</td>
-                            <td className="px-4 py-3 text-gray-500">
+                            <td className="px-4 py-3 text-slate-400">{s.email}</td>
+                            <td className="px-4 py-3 text-slate-400">
                               {new Date(s.createdAt).toLocaleDateString()}
                             </td>
                             <td className="px-4 py-3">
@@ -2069,7 +2069,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                               <button
                                 type="button"
                                 onClick={() => setInspectingStudent(s)}
-                                className="px-2.5 py-1 rounded-lg border border-gray-200 hover:bg-gray-50 font-semibold cursor-pointer"
+                                className="px-2.5 py-1 rounded-lg border border-slate-700 hover:bg-slate-800 font-semibold cursor-pointer"
                               >
                                 Inspect
                               </button>
@@ -2118,29 +2118,29 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
               {ADMIN_ROLES.map((r) => (
                 <div
                   key={r}
-                  className="bg-white border border-gray-200/80 rounded-2xl p-4 space-y-1 shadow-2xs"
+                  className="bg-[#111827] border border-slate-700/80 rounded-2xl p-4 space-y-1 shadow-2xs"
                 >
-                  <div className="text-xs font-extrabold text-black">
+                  <div className="text-xs font-extrabold text-[#60a5fa]">
                     {ADMIN_ROLE_LABELS[r]}
                   </div>
-                  <p className="text-[11px] text-gray-600 leading-relaxed">
+                  <p className="text-[11px] text-slate-400 leading-relaxed">
                     {ADMIN_ROLE_DESCRIPTIONS[r]}
                   </p>
                 </div>
               ))}
             </div>
 
-            <div className="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-gray-100">
+            <div className="bg-[#111827] border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-slate-800">
               {adminsList.map((a) => (
                 <div
                   key={a.id}
                   className="p-4 flex flex-wrap items-center justify-between gap-3"
                 >
                   <div>
-                    <div className="font-bold text-sm text-gray-900">
+                    <div className="font-bold text-sm text-white">
                       {a.fullName}
                     </div>
-                    <div className="text-xs text-gray-500">{a.email}</div>
+                    <div className="text-xs text-slate-400">{a.email}</div>
                   </div>
                   {can("manage_admins") ? (
                     <select
@@ -2151,7 +2151,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                           e.target.value as AdminRole
                         )
                       }
-                      className="rounded-xl border border-gray-200 px-3 py-1.5 text-xs font-semibold"
+                      className="rounded-xl border border-slate-700 px-3 py-1.5 text-xs font-semibold"
                     >
                       {ADMIN_ROLES.map((r) => (
                         <option key={r} value={r}>
@@ -2160,7 +2160,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                       ))}
                     </select>
                   ) : (
-                    <span className="px-3 py-1 rounded-full bg-neutral-100 text-black text-xs font-bold">
+                    <span className="px-3 py-1 rounded-full bg-slate-800 text-[#60a5fa] text-xs font-bold">
                       {ADMIN_ROLE_LABELS[a.adminRole ?? "super_admin"]}
                     </span>
                   )}
@@ -2172,9 +2172,9 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
 
         {/* 12. USER REPORTS & AI DISAGREEMENT FLAGS */}
         {activeModule === "user_reports" && (
-          <div className="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-gray-100">
+          <div className="bg-[#111827] border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-slate-800">
             {flags.length === 0 ? (
-              <div className="p-6 text-xs text-gray-500">
+              <div className="p-6 text-xs text-slate-400">
                 No AI disagreement flags or user reports right now.
               </div>
             ) : (
@@ -2182,24 +2182,24 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                 <div key={flag.id} className="p-4 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-bold text-gray-900">
+                      <span className="font-bold text-white">
                         {flag.subject} {flag.year}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 font-semibold">
+                      <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold">
                         Stored: {flag.storedOption}
                       </span>
                       <span className="px-2 py-0.5 rounded-full bg-neutral-900 text-white font-bold">
                         AI Suggested: {flag.aiSuggestedOption}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-neutral-100 text-black text-[10px] font-bold uppercase">
+                      <span className="px-2 py-0.5 rounded-full bg-slate-800 text-[#60a5fa] text-[10px] font-bold uppercase">
                         {flag.status}
                       </span>
                     </div>
-                    <span className="text-[11px] text-gray-400">
+                    <span className="text-[11px] text-slate-500">
                       {flag.aiModel}
                     </span>
                   </div>
-                  <p className="text-xs text-gray-600 bg-gray-50 rounded-xl p-3">
+                  <p className="text-xs text-slate-400 bg-[#0f172a] rounded-xl p-3">
                     {flag.aiExcerpt}
                   </p>
                   {flag.status === "open" && (
@@ -2207,7 +2207,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                       <button
                         type="button"
                         onClick={() => void handleResolveFlag(flag, "resolved", true)}
-                        className="px-3.5 py-1.5 rounded-lg bg-black text-white text-xs font-bold cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-lg bg-[#2563eb] text-white text-xs font-bold cursor-pointer"
                       >
                         Accept AI Answer ({flag.aiSuggestedOption})
                       </button>
@@ -2216,7 +2216,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                         onClick={() =>
                           void handleResolveFlag(flag, "dismissed", false)
                         }
-                        className="px-3.5 py-1.5 rounded-lg border border-gray-200 text-xs font-semibold cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-lg border border-slate-700 text-xs font-semibold cursor-pointer"
                       >
                         Keep Stored Key ({flag.storedOption}) &amp; Dismiss
                       </button>
@@ -2251,12 +2251,12 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
             ].map((m) => (
               <div
                 key={m.label}
-                className="bg-white border border-gray-200/80 rounded-2xl p-5 shadow-2xs"
+                className="bg-[#111827] border border-slate-700/80 rounded-2xl p-5 shadow-2xs"
               >
-                <div className="text-2xl font-extrabold text-gray-900">
+                <div className="text-2xl font-extrabold text-white">
                   {m.value}
                 </div>
-                <div className="text-xs font-semibold text-gray-500 mt-1">
+                <div className="text-xs font-semibold text-slate-400 mt-1">
                   {m.label}
                 </div>
               </div>
@@ -2270,9 +2270,9 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
             {can("manage_announcements") && (
               <form
                 onSubmit={handleCreateAnnouncement}
-                className="bg-white border border-gray-200/80 rounded-2xl p-5 space-y-3 shadow-2xs"
+                className="bg-[#111827] border border-slate-700/80 rounded-2xl p-5 space-y-3 shadow-2xs"
               >
-                <h2 className="text-sm font-extrabold text-gray-900">
+                <h2 className="text-sm font-extrabold text-white">
                   Publish Platform Announcement
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -2282,7 +2282,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                     value={annTitle}
                     onChange={(e) => setAnnTitle(e.target.value)}
                     placeholder="Announcement title"
-                    className="sm:col-span-2 rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                    className="sm:col-span-2 rounded-xl border border-slate-700 px-3 py-2 text-xs"
                   />
                   <select
                     value={annAudience}
@@ -2291,7 +2291,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                         e.target.value as StoredAnnouncement["audience"]
                       )
                     }
-                    className="rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                    className="rounded-xl border border-slate-700 px-3 py-2 text-xs"
                   >
                     <option value="all">All Users</option>
                     <option value="students">Students Only</option>
@@ -2304,20 +2304,20 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   value={annBody}
                   onChange={(e) => setAnnBody(e.target.value)}
                   placeholder="Write announcement message..."
-                  className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                  className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
                 />
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-full bg-black hover:bg-neutral-800 text-white text-xs font-bold cursor-pointer"
+                  className="px-5 py-2 rounded-full bg-[#2563eb] hover:bg-[#3b82f6] text-white text-xs font-bold cursor-pointer"
                 >
                   Publish Notice
                 </button>
               </form>
             )}
 
-            <div className="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-gray-100">
+            <div className="bg-[#111827] border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-slate-800">
               {(platform?.announcements ?? []).length === 0 ? (
-                <div className="p-6 text-xs text-gray-500">
+                <div className="p-6 text-xs text-slate-400">
                   No announcements published yet.
                 </div>
               ) : (
@@ -2328,28 +2328,28 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-sm text-gray-900">
+                        <span className="font-bold text-sm text-white">
                           {a.title}
                         </span>
-                        <span className="px-2 py-0.5 rounded-full bg-neutral-100 text-black text-[10px] font-bold uppercase">
+                        <span className="px-2 py-0.5 rounded-full bg-slate-800 text-[#60a5fa] text-[10px] font-bold uppercase">
                           {a.audience}
                         </span>
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                             a.isPublished
                               ? "bg-emerald-50 text-emerald-700"
-                              : "bg-gray-100 text-gray-500"
+                              : "bg-slate-800 text-slate-400"
                           }`}
                         >
                           {a.isPublished ? "Published" : "Hidden"}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-600">{a.body}</p>
+                      <p className="text-xs text-slate-400">{a.body}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => void handleToggleAnnouncement(a)}
-                      className="px-3 py-1 rounded-lg border border-gray-200 text-xs font-semibold cursor-pointer"
+                      className="px-3 py-1 rounded-lg border border-slate-700 text-xs font-semibold cursor-pointer"
                     >
                       {a.isPublished ? "Unpublish" : "Publish"}
                     </button>
@@ -2362,23 +2362,23 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
 
         {/* 15. AI CONFIGURATION */}
         {activeModule === "ai_config" && platform && (
-          <div className="bg-white border border-gray-200/80 rounded-2xl p-5 space-y-4 shadow-2xs max-w-2xl">
-            <h2 className="text-sm font-extrabold text-gray-900">
+          <div className="bg-[#111827] border border-slate-700/80 rounded-2xl p-5 space-y-4 shadow-2xs max-w-2xl">
+            <h2 className="text-sm font-extrabold text-white">
               AI Explanation Controls
             </h2>
-            <div className="rounded-xl bg-neutral-50 border border-neutral-200 p-3.5 text-xs space-y-1">
+            <div className="rounded-xl bg-[#0f172a] border border-slate-800 p-3.5 text-xs space-y-1">
               <div>
                 <strong>Active Model (AI_MODEL):</strong> {platform.aiStatus.model}
               </div>
               <div>
                 <strong>Provider:</strong> {platform.aiStatus.provider}
               </div>
-              <div className="text-gray-500">
+              <div className="text-slate-400">
                 API keys remain strictly server-side. AI explanations are permanently disabled during active mocks and open ranked examinations.
               </div>
             </div>
-            <label className="flex items-center justify-between gap-4 p-3 rounded-xl border border-gray-100 text-xs">
-              <span className="font-bold text-gray-800">
+            <label className="flex items-center justify-between gap-4 p-3 rounded-xl border border-slate-800 text-xs">
+              <span className="font-bold text-slate-200">
                 Allow AI Explanations in Practice Mode
               </span>
               <input
@@ -2392,8 +2392,8 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                 }
               />
             </label>
-            <label className="flex items-center justify-between gap-4 p-3 rounded-xl border border-gray-100 text-xs">
-              <span className="font-bold text-gray-800">
+            <label className="flex items-center justify-between gap-4 p-3 rounded-xl border border-slate-800 text-xs">
+              <span className="font-bold text-slate-200">
                 Allow AI Explanations on Post-Exam Review
               </span>
               <input
@@ -2412,16 +2412,16 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
 
         {/* 16. PLATFORM SETTINGS */}
         {activeModule === "settings" && platform && (
-          <div className="bg-white border border-gray-200/80 rounded-2xl p-5 space-y-4 shadow-2xs max-w-2xl text-xs">
-            <h2 className="text-sm font-extrabold text-gray-900">
+          <div className="bg-[#111827] border border-slate-700/80 rounded-2xl p-5 space-y-4 shadow-2xs max-w-2xl text-xs">
+            <h2 className="text-sm font-extrabold text-white">
               Platform-Wide Settings
             </h2>
-            <label className="flex items-center justify-between gap-4 p-3 rounded-xl border border-gray-100">
+            <label className="flex items-center justify-between gap-4 p-3 rounded-xl border border-slate-800">
               <div>
-                <div className="font-bold text-gray-900">
+                <div className="font-bold text-white">
                   Allow Public Student Registration
                 </div>
-                <div className="text-gray-500">
+                <div className="text-slate-400">
                   Disable temporarily to pause new candidate sign-ups.
                 </div>
               </div>
@@ -2436,10 +2436,10 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                 }
               />
             </label>
-            <label className="flex items-center justify-between gap-4 p-3 rounded-xl border border-gray-100">
+            <label className="flex items-center justify-between gap-4 p-3 rounded-xl border border-slate-800">
               <div>
-                <div className="font-bold text-gray-900">Maintenance Mode</div>
-                <div className="text-gray-500">
+                <div className="font-bold text-white">Maintenance Mode</div>
+                <div className="text-slate-400">
                   Display maintenance notice while keeping Scrimm Admin accessible.
                 </div>
               </div>
@@ -2459,9 +2459,9 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
 
         {/* 17. AUDIT LOGS */}
         {activeModule === "audit_logs" && (
-          <div className="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-gray-100">
+          <div className="bg-[#111827] border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-slate-800">
             {auditLogs.length === 0 ? (
-              <div className="p-6 text-xs text-gray-500">
+              <div className="p-6 text-xs text-slate-400">
                 No audit logs recorded yet.
               </div>
             ) : (
@@ -2471,15 +2471,15 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   className="p-4 flex flex-wrap items-start justify-between gap-2 text-xs"
                 >
                   <div className="space-y-0.5">
-                    <div className="font-bold text-black">
+                    <div className="font-bold text-[#60a5fa]">
                       {log.action}{" "}
-                      <span className="text-gray-500 font-normal">
+                      <span className="text-slate-400 font-normal">
                         ({log.targetType}: {log.targetId})
                       </span>
                     </div>
-                    <div className="text-gray-700">{log.reason}</div>
+                    <div className="text-slate-300">{log.reason}</div>
                   </div>
-                  <div className="text-[11px] text-gray-400">
+                  <div className="text-[11px] text-slate-500">
                     {new Date(log.createdAt).toLocaleString()}
                   </div>
                 </div>
@@ -2491,19 +2491,19 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
 
       {/* MODAL: Add Question Manually */}
       {creatingQuestionOpen && (
-        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#2563eb]/40 flex items-center justify-center p-4">
           <form
             onSubmit={handleCreateQuestion}
-            className="bg-white rounded-2xl max-w-xl w-full p-5 space-y-3 max-h-[90dvh] overflow-y-auto shadow-xl"
+            className="bg-[#111827] rounded-2xl max-w-xl w-full p-5 space-y-3 max-h-[90dvh] overflow-y-auto shadow-xl"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-extrabold text-gray-900">
+              <h3 className="text-sm font-extrabold text-white">
                 Add Question to Bank
               </h3>
               <button
                 type="button"
                 onClick={() => setCreatingQuestionOpen(false)}
-                className="text-xs text-gray-500 cursor-pointer"
+                className="text-xs text-slate-400 cursor-pointer"
               >
                 Close
               </button>
@@ -2514,7 +2514,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                 onChange={(e) =>
                   setNewQuestion({ ...newQuestion, subject: e.target.value })
                 }
-                className="rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                className="rounded-xl border border-slate-700 px-3 py-2 text-xs"
               >
                 {activeSubjects.map((s) => (
                   <option key={s.id} value={s.name}>
@@ -2531,7 +2531,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                     year: Number(e.target.value),
                   })
                 }
-                className="rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                className="rounded-xl border border-slate-700 px-3 py-2 text-xs"
               />
               <select
                 value={newQuestion.difficulty}
@@ -2541,7 +2541,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                     difficulty: e.target.value as QuestionDifficulty,
                   })
                 }
-                className="rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                className="rounded-xl border border-slate-700 px-3 py-2 text-xs"
               >
                 <option value="easy">Easy</option>
                 <option value="medium">Medium</option>
@@ -2555,7 +2555,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                 setNewQuestion({ ...newQuestion, topic: e.target.value })
               }
               placeholder="Topic (e.g. Algebra, Comprehension)"
-              className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
             />
             <textarea
               required
@@ -2565,7 +2565,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                 setNewQuestion({ ...newQuestion, prompt: e.target.value })
               }
               placeholder="Question prompt (supports LaTeX $...$)"
-              className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
             />
             <input
               type="text"
@@ -2574,7 +2574,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                 setNewQuestion({ ...newQuestion, imageUrl: e.target.value })
               }
               placeholder="Optional image URL (e.g. /images/questions/diagram.svg)"
-              className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {OPTION_KEYS.map((k) => (
@@ -2590,7 +2590,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                     })
                   }
                   placeholder={`Option ${k}`}
-                  className="rounded-xl border border-gray-200 px-3 py-1.5 text-xs"
+                  className="rounded-xl border border-slate-700 px-3 py-1.5 text-xs"
                 />
               ))}
             </div>
@@ -2603,7 +2603,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                     correctOption: e.target.value as OptionKey,
                   })
                 }
-                className="rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                className="rounded-xl border border-slate-700 px-3 py-2 text-xs"
               >
                 {OPTION_KEYS.map((k) => (
                   <option key={k} value={k}>
@@ -2619,19 +2619,19 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                 setNewQuestion({ ...newQuestion, explanation: e.target.value })
               }
               placeholder="Official explanation (optional)"
-              className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
             />
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setCreatingQuestionOpen(false)}
-                className="px-4 py-2 rounded-xl border border-gray-200 text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-slate-700 text-xs font-semibold cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-black text-white text-xs font-bold cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[#2563eb] text-white text-xs font-bold cursor-pointer"
               >
                 Save Question
               </button>
@@ -2642,26 +2642,26 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
 
       {/* MODAL: Student View Preview */}
       {previewQuestion && (
-        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-xl w-full p-5 space-y-4 max-h-[90dvh] overflow-y-auto shadow-xl">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-2">
-              <div className="text-xs font-extrabold text-black">
+        <div className="fixed inset-0 z-50 bg-[#2563eb]/40 flex items-center justify-center p-4">
+          <div className="bg-[#111827] rounded-2xl max-w-xl w-full p-5 space-y-4 max-h-[90dvh] overflow-y-auto shadow-xl">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+              <div className="text-xs font-extrabold text-[#60a5fa]">
                 Student Preview • {previewQuestion.subject} {previewQuestion.year}
               </div>
               <button
                 type="button"
                 onClick={() => setPreviewQuestion(null)}
-                className="text-xs font-semibold text-gray-500 cursor-pointer"
+                className="text-xs font-semibold text-slate-400 cursor-pointer"
               >
                 Close
               </button>
             </div>
             {previewQuestion.instruction && (
-              <p className="text-xs italic text-gray-500">
+              <p className="text-xs italic text-slate-400">
                 {previewQuestion.instruction}
               </p>
             )}
-            <div className="text-sm font-semibold text-gray-900">
+            <div className="text-sm font-semibold text-white">
               <MathText text={previewQuestion.prompt} />
             </div>
             {previewQuestion.imageUrl && (
@@ -2677,7 +2677,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   className={`rounded-xl border px-3.5 py-2.5 text-xs flex items-center gap-2 ${
                     previewQuestion.correctOption === k
                       ? "border-emerald-400 bg-emerald-50/60 font-semibold text-emerald-900"
-                      : "border-gray-200 text-gray-700"
+                      : "border-slate-700 text-slate-300"
                   }`}
                 >
                   <span className="font-bold">{k}.</span>
@@ -2691,19 +2691,19 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
 
       {/* MODAL: Edit Question */}
       {editingQuestion && (
-        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#2563eb]/40 flex items-center justify-center p-4">
           <form
             onSubmit={handleSaveQuestionEdit}
-            className="bg-white rounded-2xl max-w-xl w-full p-5 space-y-3 max-h-[90dvh] overflow-y-auto shadow-xl"
+            className="bg-[#111827] rounded-2xl max-w-xl w-full p-5 space-y-3 max-h-[90dvh] overflow-y-auto shadow-xl"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-extrabold text-gray-900">
+              <h3 className="text-sm font-extrabold text-white">
                 Edit Question ({editingQuestion.subject} {editingQuestion.year})
               </h3>
               <button
                 type="button"
                 onClick={() => setEditingQuestion(null)}
-                className="text-xs text-gray-500 cursor-pointer"
+                className="text-xs text-slate-400 cursor-pointer"
               >
                 Close
               </button>
@@ -2716,7 +2716,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   setEditingQuestion({ ...editingQuestion, topic: e.target.value })
                 }
                 placeholder="Topic"
-                className="rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                className="rounded-xl border border-slate-700 px-3 py-2 text-xs"
               />
               <select
                 value={editingQuestion.difficulty}
@@ -2726,7 +2726,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                     difficulty: e.target.value as QuestionDifficulty,
                   })
                 }
-                className="rounded-xl border border-gray-200 px-3 py-2 text-xs"
+                className="rounded-xl border border-slate-700 px-3 py-2 text-xs"
               >
                 <option value="easy">Easy</option>
                 <option value="medium">Medium</option>
@@ -2739,7 +2739,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
               onChange={(e) =>
                 setEditingQuestion({ ...editingQuestion, prompt: e.target.value })
               }
-              className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {OPTION_KEYS.map((k) => (
@@ -2756,7 +2756,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                       },
                     })
                   }
-                  className="rounded-xl border border-gray-200 px-3 py-1.5 text-xs"
+                  className="rounded-xl border border-slate-700 px-3 py-1.5 text-xs"
                 />
               ))}
             </div>
@@ -2768,7 +2768,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   correctOption: e.target.value as OptionKey,
                 })
               }
-              className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
             >
               {OPTION_KEYS.map((k) => (
                 <option key={k} value={k}>
@@ -2785,19 +2785,19 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   explanation: e.target.value,
                 })
               }
-              className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
             />
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setEditingQuestion(null)}
-                className="px-4 py-2 rounded-xl border border-gray-200 text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-slate-700 text-xs font-semibold cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-black text-white text-xs font-bold cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[#2563eb] text-white text-xs font-bold cursor-pointer"
               >
                 Save Changes
               </button>
@@ -2808,47 +2808,47 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
 
       {/* MODAL: Inspect Student Profile */}
       {inspectingStudent && (
-        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-5 space-y-3 shadow-xl text-xs">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-2">
-              <h3 className="text-sm font-extrabold text-gray-900">
+        <div className="fixed inset-0 z-50 bg-[#2563eb]/40 flex items-center justify-center p-4">
+          <div className="bg-[#111827] rounded-2xl max-w-lg w-full p-5 space-y-3 shadow-xl text-xs">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h3 className="text-sm font-extrabold text-white">
                 Student Profile — {inspectingStudent.fullName}
               </h3>
               <button
                 type="button"
                 onClick={() => setInspectingStudent(null)}
-                className="text-gray-500 cursor-pointer"
+                className="text-slate-400 cursor-pointer"
               >
                 Close
               </button>
             </div>
-            <div className="grid grid-cols-2 gap-2 bg-gray-50 rounded-xl p-3">
+            <div className="grid grid-cols-2 gap-2 bg-[#0f172a] rounded-xl p-3">
               <div>
-                <span className="text-gray-500">Display Name:</span>{" "}
+                <span className="text-slate-400">Display Name:</span>{" "}
                 <strong>{inspectingStudent.displayName}</strong>
               </div>
               <div>
-                <span className="text-gray-500">Email:</span>{" "}
+                <span className="text-slate-400">Email:</span>{" "}
                 <strong>{inspectingStudent.email}</strong>
               </div>
               <div>
-                <span className="text-gray-500">Field:</span>{" "}
+                <span className="text-slate-400">Field:</span>{" "}
                 <strong className="capitalize">
                   {inspectingStudent.field ?? "Not set"}
                 </strong>
               </div>
               <div>
-                <span className="text-gray-500">Target Score:</span>{" "}
+                <span className="text-slate-400">Target Score:</span>{" "}
                 <strong>{inspectingStudent.targetScore ?? "Not set"}</strong>
               </div>
               <div>
-                <span className="text-gray-500">Leaderboard:</span>{" "}
+                <span className="text-slate-400">Leaderboard:</span>{" "}
                 <strong>
                   {inspectingStudent.leaderboardOptOut ? "Opted out" : "Visible"}
                 </strong>
               </div>
               <div>
-                <span className="text-gray-500">Best Score:</span>{" "}
+                <span className="text-slate-400">Best Score:</span>{" "}
                 <strong>
                   {inspectingStudent.examStats.bestScore !== null
                     ? `${inspectingStudent.examStats.bestScore}%`
@@ -2857,7 +2857,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
               </div>
             </div>
             <div className="space-y-1.5">
-              <div className="font-bold text-gray-800">
+              <div className="font-bold text-slate-200">
                 Recent Examination History
               </div>
               {attempts
@@ -2866,7 +2866,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                 .map((a) => (
                   <div
                     key={a.id}
-                    className="flex items-center justify-between border border-gray-100 rounded-lg px-3 py-2"
+                    className="flex items-center justify-between border border-slate-800 rounded-lg px-3 py-2"
                   >
                     <span className="capitalize">
                       {a.mode} • {a.status}
@@ -2885,7 +2885,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
 
       {/* MODAL: Suspend Student */}
       {suspendingStudent && (
-        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#2563eb]/40 flex items-center justify-center p-4">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -2895,12 +2895,12 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                 suspendReason
               );
             }}
-            className="bg-white rounded-2xl max-w-md w-full p-5 space-y-3 shadow-xl"
+            className="bg-[#111827] rounded-2xl max-w-md w-full p-5 space-y-3 shadow-xl"
           >
-            <h3 className="text-sm font-extrabold text-gray-900">
+            <h3 className="text-sm font-extrabold text-white">
               Suspend Student Account
             </h3>
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-slate-400">
               Suspending <strong>{suspendingStudent.fullName}</strong> revokes
               active sessions immediately without deleting their examination
               history.
@@ -2911,13 +2911,13 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
               value={suspendReason}
               onChange={(e) => setSuspendReason(e.target.value)}
               placeholder="Mandatory reason for suspension..."
-              className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
             />
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setSuspendingStudent(null)}
-                className="px-4 py-2 rounded-xl border border-gray-200 text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-slate-700 text-xs font-semibold cursor-pointer"
               >
                 Cancel
               </button>
@@ -2934,15 +2934,15 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
 
       {/* MODAL: Invalidate Attempt */}
       {invalidatingAttempt && (
-        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#2563eb]/40 flex items-center justify-center p-4">
           <form
             onSubmit={handleInvalidateAttempt}
-            className="bg-white rounded-2xl max-w-md w-full p-5 space-y-3 shadow-xl"
+            className="bg-[#111827] rounded-2xl max-w-md w-full p-5 space-y-3 shadow-xl"
           >
-            <h3 className="text-sm font-extrabold text-gray-900">
+            <h3 className="text-sm font-extrabold text-white">
               Invalidate Attempt
             </h3>
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-slate-400">
               Invalidating{" "}
               <strong>{invalidatingAttempt.userDisplayName}</strong>&apos;s
               attempt excludes it from public leaderboards while preserving the
@@ -2954,13 +2954,13 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
               value={invalidationReason}
               onChange={(e) => setInvalidationReason(e.target.value)}
               placeholder="Mandatory reason for invalidation..."
-              className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
             />
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setInvalidatingAttempt(null)}
-                className="px-4 py-2 rounded-xl border border-gray-200 text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-slate-700 text-xs font-semibold cursor-pointer"
               >
                 Cancel
               </button>

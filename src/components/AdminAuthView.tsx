@@ -37,43 +37,43 @@ export function AdminAuthView() {
   };
 
   return (
-    <main className="min-h-dvh bg-[#fafafa] text-neutral-950 flex flex-col items-center justify-center p-4 sm:p-6">
+    <main className="min-h-dvh bg-[#0b0f19] text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-1.5">
           <Link href="/admin/login" className="inline-flex items-baseline gap-0.5">
-            <span className="text-3xl font-extrabold tracking-tight text-black">
+            <span className="text-3xl font-extrabold tracking-tight text-white">
               scrimm
             </span>
-            <sub className="text-sm font-extrabold text-neutral-500 ml-0.5 uppercase tracking-wider">
+            <sub className="text-sm font-extrabold text-[#60a5fa] ml-0.5 uppercase tracking-wider">
               admin
             </sub>
           </Link>
-          <p className="text-xs text-neutral-500">
+          <p className="text-xs text-slate-400">
             Authorized administrators only. Verified against the Scrimm Admin directory.
           </p>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-7 space-y-4 shadow-xs"
+          className="bg-[#111827] border border-slate-800 rounded-2xl p-6 sm:p-7 space-y-4 shadow-xl"
         >
           <div>
-            <h1 className="text-lg font-extrabold text-black">
+            <h1 className="text-lg font-extrabold text-white">
               Administrator Sign In
             </h1>
-            <p className="text-xs text-neutral-500 mt-0.5">
+            <p className="text-xs text-slate-400 mt-0.5">
               Sign in with your Scrimm Admin credentials to access the control room.
             </p>
           </div>
 
           {error && (
-            <div className="rounded-xl border-2 border-black bg-neutral-50 px-3.5 py-2.5 text-xs font-semibold text-black">
+            <div className="rounded-xl border border-red-500/40 bg-red-950/50 px-3.5 py-2.5 text-xs font-semibold text-red-200">
               {error}
             </div>
           )}
 
           <label className="block space-y-1.5">
-            <span className="text-xs font-bold text-neutral-800">
+            <span className="text-xs font-bold text-slate-300">
               Admin Email
             </span>
             <input
@@ -83,19 +83,19 @@ export function AdminAuthView() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@scrimm.edu"
-              className="w-full rounded-xl border border-neutral-300 focus:border-black px-3.5 py-2.5 text-sm text-black outline-none transition-colors"
+              className="w-full rounded-xl border border-slate-700 bg-[#0b0f19] focus:border-[#3b82f6] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 outline-none transition-colors"
             />
           </label>
 
           <label className="block space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-neutral-800">
+              <span className="text-xs font-bold text-slate-300">
                 Password
               </span>
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                className="text-[11px] font-semibold text-neutral-500 hover:text-black cursor-pointer"
+                className="text-[11px] font-semibold text-slate-400 hover:text-white cursor-pointer"
               >
                 {showPassword ? "Hide" : "Show"}
               </button>
@@ -107,14 +107,14 @@ export function AdminAuthView() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full rounded-xl border border-neutral-300 focus:border-black px-3.5 py-2.5 text-sm text-black outline-none transition-colors"
+              className="w-full rounded-xl border border-slate-700 bg-[#0b0f19] focus:border-[#3b82f6] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 outline-none transition-colors"
             />
           </label>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 rounded-xl bg-black hover:bg-neutral-800 disabled:opacity-50 text-white text-sm font-bold transition-colors cursor-pointer"
+            className="w-full py-2.5 rounded-xl bg-[#2563eb] hover:bg-[#3b82f6] disabled:opacity-50 text-white text-sm font-bold transition-colors cursor-pointer"
           >
             {loading ? "Verifying..." : "Sign in to Control Room"}
           </button>
@@ -123,7 +123,7 @@ export function AdminAuthView() {
         <div className="text-center">
           <Link
             href="/"
-            className="text-xs font-semibold text-neutral-500 hover:text-black"
+            className="text-xs font-semibold text-slate-400 hover:text-white"
           >
             ← Return to Scrimm Edu Student App
           </Link>
