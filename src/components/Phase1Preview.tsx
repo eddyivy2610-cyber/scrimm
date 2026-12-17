@@ -166,14 +166,14 @@ export function Phase1Preview({
   const renderNavigatorSidebar = () => (
     <div className="flex flex-col h-full bg-white">
       {/* Brand Header matching top bar height */}
-      <div className="px-5 py-4 border-b border-gray-100 flex items-center gap-2.5 shrink-0">
-        <div className="w-8 h-8 rounded-lg bg-[#2563eb] flex items-center justify-center shadow-xs">
+      <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2.5 shrink-0">
+        <div className="w-7 h-7 rounded-lg bg-[#2563eb] flex items-center justify-center shadow-xs">
           <svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="#ffffff"
             strokeWidth="2.2"
-            className="w-5 h-5"
+            className="w-4 h-4"
           >
             <circle cx="12" cy="12" r="7" />
             <path
@@ -182,91 +182,93 @@ export function Phase1Preview({
             />
           </svg>
         </div>
-        <span className="text-xl font-extrabold tracking-tight text-gray-900 leading-none">
+        <span className="text-lg font-extrabold tracking-tight text-gray-900 leading-none">
           scrimm
-          <sub className="text-[#2563eb] text-xs font-extrabold ml-0.5">
+          <sub className="text-[#2563eb] text-[11px] font-extrabold ml-0.5">
             edu
           </sub>
         </span>
       </div>
 
-      {/* Scrollable Navigator Body + Bottom Timer */}
-      <div className="flex-1 flex flex-col justify-between p-5 overflow-y-auto">
-        <div className="space-y-4">
+      {/* Single-Viewport Navigator Body + Bottom Timer */}
+      <div className="flex-1 min-h-0 flex flex-col justify-between p-4">
+        <div className="flex-1 min-h-0 flex flex-col">
           {/* Question Navigator Heading */}
-          <div>
-            <h2 className="text-[15px] font-bold text-gray-900">
+          <div className="shrink-0">
+            <h2 className="text-sm font-bold text-gray-900">
               Question Navigator
             </h2>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-gray-500 mt-0.5">
               Question {questions.length ? currentIndex + 1 : 0} of{" "}
               {questions.length}
             </p>
           </div>
 
-          {/* 5-Column Rounded Square Grid */}
-          <div className="grid grid-cols-5 gap-2.5 pt-1">
-            {questions.map((q, idx) => {
-              const isCurrent = idx === currentIndex;
-              const isAnswered = Boolean(selectedByHash[q.sourceHash]);
-              const isVisited = Boolean(visitedByHash[q.sourceHash]);
-              return (
-                <button
-                  key={q.sourceHash}
-                  type="button"
-                  onClick={() => {
-                    setCurrentIndex(idx);
-                    setMobileNavOpen(false);
-                  }}
-                  className={`relative aspect-square w-full rounded-xl text-[13px] transition-all cursor-pointer flex items-center justify-center ${
-                    isCurrent
-                      ? "bg-[#2563eb] text-white font-bold shadow-sm"
-                      : isAnswered
-                        ? "bg-white border border-gray-200/80 text-gray-800 font-semibold shadow-[0_1px_2px_rgba(15,23,42,0.05)] hover:border-[#93c5fd]"
-                        : isVisited
-                          ? "bg-[#f1f5f9] text-gray-700 font-medium hover:bg-[#e2e8f0]"
-                          : "bg-white border border-gray-100 text-gray-800 font-medium shadow-[0_1px_2px_rgba(15,23,42,0.06)] hover:border-[#93c5fd]"
-                  }`}
-                >
-                  {idx + 1}
-                  {isAnswered && !isCurrent && (
-                    <span
-                      className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#22c55e] text-white flex items-center justify-center ring-2 ring-white"
-                      aria-label="Answered"
-                    >
-                      <svg
-                        viewBox="0 0 12 12"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.4"
-                        className="w-2.5 h-2.5"
+          {/* 5-Column Rounded Tile Grid */}
+          <div className="mt-2.5 flex-1 min-h-0 overflow-y-auto pr-0.5">
+            <div className="grid grid-cols-5 gap-1.5 py-0.5">
+              {questions.map((q, idx) => {
+                const isCurrent = idx === currentIndex;
+                const isAnswered = Boolean(selectedByHash[q.sourceHash]);
+                const isVisited = Boolean(visitedByHash[q.sourceHash]);
+                return (
+                  <button
+                    key={q.sourceHash}
+                    type="button"
+                    onClick={() => {
+                      setCurrentIndex(idx);
+                      setMobileNavOpen(false);
+                    }}
+                    className={`relative h-8 w-full rounded-lg text-xs transition-all cursor-pointer flex items-center justify-center ${
+                      isCurrent
+                        ? "bg-[#2563eb] text-white font-bold shadow-xs"
+                        : isAnswered
+                          ? "bg-white border border-gray-200/80 text-gray-800 font-semibold shadow-[0_1px_2px_rgba(15,23,42,0.05)] hover:border-[#93c5fd]"
+                          : isVisited
+                            ? "bg-[#f1f5f9] text-gray-700 font-medium hover:bg-[#e2e8f0]"
+                            : "bg-white border border-gray-100 text-gray-800 font-medium shadow-[0_1px_2px_rgba(15,23,42,0.06)] hover:border-[#93c5fd]"
+                    }`}
+                  >
+                    {idx + 1}
+                    {isAnswered && !isCurrent && (
+                      <span
+                        className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#22c55e] text-white flex items-center justify-center ring-2 ring-white"
+                        aria-label="Answered"
                       >
-                        <path
-                          d="m2.5 6.2 2.2 2.2 4.8-4.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                  )}
-                </button>
-              );
-            })}
+                        <svg
+                          viewBox="0 0 12 12"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.4"
+                          className="w-2 h-2"
+                        >
+                          <path
+                            d="m2.5 6.2 2.2 2.2 4.8-4.8"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Exact 3-Item Legend */}
-          <div className="space-y-2.5 pt-3 text-xs text-gray-500">
-            <div className="flex items-center gap-2.5">
-              <span className="w-3 h-3 rounded-full bg-[#2563eb] shrink-0" />
+          <div className="space-y-1.5 pt-2.5 shrink-0 text-[11px] text-gray-500">
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#2563eb] shrink-0" />
               <span>Current</span>
             </div>
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               <svg
                 viewBox="0 0 16 16"
                 fill="none"
                 stroke="#22c55e"
                 strokeWidth="2.4"
-                className="w-3.5 h-3.5 shrink-0"
+                className="w-3 h-3 shrink-0"
                 aria-hidden="true"
               >
                 <path
@@ -277,31 +279,31 @@ export function Phase1Preview({
               </svg>
               <span>Answered</span>
             </div>
-            <div className="flex items-center gap-2.5">
-              <span className="w-3 h-3 rounded-full bg-[#dde3ec] shrink-0" />
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#dde3ec] shrink-0" />
               <span>Not Answered</span>
             </div>
           </div>
         </div>
 
         {/* Bottom Time Remaining Card */}
-        <div className="pt-5">
+        <div className="pt-3 shrink-0">
           <div
-            className={`rounded-2xl px-4 py-3.5 flex items-center gap-3.5 transition-colors ${
+            className={`rounded-2xl px-3.5 py-2.5 flex items-center gap-3 transition-colors ${
               isLowTime
                 ? "bg-red-50 border border-red-200"
                 : "bg-[#eff6ff]"
             }`}
           >
             <div
-              className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 ${
+              className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
                 isLowTime
                   ? "bg-red-100 text-red-600"
                   : "bg-[#dbeafe] text-[#2563eb]"
               }`}
             >
               <div
-                className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
                   isLowTime ? "border-red-600" : "border-[#2563eb]"
                 }`}
               >
@@ -310,18 +312,22 @@ export function Phase1Preview({
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2.4"
-                  className="w-3.5 h-3.5"
+                  className="w-3 h-3"
                 >
                   <path d="M12 7v5l3 2" strokeLinecap="round" />
                 </svg>
               </div>
             </div>
             <div>
-              <div className="text-[11px] font-medium text-gray-700">
+              <div
+                className={`text-[10px] font-medium ${
+                  isLowTime ? "text-red-700" : "text-gray-700"
+                }`}
+              >
                 Time Remaining
               </div>
               <div
-                className={`text-xl font-extrabold tracking-tight tabular-nums leading-tight ${
+                className={`text-lg font-extrabold tracking-tight tabular-nums leading-tight ${
                   isLowTime ? "text-red-700" : "text-gray-900"
                 }`}
               >
@@ -339,9 +345,9 @@ export function Phase1Preview({
     : false;
 
   return (
-    <div className="min-h-screen bg-[#f5f6f8] text-gray-900 flex flex-col lg:flex-row">
+    <div className="h-dvh overflow-hidden bg-[#f5f6f8] text-gray-900 flex flex-col lg:flex-row">
       {/* Desktop Left Question Navigator Sidebar */}
-      <aside className="hidden lg:block w-64 xl:w-72 border-r border-gray-200/80 bg-white shrink-0">
+      <aside className="hidden lg:block w-60 xl:w-64 h-full border-r border-gray-200/80 bg-white shrink-0">
         {renderNavigatorSidebar()}
       </aside>
 
@@ -359,9 +365,9 @@ export function Phase1Preview({
       )}
 
       {/* Main Test Column */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 min-h-0 flex flex-col min-w-0 overflow-hidden">
         {/* Top Header with subtle blue curved accent */}
-        <header className="relative overflow-hidden bg-white border-b border-gray-200/80 px-4 sm:px-8 py-4">
+        <header className="relative overflow-hidden bg-white border-b border-gray-200/80 px-4 sm:px-6 py-2.5 shrink-0">
           {/* Decorative top-right blue wave matching reference */}
           <svg
             viewBox="0 0 360 90"
@@ -489,7 +495,7 @@ export function Phase1Preview({
           </div>
 
           {/* Subject Switcher Pills */}
-          <div className="relative z-10 max-w-5xl mx-auto mt-3 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <div className="relative z-10 max-w-5xl mx-auto mt-2 flex items-center gap-1.5 overflow-x-auto">
             {subjects.map((subject) => {
               const isActive = subject === activeSubject;
               return (
@@ -497,7 +503,7 @@ export function Phase1Preview({
                   key={subject}
                   type="button"
                   onClick={() => setActiveSubject(subject)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     isActive
                       ? "bg-[#2563eb] text-white shadow-2xs"
                       : "bg-gray-100 text-gray-600 hover:bg-[#eff6ff] hover:text-[#1d4ed8]"
@@ -511,10 +517,10 @@ export function Phase1Preview({
         </header>
 
         {/* Main Question Body */}
-        <main className="flex-1 px-4 sm:px-8 py-6">
-          <div className="max-w-5xl mx-auto space-y-5">
+        <main className="flex-1 min-h-0 px-4 sm:px-6 py-3 sm:py-4 overflow-hidden flex flex-col">
+          <div className="max-w-5xl w-full mx-auto flex-1 min-h-0 flex flex-col gap-3">
             {showDataBadge && (
-              <div className="bg-white border border-[#bfdbfe] rounded-2xl p-4 text-xs text-gray-700 flex flex-wrap items-center justify-between gap-2">
+              <div className="bg-white border border-[#bfdbfe] rounded-xl px-3.5 py-2 text-xs text-gray-700 flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <span>
                   Mock <code>/data</code> bank: {summary.validCount}/
                   {summary.totalScanned} valid questions, {summary.passageCount}{" "}
@@ -530,85 +536,87 @@ export function Phase1Preview({
 
             {currentQuestion ? (
               <>
-                <section className="bg-white border border-gray-200/80 rounded-2xl p-5 sm:p-8 shadow-2xs space-y-6">
-                  {/* Card Top Row: Question X of Y badge + Bookmark */}
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-gray-100 text-xs font-semibold text-gray-700">
-                        Question {currentIndex + 1} of {questions.length}
-                      </span>
-                      <span className="text-xs text-gray-500">
-                        {currentQuestion.year} ·{" "}
-                        {currentQuestion.topic || "General"}
-                      </span>
+                <section className="flex-1 min-h-0 bg-white border border-gray-200/80 rounded-2xl p-4 sm:p-6 shadow-2xs flex flex-col justify-between gap-3 overflow-y-auto">
+                  <div className="space-y-3">
+                    {/* Card Top Row: Question X of Y badge + Bookmark */}
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-gray-100 text-xs font-semibold text-gray-700">
+                          Question {currentIndex + 1} of {questions.length}
+                        </span>
+                        <span className="text-xs text-gray-500">
+                          {currentQuestion.year} ·{" "}
+                          {currentQuestion.topic || "General"}
+                        </span>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => toggleFlag(currentQuestion.sourceHash)}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                          isFlaggedCurrent
+                            ? "bg-[#eff6ff] text-[#2563eb]"
+                            : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                        }`}
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill={isFlaggedCurrent ? "currentColor" : "none"}
+                          stroke="currentColor"
+                          strokeWidth="1.9"
+                          className="w-4 h-4"
+                        >
+                          <path
+                            d="M6.5 4.5h11a1 1 0 0 1 1 1v15l-6.5-4-6.5 4v-15a1 1 0 0 1 1-1Z"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                        <span>{isFlaggedCurrent ? "Bookmarked" : "Bookmark"}</span>
+                      </button>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => toggleFlag(currentQuestion.sourceHash)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                        isFlaggedCurrent
-                          ? "bg-[#eff6ff] text-[#2563eb]"
-                          : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
-                      }`}
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill={isFlaggedCurrent ? "currentColor" : "none"}
-                        stroke="currentColor"
-                        strokeWidth="1.9"
-                        className="w-4 h-4"
-                      >
-                        <path
-                          d="M6.5 4.5h11a1 1 0 0 1 1 1v15l-6.5-4-6.5 4v-15a1 1 0 0 1 1-1Z"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                      <span>{isFlaggedCurrent ? "Bookmarked" : "Bookmark"}</span>
-                    </button>
-                  </div>
-
-                  {/* Comprehension Passage (if present) */}
-                  {currentQuestion.passageBody && (
-                    <aside className="rounded-xl border border-[#bfdbfe] bg-[#f8fbff] p-4 text-sm leading-relaxed text-gray-800 max-h-64 overflow-y-auto">
-                      {currentQuestion.passageTitle && (
-                        <h2 className="font-bold text-[#1d4ed8] mb-1.5">
-                          {currentQuestion.passageTitle}
-                        </h2>
-                      )}
-                      <p className="whitespace-pre-line">
-                        {currentQuestion.passageBody}
-                      </p>
-                    </aside>
-                  )}
-
-                  {/* Instruction & Question Prompt */}
-                  <div className="space-y-2">
-                    {currentQuestion.instruction && (
-                      <p className="text-xs sm:text-sm italic text-gray-500">
-                        {currentQuestion.instruction}
-                      </p>
+                    {/* Comprehension Passage (if present) */}
+                    {currentQuestion.passageBody && (
+                      <aside className="rounded-xl border border-[#bfdbfe] bg-[#f8fbff] p-3 text-xs sm:text-sm leading-relaxed text-gray-800 max-h-28 sm:max-h-36 overflow-y-auto">
+                        {currentQuestion.passageTitle && (
+                          <h2 className="font-bold text-[#1d4ed8] mb-1">
+                            {currentQuestion.passageTitle}
+                          </h2>
+                        )}
+                        <p className="whitespace-pre-line">
+                          {currentQuestion.passageBody}
+                        </p>
+                      </aside>
                     )}
 
-                    <div className="text-base sm:text-lg font-bold text-gray-900 leading-relaxed">
-                      <MathText text={currentQuestion.prompt} />
+                    {/* Instruction & Question Prompt */}
+                    <div className="space-y-1">
+                      {currentQuestion.instruction && (
+                        <p className="text-xs italic text-gray-500">
+                          {currentQuestion.instruction}
+                        </p>
+                      )}
+
+                      <div className="text-sm sm:text-base font-bold text-gray-900 leading-snug">
+                        <MathText text={currentQuestion.prompt} />
+                      </div>
                     </div>
+
+                    {/* Diagram / Image */}
+                    {currentQuestion.imageUrl && (
+                      <div>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={currentQuestion.imageUrl}
+                          alt={`Diagram for ${currentQuestion.subject} question ${currentIndex + 1}`}
+                          className="max-h-28 sm:max-h-36 w-auto object-contain rounded-xl border border-gray-200 bg-white p-1.5"
+                        />
+                      </div>
+                    )}
                   </div>
 
-                  {/* Diagram / Image */}
-                  {currentQuestion.imageUrl && (
-                    <div>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={currentQuestion.imageUrl}
-                        alt={`Diagram for ${currentQuestion.subject} question ${currentIndex + 1}`}
-                        className="max-w-full sm:max-w-sm rounded-xl border border-gray-200 bg-white p-2"
-                      />
-                    </div>
-                  )}
-
                   {/* Option Cards matching reference */}
-                  <div className="space-y-3">
+                  <div className="space-y-2">
                     {OPTION_LIST.map((optKey) => {
                       const isSelected =
                         selectedByHash[currentQuestion.sourceHash] === optKey;
@@ -622,29 +630,29 @@ export function Phase1Preview({
                               [currentQuestion.sourceHash]: optKey,
                             }))
                           }
-                          className={`w-full text-left flex items-center gap-3.5 px-4 sm:px-5 py-3.5 rounded-xl border transition-all cursor-pointer ${
+                          className={`w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl border transition-all cursor-pointer ${
                             isSelected
                               ? "border-[#2563eb] bg-[#eff6ff] ring-1 ring-[#2563eb]/20"
                               : "border-gray-200 bg-white hover:border-[#93c5fd] hover:bg-gray-50/70"
                           }`}
                         >
                           <span
-                            className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                            className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
                               isSelected
                                 ? "border-[#2563eb] bg-[#2563eb]"
                                 : "border-gray-300 bg-white"
                             }`}
                           >
                             {isSelected && (
-                              <span className="w-2 h-2 rounded-full bg-white" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-white" />
                             )}
                           </span>
 
-                          <span className="font-bold text-sm sm:text-base text-gray-900 shrink-0">
+                          <span className="font-bold text-sm text-gray-900 shrink-0">
                             {optKey}.
                           </span>
 
-                          <span className="text-sm sm:text-base text-gray-800">
+                          <span className="text-xs sm:text-sm text-gray-800">
                             <MathText text={currentQuestion.options[optKey]} />
                           </span>
                         </button>
@@ -654,22 +662,22 @@ export function Phase1Preview({
                 </section>
 
                 {/* Bottom Action Bar matching reference */}
-                <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
                   <button
                     type="button"
                     disabled={currentIndex === 0}
                     onClick={() => setCurrentIndex(currentIndex - 1)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 disabled:opacity-45 text-xs sm:text-sm font-semibold text-gray-800 shadow-2xs cursor-pointer disabled:cursor-not-allowed"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 disabled:opacity-45 text-xs sm:text-sm font-semibold text-gray-800 shadow-2xs cursor-pointer disabled:cursor-not-allowed"
                   >
                     <span aria-hidden="true">←</span>
                     <span>Previous</span>
                   </button>
 
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => toggleFlag(currentQuestion.sourceHash)}
-                      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold shadow-2xs cursor-pointer transition-colors ${
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold shadow-2xs cursor-pointer transition-colors ${
                         isFlaggedCurrent
                           ? "border-[#2563eb] bg-[#eff6ff] text-[#1d4ed8]"
                           : "border-gray-200 bg-white hover:bg-gray-50 text-gray-800"
@@ -694,7 +702,7 @@ export function Phase1Preview({
                       type="button"
                       disabled={currentIndex >= questions.length - 1}
                       onClick={() => setCurrentIndex(currentIndex + 1)}
-                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-45 text-white text-xs sm:text-sm font-bold shadow-xs cursor-pointer disabled:cursor-not-allowed transition-colors"
+                      className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-45 text-white text-xs sm:text-sm font-bold shadow-xs cursor-pointer disabled:cursor-not-allowed transition-colors"
                     >
                       <span>Next</span>
                       <span aria-hidden="true">→</span>
