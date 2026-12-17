@@ -13,7 +13,7 @@ import {
   type PreviewQuestion,
 } from "@/components/Phase1Preview";
 import { ProfileForm } from "@/components/ProfileForm";
-import { getTopFiveWithCurrentUser } from "@/lib/leaderboard";
+import { getKeepGoingTopFive, type LeaderboardViewer } from "@/lib/leaderboard";
 import type { PublicUser } from "@/lib/user-store";
 
 type NavSection =
@@ -37,6 +37,11 @@ function getUserInitials(name: string): string {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
+function getFirstName(fullName: string, fallback: string): string {
+  const first = fullName.trim().split(/\s+/)[0];
+  return first || fallback;
+}
+
 export function HomeDashboard({
   initialUser,
   questionsBySubject,
@@ -53,6 +58,7 @@ export function HomeDashboard({
     undefined
   );
   const [setupModalOpen, setSetupModalOpen] = useState(false);
+  const [authGateReason, setAuthGateReason] = useState<string | null>(null);
   const [testMode, setTestMode] = useState<"test" | "practice" | "review">(
     "practice"
   );
@@ -78,8 +84,14 @@ export function HomeDashboard({
   };
 
   const openMockSetup = () => {
-    setSetupModalOpen(true);
     setMobileNavOpen(false);
+    if (!user) {
+      setAuthGateReason(
+        "Sign in or create a free account to start a full UTME mock exam."
+      );
+      return;
+    }
+    setSetupModalOpen(true);
   };
 
   const handleStartConfiguredMock = async (selection: ExamSetupSelection) => {
@@ -113,29 +125,31 @@ export function HomeDashboard({
   };
 
   const handleToggleBookmark = async (questionKey: string) => {
+    if (!user) {
+      setAuthGateReason("Sign in to save bookmarks to your account.");
+      return;
+    }
     setBookmarks((prev) =>
       prev.includes(questionKey)
         ? prev.filter((k) => k !== questionKey)
         : [...prev, questionKey]
     );
-    if (user) {
-      try {
-        const res = await fetch("/api/bookmarks", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ questionKey }),
-        });
-        if (res.ok) {
-          const data = (await res.json()) as {
-            bookmarkedQuestionIds?: string[];
-          };
-          if (data.bookmarkedQuestionIds) {
-            setBookmarks(data.bookmarkedQuestionIds);
-          }
+    try {
+      const res = await fetch("/api/bookmarks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ questionKey }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as {
+          bookmarkedQuestionIds?: string[];
+        };
+        if (data.bookmarkedQuestionIds) {
+          setBookmarks(data.bookmarkedQuestionIds);
         }
-      } catch {
-        // Keep optimistic UI state on temporary network error
       }
+    } catch {
+      // Keep optimistic UI state on temporary network error
     }
   };
 
@@ -152,10 +166,24 @@ export function HomeDashboard({
     return subjects.filter((s) => s.toLowerCase().includes(q));
   }, [subjects, searchQuery]);
 
-  const topFiveStudents = useMemo(() => getTopFiveWithCurrentUser("week"), []);
+  const leaderboardViewer = useMemo<LeaderboardViewer | null>(() => {
+    if (!user) return null;
+    return {
+      id: user.id,
+      displayName: user.displayName,
+      subjects: user.subjectCombination,
+      targetScore: user.targetScore,
+      leaderboardOptOut: user.leaderboardOptOut,
+    };
+  }, [user]);
+
+  const topFiveStudents = useMemo(
+    () => getKeepGoingTopFive("week", leaderboardViewer),
+    [leaderboardViewer]
+  );
 
   const bookmarkedQuestions = useMemo(() => {
-    if (bookmarks.length === 0) return [];
+    if (!user || bookmarks.length === 0) return [];
     const set = new Set(bookmarks);
     const items: PreviewQuestion[] = [];
     for (const subj of subjects) {
@@ -164,20 +192,59 @@ export function HomeDashboard({
       }
     }
     return items;
-  }, [bookmarks, subjects, questionsBySubject]);
+  }, [user, bookmarks, subjects, questionsBySubject]);
+
+  const authPromptModal = authGateReason && (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+      onClick={() => setAuthGateReason(null)}
+    >
+      <div
+        className="w-full max-w-sm bg-white rounded-2xl border border-gray-200 shadow-2xl p-6 space-y-4"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="space-y-1.5">
+          <h2 className="text-lg font-extrabold text-gray-900">
+            Account Required
+          </h2>
+          <p className="text-xs sm:text-sm text-gray-600">{authGateReason}</p>
+        </div>
+        <div className="flex items-center justify-end gap-2.5 pt-1">
+          <button
+            type="button"
+            onClick={() => setAuthGateReason(null)}
+            className="px-4 py-2 rounded-full border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer"
+          >
+            Not now
+          </button>
+          <Link
+            href="/auth"
+            className="px-5 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold shadow-xs"
+          >
+            Login / Sign Up →
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
 
   if (section === "questions") {
     return (
-      <Phase1Preview
-        questionsBySubject={questionsBySubject}
-        subjects={examSubjects}
-        initialSubject={selectedSubject}
-        initialMode={testMode}
-        fieldLabel={examFieldLabel}
-        initialBookmarkedKeys={bookmarks}
-        onToggleBookmark={handleToggleBookmark}
-        onBackHome={() => setSection("home")}
-      />
+      <>
+        <Phase1Preview
+          questionsBySubject={questionsBySubject}
+          subjects={examSubjects}
+          initialSubject={selectedSubject}
+          initialMode={testMode}
+          fieldLabel={examFieldLabel}
+          isAuthenticated={Boolean(user)}
+          initialBookmarkedKeys={user ? bookmarks : []}
+          onToggleBookmark={handleToggleBookmark}
+          onRequireAuth={(reason) => setAuthGateReason(reason)}
+          onBackHome={() => setSection("home")}
+        />
+        {authPromptModal}
+      </>
     );
   }
 
@@ -556,8 +623,8 @@ export function HomeDashboard({
                   <div className="relative z-10 max-w-lg space-y-3">
                     <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900">
                       {user
-                        ? `Welcome back, ${user.displayName}!`
-                        : "Welcome back!"}
+                        ? `Hello ${getFirstName(user.fullName, user.displayName)}, ready for your next challenge?`
+                        : "Welcome to Scrimm edu"}
                     </h1>
                     <p className="text-sm sm:text-base text-gray-700">
                       Let&apos;s get you ready for your next exam.
@@ -795,41 +862,63 @@ export function HomeDashboard({
                       </button>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => openQuestionsPreview("Mathematics", "review")}
-                      className="w-full text-left bg-white hover:border-[#3b82f6] border border-gray-200/80 rounded-2xl p-4 sm:p-5 shadow-2xs transition-all flex items-center justify-between gap-4 cursor-pointer"
-                    >
-                      <div className="flex items-center gap-4 min-w-0">
-                        <div className="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                          <svg
-                            viewBox="0 0 24 24"
-                            fill="currentColor"
-                            className="w-6 h-6"
-                          >
-                            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm4.71 8.29-5.25 5.25a1 1 0 0 1-1.41 0l-2.5-2.5a1 1 0 1 1 1.41-1.41l1.8 1.79 4.54-4.54a1 1 0 0 1 1.41 1.41Z" />
-                          </svg>
+                    {user ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openQuestionsPreview("Mathematics", "review")
+                        }
+                        className="w-full text-left bg-white hover:border-[#3b82f6] border border-gray-200/80 rounded-2xl p-4 sm:p-5 shadow-2xs transition-all flex items-center justify-between gap-4 cursor-pointer"
+                      >
+                        <div className="flex items-center gap-4 min-w-0">
+                          <div className="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="currentColor"
+                              className="w-6 h-6"
+                            >
+                              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm4.71 8.29-5.25 5.25a1 1 0 0 1-1.41 0l-2.5-2.5a1 1 0 1 1 1.41-1.41l1.8 1.79 4.54-4.54a1 1 0 0 1 1.41 1.41Z" />
+                            </svg>
+                          </div>
+                          <div className="min-w-0">
+                            <div className="text-sm sm:text-base font-bold text-gray-900 truncate">
+                              Mathematics Practice Test
+                            </div>
+                            <div className="text-xs text-gray-500 mt-0.5">
+                              Completed · 18 Dec, 2026
+                            </div>
+                          </div>
                         </div>
-                        <div className="min-w-0">
-                          <div className="text-sm sm:text-base font-bold text-gray-900 truncate">
-                            Mathematics Practice Test
+
+                        <div className="flex items-center gap-3 shrink-0">
+                          <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs sm:text-sm">
+                            85%
+                          </span>
+                          <span className="text-gray-400 text-lg">›</span>
+                        </div>
+                      </button>
+                    ) : (
+                      <div className="w-full bg-white border border-gray-200/80 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                          <div className="text-sm font-bold text-gray-900">
+                            Track your UTME mock &amp; practice scores
                           </div>
                           <div className="text-xs text-gray-500 mt-0.5">
-                            Completed · 18 Dec, 2026
+                            Sign in to save your test history, bookmarks, and
+                            personal results.
                           </div>
                         </div>
+                        <Link
+                          href="/auth"
+                          className="px-5 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold shrink-0"
+                        >
+                          Login / Sign Up
+                        </Link>
                       </div>
-
-                      <div className="flex items-center gap-3 shrink-0">
-                        <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs sm:text-sm">
-                          85%
-                        </span>
-                        <span className="text-gray-400 text-lg">›</span>
-                      </div>
-                    </button>
+                    )}
                   </div>
 
-                  {/* Keep Going! Card — Top 4 + Account User's Real Position */}
+                  {/* Keep Going! Card */}
                   <div className="lg:col-span-4 rounded-2xl bg-[#eff6ff] border border-[#bfdbfe]/80 p-5 flex flex-col justify-between gap-3">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
@@ -847,7 +936,9 @@ export function HomeDashboard({
                             Keep Going!
                           </h3>
                           <p className="text-[11px] text-gray-600">
-                            Top students &amp; your rank
+                            {user && !user.leaderboardOptOut
+                              ? "Top students & your rank"
+                              : "Top 5 students"}
                           </p>
                         </div>
                       </div>
@@ -890,13 +981,7 @@ export function HomeDashboard({
                                   #{student.rank}
                                 </span>
                                 <span className="truncate font-semibold">
-                                  {student.isCurrentUser
-                                    ? user
-                                      ? user.leaderboardOptOut
-                                        ? `${user.displayName} (Hidden)`
-                                        : user.displayName
-                                      : student.name
-                                    : student.name}
+                                  {student.name}
                                 </span>
                               </div>
                               <span
@@ -917,7 +1002,10 @@ export function HomeDashboard({
                 </section>
               </>
             ) : section === "leaderboard" ? (
-              <LeaderboardView onStartTest={openMockSetup} />
+              <LeaderboardView
+                viewer={leaderboardViewer}
+                onStartTest={openMockSetup}
+              />
             ) : section === "settings" ? (
               <section className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8">
                 {user ? (
@@ -951,59 +1039,83 @@ export function HomeDashboard({
               </section>
             ) : section === "bookmarks" ? (
               <section className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 space-y-4">
-                <div className="flex items-center justify-between gap-2">
-                  <div>
+                {!user ? (
+                  <div className="space-y-3">
                     <h1 className="text-xl font-extrabold text-gray-900">
                       Bookmarks
                     </h1>
-                    <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
-                      {bookmarkedQuestions.length} saved{" "}
-                      {bookmarkedQuestions.length === 1
-                        ? "question"
-                        : "questions"}
+                    <p className="text-sm text-gray-600">
+                      Sign in or create an account to save bookmarks and revisit
+                      them anytime.
                     </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => openQuestionsPreview(undefined, "practice")}
-                    className="px-4 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-xs font-bold text-white cursor-pointer"
-                  >
-                    Practice Questions →
-                  </button>
-                </div>
-
-                {bookmarkedQuestions.length > 0 ? (
-                  <div className="space-y-2.5">
-                    {bookmarkedQuestions.map((q) => (
-                      <div
-                        key={q.sourceHash}
-                        className="p-4 rounded-xl border border-gray-200 flex items-center justify-between gap-4"
+                    <div className="pt-2">
+                      <Link
+                        href="/auth"
+                        className="inline-block px-5 py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-xs font-bold text-white"
                       >
-                        <div className="min-w-0">
-                          <div className="text-xs font-bold text-[#2563eb]">
-                            {q.subject} · {q.year}
-                          </div>
-                          <div className="text-sm font-medium text-gray-800 truncate mt-0.5">
-                            {q.prompt}
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            openQuestionsPreview(q.subject, "practice")
-                          }
-                          className="px-3.5 py-1.5 rounded-full bg-[#eff6ff] hover:bg-[#dbeafe] text-xs font-bold text-[#1d4ed8] shrink-0 cursor-pointer"
-                        >
-                          Practice
-                        </button>
-                      </div>
-                    ))}
+                        Login or Sign Up
+                      </Link>
+                    </div>
                   </div>
                 ) : (
-                  <p className="text-sm text-gray-600">
-                    Questions you bookmark during practice or tests will appear
-                    here.
-                  </p>
+                  <>
+                    <div className="flex items-center justify-between gap-2">
+                      <div>
+                        <h1 className="text-xl font-extrabold text-gray-900">
+                          Bookmarks
+                        </h1>
+                        <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+                          {bookmarkedQuestions.length} saved{" "}
+                          {bookmarkedQuestions.length === 1
+                            ? "question"
+                            : "questions"}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openQuestionsPreview(undefined, "practice")
+                        }
+                        className="px-4 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-xs font-bold text-white cursor-pointer"
+                      >
+                        Practice Questions →
+                      </button>
+                    </div>
+
+                    {bookmarkedQuestions.length > 0 ? (
+                      <div className="space-y-2.5">
+                        {bookmarkedQuestions.map((q) => (
+                          <div
+                            key={q.sourceHash}
+                            className="p-4 rounded-xl border border-gray-200 flex items-center justify-between gap-4"
+                          >
+                            <div className="min-w-0">
+                              <div className="text-xs font-bold text-[#2563eb]">
+                                {q.subject} · {q.year}
+                              </div>
+                              <div className="text-sm font-medium text-gray-800 truncate mt-0.5">
+                                {q.prompt}
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                openQuestionsPreview(q.subject, "practice")
+                              }
+                              className="px-3.5 py-1.5 rounded-full bg-[#eff6ff] hover:bg-[#dbeafe] text-xs font-bold text-[#1d4ed8] shrink-0 cursor-pointer"
+                            >
+                              Practice
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-sm text-gray-600">
+                        Questions you bookmark during practice or tests will
+                        appear here.
+                      </p>
+                    )}
+                  </>
                 )}
               </section>
             ) : (
@@ -1011,26 +1123,52 @@ export function HomeDashboard({
                 <h1 className="text-xl font-extrabold text-gray-900">
                   My Results
                 </h1>
-                <p className="text-sm text-gray-600">
-                  Your completed mock exams and practice test scores will appear
-                  here.
-                </p>
-                <div className="pt-2 flex gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setSection("home")}
-                    className="px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800 cursor-pointer"
-                  >
-                    ← Back to Home
-                  </button>
-                  <button
-                    type="button"
-                    onClick={openMockSetup}
-                    className="px-5 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-xs font-bold text-white cursor-pointer"
-                  >
-                    Take a Mock Exam
-                  </button>
-                </div>
+                {!user ? (
+                  <>
+                    <p className="text-sm text-gray-600">
+                      Sign in or create an account to view your personal mock
+                      scores, subject breakdowns, and exam history.
+                    </p>
+                    <div className="pt-2 flex gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setSection("home")}
+                        className="px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800 cursor-pointer"
+                      >
+                        ← Back to Home
+                      </button>
+                      <Link
+                        href="/auth"
+                        className="px-5 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-xs font-bold text-white"
+                      >
+                        Login or Sign Up
+                      </Link>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-sm text-gray-600">
+                      Your completed mock exams and practice test scores will
+                      appear here.
+                    </p>
+                    <div className="pt-2 flex gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setSection("home")}
+                        className="px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800 cursor-pointer"
+                      >
+                        ← Back to Home
+                      </button>
+                      <button
+                        type="button"
+                        onClick={openMockSetup}
+                        className="px-5 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-xs font-bold text-white cursor-pointer"
+                      >
+                        Take a Mock Exam
+                      </button>
+                    </div>
+                  </>
+                )}
               </section>
             )}
           </div>
@@ -1045,6 +1183,7 @@ export function HomeDashboard({
         onClose={() => setSetupModalOpen(false)}
         onStart={(sel) => void handleStartConfiguredMock(sel)}
       />
+      {authPromptModal}
     </div>
   );
 }

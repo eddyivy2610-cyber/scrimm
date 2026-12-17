@@ -1,6 +1,31 @@
 import Link from "next/link";
-import React from "react";
+import React, { Suspense } from "react";
+import { connection } from "next/server";
 import { LeaderboardView } from "@/components/LeaderboardView";
+import { getSessionPayload } from "@/lib/auth";
+import { findUserById } from "@/lib/user-store";
+
+async function LeaderboardLoader() {
+  await connection();
+  const session = await getSessionPayload();
+  const user = session ? await findUserById(session.userId) : null;
+
+  return (
+    <LeaderboardView
+      viewer={
+        user
+          ? {
+              id: user.id,
+              displayName: user.displayName,
+              subjects: user.subjectCombination,
+              targetScore: user.targetScore,
+              leaderboardOptOut: user.leaderboardOptOut,
+            }
+          : null
+      }
+    />
+  );
+}
 
 export default function LeaderboardPage() {
   return (
@@ -41,7 +66,15 @@ export default function LeaderboardPage() {
       </header>
 
       <main className="max-w-6xl mx-auto px-4 sm:px-8 py-6">
-        <LeaderboardView />
+        <Suspense
+          fallback={
+            <div className="p-8 text-center text-sm text-gray-500">
+              Loading leaderboard...
+            </div>
+          }
+        >
+          <LeaderboardLoader />
+        </Suspense>
       </main>
     </div>
   );

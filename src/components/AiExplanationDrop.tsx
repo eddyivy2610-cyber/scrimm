@@ -1,20 +1,23 @@
 "use client";
 
+import Link from "next/link";
 import React, { useState } from "react";
 import { MathText } from "@/components/MathText";
 
 interface AiExplanationDropProps {
   questionKey: string;
   explanationText?: string;
+  isAuthenticated?: boolean;
 }
 
 /**
  * Collapsible AI Explanation card — rendered ONLY in Review / Practice feedback mode,
- * never during live mock/test sessions.
+ * never during live mock/test sessions. Requires a signed-in account to expand.
  */
 export function AiExplanationDrop({
   questionKey,
   explanationText,
+  isAuthenticated = false,
 }: AiExplanationDropProps) {
   const [openKey, setOpenKey] = useState<string | null>(null);
   const isOpen = openKey === questionKey;
@@ -49,7 +52,9 @@ export function AiExplanationDrop({
             </span>
           </div>
           <p className="text-xs text-gray-500 truncate">
-            Tap to view a step-by-step explanation for this question...
+            {isAuthenticated
+              ? "Tap to view a step-by-step explanation for this question..."
+              : "Sign in to view step-by-step AI explanations..."}
           </p>
         </div>
 
@@ -69,7 +74,20 @@ export function AiExplanationDrop({
 
       {isOpen && (
         <div className="px-4 pb-4 pt-2 border-t border-gray-100 bg-[#f8fbff] text-xs sm:text-sm text-gray-700 leading-relaxed">
-          {explanationText ? (
+          {!isAuthenticated ? (
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-gray-600">
+                Create a free account or sign in to unlock AI explanations in
+                Practice &amp; Review mode.
+              </span>
+              <Link
+                href="/auth"
+                className="px-4 py-1.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold shrink-0"
+              >
+                Login / Sign Up →
+              </Link>
+            </div>
+          ) : explanationText ? (
             <MathText text={explanationText} />
           ) : (
             <p className="text-gray-600">

@@ -15,6 +15,14 @@ export interface RankedLeaderboardEntry extends LeaderboardEntry {
   rank: number;
 }
 
+export interface LeaderboardViewer {
+  id: string;
+  displayName: string;
+  subjects?: string[];
+  targetScore?: number | null;
+  leaderboardOptOut?: boolean;
+}
+
 export const LEADERBOARD_DATA: Record<LeaderboardTimeframe, LeaderboardEntry[]> = {
   week: [
     {
@@ -61,16 +69,6 @@ export const LEADERBOARD_DATA: Record<LeaderboardTimeframe, LeaderboardEntry[]> 
       accuracy: 84,
       score: 324,
       testsCompleted: 8,
-    },
-    {
-      id: "5",
-      name: "You (LJ)",
-      initials: "LJ",
-      subjects: "ENG · MAT · PHY · CHM",
-      accuracy: 85,
-      score: 320,
-      testsCompleted: 8,
-      isCurrentUser: true,
     },
     {
       id: "7",
@@ -120,16 +118,6 @@ export const LEADERBOARD_DATA: Record<LeaderboardTimeframe, LeaderboardEntry[]> 
       testsCompleted: 21,
     },
     {
-      id: "5",
-      name: "You (LJ)",
-      initials: "LJ",
-      subjects: "ENG · MAT · PHY · CHM",
-      accuracy: 85,
-      score: 331,
-      testsCompleted: 19,
-      isCurrentUser: true,
-    },
-    {
       id: "6",
       name: "Samuel Eze",
       initials: "SE",
@@ -177,16 +165,6 @@ export const LEADERBOARD_DATA: Record<LeaderboardTimeframe, LeaderboardEntry[]> 
       testsCompleted: 38,
     },
     {
-      id: "5",
-      name: "You (LJ)",
-      initials: "LJ",
-      subjects: "ENG · MAT · PHY · CHM",
-      accuracy: 85,
-      score: 334,
-      testsCompleted: 28,
-      isCurrentUser: true,
-    },
-    {
       id: "6",
       name: "Samuel Eze",
       initials: "SE",
@@ -198,23 +176,60 @@ export const LEADERBOARD_DATA: Record<LeaderboardTimeframe, LeaderboardEntry[]> 
   ],
 };
 
+function makeInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "U";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+function formatSubjectCodes(subjects?: string[]): string {
+  if (!subjects || subjects.length === 0) return "ENG · MAT · PHY · CHM";
+  return subjects
+    .map((s) => s.slice(0, 3).toUpperCase())
+    .join(" · ");
+}
+
 export function getRankedLeaderboard(
-  timeframe: LeaderboardTimeframe = "week"
+  timeframe: LeaderboardTimeframe = "week",
+  viewer?: LeaderboardViewer | null
 ): RankedLeaderboardEntry[] {
-  return [...LEADERBOARD_DATA[timeframe]]
+  const list: LeaderboardEntry[] = [...LEADERBOARD_DATA[timeframe]];
+
+  if (viewer && !viewer.leaderboardOptOut) {
+    const score =
+      timeframe === "week" ? 312 : timeframe === "month" ? 326 : 334;
+    list.push({
+      id: viewer.id,
+      name: viewer.displayName,
+      initials: makeInitials(viewer.displayName),
+      subjects: formatSubjectCodes(viewer.subjects),
+      accuracy: 84,
+      score,
+      testsCompleted: timeframe === "week" ? 6 : timeframe === "month" ? 16 : 26,
+      isCurrentUser: true,
+    });
+  }
+
+  return list
     .sort((a, b) => b.score - a.score)
     .map((entry, idx) => ({ ...entry, rank: idx + 1 }));
 }
 
 /**
- * Returns 5 rows for the dashboard "Keep Going!" preview:
- * the top 4 students plus the account user at their real rank
- * (or top 5 if the account user is already inside the top 4).
+ * For guests or opted-out users: returns strictly the public top 5 students (no user name).
+ * For signed-in users on the leaderboard: returns top 4 + the account user's real rank.
  */
-export function getTopFiveWithCurrentUser(
-  timeframe: LeaderboardTimeframe = "week"
+export function getKeepGoingTopFive(
+  timeframe: LeaderboardTimeframe = "week",
+  viewer?: LeaderboardViewer | null
 ): RankedLeaderboardEntry[] {
-  const ranked = getRankedLeaderboard(timeframe);
+  const ranked = getRankedLeaderboard(timeframe, viewer);
+
+  if (!viewer || viewer.leaderboardOptOut) {
+    return ranked.slice(0, 5);
+  }
+
   const topFour = ranked.slice(0, 4);
   const currentUser = ranked.find((entry) => entry.isCurrentUser);
 

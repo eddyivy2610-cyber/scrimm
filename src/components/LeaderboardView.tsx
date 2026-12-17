@@ -1,29 +1,42 @@
 "use client";
 
+import Link from "next/link";
 import React, { useMemo, useState } from "react";
 import {
   getRankedLeaderboard,
   type LeaderboardTimeframe,
+  type LeaderboardViewer,
 } from "@/lib/leaderboard";
 
 interface LeaderboardViewProps {
+  viewer?: LeaderboardViewer | null;
   onStartTest?: () => void;
 }
 
-export function LeaderboardView({ onStartTest }: LeaderboardViewProps) {
+export function LeaderboardView({
+  viewer = null,
+  onStartTest,
+}: LeaderboardViewProps) {
   const [timeframe, setTimeframe] = useState<LeaderboardTimeframe>("week");
   const [subjectFilter, setSubjectFilter] = useState<string>("ALL");
 
   const entries = useMemo(() => {
-    const list = getRankedLeaderboard(timeframe);
-    if (subjectFilter === "ALL") return list;
-    return list
-      .filter((e) => e.subjects.includes(subjectFilter))
-      .map((e, idx) => ({ ...e, rank: idx + 1 }));
-  }, [timeframe, subjectFilter]);
+    const list = getRankedLeaderboard(timeframe, viewer);
+    const filtered =
+      subjectFilter === "ALL"
+        ? list
+        : list
+            .filter((e) => e.subjects.includes(subjectFilter))
+            .map((e, idx) => ({ ...e, rank: idx + 1 }));
+
+    // Guests get public top 5 view only (no user name included)
+    return viewer ? filtered : filtered.slice(0, 5);
+  }, [timeframe, subjectFilter, viewer]);
 
   const topThree = entries.slice(0, 3);
-  const currentUser = entries.find((e) => e.isCurrentUser) ?? null;
+  const currentUser = viewer
+    ? entries.find((e) => e.isCurrentUser) ?? null
+    : null;
 
   return (
     <div className="space-y-6">
@@ -32,7 +45,9 @@ export function LeaderboardView({ onStartTest }: LeaderboardViewProps) {
         <div>
           <h1 className="text-2xl font-extrabold text-gray-900">Leaderboard</h1>
           <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
-            Top UTME mock scores and weekly study rankings
+            {viewer
+              ? "Top UTME mock scores and weekly study rankings"
+              : "Top 5 UTME performers this period"}
           </p>
         </div>
 
@@ -143,37 +158,57 @@ export function LeaderboardView({ onStartTest }: LeaderboardViewProps) {
         </section>
       )}
 
-      {/* Current User Highlight Banner */}
-      {currentUser && (
-        <section className="rounded-2xl bg-[#eff6ff] border border-[#bfdbfe] px-5 py-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#2563eb] text-white text-xs font-bold flex items-center justify-center">
-              #{currentUser.rank}
+      {/* Current User Highlight Banner (signed in only) */}
+      {viewer ? (
+        currentUser && (
+          <section className="rounded-2xl bg-[#eff6ff] border border-[#bfdbfe] px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-[#2563eb] text-white text-xs font-bold flex items-center justify-center">
+                #{currentUser.rank}
+              </div>
+              <div>
+                <div className="text-sm font-bold text-gray-900">
+                  Your Current Standing
+                </div>
+                <div className="text-xs text-gray-600">
+                  Best Score: {currentUser.score}/400 · {currentUser.accuracy}%
+                  average accuracy
+                </div>
+              </div>
             </div>
-            <div>
-              <div className="text-sm font-bold text-gray-900">
-                Your Current Standing
-              </div>
-              <div className="text-xs text-gray-600">
-                Best Score: {currentUser.score}/400 · {currentUser.accuracy}%
-                average accuracy
-              </div>
+
+            {onStartTest && (
+              <button
+                type="button"
+                onClick={onStartTest}
+                className="px-5 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold cursor-pointer transition-colors"
+              >
+                Take a Test to Climb →
+              </button>
+            )}
+          </section>
+        )
+      ) : (
+        <section className="rounded-2xl bg-[#eff6ff] border border-[#bfdbfe] px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div className="text-sm font-bold text-gray-900">
+              Want to see your rank on the leaderboard?
+            </div>
+            <div className="text-xs text-gray-600">
+              Sign in or create a free account to compete and track your mock
+              scores.
             </div>
           </div>
-
-          {onStartTest && (
-            <button
-              type="button"
-              onClick={onStartTest}
-              className="px-5 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold cursor-pointer transition-colors"
-            >
-              Take a Test to Climb →
-            </button>
-          )}
+          <Link
+            href="/auth"
+            className="px-5 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold transition-colors"
+          >
+            Login / Sign Up →
+          </Link>
         </section>
       )}
 
-      {/* Full Rankings Table */}
+      {/* Rankings Table */}
       <section className="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-2xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">

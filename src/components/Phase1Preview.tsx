@@ -63,8 +63,10 @@ interface Phase1PreviewProps {
   initialSubject?: string;
   initialMode?: "test" | "practice" | "review";
   fieldLabel?: string;
+  isAuthenticated?: boolean;
   initialBookmarkedKeys?: string[];
   onToggleBookmark?: (sourceHash: string) => void;
+  onRequireAuth?: (reason: string) => void;
   onBackHome?: () => void;
 }
 
@@ -82,8 +84,10 @@ export function Phase1Preview({
   initialSubject,
   initialMode = "test",
   fieldLabel,
+  isAuthenticated = false,
   initialBookmarkedKeys,
   onToggleBookmark,
+  onRequireAuth,
   onBackHome,
 }: Phase1PreviewProps) {
   const [sessionMode, setSessionMode] = useState<"test" | "practice" | "review">(
@@ -179,6 +183,10 @@ export function Phase1Preview({
   };
 
   const toggleFlag = (sourceHash: string) => {
+    if (!isAuthenticated) {
+      onRequireAuth?.("Sign in to save bookmarks to your account.");
+      return;
+    }
     setFlaggedByHash((prev) => ({
       ...prev,
       [sourceHash]: !prev[sourceHash],
@@ -846,6 +854,7 @@ export function Phase1Preview({
                       Boolean(feedbackByHash[currentQuestion.sourceHash]))) && (
                     <AiExplanationDrop
                       questionKey={currentQuestion.sourceHash}
+                      isAuthenticated={isAuthenticated}
                       explanationText={
                         feedbackByHash[currentQuestion.sourceHash]?.explanation ||
                         undefined
