@@ -9,6 +9,7 @@
     "lint": "eslint",
     "data:inspect": "tsx scripts/inspect-data.ts",
     "data:import": "tsx scripts/import-questions.ts",
+    "admin:create": "tsx scripts/create-admin.ts",
     "test": "vitest run",
     "test:watch": "vitest"
   },

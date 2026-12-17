@@ -1547,3 +1547,135 @@ export async function invalidateExamAttempt(input: {
 
   return { attempt: store.attempts[idx], auditLog };
 }
+
+/**
+ * Records an immutable administrative audit entry.
+ */
+export async function appendAuditLog(input: {
+  adminId: string;
+  action: string;
+  targetType: string;
+  targetId: string;
+  reason: string;
+  before?: unknown;
+  after?: unknown;
+}): Promise<StoredAuditLog> {
+  ensureDevFallbackAllowed();
+  const now = new Date();
+
+  if (isDbConfigured()) {
+    await connectDB();
+    const doc = await AuditLog.create({
+      adminId: input.adminId,
+      action: input.action,
+      targetType: input.targetType,
+      targetId: input.targetId,
+      reason: input.reason,
+      before: input.before ?? null,
+      after: input.after ?? null,
+    });
+    return {
+      id: String(doc._id),
+      adminId: doc.adminId,
+      action: doc.action,
+      targetType: doc.targetType,
+      targetId: doc.targetId,
+      reason: doc.reason,
+      before: doc.before,
+      after: doc.after,
+      createdAt: toIso(doc.createdAt),
+    };
+  }
+
+  const store = readDevStore();
+  const entry: StoredAuditLog = {
+    id: crypto.randomUUID(),
+    adminId: input.adminId,
+    action: input.action,
+    targetType: input.targetType,
+    targetId: input.targetId,
+    reason: input.reason,
+    before: input.before ?? null,
+    after: input.after ?? null,
+    createdAt: now.toISOString(),
+  };
+  store.auditLogs.push(entry);
+  writeDevStore(store);
+  return entry;
+}
+
+/**
+ * Lists recent administrative audit log entries (newest first).
+ */
+export async function listAuditLogs(limit = 100): Promise<StoredAuditLog[]> {
+  ensureDevFallbackAllowed();
+  if (isDbConfigured()) {
+    await connectDB();
+    const docs = await AuditLog.find({})
+      .sort({ createdAt: -1 })
+      .limit(limit)
+      .lean();
+    return docs.map((d) => ({
+      id: String(d._id),
+      adminId: d.adminId,
+      action: d.action,
+      targetType: d.targetType,
+      targetId: d.targetId,
+      reason: d.reason,
+      before: d.before,
+      after: d.after,
+      createdAt: toIso(d.createdAt),
+    }));
+  }
+
+  const store = readDevStore();
+  return [...store.auditLogs]
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .slice(0, limit);
+}
+
+/**
+ * Lists all attempts across users for Scrimm Admin inspection & moderation.
+ */
+export async function listAllAttemptsForAdmin(filters?: {
+  status?: AttemptStatus | "all";
+  mode?: "mock" | "ranked" | "all";
+  rankedExamId?: string | null;
+  limit?: number;
+}): Promise<StoredExamAttempt[]> {
+  ensureDevFallbackAllowed();
+  const max = filters?.limit ?? 100;
+
+  if (isDbConfigured()) {
+    await connectDB();
+    const query: Record<string, unknown> = {};
+    if (filters?.status && filters.status !== "all") query.status = filters.status;
+    if (filters?.mode && filters.mode !== "all") query.mode = filters.mode;
+    if (filters?.rankedExamId) query.rankedExamId = filters.rankedExamId;
+
+    const docs = await ExamAttempt.find(query)
+      .sort({ createdAt: -1 })
+      .limit(max)
+      .lean();
+    return docs.map((d) =>
+      mapMongoAttempt(d as unknown as Record<string, unknown>)
+    );
+  }
+
+  const store = readDevStore();
+  return store.attempts
+    .filter((a) => {
+      if (filters?.status && filters.status !== "all" && a.status !== filters.status) {
+        return false;
+      }
+      if (filters?.mode && filters.mode !== "all" && a.mode !== filters.mode) {
+        return false;
+      }
+      if (filters?.rankedExamId && a.rankedExamId !== filters.rankedExamId) {
+        return false;
+      }
+      return true;
+    })
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .slice(0, max);
+}

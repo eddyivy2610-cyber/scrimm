@@ -446,6 +446,73 @@ export async function listQuestionFlags(
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
+/**
+ * Resolves or dismisses an AI disagreement flag in Scrimm Admin.
+ */
+export async function resolveQuestionFlag(input: {
+  flagId: string;
+  adminId: string;
+  status: "resolved" | "dismissed";
+  resolutionNote: string;
+}): Promise<StoredQuestionFlag | null> {
+  const now = new Date();
+  const note = input.resolutionNote.trim();
+
+  if (isDbConfigured()) {
+    await connectDB();
+    const doc = await QuestionFlag.findByIdAndUpdate(
+      input.flagId,
+      {
+        $set: {
+          status: input.status,
+          resolvedBy: input.adminId,
+          resolutionNote: note,
+          resolvedAt: now,
+        },
+      },
+      { returnDocument: "after" }
+    ).lean();
+    if (!doc) return null;
+
+    await Question.updateOne(
+      { sourceHash: doc.sourceHash },
+      { $set: { aiFlagged: false } }
+    );
+
+    return {
+      id: String(doc._id),
+      sourceHash: doc.sourceHash,
+      subject: doc.subject,
+      year: doc.year,
+      storedOption: doc.storedOption as OptionKey,
+      aiSuggestedOption: doc.aiSuggestedOption as OptionKey,
+      aiModel: doc.aiModel,
+      aiExcerpt: doc.aiExcerpt,
+      status: doc.status as FlagStatus,
+      resolvedBy: doc.resolvedBy ?? null,
+      resolutionNote: doc.resolutionNote ?? "",
+      resolvedAt: doc.resolvedAt ? new Date(doc.resolvedAt).toISOString() : null,
+      createdAt: doc.createdAt
+        ? new Date(doc.createdAt).toISOString()
+        : now.toISOString(),
+    };
+  }
+
+  const store = readDevAiStore();
+  const idx = store.flags.findIndex((f) => f.id === input.flagId);
+  if (idx < 0) return null;
+
+  store.flags[idx] = {
+    ...store.flags[idx],
+    status: input.status,
+    resolvedBy: input.adminId,
+    resolutionNote: note,
+    resolvedAt: now.toISOString(),
+  };
+  writeDevAiStore(store);
+  return store.flags[idx];
+}
+
 function buildExplainPrompts(question: ServerGradedQuestion): {
   system: string;
   user: string;

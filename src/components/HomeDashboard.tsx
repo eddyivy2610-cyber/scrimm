@@ -793,6 +793,15 @@ export function HomeDashboard({
                           {user.email}
                         </div>
                       </div>
+                      {user.role === "admin" && (
+                        <Link
+                          href="/admin"
+                          onClick={() => setProfileMenuOpen(false)}
+                          className="block w-full text-left px-3 py-2 rounded-xl hover:bg-[#eff6ff] text-[#1d4ed8] font-bold"
+                        >
+                          Scrimm Admin →
+                        </Link>
+                      )}
                       <button
                         type="button"
                         onClick={() => {

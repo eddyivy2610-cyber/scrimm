@@ -214,6 +214,75 @@ export async function createUserAccount(input: {
 }
 
 /**
+ * CLI-only helper used by `scripts/create-admin.ts` to create or promote an admin account.
+ */
+export async function promoteOrCreateAdminAccount(input: {
+  fullName: string;
+  email: string;
+  password: string;
+}): Promise<{ user: PublicUser; promoted: boolean }> {
+  ensureDevFallbackAllowed();
+  const normalizedEmail = input.email.trim().toLowerCase();
+  const now = new Date();
+
+  if (isDbConfigured()) {
+    await connectDB();
+    const existing = await User.findOne({ email: normalizedEmail });
+    if (existing) {
+      existing.role = "admin";
+      await existing.save();
+      return { user: sanitizeMongoUser(existing), promoted: true };
+    }
+    const created = await User.create({
+      fullName: input.fullName.trim(),
+      email: normalizedEmail,
+      passwordHash: hashPassword(input.password),
+      displayName: input.fullName.trim(),
+      role: "admin",
+      consentAcceptedAt: now,
+      leaderboardOptOut: true,
+      failedLoginAttempts: 0,
+      lockoutUntil: null,
+      tokenVersion: 0,
+    });
+    return { user: sanitizeMongoUser(created), promoted: false };
+  }
+
+  const users = readDevUsers();
+  const existingIdx = users.findIndex((u) => u.email === normalizedEmail);
+  if (existingIdx >= 0) {
+    users[existingIdx].role = "admin";
+    writeDevUsers(users);
+    return { user: sanitizeDevUser(users[existingIdx]), promoted: true };
+  }
+
+  const newUser: StoredDevUser = {
+    id: crypto.randomUUID(),
+    fullName: input.fullName.trim(),
+    email: normalizedEmail,
+    displayName: input.fullName.trim(),
+    role: "admin",
+    phone: "",
+    field: null,
+    subjectCombination: [],
+    targetScore: null,
+    leaderboardOptOut: true,
+    bookmarkedQuestionIds: [],
+    createdAt: now.toISOString(),
+    passwordHash: hashPassword(input.password),
+    consentAcceptedAt: now.toISOString(),
+    passwordResetTokenHash: null,
+    passwordResetExpiresAt: null,
+    failedLoginAttempts: 0,
+    lockoutUntil: null,
+    tokenVersion: 0,
+  };
+  users.push(newUser);
+  writeDevUsers(users);
+  return { user: sanitizeDevUser(newUser), promoted: false };
+}
+
+/**
  * Authenticates a user with brute-force lockout (5 consecutive failures => 15-min lockout)
  * and constant-time dummy hashing when the email does not exist.
  */
