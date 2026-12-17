@@ -21,7 +21,7 @@ const ltAvocado = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "CBT Pro — JAMB UTME CBT Practice",
+  title: "scrimmed — JAMB UTME CBT Practice",
   description: "JAMB UTME Computer-Based Test practice and mock exam platform",
 };
 

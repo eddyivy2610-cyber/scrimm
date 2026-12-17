@@ -151,8 +151,11 @@ export function HomeDashboard({
               <path d="M12 8v4l2.5 2.5M12 2v3M12 19v3M2 12h3M19 12h3" strokeLinecap="round" />
             </svg>
           </div>
-          <span className="text-lg font-extrabold tracking-tight text-gray-900">
-            CBT <span className="text-[#eab308]">Pro</span>
+          <span className="text-xl font-extrabold tracking-tight text-gray-900 leading-none">
+            scrimm
+            <sub className="text-[#eab308] text-xs font-extrabold ml-0.5">
+              ed
+            </sub>
           </span>
         </div>
 
