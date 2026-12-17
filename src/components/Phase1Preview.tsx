@@ -42,6 +42,8 @@ interface Phase1PreviewProps {
   summary: PreviewInspectionSummary;
   questionsBySubject: Record<string, PreviewQuestion[]>;
   subjects: string[];
+  initialSubject?: string;
+  onBackHome?: () => void;
 }
 
 const OPTION_LIST: OptionKey[] = ["A", "B", "C", "D"];
@@ -50,9 +52,13 @@ export function Phase1Preview({
   summary,
   questionsBySubject,
   subjects,
+  initialSubject,
+  onBackHome,
 }: Phase1PreviewProps) {
   const [activeSubject, setActiveSubject] = useState<string>(
-    subjects[0] ?? "English"
+    initialSubject && subjects.includes(initialSubject)
+      ? initialSubject
+      : (subjects[0] ?? "English")
   );
   const [indexBySubject, setIndexBySubject] = useState<Record<string, number>>(
     {}
@@ -143,13 +149,24 @@ export function Phase1Preview({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowInspector((v) => !v)}
-            className="bg-[#9f3318] hover:bg-[#872912] transition-colors text-white font-semibold text-xs sm:text-sm px-4 sm:px-6 py-1.5 rounded-full shadow-inner cursor-pointer shrink-0"
-          >
-            {showInspector ? "Hide Data Report" : "Data Report"}
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            {onBackHome && (
+              <button
+                type="button"
+                onClick={onBackHome}
+                className="bg-white/15 hover:bg-white/25 transition-colors text-white font-semibold text-xs sm:text-sm px-3 sm:px-4 py-1.5 rounded-full cursor-pointer"
+              >
+                ← Home
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setShowInspector((v) => !v)}
+              className="bg-[#9f3318] hover:bg-[#872912] transition-colors text-white font-semibold text-xs sm:text-sm px-4 sm:px-6 py-1.5 rounded-full shadow-inner cursor-pointer"
+            >
+              {showInspector ? "Hide Data Report" : "Data Report"}
+            </button>
+          </div>
 
           <div
             className="flex items-center bg-[#ee4216] border-2 border-[#b91c1c] rounded-full px-3 sm:px-4 py-1 font-mono font-bold text-xs sm:text-sm tracking-wider shadow-sm shrink-0"

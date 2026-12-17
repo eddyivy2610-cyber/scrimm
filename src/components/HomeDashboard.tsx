@@ -1,0 +1,718 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import {
+  Phase1Preview,
+  type PreviewInspectionSummary,
+  type PreviewQuestion,
+} from "@/components/Phase1Preview";
+
+type NavSection = "home" | "results" | "questions" | "bookmarks" | "settings";
+
+interface HomeDashboardProps {
+  summary: PreviewInspectionSummary;
+  questionsBySubject: Record<string, PreviewQuestion[]>;
+  subjects: string[];
+}
+
+export function HomeDashboard({
+  summary,
+  questionsBySubject,
+  subjects,
+}: HomeDashboardProps) {
+  const [section, setSection] = useState<NavSection>("home");
+  const [selectedSubject, setSelectedSubject] = useState<string>(
+    subjects[0] ?? "English"
+  );
+  const [searchQuery, setSearchQuery] = useState("");
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  const openQuestionsPreview = (subj?: string) => {
+    if (subj && subjects.includes(subj)) {
+      setSelectedSubject(subj);
+    }
+    setSection("questions");
+    setMobileNavOpen(false);
+  };
+
+  const filteredSubjects = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return subjects;
+    return subjects.filter((s) => s.toLowerCase().includes(q));
+  }, [subjects, searchQuery]);
+
+  if (section === "questions") {
+    return (
+      <Phase1Preview
+        summary={summary}
+        questionsBySubject={questionsBySubject}
+        subjects={subjects}
+        initialSubject={selectedSubject}
+        onBackHome={() => setSection("home")}
+      />
+    );
+  }
+
+  const navItems: Array<{
+    id: NavSection;
+    label: string;
+    icon: React.ReactNode;
+  }> = [
+    {
+      id: "home",
+      label: "Home",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+          <path d="M12 3.17 3.29 10.6a1 1 0 0 0 .65 1.76H6v7.14a1 1 0 0 0 1 1h3.5v-5.5h3v5.5H17a1 1 0 0 0 1-1v-7.14h2.06a1 1 0 0 0 .65-1.76L12 3.17Z" />
+        </svg>
+      ),
+    },
+    {
+      id: "results",
+      label: "My Results",
+      icon: (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          className="w-4 h-4"
+        >
+          <path d="M4 20h16M7 20v-6m5 6V9m5 11V5" strokeLinecap="round" />
+        </svg>
+      ),
+    },
+    {
+      id: "questions",
+      label: "Past Questions",
+      icon: (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          className="w-4 h-4"
+        >
+          <rect x="5" y="3.5" width="14" height="17" rx="2" />
+          <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5" strokeLinecap="round" />
+        </svg>
+      ),
+    },
+    {
+      id: "bookmarks",
+      label: "Bookmarks",
+      icon: (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          className="w-4 h-4"
+        >
+          <path
+            d="M6.5 4.5h11a1 1 0 0 1 1 1v15l-6.5-4-6.5 4v-15a1 1 0 0 1 1-1Z"
+            strokeLinejoin="round"
+          />
+        </svg>
+      ),
+    },
+    {
+      id: "settings",
+      label: "Settings",
+      icon: (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          className="w-4 h-4"
+        >
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.2.64.78 1.08 1.45 1.09H21a2 2 0 1 1 0 4h-.09c-.67.01-1.25.45-1.51 1.09Z" />
+        </svg>
+      ),
+    },
+  ];
+
+  const renderSidebarContent = () => (
+    <div className="flex flex-col h-full justify-between relative overflow-hidden">
+      <div>
+        {/* Brand Logo */}
+        <div className="flex items-center gap-2.5 px-5 pt-6 pb-8">
+          <div className="w-8 h-8 rounded-lg bg-[#f5c018] flex items-center justify-center shadow-xs">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#111827"
+              strokeWidth="2.2"
+              className="w-5 h-5"
+            >
+              <circle cx="12" cy="12" r="7" />
+              <path d="M12 8v4l2.5 2.5M12 2v3M12 19v3M2 12h3M19 12h3" strokeLinecap="round" />
+            </svg>
+          </div>
+          <span className="text-lg font-extrabold tracking-tight text-gray-900">
+            CBT <span className="text-[#eab308]">Pro</span>
+          </span>
+        </div>
+
+        {/* Navigation Links */}
+        <nav className="px-3 space-y-1.5" aria-label="Main navigation">
+          {navItems.map((item) => {
+            const active = section === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  if (item.id === "questions") {
+                    openQuestionsPreview();
+                  } else {
+                    setSection(item.id);
+                    setMobileNavOpen(false);
+                  }
+                }}
+                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm transition-colors cursor-pointer ${
+                  active
+                    ? "bg-[#fef3c7] text-gray-900 font-semibold"
+                    : "text-gray-600 hover:bg-gray-100 hover:text-gray-900 font-medium"
+                }`}
+              >
+                <span className={active ? "text-gray-900" : "text-gray-500"}>
+                  {item.icon}
+                </span>
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+
+      {/* Bottom Aim Higher Promo Card + Golden Corner Wave */}
+      <div className="px-4 pb-8 pt-6 relative z-10">
+        <div className="rounded-2xl bg-[#fff8e1] border border-[#fde68a]/70 p-4 text-center shadow-xs">
+          <div className="mx-auto mb-2 w-8 h-8 flex items-center justify-center text-[#eab308]">
+            <svg viewBox="0 0 24 24" fill="currentColor" className="w-7 h-7">
+              <path d="M3.5 18.5h17v2h-17v-2Zm0-2L2 7.5l5.5 4L12 5l4.5 6.5 5.5-4-1.5 9h-17Z" />
+            </svg>
+          </div>
+          <h3 className="text-sm font-bold text-gray-900">Aim Higher</h3>
+          <p className="text-xs text-gray-600 mt-1 leading-relaxed">
+            Prepare smarter,
+            <br />
+            score better.
+          </p>
+          <button
+            type="button"
+            onClick={() => openQuestionsPreview()}
+            className="mt-3 w-full bg-[#f5c018] hover:bg-[#e5b00b] transition-colors text-gray-900 font-bold text-xs py-2 px-4 rounded-full cursor-pointer shadow-xs"
+          >
+            Get Started
+          </button>
+        </div>
+      </div>
+
+      {/* Decorative bottom-left curved accent */}
+      <svg
+        viewBox="0 0 220 70"
+        className="absolute bottom-0 left-0 w-full h-14 pointer-events-none"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0,15 C75,10 135,35 215,70 L0,70 Z"
+          fill="#fde68a"
+          opacity="0.7"
+        />
+        <path
+          d="M0,32 C55,28 100,48 145,70 L0,70 Z"
+          fill="#f5c018"
+          opacity="0.85"
+        />
+      </svg>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-[#f5f6f8] text-gray-900 flex flex-col lg:flex-row">
+      {/* Desktop Left Sidebar */}
+      <aside className="hidden lg:block w-60 xl:w-64 bg-white border-r border-gray-200/80 shrink-0">
+        {renderSidebarContent()}
+      </aside>
+
+      {/* Mobile Drawer */}
+      {mobileNavOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex">
+          <div
+            className="fixed inset-0 bg-black/30"
+            onClick={() => setMobileNavOpen(false)}
+          />
+          <aside className="relative z-10 w-64 bg-white h-full shadow-xl">
+            {renderSidebarContent()}
+          </aside>
+        </div>
+      )}
+
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col min-w-0">
+        {/* Top Search & Profile Header */}
+        <header className="bg-white/80 backdrop-blur-xs border-b border-gray-200/70 px-4 sm:px-8 py-3.5">
+          <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 flex-1 max-w-md">
+              <button
+                type="button"
+                onClick={() => setMobileNavOpen(true)}
+                aria-label="Open menu"
+                className="lg:hidden p-2 rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-100 cursor-pointer"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  className="w-5 h-5"
+                >
+                  <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" />
+                </svg>
+              </button>
+
+              <div className="relative flex-1">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" strokeLinecap="round" />
+                </svg>
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search for subjects or exams..."
+                  className="w-full bg-[#f3f4f6] border border-transparent focus:border-[#f5c018] focus:bg-white rounded-full pl-10 pr-4 py-2 text-xs sm:text-sm text-gray-800 placeholder:text-gray-400 outline-none transition-colors"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 shrink-0">
+              <button
+                type="button"
+                aria-label="Notifications"
+                className="relative p-2 rounded-full text-gray-600 hover:bg-gray-100 cursor-pointer"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  className="w-5 h-5"
+                >
+                  <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9Z" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" strokeLinecap="round" />
+                </svg>
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white" />
+              </button>
+
+              <div className="flex items-center gap-1.5 cursor-pointer">
+                <div className="w-9 h-9 rounded-full bg-[#18181b] text-white text-xs font-bold flex items-center justify-center">
+                  LJ
+                </div>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  className="w-4 h-4 text-gray-500 hidden sm:block"
+                >
+                  <path d="m6 9 6 6 6-6" strokeLinecap="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        {/* Main Dashboard Body */}
+        <main className="flex-1 px-4 sm:px-8 py-6">
+          <div className="max-w-6xl mx-auto space-y-6">
+            {section === "home" ? (
+              <>
+                {/* Hero Banner */}
+                <section
+                  className="relative overflow-hidden rounded-2xl px-6 sm:px-10 py-7 sm:py-8 shadow-xs border border-[#fde68a]/60"
+                  style={{
+                    background:
+                      "linear-gradient(115deg, #fff9e6 0%, #fef0be 58%, #fde38a 100%)",
+                  }}
+                >
+                  <div className="relative z-10 max-w-lg space-y-3">
+                    <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900">
+                      Welcome back!
+                    </h1>
+                    <p className="text-sm sm:text-base text-gray-700">
+                      Let&apos;s get you ready for your next exam.
+                    </p>
+                    <div className="pt-1">
+                      <button
+                        type="button"
+                        onClick={() => openQuestionsPreview()}
+                        className="inline-flex items-center gap-2 bg-[#f5c018] hover:bg-[#e5b00b] transition-colors text-gray-900 font-bold text-xs sm:text-sm px-6 py-2.5 rounded-full shadow-xs cursor-pointer"
+                      >
+                        <span>Start a Practice Test</span>
+                        <span aria-hidden="true">›</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Checklist & Pencil Illustration */}
+                  <div className="hidden md:block absolute right-8 lg:right-14 top-1/2 -translate-y-1/2 pointer-events-none">
+                    <svg
+                      viewBox="0 0 240 165"
+                      className="w-56 h-36"
+                      aria-hidden="true"
+                    >
+                      {/* Spark lines */}
+                      <path
+                        d="M28 56 L12 44 M24 72 L6 72 M32 88 L16 100"
+                        stroke="#f5b800"
+                        strokeWidth="4.5"
+                        strokeLinecap="round"
+                      />
+                      {/* Checklist Card */}
+                      <g transform="rotate(8 135 82)">
+                        <rect
+                          x="68"
+                          y="14"
+                          width="124"
+                          height="140"
+                          rx="12"
+                          fill="#ffffff"
+                          opacity="0.95"
+                        />
+                        {[36, 70, 104].map((y, idx) => (
+                          <g key={y}>
+                            <rect
+                              x="84"
+                              y={y}
+                              width="20"
+                              height="20"
+                              rx="4"
+                              fill="#e5e7eb"
+                            />
+                            <path
+                              d={`M89 ${y + 10} l4 4 l7 -8`}
+                              fill="none"
+                              stroke="#111827"
+                              strokeWidth="2.8"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                            <rect
+                              x="114"
+                              y={y + 6}
+                              width={idx === 1 ? 58 : 64}
+                              height="7"
+                              rx="3.5"
+                              fill="#e5e7eb"
+                            />
+                          </g>
+                        ))}
+                      </g>
+                      {/* Pencil */}
+                      <g transform="rotate(-44 190 95)">
+                        <rect
+                          x="145"
+                          y="84"
+                          width="74"
+                          height="15"
+                          rx="3"
+                          fill="#f5c018"
+                        />
+                        <rect
+                          x="212"
+                          y="84"
+                          width="14"
+                          height="15"
+                          rx="2"
+                          fill="#18181b"
+                        />
+                        <polygon points="145,84 130,91.5 145,99" fill="#fde68a" />
+                        <polygon points="135,89 130,91.5 135,94" fill="#18181b" />
+                      </g>
+                    </svg>
+                  </div>
+                </section>
+
+                {/* 4 Quick Action Cards */}
+                <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {[
+                    {
+                      title: "Take a Test",
+                      subtitle: "Start practicing now",
+                      onClick: () => openQuestionsPreview(),
+                      icon: (
+                        <div className="w-8 h-8 rounded-full bg-[#18181b] text-white flex items-center justify-center">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            className="w-4 h-4 ml-0.5"
+                          >
+                            <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+                          </svg>
+                        </div>
+                      ),
+                    },
+                    {
+                      title: "Browse Past Questions",
+                      subtitle: `${summary.validCount} questions ready`,
+                      onClick: () => openQuestionsPreview(),
+                      icon: (
+                        <div className="w-8 h-8 rounded-lg text-[#18181b] flex items-center justify-center">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.4"
+                            className="w-6 h-6"
+                          >
+                            <path
+                              d="M4 7h10M4 12h16M4 17h12"
+                              strokeLinecap="round"
+                            />
+                          </svg>
+                        </div>
+                      ),
+                    },
+                    {
+                      title: "View Results",
+                      subtitle: "Track your progress",
+                      onClick: () => setSection("results"),
+                      icon: (
+                        <div className="w-8 h-8 rounded-lg text-[#18181b] flex items-center justify-center">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            className="w-6 h-6"
+                          >
+                            <rect x="4" y="13" width="3.5" height="7" rx="1" />
+                            <rect x="10.25" y="9" width="3.5" height="11" rx="1" />
+                            <rect x="16.5" y="4" width="3.5" height="16" rx="1" />
+                          </svg>
+                        </div>
+                      ),
+                    },
+                    {
+                      title: "My Bookmarks",
+                      subtitle: "Quick access",
+                      onClick: () => setSection("bookmarks"),
+                      icon: (
+                        <div className="w-8 h-8 rounded-lg text-[#18181b] flex items-center justify-center">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            className="w-6 h-6"
+                          >
+                            <path d="M6 3.5h12a1 1 0 0 1 1 1v16l-7-4.2-7 4.2v-16a1 1 0 0 1 1-1Z" />
+                          </svg>
+                        </div>
+                      ),
+                    },
+                  ].map((card) => (
+                    <button
+                      key={card.title}
+                      type="button"
+                      onClick={card.onClick}
+                      className="group text-left bg-white hover:border-[#f5c018] border border-gray-200/80 rounded-2xl p-5 shadow-2xs hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between min-h-[112px]"
+                    >
+                      <div>{card.icon}</div>
+                      <div className="mt-4 flex items-end justify-between gap-2">
+                        <div>
+                          <div className="text-sm font-bold text-gray-900">
+                            {card.title}
+                          </div>
+                          <div className="text-xs text-gray-500 mt-0.5">
+                            {card.subtitle}
+                          </div>
+                        </div>
+                        <span className="text-gray-400 group-hover:text-gray-800 text-lg leading-none">
+                          ›
+                        </span>
+                      </div>
+                    </button>
+                  ))}
+                </section>
+
+                {/* Live Subject Filter Results (when searching or quick-jumping) */}
+                {searchQuery.trim() && (
+                  <section className="bg-white border border-gray-200 rounded-2xl p-4">
+                    <div className="text-xs font-semibold text-gray-500 mb-2">
+                      Matching Subjects ({filteredSubjects.length})
+                    </div>
+                    {filteredSubjects.length > 0 ? (
+                      <div className="flex flex-wrap gap-2">
+                        {filteredSubjects.map((subj) => (
+                          <button
+                            key={subj}
+                            type="button"
+                            onClick={() => openQuestionsPreview(subj)}
+                            className="px-3.5 py-1.5 rounded-full bg-[#fef3c7] hover:bg-[#f5c018] text-xs font-semibold text-gray-900 cursor-pointer transition-colors"
+                          >
+                            {subj} ({questionsBySubject[subj]?.length ?? 0} Qs) →
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-xs text-gray-500">
+                        No subjects match &ldquo;{searchQuery}&rdquo;.
+                      </p>
+                    )}
+                  </section>
+                )}
+
+                {/* Bottom Row: Recent Activity + Keep Going! */}
+                <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                  <div className="lg:col-span-8 flex flex-col space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h2 className="text-lg font-extrabold text-gray-900">
+                        Recent Activity
+                      </h2>
+                      <button
+                        type="button"
+                        onClick={() => setSection("results")}
+                        className="text-xs font-semibold text-gray-600 hover:text-gray-900 cursor-pointer"
+                      >
+                        See all →
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => openQuestionsPreview("Mathematics")}
+                      className="w-full text-left bg-white hover:border-[#f5c018] border border-gray-200/80 rounded-2xl p-4 sm:p-5 shadow-2xs transition-all flex items-center justify-between gap-4 cursor-pointer"
+                    >
+                      <div className="flex items-center gap-4 min-w-0">
+                        <div className="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            className="w-6 h-6"
+                          >
+                            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm4.71 8.29-5.25 5.25a1 1 0 0 1-1.41 0l-2.5-2.5a1 1 0 1 1 1.41-1.41l1.8 1.79 4.54-4.54a1 1 0 0 1 1.41 1.41Z" />
+                          </svg>
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-sm sm:text-base font-bold text-gray-900 truncate">
+                            Mathematics Practice Test
+                          </div>
+                          <div className="text-xs text-gray-500 mt-0.5">
+                            Sample Preview · {summary.validCount} Mock Questions
+                            Loaded ({summary.errorCount} errors)
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-3 shrink-0">
+                        <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs sm:text-sm">
+                          85%
+                        </span>
+                        <span className="text-gray-400 text-lg">›</span>
+                      </div>
+                    </button>
+
+                    {/* Quick Subject Pills from /data */}
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      <span className="text-xs font-medium text-gray-500">
+                        Mock /data bank:
+                      </span>
+                      {subjects.map((subj) => (
+                        <button
+                          key={subj}
+                          type="button"
+                          onClick={() => openQuestionsPreview(subj)}
+                          className="text-xs font-semibold px-3 py-1 rounded-full bg-white border border-gray-200 hover:border-[#f5c018] hover:bg-[#fff8e1] text-gray-700 cursor-pointer transition-colors"
+                        >
+                          {subj} ({questionsBySubject[subj]?.length ?? 0})
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Keep Going! Card */}
+                  <div className="lg:col-span-4 rounded-2xl bg-[#fff8e1] border border-[#fde68a]/70 p-6 relative overflow-hidden flex flex-col justify-between min-h-[168px]">
+                    <div className="relative z-10">
+                      <div className="text-[#eab308] mb-3">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                          className="w-8 h-8"
+                        >
+                          <path d="M18 4h-2V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v1H6a2 2 0 0 0-2 2v2a4 4 0 0 0 4 4h.2A5 5 0 0 0 11 14.9V18H8v2h8v-2h-3v-3.1A5 5 0 0 0 15.8 12h.2a4 4 0 0 0 4-4V6a2 2 0 0 0-2-2ZM6 8V6h2v4a2 2 0 0 1-2-2Zm12 0a2 2 0 0 1-2 2V6h2v2Z" />
+                        </svg>
+                      </div>
+                      <h3 className="text-base font-extrabold text-gray-900">
+                        Keep Going!
+                      </h3>
+                      <p className="text-xs sm:text-sm text-gray-600 mt-1">
+                        You&apos;re doing great!
+                      </p>
+                    </div>
+
+                    {/* Decorative ascending bars */}
+                    <div
+                      className="flex items-end gap-2 self-end mt-2 opacity-60"
+                      aria-hidden="true"
+                    >
+                      <span className="w-3.5 h-6 rounded-t bg-[#f5c018]" />
+                      <span className="w-3.5 h-10 rounded-t bg-[#f5c018]" />
+                      <span className="w-3.5 h-14 rounded-t bg-[#eab308]" />
+                    </div>
+                  </div>
+                </section>
+              </>
+            ) : (
+              <section className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 space-y-3">
+                <h1 className="text-xl font-extrabold text-gray-900 capitalize">
+                  {section === "results"
+                    ? "My Results"
+                    : section === "bookmarks"
+                      ? "Bookmarks"
+                      : "Settings"}
+                </h1>
+                <p className="text-sm text-gray-600">
+                  {section === "results" &&
+                    "Per-subject mock scores, answer review, and attempt history will be wired here in Phase 3."}
+                  {section === "bookmarks" &&
+                    "Questions flagged for review during practice or mock tests will appear here in Phase 2."}
+                  {section === "settings" &&
+                    `MongoDB Atlas status: ${
+                      summary.dbConfigured
+                        ? `Connected (${summary.dbQuestionCount ?? 0} questions)`
+                        : "MONGODB_URI not set yet"
+                    }. Candidate & Admin account settings will be added in Phase 2.`}
+                </p>
+                <div className="pt-2 flex gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setSection("home")}
+                    className="px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800 cursor-pointer"
+                  >
+                    ← Back to Home
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openQuestionsPreview()}
+                    className="px-5 py-2 rounded-full bg-[#f5c018] hover:bg-[#e5b00b] text-xs font-bold text-gray-900 cursor-pointer"
+                  >
+                    Browse Past Questions
+                  </button>
+                </div>
+              </section>
+            )}
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}

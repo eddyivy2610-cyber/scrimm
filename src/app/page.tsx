@@ -1,7 +1,7 @@
 import React, { Suspense } from "react";
 import { connection } from "next/server";
+import { HomeDashboard } from "@/components/HomeDashboard";
 import {
-  Phase1Preview,
   type PreviewInspectionSummary,
   type PreviewQuestion,
 } from "@/components/Phase1Preview";
@@ -9,7 +9,7 @@ import { inspectDataDirectory } from "@/lib/data-importer";
 import { connectDB } from "@/lib/db";
 import { Question } from "@/models/Question";
 
-async function PreviewLoader() {
+async function DashboardLoader() {
   await connection();
   const report = inspectDataDirectory();
 
@@ -71,7 +71,7 @@ async function PreviewLoader() {
   };
 
   return (
-    <Phase1Preview
+    <HomeDashboard
       summary={summary}
       questionsBySubject={questionsBySubject}
       subjects={subjects}
@@ -83,12 +83,12 @@ export default function HomePage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-white flex items-center justify-center text-sm text-gray-600">
-          Loading JAMB UTME Phase 1 Preview...
+        <div className="min-h-screen bg-[#f5f6f8] flex items-center justify-center text-sm text-gray-600">
+          Loading CBT Pro...
         </div>
       }
     >
-      <PreviewLoader />
+      <DashboardLoader />
     </Suspense>
   );
 }
