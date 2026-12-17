@@ -1,0 +1,757 @@
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { connectDB } from "@/lib/db";
+import {
+  canReviewAttempt,
+  getAttemptById,
+  getHiddenRankedQuestionHashes,
+} from "@/lib/exam-store";
+import {
+  getQuestionsByHashes,
+  type ServerGradedQuestion,
+} from "@/lib/question-bank";
+import { AiExplanation } from "@/models/AiExplanation";
+import { OPTION_KEYS, Question, type OptionKey } from "@/models/Question";
+import { QuestionFlag, type FlagStatus } from "@/models/QuestionFlag";
+
+export interface CachedAiExplanation {
+  sourceHash: string;
+  aiModel: string;
+  explanation: string;
+  storedOption: OptionKey;
+  aiSuggestedOption: OptionKey | null;
+  disagreesWithStored: boolean;
+  createdAt: string;
+}
+
+export interface StoredQuestionFlag {
+  id: string;
+  sourceHash: string;
+  subject: string;
+  year: number;
+  storedOption: OptionKey;
+  aiSuggestedOption: OptionKey;
+  aiModel: string;
+  aiExcerpt: string;
+  status: FlagStatus;
+  resolvedBy: string | null;
+  resolutionNote: string;
+  resolvedAt: string | null;
+  createdAt: string;
+}
+
+interface DevAiStore {
+  explanations: CachedAiExplanation[];
+  flags: StoredQuestionFlag[];
+}
+
+export class AiExplainError extends Error {
+  status: number;
+  code: string;
+
+  constructor(message: string, status = 400, code = "AI_ERROR") {
+    super(message);
+    this.status = status;
+    this.code = code;
+  }
+}
+
+function isDbConfigured(): boolean {
+  return Boolean(process.env.MONGODB_URI && process.env.MONGODB_URI.trim());
+}
+
+function getDevAiStorePath(): string {
+  const override = process.env.SCRIMM_DEV_AI_STORE_FILE?.trim();
+  if (override) return override;
+  return path.join(/*turbopackIgnore: true*/ process.cwd(), ".next", "dev-ai.json");
+}
+
+function readDevAiStore(): DevAiStore {
+  const filePath = getDevAiStorePath();
+  if (!fs.existsSync(/*turbopackIgnore: true*/ filePath)) {
+    return { explanations: [], flags: [] };
+  }
+  try {
+    const parsed = JSON.parse(
+      fs.readFileSync(/*turbopackIgnore: true*/ filePath, "utf8")
+    ) as Partial<DevAiStore>;
+    return {
+      explanations: Array.isArray(parsed.explanations) ? parsed.explanations : [],
+      flags: Array.isArray(parsed.flags) ? parsed.flags : [],
+    };
+  } catch {
+    return { explanations: [], flags: [] };
+  }
+}
+
+function writeDevAiStore(store: DevAiStore): void {
+  const filePath = getDevAiStorePath();
+  const dir = path.dirname(filePath);
+  if (!fs.existsSync(/*turbopackIgnore: true*/ dir)) {
+    fs.mkdirSync(/*turbopackIgnore: true*/ dir, { recursive: true });
+  }
+  fs.writeFileSync(
+    /*turbopackIgnore: true*/ filePath,
+    JSON.stringify(store, null, 2),
+    "utf8"
+  );
+}
+
+export interface AiProviderConfig {
+  apiKey: string | null;
+  model: string;
+  provider: "gemini" | "openai" | "local-preview";
+  baseUrl: string | null;
+}
+
+/**
+ * Resolves server-side AI configuration from environment variables.
+ * API keys are NEVER exposed to the browser; model name is controlled via AI_MODEL.
+ */
+export function resolveAiConfig(): AiProviderConfig {
+  const apiKey =
+    process.env.AI_API_KEY?.trim() ||
+    process.env.GEMINI_API_KEY?.trim() ||
+    process.env.OPENAI_API_KEY?.trim() ||
+    null;
+
+  const customBaseUrl = process.env.AI_API_BASE_URL?.trim() || null;
+  const envModel = process.env.AI_MODEL?.trim();
+
+  if (!apiKey) {
+    return {
+      apiKey: null,
+      model: envModel || "local-preview",
+      provider: "local-preview",
+      baseUrl: null,
+    };
+  }
+
+  const prefersGemini =
+    !customBaseUrl &&
+    (Boolean(envModel && envModel.toLowerCase().startsWith("gemini")) ||
+      (!envModel && Boolean(process.env.GEMINI_API_KEY?.trim()) && !process.env.OPENAI_API_KEY?.trim()));
+
+  if (prefersGemini) {
+    return {
+      apiKey,
+      model: envModel || "gemini-2.5-flash",
+      provider: "gemini",
+      baseUrl: null,
+    };
+  }
+
+  return {
+    apiKey,
+    model: envModel || "gpt-4o-mini",
+    provider: "openai",
+    baseUrl: customBaseUrl || "https://api.openai.com/v1",
+  };
+}
+
+/**
+ * Parses and removes the trailing `FINAL_OPTION: X` tag from an AI explanation.
+ */
+export function parseAiSuggestedOption(rawText: string): {
+  cleanText: string;
+  suggestedOption: OptionKey | null;
+} {
+  const match = rawText.match(/FINAL_OPTION\s*:\s*([A-D])\b/i);
+  const candidate = match ? (match[1].toUpperCase() as OptionKey) : null;
+  const suggestedOption =
+    candidate && OPTION_KEYS.includes(candidate) ? candidate : null;
+
+  const cleanText = rawText
+    .replace(/\n?\s*FINAL_OPTION\s*:\s*[A-D]\b.*$/im, "")
+    .trim();
+
+  return { cleanText, suggestedOption };
+}
+
+/**
+ * Enforces that AI explanations are NEVER available during active mocks,
+ * active/open ranked exams, or for questions reserved in upcoming ranked exams.
+ */
+export async function verifyExplainAccess(input: {
+  userId: string;
+  sourceHash: string;
+  context: "practice" | "review" | "mock";
+  attemptId?: string | null;
+}): Promise<ServerGradedQuestion> {
+  if (input.context === "mock") {
+    throw new AiExplainError(
+      "AI explanations are disabled during live mock and ranked examinations.",
+      403,
+      "AI_DISABLED_IN_MOCK"
+    );
+  }
+
+  if (input.attemptId) {
+    const attempt = await getAttemptById(input.attemptId);
+    if (!attempt || attempt.userId !== input.userId) {
+      throw new AiExplainError("Attempt not found.", 404, "ATTEMPT_NOT_FOUND");
+    }
+    if (attempt.status === "in_progress") {
+      throw new AiExplainError(
+        "AI explanations are disabled while an examination is in progress.",
+        403,
+        "AI_DISABLED_IN_PROGRESS"
+      );
+    }
+    const reviewAllowed = await canReviewAttempt(attempt);
+    if (!reviewAllowed) {
+      throw new AiExplainError(
+        "AI explanations for this ranked examination will unlock after the examination closes.",
+        403,
+        "AI_REVIEW_LOCKED"
+      );
+    }
+    if (!attempt.questionHashes.includes(input.sourceHash)) {
+      throw new AiExplainError(
+        "Question does not belong to this attempt.",
+        403,
+        "QUESTION_NOT_IN_ATTEMPT"
+      );
+    }
+  } else {
+    // Practice mode: block questions reserved for scheduled/open ranked exams
+    const hidden = await getHiddenRankedQuestionHashes();
+    if (hidden.has(input.sourceHash)) {
+      throw new AiExplainError(
+        "This question is reserved for an active ranked examination.",
+        403,
+        "QUESTION_RESERVED"
+      );
+    }
+  }
+
+  const questions = (await getQuestionsByHashes(
+    [input.sourceHash],
+    true
+  )) as ServerGradedQuestion[];
+
+  if (questions.length === 0) {
+    throw new AiExplainError("Question not found.", 404, "QUESTION_NOT_FOUND");
+  }
+
+  return questions[0];
+}
+
+export async function getCachedExplanation(
+  sourceHash: string,
+  aiModel: string
+): Promise<CachedAiExplanation | null> {
+  if (isDbConfigured()) {
+    await connectDB();
+    const doc = await AiExplanation.findOne({ sourceHash, aiModel }).lean();
+    if (!doc) return null;
+    return {
+      sourceHash: doc.sourceHash,
+      aiModel: doc.aiModel,
+      explanation: doc.explanation,
+      storedOption: doc.storedOption as OptionKey,
+      aiSuggestedOption: (doc.aiSuggestedOption as OptionKey | null) ?? null,
+      disagreesWithStored: Boolean(doc.disagreesWithStored),
+      createdAt:
+        doc.createdAt instanceof Date
+          ? doc.createdAt.toISOString()
+          : new Date().toISOString(),
+    };
+  }
+
+  const store = readDevAiStore();
+  return (
+    store.explanations.find(
+      (e) => e.sourceHash === sourceHash && e.aiModel === aiModel
+    ) ?? null
+  );
+}
+
+export async function saveCachedExplanation(
+  entry: Omit<CachedAiExplanation, "createdAt">
+): Promise<CachedAiExplanation> {
+  const nowIso = new Date().toISOString();
+
+  if (isDbConfigured()) {
+    await connectDB();
+    await AiExplanation.findOneAndUpdate(
+      { sourceHash: entry.sourceHash, aiModel: entry.aiModel },
+      { $set: entry },
+      { upsert: true, returnDocument: "after" }
+    ).lean();
+    return { ...entry, createdAt: nowIso };
+  }
+
+  const store = readDevAiStore();
+  const idx = store.explanations.findIndex(
+    (e) => e.sourceHash === entry.sourceHash && e.aiModel === entry.aiModel
+  );
+  const full: CachedAiExplanation = { ...entry, createdAt: nowIso };
+  if (idx >= 0) {
+    store.explanations[idx] = full;
+  } else {
+    store.explanations.push(full);
+  }
+  writeDevAiStore(store);
+  return full;
+}
+
+/**
+ * Flags a question for admin review when the AI's independent answer disagrees
+ * with the stored answer key. Never modifies the stored `correctOption`.
+ */
+export async function flagAiDisagreementIfNeeded(input: {
+  question: ServerGradedQuestion;
+  aiSuggestedOption: OptionKey | null;
+  aiModel: string;
+  explanationText: string;
+}): Promise<StoredQuestionFlag | null> {
+  if (
+    !input.aiSuggestedOption ||
+    input.aiSuggestedOption === input.question.correctOption
+  ) {
+    return null;
+  }
+
+  const excerpt = input.explanationText.slice(0, 600);
+  const reason = `AI (${input.aiModel}) suggested option ${input.aiSuggestedOption}, disagreeing with stored answer ${input.question.correctOption}.`;
+
+  if (isDbConfigured()) {
+    await connectDB();
+    await Question.updateOne(
+      { sourceHash: input.question.sourceHash },
+      {
+        $set: {
+          aiFlagged: true,
+          aiFlagReason: reason,
+          aiSuggestedOption: input.aiSuggestedOption,
+        },
+      }
+    );
+
+    const existingOpen = await QuestionFlag.findOne({
+      sourceHash: input.question.sourceHash,
+      status: "open",
+    }).lean();
+
+    if (existingOpen) {
+      return {
+        id: String(existingOpen._id),
+        sourceHash: existingOpen.sourceHash,
+        subject: existingOpen.subject,
+        year: existingOpen.year,
+        storedOption: existingOpen.storedOption as OptionKey,
+        aiSuggestedOption: existingOpen.aiSuggestedOption as OptionKey,
+        aiModel: existingOpen.aiModel,
+        aiExcerpt: existingOpen.aiExcerpt,
+        status: existingOpen.status as FlagStatus,
+        resolvedBy: existingOpen.resolvedBy ?? null,
+        resolutionNote: existingOpen.resolutionNote ?? "",
+        resolvedAt: existingOpen.resolvedAt
+          ? new Date(existingOpen.resolvedAt).toISOString()
+          : null,
+        createdAt: existingOpen.createdAt
+          ? new Date(existingOpen.createdAt).toISOString()
+          : new Date().toISOString(),
+      };
+    }
+
+    const created = await QuestionFlag.create({
+      sourceHash: input.question.sourceHash,
+      subject: input.question.subject,
+      year: input.question.year,
+      storedOption: input.question.correctOption,
+      aiSuggestedOption: input.aiSuggestedOption,
+      aiModel: input.aiModel,
+      aiExcerpt: excerpt,
+      status: "open",
+    });
+
+    return {
+      id: String(created._id),
+      sourceHash: created.sourceHash,
+      subject: created.subject,
+      year: created.year,
+      storedOption: created.storedOption as OptionKey,
+      aiSuggestedOption: created.aiSuggestedOption as OptionKey,
+      aiModel: created.aiModel,
+      aiExcerpt: created.aiExcerpt,
+      status: created.status as FlagStatus,
+      resolvedBy: null,
+      resolutionNote: "",
+      resolvedAt: null,
+      createdAt: created.createdAt.toISOString(),
+    };
+  }
+
+  const store = readDevAiStore();
+  const existing = store.flags.find(
+    (f) => f.sourceHash === input.question.sourceHash && f.status === "open"
+  );
+  if (existing) return existing;
+
+  const flag: StoredQuestionFlag = {
+    id: crypto.randomUUID(),
+    sourceHash: input.question.sourceHash,
+    subject: input.question.subject,
+    year: input.question.year,
+    storedOption: input.question.correctOption,
+    aiSuggestedOption: input.aiSuggestedOption,
+    aiModel: input.aiModel,
+    aiExcerpt: excerpt,
+    status: "open",
+    resolvedBy: null,
+    resolutionNote: "",
+    resolvedAt: null,
+    createdAt: new Date().toISOString(),
+  };
+  store.flags.push(flag);
+  writeDevAiStore(store);
+  return flag;
+}
+
+export async function listQuestionFlags(
+  status?: FlagStatus
+): Promise<StoredQuestionFlag[]> {
+  if (isDbConfigured()) {
+    await connectDB();
+    const query = status ? { status } : {};
+    const docs = await QuestionFlag.find(query)
+      .sort({ createdAt: -1 })
+      .limit(200)
+      .lean();
+    return docs.map((d) => ({
+      id: String(d._id),
+      sourceHash: d.sourceHash,
+      subject: d.subject,
+      year: d.year,
+      storedOption: d.storedOption as OptionKey,
+      aiSuggestedOption: d.aiSuggestedOption as OptionKey,
+      aiModel: d.aiModel,
+      aiExcerpt: d.aiExcerpt,
+      status: d.status as FlagStatus,
+      resolvedBy: d.resolvedBy ?? null,
+      resolutionNote: d.resolutionNote ?? "",
+      resolvedAt: d.resolvedAt ? new Date(d.resolvedAt).toISOString() : null,
+      createdAt: d.createdAt
+        ? new Date(d.createdAt).toISOString()
+        : new Date().toISOString(),
+    }));
+  }
+
+  const store = readDevAiStore();
+  return store.flags
+    .filter((f) => (!status ? true : f.status === status))
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+function buildExplainPrompts(question: ServerGradedQuestion): {
+  system: string;
+  user: string;
+} {
+  const system = [
+    "You are an expert JAMB UTME tutor for Scrimm Edu.",
+    "Solve the question independently, step-by-step, in clear, concise prose suitable for a Nigerian secondary-school candidate.",
+    "Use standard LaTeX math ($...$) for formulas when helpful.",
+    "Explain why the best option is right and briefly why distractors are wrong.",
+    "On the VERY LAST LINE of your response, output ONLY: FINAL_OPTION: X (where X is A, B, C, or D).",
+  ].join(" ");
+
+  const parts: string[] = [
+    `Subject: ${question.subject} (${question.year})`,
+  ];
+  if (question.topic) parts.push(`Topic: ${question.topic}`);
+  if (question.passageBody) {
+    parts.push(`Passage:\n${question.passageBody}`);
+  }
+  if (question.instruction) parts.push(`Instruction: ${question.instruction}`);
+  parts.push(`Question: ${question.prompt}`);
+  parts.push(
+    `Options:\nA. ${question.options.A}\nB. ${question.options.B}\nC. ${question.options.C}\nD. ${question.options.D}`
+  );
+
+  return { system, user: parts.join("\n\n") };
+}
+
+async function* streamOpenAiCompatible(
+  config: AiProviderConfig,
+  system: string,
+  user: string,
+  signal?: AbortSignal
+): AsyncGenerator<string> {
+  const url = `${(config.baseUrl ?? "https://api.openai.com/v1").replace(/\/+$/, "")}/chat/completions`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${config.apiKey}`,
+    },
+    body: JSON.stringify({
+      model: config.model,
+      stream: true,
+      temperature: 0.2,
+      messages: [
+        { role: "system", content: system },
+        { role: "user", content: user },
+      ],
+    }),
+    signal,
+  });
+
+  if (!res.ok || !res.body) {
+    throw new AiExplainError(
+      `AI provider returned HTTP ${res.status}.`,
+      502,
+      "AI_UPSTREAM_ERROR"
+    );
+  }
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+
+    const lines = buffer.split("\n");
+    buffer = lines.pop() ?? "";
+
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed.startsWith("data:")) continue;
+      const payload = trimmed.slice(5).trim();
+      if (!payload || payload === "[DONE]") continue;
+      try {
+        const parsed = JSON.parse(payload) as {
+          choices?: Array<{ delta?: { content?: string } }>;
+        };
+        const token = parsed.choices?.[0]?.delta?.content;
+        if (token) yield token;
+      } catch {
+        // Ignore partial or heartbeat SSE payloads
+      }
+    }
+  }
+}
+
+async function* streamGemini(
+  config: AiProviderConfig,
+  system: string,
+  user: string,
+  signal?: AbortSignal
+): AsyncGenerator<string> {
+  const modelId = encodeURIComponent(config.model);
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:streamGenerateContent?alt=sse&key=${encodeURIComponent(config.apiKey ?? "")}`;
+
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: system }] },
+      contents: [{ role: "user", parts: [{ text: user }] }],
+      generationConfig: { temperature: 0.2 },
+    }),
+    signal,
+  });
+
+  if (!res.ok || !res.body) {
+    throw new AiExplainError(
+      `Gemini AI provider returned HTTP ${res.status}.`,
+      502,
+      "AI_UPSTREAM_ERROR"
+    );
+  }
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+
+    const lines = buffer.split("\n");
+    buffer = lines.pop() ?? "";
+
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed.startsWith("data:")) continue;
+      const payload = trimmed.slice(5).trim();
+      if (!payload) continue;
+      try {
+        const parsed = JSON.parse(payload) as {
+          candidates?: Array<{
+            content?: { parts?: Array<{ text?: string }> };
+          }>;
+        };
+        const parts = parsed.candidates?.[0]?.content?.parts ?? [];
+        for (const p of parts) {
+          if (p.text) yield p.text;
+        }
+      } catch {
+        // Ignore non-JSON SSE lines
+      }
+    }
+  }
+}
+
+async function* streamLocalPreview(
+  question: ServerGradedQuestion
+): AsyncGenerator<string> {
+  const correctText = question.options[question.correctOption];
+  const baseBody = question.explanation?.trim()
+    ? question.explanation.trim()
+    : `Option ${question.correctOption} ("${correctText}") is the stored answer key for this ${question.subject} (${question.year}) question.`;
+
+  const fullText = [
+    `Step-by-step breakdown (${question.subject} ${question.year}):`,
+    "",
+    baseBody,
+    "",
+    `Answer key: Option ${question.correctOption} — ${correctText}.`,
+    `FINAL_OPTION: ${question.correctOption}`,
+  ].join("\n");
+
+  const words = fullText.split(/(\s+)/);
+  for (let i = 0; i < words.length; i += 4) {
+    yield words.slice(i, i + 4).join("");
+  }
+}
+
+export type AiStreamGeneratorFn = (
+  question: ServerGradedQuestion,
+  config: AiProviderConfig,
+  signal?: AbortSignal
+) => AsyncGenerator<string>;
+
+export async function* defaultProviderStream(
+  question: ServerGradedQuestion,
+  config: AiProviderConfig,
+  signal?: AbortSignal
+): AsyncGenerator<string> {
+  if (config.provider === "local-preview") {
+    if (process.env.NODE_ENV === "production") {
+      throw new AiExplainError(
+        "AI explanations are not configured on this server (missing AI_API_KEY).",
+        503,
+        "AI_NOT_CONFIGURED"
+      );
+    }
+    yield* streamLocalPreview(question);
+    return;
+  }
+
+  const { system, user } = buildExplainPrompts(question);
+  if (config.provider === "gemini") {
+    yield* streamGemini(config, system, user, signal);
+    return;
+  }
+  yield* streamOpenAiCompatible(config, system, user, signal);
+}
+
+/**
+ * Generates or retrieves a cached AI explanation, streams chunks cleanly,
+ * caches the result per question+model, and auto-flags disagreements for admin review.
+ */
+export async function prepareAiExplanationStream(input: {
+  question: ServerGradedQuestion;
+  signal?: AbortSignal;
+  providerStreamFn?: AiStreamGeneratorFn;
+}): Promise<{
+  cacheHit: boolean;
+  model: string;
+  disagreesWithStored: boolean | null;
+  stream: ReadableStream<Uint8Array>;
+}> {
+  const config = resolveAiConfig();
+  const cached = await getCachedExplanation(
+    input.question.sourceHash,
+    config.model
+  );
+
+  const encoder = new TextEncoder();
+
+  if (cached) {
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(encoder.encode(cached.explanation));
+        controller.close();
+      },
+    });
+    return {
+      cacheHit: true,
+      model: config.model,
+      disagreesWithStored: cached.disagreesWithStored,
+      stream,
+    };
+  }
+
+  const streamFn = input.providerStreamFn ?? defaultProviderStream;
+
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      let fullRaw = "";
+      let emittedLength = 0;
+      const tailHoldback = 24; // Hold back tail briefly so `FINAL_OPTION: X` never flashes in UI
+
+      try {
+        for await (const chunk of streamFn(input.question, config, input.signal)) {
+          fullRaw += chunk;
+          const safeEnd = Math.max(0, fullRaw.length - tailHoldback);
+          if (safeEnd > emittedLength) {
+            const slice = fullRaw.slice(emittedLength, safeEnd);
+            emittedLength = safeEnd;
+            controller.enqueue(encoder.encode(slice));
+          }
+        }
+
+        const { cleanText, suggestedOption } = parseAiSuggestedOption(fullRaw);
+        if (cleanText.length > emittedLength) {
+          controller.enqueue(encoder.encode(cleanText.slice(emittedLength)));
+        }
+
+        const disagreesWithStored = Boolean(
+          suggestedOption && suggestedOption !== input.question.correctOption
+        );
+
+        await saveCachedExplanation({
+          sourceHash: input.question.sourceHash,
+          aiModel: config.model,
+          explanation: cleanText,
+          storedOption: input.question.correctOption,
+          aiSuggestedOption: suggestedOption,
+          disagreesWithStored,
+        });
+
+        if (disagreesWithStored) {
+          await flagAiDisagreementIfNeeded({
+            question: input.question,
+            aiSuggestedOption: suggestedOption,
+            aiModel: config.model,
+            explanationText: cleanText,
+          });
+          controller.enqueue(
+            encoder.encode(
+              "\n\n[Note: AI suggested a different option than the stored key — this question has been flagged for admin review.]"
+            )
+          );
+        }
+
+        controller.close();
+      } catch (err) {
+        controller.error(err);
+      }
+    },
+  });
+
+  return {
+    cacheHit: false,
+    model: config.model,
+    disagreesWithStored: null,
+    stream,
+  };
+}

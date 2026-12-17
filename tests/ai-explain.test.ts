@@ -1,0 +1,234 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  listQuestionFlags,
+  parseAiSuggestedOption,
+  prepareAiExplanationStream,
+  verifyExplainAccess,
+} from "@/lib/ai-explain";
+import {
+  createRankedExamWithWindows,
+  startMockExamAttempt,
+  startRankedExamAttempt,
+  submitExamAttempt,
+  updateRankedExamStatus,
+} from "@/lib/exam-store";
+import { getPracticeQuestions } from "@/lib/question-bank";
+import { checkRateLimit } from "@/lib/rate-limit";
+
+const TEST_EXAM_STORE = path.join(
+  os.tmpdir(),
+  `scrimm-test-ai-exams-${process.pid}-${Date.now()}.json`
+);
+const TEST_AI_STORE = path.join(
+  os.tmpdir(),
+  `scrimm-test-ai-cache-${process.pid}-${Date.now()}.json`
+);
+
+process.env.SCRIMM_DEV_EXAM_STORE_FILE = TEST_EXAM_STORE;
+process.env.SCRIMM_DEV_AI_STORE_FILE = TEST_AI_STORE;
+
+function cleanup() {
+  if (fs.existsSync(TEST_EXAM_STORE)) fs.unlinkSync(TEST_EXAM_STORE);
+  if (fs.existsSync(TEST_AI_STORE)) fs.unlinkSync(TEST_AI_STORE);
+}
+
+async function readStreamToString(stream: ReadableStream<Uint8Array>): Promise<string> {
+  const reader = stream.getReader();
+  const decoder = new TextDecoder();
+  let out = "";
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    out += decoder.decode(value, { stream: true });
+  }
+  return out;
+}
+
+describe("Phase 4: Live Streaming AI Explanations, Caching, Rate Limits & Disagreement Flagging", () => {
+  beforeEach(() => {
+    cleanup();
+  });
+
+  afterAll(() => {
+    cleanup();
+  });
+
+  it("parses and strips the trailing FINAL_OPTION tag cleanly", () => {
+    const parsed = parseAiSuggestedOption(
+      "Step 1: Solve $2x + 3 = 11$.\nStep 2: $x = 4$.\nFINAL_OPTION: C"
+    );
+    expect(parsed.suggestedOption).toBe("C");
+    expect(parsed.cleanText).toBe("Step 1: Solve $2x + 3 = 11$.\nStep 2: $x = 4$.");
+  });
+
+  it("strictly blocks AI explanations during mocks, active attempts, open ranked exams, and reserved questions", async () => {
+    const { questions } = await getPracticeQuestions({ subject: "Mathematics" });
+    const sampleHashes = questions.slice(0, 3).map((q) => q.sourceHash);
+    const otherHash = questions[4].sourceHash;
+
+    // 1. Blocked in mock context
+    await expect(
+      verifyExplainAccess({
+        userId: "u-1",
+        sourceHash: otherHash,
+        context: "mock",
+      })
+    ).rejects.toMatchObject({ status: 403, code: "AI_DISABLED_IN_MOCK" });
+
+    // 2. Blocked while a mock attempt is in_progress, unlocked after submission
+    const nowMs = new Date("2026-12-20T09:00:00.000Z").getTime();
+    const mock = await startMockExamAttempt({
+      userId: "u-1",
+      field: "science",
+      subjects: ["English", "Mathematics"],
+      nowMs,
+    });
+    const mockHash = mock.questions[0].sourceHash;
+
+    await expect(
+      verifyExplainAccess({
+        userId: "u-1",
+        sourceHash: mockHash,
+        context: "review",
+        attemptId: mock.attempt.id,
+      })
+    ).rejects.toMatchObject({ status: 403, code: "AI_DISABLED_IN_PROGRESS" });
+
+    await submitExamAttempt({
+      attemptId: mock.attempt.id,
+      userId: "u-1",
+      nowMs: nowMs + 60_000,
+    });
+    const unlockedMockQ = await verifyExplainAccess({
+      userId: "u-1",
+      sourceHash: mockHash,
+      context: "review",
+      attemptId: mock.attempt.id,
+    });
+    expect(unlockedMockQ.sourceHash).toBe(mockHash);
+
+    // 3. Blocked for open ranked exam questions (both in practice and even after student submits, until exam closes)
+    const { exam } = await createRankedExamWithWindows({
+      adminId: "admin-1",
+      title: "Ranked Math",
+      category: "subject",
+      subject: "Mathematics",
+      subjects: ["Mathematics"],
+      questionHashes: sampleHashes,
+      durationMinutes: 30,
+      status: "open",
+      windows: [
+        {
+          sitting: "morning",
+          opensAt: "2026-12-20T08:00:00.000Z",
+          latestStartAt: "2026-12-20T09:30:00.000Z",
+          closesAt: "2026-12-20T10:30:00.000Z",
+          status: "open",
+        },
+      ],
+    });
+
+    await expect(
+      verifyExplainAccess({
+        userId: "u-2",
+        sourceHash: sampleHashes[0],
+        context: "practice",
+      })
+    ).rejects.toMatchObject({ status: 403, code: "QUESTION_RESERVED" });
+
+    const ranked = await startRankedExamAttempt({
+      userId: "u-2",
+      rankedExamId: exam.id,
+      sitting: "morning",
+      nowMs,
+    });
+    await submitExamAttempt({
+      attemptId: ranked.attempt.id,
+      userId: "u-2",
+      nowMs: nowMs + 300_000,
+    });
+
+    // Still locked while ranked exam is open
+    await expect(
+      verifyExplainAccess({
+        userId: "u-2",
+        sourceHash: sampleHashes[0],
+        context: "review",
+        attemptId: ranked.attempt.id,
+      })
+    ).rejects.toMatchObject({ status: 403, code: "AI_REVIEW_LOCKED" });
+
+    // Unlocks once admin closes the ranked exam
+    await updateRankedExamStatus(exam.id, "closed");
+    const unlockedRankedQ = await verifyExplainAccess({
+      userId: "u-2",
+      sourceHash: sampleHashes[0],
+      context: "review",
+      attemptId: ranked.attempt.id,
+    });
+    expect(unlockedRankedQ.sourceHash).toBe(sampleHashes[0]);
+  });
+
+  it("streams live, caches per question so provider is called once, and flags AI disagreements for admin review", async () => {
+    const { questions } = await getPracticeQuestions({ subject: "Mathematics" });
+    const q = await verifyExplainAccess({
+      userId: "u-cache",
+      sourceHash: questions[0].sourceHash,
+      context: "practice",
+    });
+
+    // Pick an option deliberately different from the stored correctOption to test disagreement flagging
+    const disagreeOption = q.correctOption === "A" ? "B" : "A";
+
+    const providerSpy = vi.fn(async function* () {
+      yield "Step 1: Analyzing the problem carefully.\n";
+      yield "Step 2: Computing the result.\n";
+      yield `FINAL_OPTION: ${disagreeOption}`;
+    });
+
+    // First call: cache MISS -> streams live, caches, and flags disagreement
+    const first = await prepareAiExplanationStream({
+      question: q,
+      providerStreamFn: providerSpy,
+    });
+    expect(first.cacheHit).toBe(false);
+    const firstText = await readStreamToString(first.stream);
+    expect(providerSpy).toHaveBeenCalledTimes(1);
+    expect(firstText).toContain("Step 1: Analyzing the problem carefully.");
+    expect(firstText).toContain("flagged for admin review");
+    expect(firstText).not.toContain("FINAL_OPTION:");
+
+    // Verify QuestionFlag was created without modifying stored correctOption
+    const flags = await listQuestionFlags("open");
+    expect(flags).toHaveLength(1);
+    expect(flags[0].sourceHash).toBe(q.sourceHash);
+    expect(flags[0].storedOption).toBe(q.correctOption);
+    expect(flags[0].aiSuggestedOption).toBe(disagreeOption);
+
+    // Second call: cache HIT -> does NOT call provider again
+    const second = await prepareAiExplanationStream({
+      question: q,
+      providerStreamFn: providerSpy,
+    });
+    expect(second.cacheHit).toBe(true);
+    expect(second.disagreesWithStored).toBe(true);
+    const secondText = await readStreamToString(second.stream);
+    expect(providerSpy).toHaveBeenCalledTimes(1);
+    expect(secondText).toContain("Step 1: Analyzing the problem carefully.");
+  });
+
+  it("enforces per-user rate limiting for AI explanations", async () => {
+    const key = `ai:explain:test-user-${Date.now()}`;
+    const r1 = await checkRateLimit(key, { limit: 2, windowMs: 60_000 });
+    const r2 = await checkRateLimit(key, { limit: 2, windowMs: 60_000 });
+    const r3 = await checkRateLimit(key, { limit: 2, windowMs: 60_000 });
+
+    expect(r1.allowed).toBe(true);
+    expect(r2.allowed).toBe(true);
+    expect(r3.allowed).toBe(false);
+    expect(r3.retryAfterSeconds).toBeGreaterThan(0);
+  });
+});

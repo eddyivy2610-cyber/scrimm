@@ -1033,6 +1033,8 @@ export function Phase1Preview({
                       Boolean(feedbackByHash[currentQuestion.sourceHash]))) && (
                     <AiExplanationDrop
                       questionKey={currentQuestion.sourceHash}
+                      context={sessionMode === "review" ? "review" : "practice"}
+                      attemptId={attemptId}
                       isAuthenticated={isAuthenticated}
                       explanationText={
                         feedbackByHash[currentQuestion.sourceHash]?.explanation ||

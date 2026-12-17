@@ -28,6 +28,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "mongodb-memory-server": "^12.0.0",
+    "pdfjs-dist": "^6.5.438",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.16",
     "typescript": "^5",
