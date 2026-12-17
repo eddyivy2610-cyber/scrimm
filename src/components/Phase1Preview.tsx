@@ -61,9 +61,17 @@ interface Phase1PreviewProps {
   questionsBySubject: Record<string, PreviewQuestion[]>;
   subjects: string[];
   initialSubject?: string;
-  initialMode?: "test" | "review";
+  initialMode?: "test" | "practice" | "review";
   fieldLabel?: string;
+  initialBookmarkedKeys?: string[];
+  onToggleBookmark?: (sourceHash: string) => void;
   onBackHome?: () => void;
+}
+
+interface PracticeFeedback {
+  isCorrect: boolean;
+  correctOption: OptionKey;
+  explanation: string;
 }
 
 const OPTION_LIST: OptionKey[] = ["A", "B", "C", "D"];
@@ -74,9 +82,11 @@ export function Phase1Preview({
   initialSubject,
   initialMode = "test",
   fieldLabel,
+  initialBookmarkedKeys,
+  onToggleBookmark,
   onBackHome,
 }: Phase1PreviewProps) {
-  const [sessionMode, setSessionMode] = useState<"test" | "review">(
+  const [sessionMode, setSessionMode] = useState<"test" | "practice" | "review">(
     initialMode
   );
   const [activeSubject, setActiveSubject] = useState<string>(
@@ -84,14 +94,25 @@ export function Phase1Preview({
       ? initialSubject
       : (subjects[0] ?? "English")
   );
+  const [yearFilter, setYearFilter] = useState<number | "all">("all");
   const [indexBySubject, setIndexBySubject] = useState<Record<string, number>>(
     {}
   );
   const [selectedByHash, setSelectedByHash] = useState<
     Record<string, OptionKey>
   >({});
+  const [feedbackByHash, setFeedbackByHash] = useState<
+    Record<string, PracticeFeedback>
+  >({});
+  const [checkingHash, setCheckingHash] = useState<string | null>(null);
   const [flaggedByHash, setFlaggedByHash] = useState<Record<string, boolean>>(
-    {}
+    () => {
+      const initial: Record<string, boolean> = {};
+      for (const key of initialBookmarkedKeys ?? []) {
+        initial[key] = true;
+      }
+      return initial;
+    }
   );
   const [visitedByHash, setVisitedByHash] = useState<Record<string, boolean>>(
     {}
@@ -118,11 +139,28 @@ export function Phase1Preview({
   const isLowTime = isLowTimeRemaining(secondsLeft);
   const formattedTime = formatTimeRemaining(secondsLeft);
 
-  const questions = useMemo(
+  const subjectQuestions = useMemo(
     () => questionsBySubject[activeSubject] ?? [],
     [questionsBySubject, activeSubject]
   );
-  const currentIndex = indexBySubject[activeSubject] ?? 0;
+
+  const availableYears = useMemo(
+    () =>
+      [...new Set(subjectQuestions.map((q) => q.year))].sort((a, b) => b - a),
+    [subjectQuestions]
+  );
+
+  const questions = useMemo(() => {
+    if (sessionMode !== "practice" || yearFilter === "all") {
+      return subjectQuestions;
+    }
+    return subjectQuestions.filter((q) => q.year === yearFilter);
+  }, [subjectQuestions, sessionMode, yearFilter]);
+
+  const currentIndex = Math.min(
+    indexBySubject[activeSubject] ?? 0,
+    Math.max(0, questions.length - 1)
+  );
   const currentQuestion = questions[currentIndex];
 
   const markVisited = (idx: number) => {
@@ -145,6 +183,42 @@ export function Phase1Preview({
       ...prev,
       [sourceHash]: !prev[sourceHash],
     }));
+    onToggleBookmark?.(sourceHash);
+  };
+
+  const handleSelectOption = async (question: PreviewQuestion, optKey: OptionKey) => {
+    if (sessionMode === "review") return;
+    if (sessionMode === "practice" && feedbackByHash[question.sourceHash]) {
+      return;
+    }
+
+    setSelectedByHash((prev) => ({
+      ...prev,
+      [question.sourceHash]: optKey,
+    }));
+
+    if (sessionMode === "practice") {
+      setCheckingHash(question.sourceHash);
+      try {
+        const res = await fetch("/api/practice/check", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            questionKey: question.sourceHash,
+            selectedOption: optKey,
+          }),
+        });
+        if (res.ok) {
+          const data = (await res.json()) as PracticeFeedback;
+          setFeedbackByHash((prev) => ({
+            ...prev,
+            [question.sourceHash]: data,
+          }));
+        }
+      } finally {
+        setCheckingHash((prev) => (prev === question.sourceHash ? null : prev));
+      }
+    }
   };
 
   useEffect(() => {
@@ -152,7 +226,8 @@ export function Phase1Preview({
       if (
         calculatorOpen ||
         e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
+        e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLSelectElement
       ) {
         return;
       }
@@ -162,14 +237,11 @@ export function Phase1Preview({
       } else if (key === "P") {
         setCurrentIndex(currentIndex - 1);
       } else if (
-        sessionMode === "test" &&
+        (sessionMode === "test" || sessionMode === "practice") &&
         (key === "A" || key === "B" || key === "C" || key === "D") &&
         currentQuestion
       ) {
-        setSelectedByHash((prev) => ({
-          ...prev,
-          [currentQuestion.sourceHash]: key as OptionKey,
-        }));
+        void handleSelectOption(currentQuestion, key as OptionKey);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -441,17 +513,28 @@ export function Phase1Preview({
                 <div className="flex items-center gap-2">
                   <h1 className="text-sm sm:text-base font-extrabold text-gray-900 truncate">
                     {activeSubject}{" "}
-                    {sessionMode === "review" ? "Review Mode" : "Practice Test"}
+                    {sessionMode === "review"
+                      ? "Review Mode"
+                      : sessionMode === "practice"
+                        ? "Practice Mode"
+                        : "Mock Exam"}
                   </h1>
                   {sessionMode === "review" && (
                     <span className="px-2 py-0.5 rounded-full bg-[#eff6ff] border border-[#bfdbfe] text-[#1d4ed8] text-[10px] font-bold shrink-0">
                       Review
                     </span>
                   )}
+                  {sessionMode === "practice" && (
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold shrink-0">
+                      Instant Feedback
+                    </span>
+                  )}
                 </div>
                 <p className="text-xs text-gray-500">
                   {fieldLabel ? `${fieldLabel} · ` : ""}
-                  {questions.length} Questions · 2 Hours · Keys A–D, N, P
+                  {questions.length} Questions ·{" "}
+                  {sessionMode === "practice" ? "Self-Paced" : "2 Hours"} · Keys
+                  A–D, N, P
                 </p>
               </div>
             </div>
@@ -493,21 +576,25 @@ export function Phase1Preview({
                 <span className="sm:hidden">Calc</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() =>
-                  setSessionMode((m) => (m === "test" ? "review" : "test"))
-                }
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow-2xs cursor-pointer transition-colors ${
-                  sessionMode === "review"
-                    ? "bg-[#eff6ff] border border-[#93c5fd] text-[#1d4ed8] hover:bg-[#dbeafe]"
-                    : "bg-[#2563eb] hover:bg-[#1d4ed8] text-white"
-                }`}
-              >
-                <span>
-                  {sessionMode === "review" ? "Back to Test" : "Submit & Review"}
-                </span>
-              </button>
+              {sessionMode !== "practice" && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSessionMode((m) => (m === "test" ? "review" : "test"))
+                  }
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow-2xs cursor-pointer transition-colors ${
+                    sessionMode === "review"
+                      ? "bg-[#eff6ff] border border-[#93c5fd] text-[#1d4ed8] hover:bg-[#dbeafe]"
+                      : "bg-[#2563eb] hover:bg-[#1d4ed8] text-white"
+                  }`}
+                >
+                  <span>
+                    {sessionMode === "review"
+                      ? "Back to Test"
+                      : "Submit & Review"}
+                  </span>
+                </button>
+              )}
 
               {onBackHome && (
                 <button
@@ -534,25 +621,53 @@ export function Phase1Preview({
             </div>
           </div>
 
-          {/* Subject Switcher Pills */}
-          <div className="relative z-10 max-w-5xl mx-auto mt-2 flex items-center gap-1.5 overflow-x-auto">
-            {subjects.map((subject) => {
-              const isActive = subject === activeSubject;
-              return (
-                <button
-                  key={subject}
-                  type="button"
-                  onClick={() => setActiveSubject(subject)}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                    isActive
-                      ? "bg-[#2563eb] text-white shadow-2xs"
-                      : "bg-gray-100 text-gray-600 hover:bg-[#eff6ff] hover:text-[#1d4ed8]"
-                  }`}
-                >
-                  {subject} ({questionsBySubject[subject]?.length ?? 0})
-                </button>
-              );
-            })}
+          {/* Subject Switcher Pills + Practice Year Filter */}
+          <div className="relative z-10 max-w-5xl mx-auto mt-2 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 overflow-x-auto">
+              {subjects.map((subject) => {
+                const isActive = subject === activeSubject;
+                return (
+                  <button
+                    key={subject}
+                    type="button"
+                    onClick={() => {
+                      setActiveSubject(subject);
+                      setYearFilter("all");
+                    }}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                      isActive
+                        ? "bg-[#2563eb] text-white shadow-2xs"
+                        : "bg-gray-100 text-gray-600 hover:bg-[#eff6ff] hover:text-[#1d4ed8]"
+                    }`}
+                  >
+                    {subject} ({questionsBySubject[subject]?.length ?? 0})
+                  </button>
+                );
+              })}
+            </div>
+
+            {sessionMode === "practice" && (
+              <select
+                aria-label="Filter by exam year"
+                value={yearFilter === "all" ? "all" : String(yearFilter)}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setYearFilter(val === "all" ? "all" : Number(val));
+                  setIndexBySubject((prev) => ({
+                    ...prev,
+                    [activeSubject]: 0,
+                  }));
+                }}
+                className="shrink-0 bg-white border border-gray-200 rounded-full px-3 py-1 text-xs font-semibold text-gray-700 outline-none focus:border-[#2563eb] cursor-pointer"
+              >
+                <option value="all">All Years</option>
+                {availableYears.map((y) => (
+                  <option key={y} value={y}>
+                    {y}
+                  </option>
+                ))}
+              </select>
+            )}
           </div>
         </header>
 
@@ -642,56 +757,99 @@ export function Phase1Preview({
                       const isSelected =
                         selectedByHash[currentQuestion.sourceHash] === optKey;
                       const isReview = sessionMode === "review";
+                      const practiceFeedback =
+                        sessionMode === "practice"
+                          ? feedbackByHash[currentQuestion.sourceHash]
+                          : undefined;
+                      const isLocked =
+                        isReview || Boolean(practiceFeedback);
+                      const isCorrectChoice =
+                        practiceFeedback?.correctOption === optKey;
+                      const isWrongSelected =
+                        Boolean(practiceFeedback) &&
+                        isSelected &&
+                        !practiceFeedback?.isCorrect;
+
                       return (
                         <button
                           key={optKey}
                           type="button"
-                          disabled={isReview}
-                          onClick={() => {
-                            if (isReview) return;
-                            setSelectedByHash((prev) => ({
-                              ...prev,
-                              [currentQuestion.sourceHash]: optKey,
-                            }));
-                          }}
-                          className={`w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl border transition-all ${
-                            isReview ? "cursor-default" : "cursor-pointer"
+                          disabled={isLocked}
+                          onClick={() =>
+                            void handleSelectOption(currentQuestion, optKey)
+                          }
+                          className={`w-full text-left flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border transition-all ${
+                            isLocked ? "cursor-default" : "cursor-pointer"
                           } ${
-                            isSelected
-                              ? "border-[#2563eb] bg-[#eff6ff] ring-1 ring-[#2563eb]/20"
-                              : isReview
-                                ? "border-gray-200 bg-white"
-                                : "border-gray-200 bg-white hover:border-[#93c5fd] hover:bg-gray-50/70"
+                            isCorrectChoice
+                              ? "border-emerald-500 bg-emerald-50 ring-1 ring-emerald-500/20"
+                              : isWrongSelected
+                                ? "border-red-400 bg-red-50 ring-1 ring-red-400/20"
+                                : isSelected
+                                  ? "border-[#2563eb] bg-[#eff6ff] ring-1 ring-[#2563eb]/20"
+                                  : isLocked
+                                    ? "border-gray-200 bg-white"
+                                    : "border-gray-200 bg-white hover:border-[#93c5fd] hover:bg-gray-50/70"
                           }`}
                         >
-                          <span
-                            className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                              isSelected
-                                ? "border-[#2563eb] bg-[#2563eb]"
-                                : "border-gray-300 bg-white"
-                            }`}
-                          >
-                            {isSelected && (
-                              <span className="w-1.5 h-1.5 rounded-full bg-white" />
-                            )}
-                          </span>
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span
+                              className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                                isCorrectChoice
+                                  ? "border-emerald-600 bg-emerald-600"
+                                  : isWrongSelected
+                                    ? "border-red-500 bg-red-500"
+                                    : isSelected
+                                      ? "border-[#2563eb] bg-[#2563eb]"
+                                      : "border-gray-300 bg-white"
+                              }`}
+                            >
+                              {(isSelected || isCorrectChoice) && (
+                                <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                              )}
+                            </span>
 
-                          <span className="font-bold text-sm text-gray-900 shrink-0">
-                            {optKey}.
-                          </span>
+                            <span className="font-bold text-sm text-gray-900 shrink-0">
+                              {optKey}.
+                            </span>
 
-                          <span className="text-xs sm:text-sm text-gray-800">
-                            <MathText text={currentQuestion.options[optKey]} />
-                          </span>
+                            <span className="text-xs sm:text-sm text-gray-800">
+                              <MathText text={currentQuestion.options[optKey]} />
+                            </span>
+                          </div>
+
+                          {isCorrectChoice && (
+                            <span className="text-[11px] font-bold text-emerald-700 shrink-0">
+                              ✓ Correct
+                            </span>
+                          )}
+                          {isWrongSelected && (
+                            <span className="text-[11px] font-bold text-red-600 shrink-0">
+                              ✕ Incorrect
+                            </span>
+                          )}
                         </button>
                       );
                     })}
                   </div>
 
-                  {/* AI Explanation dropdown — strictly Review mode only, never in live tests */}
-                  {sessionMode === "review" && (
+                  {sessionMode === "practice" &&
+                    checkingHash === currentQuestion.sourceHash && (
+                      <div className="text-xs text-gray-500">
+                        Checking answer...
+                      </div>
+                    )}
+
+                  {/* AI Explanation dropdown — strictly Review or post-answer Practice feedback, never in live mock/test */}
+                  {(sessionMode === "review" ||
+                    (sessionMode === "practice" &&
+                      Boolean(feedbackByHash[currentQuestion.sourceHash]))) && (
                     <AiExplanationDrop
                       questionKey={currentQuestion.sourceHash}
+                      explanationText={
+                        feedbackByHash[currentQuestion.sourceHash]?.explanation ||
+                        undefined
+                      }
                     />
                   )}
                 </section>

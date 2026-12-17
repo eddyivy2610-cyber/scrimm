@@ -1,0 +1,560 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import React, { useState } from "react";
+import { ProfileForm } from "@/components/ProfileForm";
+import type { PublicUser } from "@/lib/user-store";
+
+type AuthScreen = "login" | "signup" | "forgot" | "reset" | "profile";
+
+interface AuthViewProps {
+  availableSubjects: string[];
+  initialTab?: "login" | "signup";
+}
+
+export function AuthView({
+  availableSubjects,
+  initialTab = "login",
+}: AuthViewProps) {
+  const router = useRouter();
+  const [screen, setScreen] = useState<AuthScreen>(initialTab);
+  const [createdUser, setCreatedUser] = useState<PublicUser | null>(null);
+
+  // Login state
+  const [loginEmail, setLoginEmail] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+
+  // Sign up state
+  const [fullName, setFullName] = useState("");
+  const [signupEmail, setSignupEmail] = useState("");
+  const [signupPassword, setSignupPassword] = useState("");
+  const [displayName, setDisplayName] = useState("");
+  const [consent, setConsent] = useState(false);
+
+  // Forgot / Reset password state
+  const [forgotEmail, setForgotEmail] = useState("");
+  const [resetToken, setResetToken] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setInfo(null);
+    setLoading(true);
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: loginEmail,
+          password: loginPassword,
+        }),
+      });
+      const data = (await res.json()) as { user?: PublicUser; error?: string };
+      if (!res.ok || !data.user) {
+        setError(data.error ?? "Invalid email or password.");
+        return;
+      }
+      router.push("/");
+      router.refresh();
+    } catch {
+      setError("Network error while signing in.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSignup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setInfo(null);
+
+    if (signupPassword.length < 8) {
+      setError("Password must be at least 8 characters.");
+      return;
+    }
+    if (!consent) {
+      setError("Please consent to the Terms and Privacy Policy.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName,
+          email: signupEmail,
+          password: signupPassword,
+          displayName,
+          consent,
+        }),
+      });
+      const data = (await res.json()) as { user?: PublicUser; error?: string };
+      if (!res.ok || !data.user) {
+        setError(data.error ?? "Could not create account.");
+        return;
+      }
+      setCreatedUser(data.user);
+      setScreen("profile");
+    } catch {
+      setError("Network error while creating account.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleForgotPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setInfo(null);
+    setLoading(true);
+    try {
+      const res = await fetch("/api/auth/forgot-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: forgotEmail }),
+      });
+      const data = (await res.json()) as {
+        message?: string;
+        previewResetToken?: string;
+        error?: string;
+      };
+      if (!res.ok) {
+        setError(data.error ?? "Could not send reset request.");
+        return;
+      }
+      setInfo(
+        data.message ??
+          "If an account exists for that email, reset instructions have been sent."
+      );
+      if (data.previewResetToken) {
+        setResetToken(data.previewResetToken);
+        setScreen("reset");
+      }
+    } catch {
+      setError("Network error while requesting password reset.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResetPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setInfo(null);
+    if (newPassword.length < 8) {
+      setError("Password must be at least 8 characters.");
+      return;
+    }
+    setLoading(true);
+    try {
+      const res = await fetch("/api/auth/reset-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: resetToken, password: newPassword }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok) {
+        setError(data.error ?? "Reset failed.");
+        return;
+      }
+      setInfo("Password updated. You can now sign in.");
+      setScreen("login");
+    } catch {
+      setError("Network error while resetting password.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#f5f6f8] text-gray-900 flex flex-col">
+      <header className="bg-white border-b border-gray-200/80 px-4 sm:px-8 py-4">
+        <div className="max-w-5xl mx-auto flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-[#2563eb] flex items-center justify-center shadow-xs">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#ffffff"
+                strokeWidth="2.2"
+                className="w-5 h-5"
+              >
+                <circle cx="12" cy="12" r="7" />
+                <path
+                  d="M12 8v4l2.5 2.5M12 2v3M12 19v3M2 12h3M19 12h3"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </div>
+            <span className="text-xl font-extrabold tracking-tight text-gray-900 leading-none">
+              scrimm
+              <sub className="text-[#2563eb] text-xs font-extrabold ml-0.5">
+                edu
+              </sub>
+            </span>
+          </Link>
+
+          <Link
+            href="/"
+            className="text-xs font-semibold text-[#2563eb] hover:text-[#1d4ed8]"
+          >
+            ← Back to Dashboard
+          </Link>
+        </div>
+      </header>
+
+      <main className="flex-1 flex items-center justify-center px-4 py-8">
+        <div className="w-full max-w-lg bg-white border border-gray-200/80 rounded-2xl shadow-sm p-6 sm:p-8 space-y-6">
+          {screen === "profile" && createdUser ? (
+            <ProfileForm
+              user={createdUser}
+              availableSubjects={availableSubjects}
+              title={`Welcome, ${createdUser.displayName}!`}
+              subtitle="Optional profile setup — add your UTME combination now or skip and set it before your first mock."
+              submitLabel="Save & Go to Dashboard"
+              onSaved={() => {
+                router.push("/");
+                router.refresh();
+              }}
+              onSkip={() => {
+                router.push("/");
+                router.refresh();
+              }}
+            />
+          ) : (
+            <>
+              {(screen === "login" || screen === "signup") && (
+                <div className="grid grid-cols-2 rounded-full bg-[#f3f4f6] p-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setError(null);
+                      setInfo(null);
+                      setScreen("login");
+                    }}
+                    className={`py-2 rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+                      screen === "login"
+                        ? "bg-[#2563eb] text-white shadow-2xs"
+                        : "text-gray-600 hover:text-gray-900"
+                    }`}
+                  >
+                    Login
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setError(null);
+                      setInfo(null);
+                      setScreen("signup");
+                    }}
+                    className={`py-2 rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+                      screen === "signup"
+                        ? "bg-[#2563eb] text-white shadow-2xs"
+                        : "text-gray-600 hover:text-gray-900"
+                    }`}
+                  >
+                    Sign Up
+                  </button>
+                </div>
+              )}
+
+              {error && (
+                <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
+                  {error}
+                </div>
+              )}
+
+              {info && (
+                <div className="rounded-xl border border-[#bfdbfe] bg-[#eff6ff] px-3.5 py-2.5 text-xs font-medium text-[#1d4ed8]">
+                  {info}
+                </div>
+              )}
+
+              {screen === "login" && (
+                <form onSubmit={handleLogin} className="space-y-4">
+                  <div>
+                    <h1 className="text-xl font-extrabold text-gray-900">
+                      Sign in to scrimm edu
+                    </h1>
+                    <p className="text-xs text-gray-500 mt-1">
+                      Continue your UTME practice and track your scores.
+                    </p>
+                  </div>
+
+                  <label className="block space-y-1.5">
+                    <span className="text-xs font-bold text-gray-700">
+                      Email
+                    </span>
+                    <input
+                      type="email"
+                      required
+                      value={loginEmail}
+                      onChange={(e) => setLoginEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb]"
+                    />
+                  </label>
+
+                  <label className="block space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-gray-700">
+                        Password
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setError(null);
+                          setInfo(null);
+                          setForgotEmail(loginEmail);
+                          setScreen("forgot");
+                        }}
+                        className="text-xs font-semibold text-[#2563eb] hover:text-[#1d4ed8] cursor-pointer"
+                      >
+                        Forgot password?
+                      </button>
+                    </div>
+                    <div className="relative">
+                      <input
+                        type={showPassword ? "text" : "password"}
+                        required
+                        value={loginPassword}
+                        onChange={(e) => setLoginPassword(e.target.value)}
+                        placeholder="Enter your password"
+                        className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 pr-16 text-sm outline-none focus:border-[#2563eb]"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword((v) => !v)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-500 hover:text-gray-800 cursor-pointer"
+                      >
+                        {showPassword ? "Hide" : "Show"}
+                      </button>
+                    </div>
+                  </label>
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-50 text-white text-sm font-bold shadow-xs cursor-pointer transition-colors"
+                  >
+                    {loading ? "Signing in..." : "Login"}
+                  </button>
+                </form>
+              )}
+
+              {screen === "signup" && (
+                <form onSubmit={handleSignup} className="space-y-4">
+                  <div>
+                    <h1 className="text-xl font-extrabold text-gray-900">
+                      Create your account
+                    </h1>
+                    <p className="text-xs text-gray-500 mt-1">
+                      All fields below are required to get started.
+                    </p>
+                  </div>
+
+                  <label className="block space-y-1.5">
+                    <span className="text-xs font-bold text-gray-700">
+                      Full name
+                    </span>
+                    <input
+                      type="text"
+                      required
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      placeholder="e.g. Chidinma Okafor"
+                      className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb]"
+                    />
+                  </label>
+
+                  <label className="block space-y-1.5">
+                    <span className="text-xs font-bold text-gray-700">
+                      Email
+                    </span>
+                    <input
+                      type="email"
+                      required
+                      value={signupEmail}
+                      onChange={(e) => setSignupEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb]"
+                    />
+                  </label>
+
+                  <label className="block space-y-1.5">
+                    <span className="text-xs font-bold text-gray-700">
+                      Password (at least 8 characters)
+                    </span>
+                    <div className="relative">
+                      <input
+                        type={showPassword ? "text" : "password"}
+                        required
+                        minLength={8}
+                        value={signupPassword}
+                        onChange={(e) => setSignupPassword(e.target.value)}
+                        placeholder="Minimum 8 characters"
+                        className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 pr-16 text-sm outline-none focus:border-[#2563eb]"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword((v) => !v)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-500 hover:text-gray-800 cursor-pointer"
+                      >
+                        {showPassword ? "Hide" : "Show"}
+                      </button>
+                    </div>
+                  </label>
+
+                  <label className="block space-y-1.5">
+                    <span className="text-xs font-bold text-gray-700">
+                      Display name for the leaderboard
+                    </span>
+                    <input
+                      type="text"
+                      required
+                      value={displayName}
+                      onChange={(e) => setDisplayName(e.target.value)}
+                      placeholder="e.g. Chidinma O."
+                      className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb]"
+                    />
+                  </label>
+
+                  <label className="flex items-start gap-2.5 cursor-pointer pt-1">
+                    <input
+                      type="checkbox"
+                      required
+                      checked={consent}
+                      onChange={(e) => setConsent(e.target.checked)}
+                      className="mt-0.5 w-4 h-4 accent-[#2563eb] rounded cursor-pointer"
+                    />
+                    <span className="text-xs text-gray-600 leading-relaxed">
+                      I consent to the Terms of Service and Privacy Policy.
+                    </span>
+                  </label>
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-50 text-white text-sm font-bold shadow-xs cursor-pointer transition-colors"
+                  >
+                    {loading ? "Creating account..." : "Create Account"}
+                  </button>
+                </form>
+              )}
+
+              {screen === "forgot" && (
+                <form onSubmit={handleForgotPassword} className="space-y-4">
+                  <div>
+                    <h1 className="text-xl font-extrabold text-gray-900">
+                      Reset your password
+                    </h1>
+                    <p className="text-xs text-gray-500 mt-1">
+                      Enter your account email to request a password reset.
+                    </p>
+                  </div>
+
+                  <label className="block space-y-1.5">
+                    <span className="text-xs font-bold text-gray-700">
+                      Email
+                    </span>
+                    <input
+                      type="email"
+                      required
+                      value={forgotEmail}
+                      onChange={(e) => setForgotEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb]"
+                    />
+                  </label>
+
+                  <div className="flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setScreen("login")}
+                      className="text-xs font-semibold text-gray-600 hover:text-gray-900 cursor-pointer"
+                    >
+                      ← Back to Login
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="px-6 py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-50 text-white text-xs sm:text-sm font-bold cursor-pointer"
+                    >
+                      {loading ? "Sending..." : "Send Reset Link"}
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {screen === "reset" && (
+                <form onSubmit={handleResetPassword} className="space-y-4">
+                  <div>
+                    <h1 className="text-xl font-extrabold text-gray-900">
+                      Choose a new password
+                    </h1>
+                    <p className="text-xs text-gray-500 mt-1">
+                      Enter your reset code and a new password (8+ characters).
+                    </p>
+                  </div>
+
+                  <label className="block space-y-1.5">
+                    <span className="text-xs font-bold text-gray-700">
+                      Reset token
+                    </span>
+                    <input
+                      type="text"
+                      required
+                      value={resetToken}
+                      onChange={(e) => setResetToken(e.target.value)}
+                      className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-xs font-mono outline-none focus:border-[#2563eb]"
+                    />
+                  </label>
+
+                  <label className="block space-y-1.5">
+                    <span className="text-xs font-bold text-gray-700">
+                      New password (at least 8 characters)
+                    </span>
+                    <input
+                      type="password"
+                      required
+                      minLength={8}
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb]"
+                    />
+                  </label>
+
+                  <div className="flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setScreen("login")}
+                      className="text-xs font-semibold text-gray-600 hover:text-gray-900 cursor-pointer"
+                    >
+                      ← Back to Login
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="px-6 py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-50 text-white text-xs sm:text-sm font-bold cursor-pointer"
+                    >
+                      {loading ? "Updating..." : "Update Password"}
+                    </button>
+                  </div>
+                </form>
+              )}
+            </>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}

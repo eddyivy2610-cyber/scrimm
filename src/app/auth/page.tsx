@@ -1,0 +1,24 @@
+import React, { Suspense } from "react";
+import { connection } from "next/server";
+import { AuthView } from "@/components/AuthView";
+import { getPracticeQuestions } from "@/lib/question-bank";
+
+async function AuthPageLoader() {
+  await connection();
+  const { subjects } = await getPracticeQuestions();
+  return <AuthView availableSubjects={subjects} />;
+}
+
+export default function AuthPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#f5f6f8] flex items-center justify-center text-sm text-gray-600">
+          Loading authentication...
+        </div>
+      }
+    >
+      <AuthPageLoader />
+    </Suspense>
+  );
+}

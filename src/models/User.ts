@@ -1,0 +1,85 @@
+import mongoose, { Schema, type InferSchemaType, type Model } from "mongoose";
+
+const UserSchema = new Schema(
+  {
+    fullName: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
+      index: true,
+    },
+    passwordHash: {
+      type: String,
+      required: true,
+      select: false,
+    },
+    displayName: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    role: {
+      type: String,
+      enum: ["candidate", "admin"],
+      default: "candidate",
+    },
+    consentAcceptedAt: {
+      type: Date,
+      required: true,
+    },
+    phone: {
+      type: String,
+      default: "",
+      trim: true,
+    },
+    field: {
+      type: String,
+      enum: ["science", "arts", "commercial", null],
+      default: null,
+    },
+    subjectCombination: {
+      type: [String],
+      default: [],
+    },
+    targetScore: {
+      type: Number,
+      min: 0,
+      max: 400,
+      default: null,
+    },
+    leaderboardOptOut: {
+      type: Boolean,
+      default: false,
+    },
+    bookmarkedQuestionIds: {
+      type: [String],
+      default: [],
+    },
+    passwordResetTokenHash: {
+      type: String,
+      default: null,
+      select: false,
+    },
+    passwordResetExpiresAt: {
+      type: Date,
+      default: null,
+      select: false,
+    },
+  },
+  { timestamps: true }
+);
+
+export type UserDocument = InferSchemaType<typeof UserSchema> & {
+  _id: mongoose.Types.ObjectId;
+};
+
+export const User: Model<UserDocument> =
+  (mongoose.models.User as Model<UserDocument>) ||
+  mongoose.model<UserDocument>("User", UserSchema);

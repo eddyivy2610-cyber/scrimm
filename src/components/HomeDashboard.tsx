@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import React, { useMemo, useState } from "react";
 import {
   ExamSetupModal,
@@ -10,7 +12,9 @@ import {
   Phase1Preview,
   type PreviewQuestion,
 } from "@/components/Phase1Preview";
+import { ProfileForm } from "@/components/ProfileForm";
 import { getTopFiveWithCurrentUser } from "@/lib/leaderboard";
+import type { PublicUser } from "@/lib/user-store";
 
 type NavSection =
   | "home"
@@ -21,14 +25,25 @@ type NavSection =
   | "settings";
 
 interface HomeDashboardProps {
+  initialUser: PublicUser | null;
   questionsBySubject: Record<string, PreviewQuestion[]>;
   subjects: string[];
 }
 
+function getUserInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "U";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
 export function HomeDashboard({
+  initialUser,
   questionsBySubject,
   subjects,
 }: HomeDashboardProps) {
+  const router = useRouter();
+  const [user, setUser] = useState<PublicUser | null>(initialUser);
   const [section, setSection] = useState<NavSection>("home");
   const [selectedSubject, setSelectedSubject] = useState<string>(
     subjects[0] ?? "English"
@@ -38,13 +53,19 @@ export function HomeDashboard({
     undefined
   );
   const [setupModalOpen, setSetupModalOpen] = useState(false);
-  const [testMode, setTestMode] = useState<"test" | "review">("test");
+  const [testMode, setTestMode] = useState<"test" | "practice" | "review">(
+    "practice"
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [bookmarks, setBookmarks] = useState<string[]>(
+    initialUser?.bookmarkedQuestionIds ?? []
+  );
 
   const openQuestionsPreview = (
     subj?: string,
-    mode: "test" | "review" = "test"
+    mode: "test" | "practice" | "review" = "practice"
   ) => {
     setExamSubjects(subjects);
     setExamFieldLabel(undefined);
@@ -61,7 +82,7 @@ export function HomeDashboard({
     setMobileNavOpen(false);
   };
 
-  const handleStartConfiguredMock = (selection: ExamSetupSelection) => {
+  const handleStartConfiguredMock = async (selection: ExamSetupSelection) => {
     const fieldName =
       selection.field.charAt(0).toUpperCase() + selection.field.slice(1);
     setExamSubjects(selection.subjects);
@@ -70,6 +91,59 @@ export function HomeDashboard({
     setTestMode("test");
     setSetupModalOpen(false);
     setSection("questions");
+
+    if (user && selection.subjects.length > 0) {
+      try {
+        const res = await fetch("/api/profile", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            field: selection.field,
+            subjectCombination: selection.subjects,
+          }),
+        });
+        if (res.ok) {
+          const data = (await res.json()) as { user?: PublicUser };
+          if (data.user) setUser(data.user);
+        }
+      } catch {
+        // Non-blocking profile sync
+      }
+    }
+  };
+
+  const handleToggleBookmark = async (questionKey: string) => {
+    setBookmarks((prev) =>
+      prev.includes(questionKey)
+        ? prev.filter((k) => k !== questionKey)
+        : [...prev, questionKey]
+    );
+    if (user) {
+      try {
+        const res = await fetch("/api/bookmarks", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ questionKey }),
+        });
+        if (res.ok) {
+          const data = (await res.json()) as {
+            bookmarkedQuestionIds?: string[];
+          };
+          if (data.bookmarkedQuestionIds) {
+            setBookmarks(data.bookmarkedQuestionIds);
+          }
+        }
+      } catch {
+        // Keep optimistic UI state on temporary network error
+      }
+    }
+  };
+
+  const handleLogout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" });
+    setUser(null);
+    setProfileMenuOpen(false);
+    router.refresh();
   };
 
   const filteredSubjects = useMemo(() => {
@@ -80,6 +154,18 @@ export function HomeDashboard({
 
   const topFiveStudents = useMemo(() => getTopFiveWithCurrentUser("week"), []);
 
+  const bookmarkedQuestions = useMemo(() => {
+    if (bookmarks.length === 0) return [];
+    const set = new Set(bookmarks);
+    const items: PreviewQuestion[] = [];
+    for (const subj of subjects) {
+      for (const q of questionsBySubject[subj] ?? []) {
+        if (set.has(q.sourceHash)) items.push(q);
+      }
+    }
+    return items;
+  }, [bookmarks, subjects, questionsBySubject]);
+
   if (section === "questions") {
     return (
       <Phase1Preview
@@ -88,6 +174,8 @@ export function HomeDashboard({
         initialSubject={selectedSubject}
         initialMode={testMode}
         fieldLabel={examFieldLabel}
+        initialBookmarkedKeys={bookmarks}
+        onToggleBookmark={handleToggleBookmark}
         onBackHome={() => setSection("home")}
       />
     );
@@ -359,39 +447,95 @@ export function HomeDashboard({
               </div>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
-              <button
-                type="button"
-                aria-label="Notifications"
-                className="relative p-2 rounded-full text-gray-600 hover:bg-gray-100 cursor-pointer"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  className="w-5 h-5"
-                >
-                  <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9Z" />
-                  <path d="M13.73 21a2 2 0 0 1-3.46 0" strokeLinecap="round" />
-                </svg>
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white" />
-              </button>
+            <div className="flex items-center gap-3 shrink-0 relative">
+              {user ? (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Notifications"
+                    className="relative p-2 rounded-full text-gray-600 hover:bg-gray-100 cursor-pointer"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.9"
+                      className="w-5 h-5"
+                    >
+                      <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9Z" />
+                      <path d="M13.73 21a2 2 0 0 1-3.46 0" strokeLinecap="round" />
+                    </svg>
+                    <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white" />
+                  </button>
 
-              <div className="flex items-center gap-1.5 cursor-pointer">
-                <div className="w-9 h-9 rounded-full bg-[#1e3a8a] text-white text-xs font-bold flex items-center justify-center">
-                  LJ
+                  <button
+                    type="button"
+                    onClick={() => setProfileMenuOpen((v) => !v)}
+                    className="flex items-center gap-2 cursor-pointer rounded-full pl-1 pr-2 py-1 hover:bg-gray-100 transition-colors"
+                  >
+                    <div className="w-9 h-9 rounded-full bg-[#1e3a8a] text-white text-xs font-bold flex items-center justify-center">
+                      {getUserInitials(user.displayName || user.fullName)}
+                    </div>
+                    <span className="text-xs font-semibold text-gray-800 hidden sm:inline">
+                      {user.displayName}
+                    </span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      className="w-4 h-4 text-gray-500 hidden sm:block"
+                    >
+                      <path d="m6 9 6 6 6-6" strokeLinecap="round" />
+                    </svg>
+                  </button>
+
+                  {profileMenuOpen && (
+                    <div className="absolute right-0 top-12 z-40 w-52 bg-white border border-gray-200 rounded-2xl shadow-lg p-2 space-y-1 text-xs">
+                      <div className="px-3 py-2 border-b border-gray-100">
+                        <div className="font-bold text-gray-900 truncate">
+                          {user.fullName}
+                        </div>
+                        <div className="text-[11px] text-gray-500 truncate">
+                          {user.email}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSection("settings");
+                          setProfileMenuOpen(false);
+                        }}
+                        className="w-full text-left px-3 py-2 rounded-xl hover:bg-[#eff6ff] text-gray-700 font-semibold cursor-pointer"
+                      >
+                        Profile &amp; Settings
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void handleLogout()}
+                        className="w-full text-left px-3 py-2 rounded-xl hover:bg-red-50 text-red-600 font-semibold cursor-pointer"
+                      >
+                        Sign out
+                      </button>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <Link
+                    href="/auth"
+                    className="px-4 py-2 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-800 transition-colors"
+                  >
+                    Login
+                  </Link>
+                  <Link
+                    href="/auth"
+                    className="px-4 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-xs font-bold text-white shadow-2xs transition-colors"
+                  >
+                    Sign Up
+                  </Link>
                 </div>
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  className="w-4 h-4 text-gray-500 hidden sm:block"
-                >
-                  <path d="m6 9 6 6 6-6" strokeLinecap="round" />
-                </svg>
-              </div>
+              )}
             </div>
           </div>
         </header>
@@ -411,7 +555,9 @@ export function HomeDashboard({
                 >
                   <div className="relative z-10 max-w-lg space-y-3">
                     <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900">
-                      Welcome back!
+                      {user
+                        ? `Welcome back, ${user.displayName}!`
+                        : "Welcome back!"}
                     </h1>
                     <p className="text-sm sm:text-base text-gray-700">
                       Let&apos;s get you ready for your next exam.
@@ -528,8 +674,8 @@ export function HomeDashboard({
                     },
                     {
                       title: "Browse Past Questions",
-                      subtitle: "Explore questions",
-                      onClick: () => openQuestionsPreview(),
+                      subtitle: "Practice with instant feedback",
+                      onClick: () => openQuestionsPreview(undefined, "practice"),
                       icon: (
                         <div className="w-8 h-8 rounded-lg text-[#1e3a8a] flex items-center justify-center">
                           <svg
@@ -744,7 +890,13 @@ export function HomeDashboard({
                                   #{student.rank}
                                 </span>
                                 <span className="truncate font-semibold">
-                                  {student.name}
+                                  {student.isCurrentUser
+                                    ? user
+                                      ? user.leaderboardOptOut
+                                        ? `${user.displayName} (Hidden)`
+                                        : user.displayName
+                                      : student.name
+                                    : student.name}
                                 </span>
                               </div>
                               <span
@@ -766,22 +918,102 @@ export function HomeDashboard({
               </>
             ) : section === "leaderboard" ? (
               <LeaderboardView onStartTest={openMockSetup} />
+            ) : section === "settings" ? (
+              <section className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8">
+                {user ? (
+                  <ProfileForm
+                    user={user}
+                    availableSubjects={subjects}
+                    title="Profile & UTME Settings"
+                    subtitle="Update your phone number, target score, UTME subject combination, and leaderboard privacy."
+                    submitLabel="Save Changes"
+                    onSaved={(updated) => setUser(updated)}
+                  />
+                ) : (
+                  <div className="space-y-3">
+                    <h1 className="text-xl font-extrabold text-gray-900">
+                      Settings
+                    </h1>
+                    <p className="text-sm text-gray-600">
+                      Sign in or create an account to save your UTME subject
+                      combination, target score, and leaderboard preferences.
+                    </p>
+                    <div className="pt-2 flex gap-3">
+                      <Link
+                        href="/auth"
+                        className="px-5 py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-xs font-bold text-white"
+                      >
+                        Login or Sign Up
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </section>
+            ) : section === "bookmarks" ? (
+              <section className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <h1 className="text-xl font-extrabold text-gray-900">
+                      Bookmarks
+                    </h1>
+                    <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+                      {bookmarkedQuestions.length} saved{" "}
+                      {bookmarkedQuestions.length === 1
+                        ? "question"
+                        : "questions"}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => openQuestionsPreview(undefined, "practice")}
+                    className="px-4 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-xs font-bold text-white cursor-pointer"
+                  >
+                    Practice Questions →
+                  </button>
+                </div>
+
+                {bookmarkedQuestions.length > 0 ? (
+                  <div className="space-y-2.5">
+                    {bookmarkedQuestions.map((q) => (
+                      <div
+                        key={q.sourceHash}
+                        className="p-4 rounded-xl border border-gray-200 flex items-center justify-between gap-4"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-[#2563eb]">
+                            {q.subject} · {q.year}
+                          </div>
+                          <div className="text-sm font-medium text-gray-800 truncate mt-0.5">
+                            {q.prompt}
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            openQuestionsPreview(q.subject, "practice")
+                          }
+                          className="px-3.5 py-1.5 rounded-full bg-[#eff6ff] hover:bg-[#dbeafe] text-xs font-bold text-[#1d4ed8] shrink-0 cursor-pointer"
+                        >
+                          Practice
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-sm text-gray-600">
+                    Questions you bookmark during practice or tests will appear
+                    here.
+                  </p>
+                )}
+              </section>
             ) : (
               <section className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 space-y-3">
-                <h1 className="text-xl font-extrabold text-gray-900 capitalize">
-                  {section === "results"
-                    ? "My Results"
-                    : section === "bookmarks"
-                      ? "Bookmarks"
-                      : "Settings"}
+                <h1 className="text-xl font-extrabold text-gray-900">
+                  My Results
                 </h1>
                 <p className="text-sm text-gray-600">
-                  {section === "results" &&
-                    "Your completed mock exams and practice test scores will appear here."}
-                  {section === "bookmarks" &&
-                    "Questions you bookmark for review during practice or mock tests will appear here."}
-                  {section === "settings" &&
-                    "Manage your candidate profile, target subjects, and study reminders."}
+                  Your completed mock exams and practice test scores will appear
+                  here.
                 </p>
                 <div className="pt-2 flex gap-3">
                   <button
@@ -793,10 +1025,10 @@ export function HomeDashboard({
                   </button>
                   <button
                     type="button"
-                    onClick={() => openQuestionsPreview()}
+                    onClick={openMockSetup}
                     className="px-5 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-xs font-bold text-white cursor-pointer"
                   >
-                    Browse Past Questions
+                    Take a Mock Exam
                   </button>
                 </div>
               </section>
@@ -808,8 +1040,10 @@ export function HomeDashboard({
       <ExamSetupModal
         open={setupModalOpen}
         availableSubjects={subjects}
+        initialField={user?.field ?? null}
+        initialCombination={user?.subjectCombination ?? []}
         onClose={() => setSetupModalOpen(false)}
-        onStart={handleStartConfiguredMock}
+        onStart={(sel) => void handleStartConfiguredMock(sel)}
       />
     </div>
   );

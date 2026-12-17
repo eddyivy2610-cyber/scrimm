@@ -84,6 +84,8 @@ export interface ExamSetupSelection {
 interface ExamSetupModalProps {
   open: boolean;
   availableSubjects: string[];
+  initialField?: StudyField | null;
+  initialCombination?: string[];
   onClose: () => void;
   onStart: (selection: ExamSetupSelection) => void;
 }
@@ -91,15 +93,22 @@ interface ExamSetupModalProps {
 export function ExamSetupModal({
   open,
   availableSubjects,
+  initialField,
+  initialCombination,
   onClose,
   onStart,
 }: ExamSetupModalProps) {
-  const [field, setField] = useState<StudyField>("science");
-  const [selectedExtras, setSelectedExtras] = useState<string[]>(() =>
-    ["Mathematics", "Physics", "Chemistry"].filter((s) =>
+  const [field, setField] = useState<StudyField>(initialField ?? "science");
+  const [selectedExtras, setSelectedExtras] = useState<string[]>(() => {
+    if (initialCombination && initialCombination.length > 0) {
+      return initialCombination.filter(
+        (s) => s !== COMPULSORY_SUBJECT && availableSubjects.includes(s)
+      );
+    }
+    return ["Mathematics", "Physics", "Chemistry"].filter((s) =>
       availableSubjects.includes(s)
-    )
-  );
+    );
+  });
 
   const optionalSubjects = useMemo(
     () => availableSubjects.filter((s) => s !== COMPULSORY_SUBJECT),
