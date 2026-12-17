@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { CalculatorModal } from "@/components/CalculatorModal";
 import { MathText } from "@/components/MathText";
 import type { OptionKey } from "@/models/Question";
 
@@ -66,7 +67,12 @@ export function Phase1Preview({
   const [selectedByHash, setSelectedByHash] = useState<
     Record<string, OptionKey>
   >({});
-  const [showInspector, setShowInspector] = useState(true);
+  const [flaggedByHash, setFlaggedByHash] = useState<Record<string, boolean>>(
+    {}
+  );
+  const [calculatorOpen, setCalculatorOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [showDataBadge, setShowDataBadge] = useState(false);
 
   const questions = useMemo(
     () => questionsBySubject[activeSubject] ?? [],
@@ -88,9 +94,17 @@ export function Phase1Preview({
     setIndexBySubject((prev) => ({ ...prev, [activeSubject]: nextIdx }));
   };
 
+  const toggleFlag = (sourceHash: string) => {
+    setFlaggedByHash((prev) => ({
+      ...prev,
+      [sourceHash]: !prev[sourceHash],
+    }));
+  };
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (
+        calculatorOpen ||
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLTextAreaElement
       ) {
@@ -121,318 +135,526 @@ export function Phase1Preview({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeSubject, questions.length, currentQuestion]);
+  }, [activeSubject, questions.length, currentQuestion, calculatorOpen]);
 
-  return (
-    <div className="min-h-screen bg-white text-gray-900 flex flex-col">
-      {/* Classic JAMB CBT Green Top Header */}
-      <header className="bg-[#32681d] text-white px-3 sm:px-6 py-2.5 shadow-sm">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-full bg-white/15 border border-white/30 flex items-center justify-center shrink-0">
-              <svg
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                className="w-6 h-6 text-white"
-                aria-hidden="true"
-              >
-                <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z" />
-              </svg>
-            </div>
-            <div className="truncate">
-              <div className="text-xs sm:text-sm font-bold tracking-wide uppercase">
-                CANDIDATE PREVIEW
-              </div>
-              <div className="text-[11px] text-lime-100 hidden sm:block">
-                JAMB UTME CBT · Phase 1 Mock Dataset
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            {onBackHome && (
-              <button
-                type="button"
-                onClick={onBackHome}
-                className="bg-white/15 hover:bg-white/25 transition-colors text-white font-semibold text-xs sm:text-sm px-3 sm:px-4 py-1.5 rounded-full cursor-pointer"
-              >
-                ← Home
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => setShowInspector((v) => !v)}
-              className="bg-[#9f3318] hover:bg-[#872912] transition-colors text-white font-semibold text-xs sm:text-sm px-4 sm:px-6 py-1.5 rounded-full shadow-inner cursor-pointer"
+  const renderNavigatorSidebar = () => (
+    <div className="flex flex-col h-full justify-between p-5 bg-white">
+      <div className="space-y-5 overflow-y-auto pr-0.5">
+        {/* Brand Logo */}
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg bg-[#2563eb] flex items-center justify-center shadow-xs">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#ffffff"
+              strokeWidth="2.2"
+              className="w-5 h-5"
             >
-              {showInspector ? "Hide Data Report" : "Data Report"}
-            </button>
+              <circle cx="12" cy="12" r="7" />
+              <path
+                d="M12 8v4l2.5 2.5M12 2v3M12 19v3M2 12h3M19 12h3"
+                strokeLinecap="round"
+              />
+            </svg>
           </div>
-
-          <div
-            className="flex items-center bg-[#ee4216] border-2 border-[#b91c1c] rounded-full px-3 sm:px-4 py-1 font-mono font-bold text-xs sm:text-sm tracking-wider shadow-sm shrink-0"
-            title="Mock timer preview (active in Phase 3)"
-          >
-            <span className="w-2.5 h-2.5 rounded-full bg-white/90 mr-2 hidden sm:inline-block" />
-            02:00:00
-          </div>
+          <span className="text-xl font-extrabold tracking-tight text-gray-900 leading-none">
+            scrimm
+            <sub className="text-[#2563eb] text-xs font-extrabold ml-0.5">
+              edu
+            </sub>
+          </span>
         </div>
-      </header>
 
-      {/* Subject Tabs Strip */}
-      <nav
-        aria-label="Subject tabs"
-        className="border-b border-[#32681d]/40 bg-white px-3 sm:px-6 pt-3"
-      >
-        <div className="max-w-6xl mx-auto flex items-end gap-1 overflow-x-auto">
-          {subjects.map((subject) => {
-            const isActive = subject === activeSubject;
+        {/* Question Navigator Heading */}
+        <div>
+          <h2 className="text-sm font-bold text-gray-900">
+            Question Navigator
+          </h2>
+          <p className="text-xs text-gray-500 mt-0.5">
+            Question {questions.length ? currentIndex + 1 : 0} of{" "}
+            {questions.length} · {attemptedInSubject} answered
+          </p>
+        </div>
+
+        {/* 5-Column Number Grid matching reference */}
+        <div className="grid grid-cols-5 gap-2">
+          {questions.map((q, idx) => {
+            const isCurrent = idx === currentIndex;
+            const isAnswered = Boolean(selectedByHash[q.sourceHash]);
+            const isFlagged = Boolean(flaggedByHash[q.sourceHash]);
             return (
               <button
-                key={subject}
+                key={q.sourceHash}
                 type="button"
-                onClick={() => setActiveSubject(subject)}
-                className={`px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer rounded-t-md ${
-                  isActive
-                    ? "bg-[#2b5e18] text-white shadow-sm"
-                    : "text-gray-700 hover:text-[#2b5e18] hover:bg-green-50"
+                onClick={() => {
+                  setCurrentIndex(idx);
+                  setMobileNavOpen(false);
+                }}
+                className={`relative h-9 rounded-lg text-xs font-semibold transition-all cursor-pointer border ${
+                  isCurrent
+                    ? "bg-[#2563eb] border-[#2563eb] text-white shadow-xs"
+                    : isFlagged
+                      ? "bg-[#eff6ff] border-[#60a5fa] text-[#1d4ed8]"
+                      : isAnswered
+                        ? "bg-white border-gray-300 text-gray-900 hover:border-[#2563eb]"
+                        : "bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100"
                 }`}
               >
-                {subject} ({questionsBySubject[subject]?.length ?? 0})
+                {idx + 1}
+                {isAnswered && !isCurrent && (
+                  <span
+                    className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 text-white flex items-center justify-center ring-2 ring-white"
+                    aria-label="Answered"
+                  >
+                    <svg
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      className="w-2.5 h-2.5"
+                    >
+                      <path
+                        d="m2.5 6.2 2.2 2.2 4.8-4.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                )}
+                {isFlagged && !isCurrent && (
+                  <span
+                    className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#2563eb] ring-2 ring-white"
+                    aria-label="Flagged for review"
+                  />
+                )}
               </button>
             );
           })}
         </div>
-      </nav>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 space-y-4">
-        {/* Phase 1 Inspection & MongoDB Status Card */}
-        {showInspector && (
-          <section className="border border-gray-200 rounded-md bg-gray-50 p-3 sm:p-4 text-xs sm:text-sm">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-200">
-              <div>
-                <h1 className="font-bold text-gray-900">
-                  Phase 1 — /data Inspection &amp; Schema Status
+        {/* Legend */}
+        <div className="space-y-2 pt-2 border-t border-gray-100 text-xs text-gray-600">
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#2563eb]" />
+            <span>Current</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-emerald-600 font-bold leading-none">✓</span>
+            <span>Answered</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#60a5fa] border border-[#2563eb]" />
+            <span>Review Later</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-gray-200" />
+            <span>Not Answered</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Time Remaining & Calculator */}
+      <div className="pt-4 space-y-2.5">
+        <button
+          type="button"
+          onClick={() => setCalculatorOpen(true)}
+          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-gray-200 bg-white hover:bg-[#eff6ff] hover:border-[#93c5fd] text-xs font-semibold text-gray-700 hover:text-[#1d4ed8] transition-colors cursor-pointer"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.9"
+            className="w-4 h-4"
+          >
+            <rect x="5" y="3" width="14" height="18" rx="2" />
+            <path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01" strokeLinecap="round" />
+          </svg>
+          <span>Calculator</span>
+        </button>
+
+        <div className="rounded-2xl bg-[#eff6ff] border border-[#bfdbfe]/80 p-3.5 flex items-center gap-3">
+          <div className="w-9 h-9 rounded-full bg-[#dbeafe] text-[#2563eb] flex items-center justify-center shrink-0">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              className="w-5 h-5"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" strokeLinecap="round" />
+            </svg>
+          </div>
+          <div>
+            <div className="text-[11px] font-medium text-gray-600">
+              Time Remaining
+            </div>
+            <div className="text-lg font-extrabold tracking-tight text-gray-900 font-mono">
+              02:00:00
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const isFlaggedCurrent = currentQuestion
+    ? Boolean(flaggedByHash[currentQuestion.sourceHash])
+    : false;
+
+  return (
+    <div className="min-h-screen bg-[#f5f6f8] text-gray-900 flex flex-col lg:flex-row">
+      {/* Desktop Left Question Navigator Sidebar */}
+      <aside className="hidden lg:block w-64 xl:w-72 border-r border-gray-200/80 bg-white shrink-0">
+        {renderNavigatorSidebar()}
+      </aside>
+
+      {/* Mobile Navigator Drawer */}
+      {mobileNavOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex">
+          <div
+            className="fixed inset-0 bg-black/30"
+            onClick={() => setMobileNavOpen(false)}
+          />
+          <aside className="relative z-10 w-72 max-w-[85vw] bg-white h-full shadow-xl">
+            {renderNavigatorSidebar()}
+          </aside>
+        </div>
+      )}
+
+      {/* Main Test Column */}
+      <div className="flex-1 flex flex-col min-w-0">
+        {/* Top Header with subtle blue curved accent */}
+        <header className="relative overflow-hidden bg-white border-b border-gray-200/80 px-4 sm:px-8 py-4">
+          {/* Decorative top-right blue wave matching reference */}
+          <svg
+            viewBox="0 0 360 90"
+            className="hidden sm:block absolute top-0 right-0 h-full w-72 pointer-events-none"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M20,0 C110,15 160,65 360,90 L360,0 Z"
+              fill="#eff6ff"
+            />
+            <path
+              d="M120,0 C190,22 250,56 360,72 L360,0 Z"
+              fill="#bfdbfe"
+              opacity="0.7"
+            />
+          </svg>
+
+          <div className="relative z-10 max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <button
+                type="button"
+                onClick={() => setMobileNavOpen(true)}
+                aria-label="Open question navigator"
+                className="lg:hidden p-2 rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-100 cursor-pointer"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  className="w-5 h-5"
+                >
+                  <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" />
+                </svg>
+              </button>
+
+              <div className="w-9 h-9 rounded-lg bg-[#eff6ff] text-[#2563eb] flex items-center justify-center shrink-0">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  className="w-5 h-5"
+                >
+                  <path d="M2 6.5A2.5 2.5 0 0 1 4.5 4H12v16H4.5A2.5 2.5 0 0 1 2 17.5v-11ZM22 6.5A2.5 2.5 0 0 0 19.5 4H12v16h7.5a2.5 2.5 0 0 0 2.5-2.5v-11Z" />
+                </svg>
+              </div>
+
+              <div className="min-w-0">
+                <h1 className="text-sm sm:text-base font-extrabold text-gray-900 truncate">
+                  {activeSubject} Practice Test
                 </h1>
-                <p className="text-gray-600 text-xs">
-                  Using mock JAMB dataset in <code>/data</code>. Keys{" "}
-                  <kbd className="px-1 py-0.5 bg-white border rounded text-[11px]">
-                    A-D
-                  </kbd>
-                  ,{" "}
-                  <kbd className="px-1 py-0.5 bg-white border rounded text-[11px]">
-                    N
-                  </kbd>
-                  ,{" "}
-                  <kbd className="px-1 py-0.5 bg-white border rounded text-[11px]">
-                    P
-                  </kbd>{" "}
-                  navigate preview.
+                <p className="text-xs text-gray-500">
+                  {questions.length} Questions · 2 Hours · Keys A–D, N, P
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-1 rounded-full bg-green-100 text-[#255015] font-semibold text-xs">
-                  {summary.validCount}/{summary.totalScanned} Valid Questions
-                </span>
-                <span className="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 font-semibold text-xs">
-                  {summary.passageCount} Passages
-                </span>
-                <span
-                  className={`px-2.5 py-1 rounded-full font-semibold text-xs ${
-                    summary.errorCount === 0
-                      ? "bg-emerald-100 text-emerald-800"
-                      : "bg-red-100 text-red-800"
-                  }`}
-                >
-                  {summary.errorCount} Errors
-                </span>
-                <span
-                  className={`px-2.5 py-1 rounded-full font-semibold text-xs ${
-                    summary.dbConfigured
-                      ? "bg-green-100 text-green-800"
-                      : "bg-amber-100 text-amber-800"
-                  }`}
-                >
-                  {summary.dbConfigured
-                    ? `Atlas Connected (${summary.dbQuestionCount ?? 0} in DB)`
-                    : "MONGODB_URI not set"}
-                </span>
-              </div>
             </div>
 
-            <div className="mt-2.5 grid grid-cols-2 sm:grid-cols-5 gap-2">
-              {Object.entries(summary.bySubject).map(([subj, info]) => (
-                <div
-                  key={subj}
-                  className="bg-white border border-gray-200 rounded px-2.5 py-1.5"
-                >
-                  <div className="font-semibold text-gray-800">{subj}</div>
-                  <div className="text-xs text-gray-600">
-                    {info.total} Qs ·{" "}
-                    {Object.keys(info.years).sort().join(", ")}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Question Area */}
-        {currentQuestion ? (
-          <section className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-sm font-bold text-gray-800">
-                <span className="text-[#32681d]">▾</span>
-                <span>
-                  Question {currentIndex + 1}/{questions.length}
-                </span>
-                <span className="text-xs font-normal px-2 py-0.5 rounded bg-gray-100 text-gray-600">
-                  {currentQuestion.year} · {currentQuestion.topic || "General"}
-                </span>
-              </div>
-              <span className="text-xs text-gray-500">
-                ID: {currentQuestion.sourceId ?? currentQuestion.sourceHash.slice(0, 8)}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-              {currentQuestion.passageBody && (
-                <aside className="lg:col-span-5 border border-green-200 bg-green-50/40 rounded-md p-4 text-sm leading-relaxed text-gray-800 max-h-80 lg:max-h-[420px] overflow-y-auto">
-                  {currentQuestion.passageTitle && (
-                    <h2 className="font-bold text-[#255015] mb-2">
-                      {currentQuestion.passageTitle}
-                    </h2>
-                  )}
-                  <p className="whitespace-pre-line">
-                    {currentQuestion.passageBody}
-                  </p>
-                </aside>
-              )}
-
-              <div
-                className={`${
-                  currentQuestion.passageBody ? "lg:col-span-7" : "lg:col-span-12"
-                } space-y-3`}
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setCalculatorOpen(true)}
+                className="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer"
               >
-                {currentQuestion.instruction && (
-                  <p className="text-sm italic text-gray-600">
-                    {currentQuestion.instruction}
-                  </p>
-                )}
+                Calc
+              </button>
 
-                <div className="text-sm sm:text-base text-gray-900 leading-relaxed">
-                  <MathText text={currentQuestion.prompt} />
-                </div>
+              <button
+                type="button"
+                onClick={() => setShowDataBadge((v) => !v)}
+                className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-600 cursor-pointer"
+              >
+                {showDataBadge ? "Hide /data Info" : `${summary.validCount} Qs Ready`}
+              </button>
 
-                {currentQuestion.imageUrl && (
-                  <div className="my-2">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={currentQuestion.imageUrl}
-                      alt={`Diagram for ${currentQuestion.subject} question ${currentIndex + 1}`}
-                      className="max-w-full sm:max-w-sm rounded border border-gray-200 bg-white p-1"
+              {onBackHome && (
+                <button
+                  type="button"
+                  onClick={onBackHome}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs sm:text-sm font-semibold text-gray-800 shadow-2xs cursor-pointer"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className="w-4 h-4 text-gray-600"
+                  >
+                    <path
+                      d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
                     />
-                  </div>
-                )}
+                  </svg>
+                  <span>End Test</span>
+                </button>
+              )}
+            </div>
+          </div>
 
-                <div className="space-y-2.5 pt-1">
-                  {OPTION_LIST.map((optKey) => {
-                    const isSelected =
-                      selectedByHash[currentQuestion.sourceHash] === optKey;
-                    return (
-                      <button
-                        key={optKey}
-                        type="button"
-                        onClick={() =>
-                          setSelectedByHash((prev) => ({
-                            ...prev,
-                            [currentQuestion.sourceHash]: optKey,
-                          }))
-                        }
-                        className={`w-full text-left flex items-start gap-3 px-3 py-2 rounded border transition-colors cursor-pointer ${
-                          isSelected
-                            ? "border-[#32681d] bg-green-50/70"
-                            : "border-transparent hover:bg-gray-50"
-                        }`}
+          {/* Subject Switcher Pills */}
+          <div className="relative z-10 max-w-5xl mx-auto mt-3 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            {subjects.map((subject) => {
+              const isActive = subject === activeSubject;
+              return (
+                <button
+                  key={subject}
+                  type="button"
+                  onClick={() => setActiveSubject(subject)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                    isActive
+                      ? "bg-[#2563eb] text-white shadow-2xs"
+                      : "bg-gray-100 text-gray-600 hover:bg-[#eff6ff] hover:text-[#1d4ed8]"
+                  }`}
+                >
+                  {subject} ({questionsBySubject[subject]?.length ?? 0})
+                </button>
+              );
+            })}
+          </div>
+        </header>
+
+        {/* Main Question Body */}
+        <main className="flex-1 px-4 sm:px-8 py-6">
+          <div className="max-w-5xl mx-auto space-y-5">
+            {showDataBadge && (
+              <div className="bg-white border border-[#bfdbfe] rounded-2xl p-4 text-xs text-gray-700 flex flex-wrap items-center justify-between gap-2">
+                <span>
+                  Mock <code>/data</code> bank: {summary.validCount}/
+                  {summary.totalScanned} valid questions, {summary.passageCount}{" "}
+                  passages, {summary.errorCount} errors.
+                </span>
+                <span>
+                  {summary.dbConfigured
+                    ? `MongoDB Atlas connected (${summary.dbQuestionCount ?? 0} in DB)`
+                    : "Previewing directly from /data (MONGODB_URI not set)"}
+                </span>
+              </div>
+            )}
+
+            {currentQuestion ? (
+              <>
+                <section className="bg-white border border-gray-200/80 rounded-2xl p-5 sm:p-8 shadow-2xs space-y-6">
+                  {/* Card Top Row: Question X of Y badge + Bookmark */}
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-gray-100 text-xs font-semibold text-gray-700">
+                        Question {currentIndex + 1} of {questions.length}
+                      </span>
+                      <span className="text-xs text-gray-500">
+                        {currentQuestion.year} ·{" "}
+                        {currentQuestion.topic || "General"}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => toggleFlag(currentQuestion.sourceHash)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                        isFlaggedCurrent
+                          ? "bg-[#eff6ff] text-[#2563eb]"
+                          : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                      }`}
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill={isFlaggedCurrent ? "currentColor" : "none"}
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        className="w-4 h-4"
                       >
-                        <span className="font-bold text-sm text-gray-800 w-4 shrink-0 pt-0.5">
-                          {optKey}
-                        </span>
-                        <span
-                          className={`mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                        <path
+                          d="M6.5 4.5h11a1 1 0 0 1 1 1v15l-6.5-4-6.5 4v-15a1 1 0 0 1 1-1Z"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      <span>{isFlaggedCurrent ? "Bookmarked" : "Bookmark"}</span>
+                    </button>
+                  </div>
+
+                  {/* Comprehension Passage (if present) */}
+                  {currentQuestion.passageBody && (
+                    <aside className="rounded-xl border border-[#bfdbfe] bg-[#f8fbff] p-4 text-sm leading-relaxed text-gray-800 max-h-64 overflow-y-auto">
+                      {currentQuestion.passageTitle && (
+                        <h2 className="font-bold text-[#1d4ed8] mb-1.5">
+                          {currentQuestion.passageTitle}
+                        </h2>
+                      )}
+                      <p className="whitespace-pre-line">
+                        {currentQuestion.passageBody}
+                      </p>
+                    </aside>
+                  )}
+
+                  {/* Instruction & Question Prompt */}
+                  <div className="space-y-2">
+                    {currentQuestion.instruction && (
+                      <p className="text-xs sm:text-sm italic text-gray-500">
+                        {currentQuestion.instruction}
+                      </p>
+                    )}
+
+                    <div className="text-base sm:text-lg font-bold text-gray-900 leading-relaxed">
+                      <MathText text={currentQuestion.prompt} />
+                    </div>
+                  </div>
+
+                  {/* Diagram / Image */}
+                  {currentQuestion.imageUrl && (
+                    <div>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={currentQuestion.imageUrl}
+                        alt={`Diagram for ${currentQuestion.subject} question ${currentIndex + 1}`}
+                        className="max-w-full sm:max-w-sm rounded-xl border border-gray-200 bg-white p-2"
+                      />
+                    </div>
+                  )}
+
+                  {/* Option Cards matching reference */}
+                  <div className="space-y-3">
+                    {OPTION_LIST.map((optKey) => {
+                      const isSelected =
+                        selectedByHash[currentQuestion.sourceHash] === optKey;
+                      return (
+                        <button
+                          key={optKey}
+                          type="button"
+                          onClick={() =>
+                            setSelectedByHash((prev) => ({
+                              ...prev,
+                              [currentQuestion.sourceHash]: optKey,
+                            }))
+                          }
+                          className={`w-full text-left flex items-center gap-3.5 px-4 sm:px-5 py-3.5 rounded-xl border transition-all cursor-pointer ${
                             isSelected
-                              ? "border-[#32681d] bg-[#32681d]"
-                              : "border-gray-500 bg-white"
+                              ? "border-[#2563eb] bg-[#eff6ff] ring-1 ring-[#2563eb]/20"
+                              : "border-gray-200 bg-white hover:border-[#93c5fd] hover:bg-gray-50/70"
                           }`}
                         >
-                          {isSelected && (
-                            <span className="w-2 h-2 rounded-full bg-white" />
-                          )}
-                        </span>
-                        <span className="text-sm sm:text-base text-gray-800">
-                          <MathText text={currentQuestion.options[optKey]} />
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+                          <span
+                            className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                              isSelected
+                                ? "border-[#2563eb] bg-[#2563eb]"
+                                : "border-gray-300 bg-white"
+                            }`}
+                          >
+                            {isSelected && (
+                              <span className="w-2 h-2 rounded-full bg-white" />
+                            )}
+                          </span>
 
-                {/* Previous / Next Controls matching screenshot */}
-                <div className="flex items-center gap-2 pt-3">
+                          <span className="font-bold text-sm sm:text-base text-gray-900 shrink-0">
+                            {optKey}.
+                          </span>
+
+                          <span className="text-sm sm:text-base text-gray-800">
+                            <MathText text={currentQuestion.options[optKey]} />
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+
+                {/* Bottom Action Bar matching reference */}
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <button
                     type="button"
                     disabled={currentIndex === 0}
                     onClick={() => setCurrentIndex(currentIndex - 1)}
-                    className="bg-[#1a56db] hover:bg-blue-700 disabled:opacity-45 text-white text-xs sm:text-sm font-medium px-5 py-1.5 rounded-full cursor-pointer disabled:cursor-not-allowed"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 disabled:opacity-45 text-xs sm:text-sm font-semibold text-gray-800 shadow-2xs cursor-pointer disabled:cursor-not-allowed"
                   >
-                    Previous
+                    <span aria-hidden="true">←</span>
+                    <span>Previous</span>
                   </button>
-                  <button
-                    type="button"
-                    disabled={currentIndex >= questions.length - 1}
-                    onClick={() => setCurrentIndex(currentIndex + 1)}
-                    className="bg-[#249b4e] hover:bg-emerald-700 disabled:opacity-45 text-white text-xs sm:text-sm font-medium px-6 py-1.5 rounded-full cursor-pointer disabled:cursor-not-allowed"
-                  >
-                    Next
-                  </button>
-                </div>
-              </div>
-            </div>
 
-            {/* Bottom Question Grid matching screenshot */}
-            <div className="pt-2">
-              <div className="inline-block bg-[#595959] text-white text-xs font-semibold px-3 py-1 rounded-t">
-                Attempted {attemptedInSubject}/{questions.length}
-              </div>
-              <div className="border border-gray-300 p-2 bg-white grid grid-cols-10 sm:grid-cols-[repeat(19,minmax(0,1fr))] gap-1">
-                {questions.map((q, idx) => {
-                  const isCurrent = idx === currentIndex;
-                  const isAttempted = Boolean(selectedByHash[q.sourceHash]);
-                  return (
+                  <div className="flex items-center gap-2.5">
                     <button
-                      key={q.sourceHash}
                       type="button"
-                      onClick={() => setCurrentIndex(idx)}
-                      className={`h-8 text-xs font-medium border rounded-[2px] cursor-pointer transition-colors ${
-                        isCurrent
-                          ? "border-2 border-[#1a56db] bg-blue-50 text-[#1a56db] font-bold"
-                          : isAttempted
-                            ? "border-[#32681d] bg-[#32681d] text-white"
-                            : "border-gray-300 bg-white text-gray-700 hover:bg-gray-100"
+                      onClick={() => toggleFlag(currentQuestion.sourceHash)}
+                      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold shadow-2xs cursor-pointer transition-colors ${
+                        isFlaggedCurrent
+                          ? "border-[#2563eb] bg-[#eff6ff] text-[#1d4ed8]"
+                          : "border-gray-200 bg-white hover:bg-gray-50 text-gray-800"
                       }`}
                     >
-                      {idx + 1}
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill={isFlaggedCurrent ? "currentColor" : "none"}
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        className="w-4 h-4"
+                      >
+                        <path
+                          d="M6.5 4.5h11a1 1 0 0 1 1 1v15l-6.5-4-6.5 4v-15a1 1 0 0 1 1-1Z"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      <span>Review Later</span>
                     </button>
-                  );
-                })}
+
+                    <button
+                      type="button"
+                      disabled={currentIndex >= questions.length - 1}
+                      onClick={() => setCurrentIndex(currentIndex + 1)}
+                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-45 text-white text-xs sm:text-sm font-bold shadow-xs cursor-pointer disabled:cursor-not-allowed transition-colors"
+                    >
+                      <span>Next</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="p-8 text-center text-gray-500 bg-white border border-gray-200 rounded-2xl">
+                No questions loaded for {activeSubject}.
               </div>
-            </div>
-          </section>
-        ) : (
-          <div className="p-8 text-center text-gray-500 border rounded">
-            No questions loaded for {activeSubject}.
+            )}
           </div>
-        )}
-      </main>
+        </main>
+      </div>
+
+      <CalculatorModal
+        open={calculatorOpen}
+        onClose={() => setCalculatorOpen(false)}
+      />
     </div>
   );
 }
