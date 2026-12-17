@@ -782,7 +782,23 @@ export function AuthView({
                         className="mt-0.5 w-4 h-4 accent-[#2563eb] rounded cursor-pointer"
                       />
                       <span className="text-xs text-gray-600 leading-relaxed">
-                        I consent to the Terms of Use and Privacy Policy.
+                        I consent to the{" "}
+                        <Link
+                          href="/terms"
+                          target="_blank"
+                          className="font-semibold text-[#2563eb] hover:underline"
+                        >
+                          Terms of Service
+                        </Link>{" "}
+                        and{" "}
+                        <Link
+                          href="/privacy"
+                          target="_blank"
+                          className="font-semibold text-[#2563eb] hover:underline"
+                        >
+                          Privacy Policy
+                        </Link>
+                        .
                       </span>
                     </label>
 
@@ -928,17 +944,19 @@ export function AuthView({
         {/* Bottom Legal Footer */}
         <footer className="px-6 py-5 text-center text-[11px] text-gray-400">
           By continuing, you agree to our{" "}
-          <span className="underline underline-offset-2 text-gray-500">
-            Terms of Use
-          </span>
-          ,{" "}
-          <span className="underline underline-offset-2 text-gray-500">
-            Privacy Policy
-          </span>{" "}
+          <Link
+            href="/terms"
+            className="underline underline-offset-2 text-gray-500 hover:text-[#2563eb] transition-colors"
+          >
+            Terms of Service
+          </Link>{" "}
           and{" "}
-          <span className="underline underline-offset-2 text-gray-500">
-            Cookie Policy
-          </span>
+          <Link
+            href="/privacy"
+            className="underline underline-offset-2 text-gray-500 hover:text-[#2563eb] transition-colors"
+          >
+            Privacy Policy
+          </Link>
           .
         </footer>
       </div>
