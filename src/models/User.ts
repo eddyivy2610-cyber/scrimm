@@ -104,6 +104,10 @@ const UserSchema = new Schema(
       type: [String],
       default: [],
     },
+    readNotificationIds: {
+      type: [String],
+      default: [],
+    },
     passwordResetTokenHash: {
       type: String,
       default: null,

@@ -3,6 +3,7 @@ import {
   createAnnouncementForAdmin,
   createSubjectForAdmin,
   getPlatformSnapshot,
+  listAnnouncements,
   toggleAnnouncementForAdmin,
   updatePlatformConfigForAdmin,
   updateSubjectForAdmin,
@@ -25,12 +26,14 @@ export async function GET() {
   const auth = await requireAdmin();
   if (auth.response) return auth.response;
 
-  const [snapshot, studentsRes, attempts, queueStats] = await Promise.all([
-    Promise.resolve(getPlatformSnapshot()),
-    listUsersForAdmin({ role: "candidate", limit: 1 }),
-    listAllAttemptsForAdmin({ limit: 500 }),
-    getSubmissionQueueStats(),
-  ]);
+  const [snapshot, announcements, studentsRes, attempts, queueStats] =
+    await Promise.all([
+      Promise.resolve(getPlatformSnapshot()),
+      listAnnouncements({ limit: 50 }),
+      listUsersForAdmin({ role: "candidate", limit: 1 }),
+      listAllAttemptsForAdmin({ limit: 500 }),
+      getSubmissionQueueStats(),
+    ]);
 
   const activeSessions = attempts.filter((a) => a.status === "in_progress").length;
   const completed = attempts.filter(
@@ -47,7 +50,7 @@ export async function GET() {
 
   return noStoreJson({
     subjects: snapshot.subjects,
-    announcements: snapshot.announcements,
+    announcements,
     config: snapshot.config,
     aiStatus: {
       model: aiConfig.model,

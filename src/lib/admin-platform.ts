@@ -1,7 +1,13 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { connectDB } from "@/lib/db";
 import { appendAuditLog } from "@/lib/exam-store";
+import { Announcement } from "@/models/Announcement";
+
+function isDbConfigured(): boolean {
+  return Boolean(process.env.MONGODB_URI && process.env.MONGODB_URI.trim());
+}
 
 export interface StoredSubject {
   id: string;
@@ -270,6 +276,53 @@ export async function updateSubjectForAdmin(input: {
   return updated;
 }
 
+export async function listAnnouncements(options?: {
+  onlyPublished?: boolean;
+  audiences?: Array<StoredAnnouncement["audience"]>;
+  limit?: number;
+}): Promise<StoredAnnouncement[]> {
+  const max = Math.min(Math.max(options?.limit ?? 30, 1), 100);
+
+  if (isDbConfigured()) {
+    await connectDB();
+    const query: Record<string, unknown> = {};
+    if (options?.onlyPublished) query.isPublished = true;
+    if (options?.audiences && options.audiences.length > 0) {
+      query.audience = { $in: options.audiences };
+    }
+    const docs = await Announcement.find(query)
+      .sort({ createdAt: -1 })
+      .limit(max)
+      .lean();
+    return docs.map((d) => ({
+      id: String(d._id),
+      title: d.title,
+      body: d.body,
+      audience: d.audience as StoredAnnouncement["audience"],
+      isPublished: Boolean(d.isPublished),
+      createdBy: d.createdBy,
+      createdAt: d.createdAt
+        ? new Date(d.createdAt).toISOString()
+        : new Date().toISOString(),
+    }));
+  }
+
+  const store = readPlatformStore();
+  return store.announcements
+    .filter((a) => {
+      if (options?.onlyPublished && !a.isPublished) return false;
+      if (
+        options?.audiences &&
+        options.audiences.length > 0 &&
+        !options.audiences.includes(a.audience)
+      ) {
+        return false;
+      }
+      return true;
+    })
+    .slice(0, max);
+}
+
 export async function createAnnouncementForAdmin(input: {
   adminId: string;
   title: string;
@@ -283,18 +336,43 @@ export async function createAnnouncementForAdmin(input: {
     throw new Error("Announcement title and message are required.");
   }
 
-  const store = readPlatformStore();
-  const item: StoredAnnouncement = {
-    id: crypto.randomUUID(),
-    title,
-    body,
-    audience: input.audience,
-    isPublished: input.isPublished ?? true,
-    createdBy: input.adminId,
-    createdAt: new Date().toISOString(),
-  };
-  store.announcements.unshift(item);
-  writePlatformStore(store);
+  let item: StoredAnnouncement;
+
+  if (isDbConfigured()) {
+    await connectDB();
+    const created = await Announcement.create({
+      title,
+      body,
+      category: "update",
+      audience: input.audience,
+      isPublished: input.isPublished ?? true,
+      createdBy: input.adminId,
+    });
+    item = {
+      id: String(created._id),
+      title: created.title,
+      body: created.body,
+      audience: created.audience as StoredAnnouncement["audience"],
+      isPublished: Boolean(created.isPublished),
+      createdBy: created.createdBy,
+      createdAt: created.createdAt
+        ? new Date(created.createdAt).toISOString()
+        : new Date().toISOString(),
+    };
+  } else {
+    const store = readPlatformStore();
+    item = {
+      id: crypto.randomUUID(),
+      title,
+      body,
+      audience: input.audience,
+      isPublished: input.isPublished ?? true,
+      createdBy: input.adminId,
+      createdAt: new Date().toISOString(),
+    };
+    store.announcements.unshift(item);
+    writePlatformStore(store);
+  }
 
   await appendAuditLog({
     adminId: input.adminId,
@@ -313,13 +391,37 @@ export async function toggleAnnouncementForAdmin(input: {
   announcementId: string;
   isPublished: boolean;
 }): Promise<StoredAnnouncement | null> {
-  const store = readPlatformStore();
-  const idx = store.announcements.findIndex(
-    (a) => a.id === input.announcementId
-  );
-  if (idx < 0) return null;
-  store.announcements[idx].isPublished = input.isPublished;
-  writePlatformStore(store);
+  let updated: StoredAnnouncement | null = null;
+
+  if (isDbConfigured()) {
+    await connectDB();
+    const doc = await Announcement.findByIdAndUpdate(
+      input.announcementId,
+      { $set: { isPublished: input.isPublished } },
+      { new: true }
+    ).lean();
+    if (!doc) return null;
+    updated = {
+      id: String(doc._id),
+      title: doc.title,
+      body: doc.body,
+      audience: doc.audience as StoredAnnouncement["audience"],
+      isPublished: Boolean(doc.isPublished),
+      createdBy: doc.createdBy,
+      createdAt: doc.createdAt
+        ? new Date(doc.createdAt).toISOString()
+        : new Date().toISOString(),
+    };
+  } else {
+    const store = readPlatformStore();
+    const idx = store.announcements.findIndex(
+      (a) => a.id === input.announcementId
+    );
+    if (idx < 0) return null;
+    store.announcements[idx].isPublished = input.isPublished;
+    writePlatformStore(store);
+    updated = store.announcements[idx];
+  }
 
   await appendAuditLog({
     adminId: input.adminId,
@@ -331,7 +433,7 @@ export async function toggleAnnouncementForAdmin(input: {
     reason: `${input.isPublished ? "Published" : "Unpublished"} announcement`,
   });
 
-  return store.announcements[idx];
+  return updated;
 }
 
 export async function updatePlatformConfigForAdmin(input: {

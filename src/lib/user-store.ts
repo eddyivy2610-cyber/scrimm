@@ -47,6 +47,7 @@ interface StoredDevUser extends PublicUser {
   passwordHash: string;
   googleId?: string | null;
   emailVerified?: boolean;
+  readNotificationIds?: string[];
   consentAcceptedAt: string;
   passwordResetTokenHash: string | null;
   passwordResetExpiresAt: string | null;
@@ -917,4 +918,67 @@ export async function findOrCreateGoogleUser(input: {
     tokenVersion: 0,
     isNewUser: true,
   };
+}
+
+export async function getReadNotificationIds(
+  userId: string
+): Promise<string[]> {
+  ensureDevFallbackAllowed();
+  if (isDbConfigured()) {
+    await connectDB();
+    const doc = await User.findById(userId)
+      .select("readNotificationIds")
+      .lean();
+    return Array.isArray(doc?.readNotificationIds)
+      ? doc.readNotificationIds.map(String)
+      : [];
+  }
+
+  const users = readDevUsers();
+  const user = users.find((u) => u.id === userId);
+  return Array.isArray(user?.readNotificationIds)
+    ? user.readNotificationIds
+    : [];
+}
+
+export async function markNotificationsReadForUser(
+  userId: string,
+  notificationIds: string[]
+): Promise<string[]> {
+  ensureDevFallbackAllowed();
+  const cleaned = [
+    ...new Set(
+      notificationIds
+        .map((id) => String(id).trim())
+        .filter((id) => id.length > 0 && id.length <= 120)
+    ),
+  ].slice(0, 200);
+
+  if (cleaned.length === 0) {
+    return getReadNotificationIds(userId);
+  }
+
+  if (isDbConfigured()) {
+    await connectDB();
+    const updated = await User.findByIdAndUpdate(
+      userId,
+      { $addToSet: { readNotificationIds: { $each: cleaned } } },
+      { new: true }
+    )
+      .select("readNotificationIds")
+      .lean();
+    return Array.isArray(updated?.readNotificationIds)
+      ? updated.readNotificationIds.map(String)
+      : [];
+  }
+
+  const users = readDevUsers();
+  const idx = users.findIndex((u) => u.id === userId);
+  if (idx < 0) return [];
+  const merged = [
+    ...new Set([...(users[idx].readNotificationIds ?? []), ...cleaned]),
+  ].slice(-200);
+  users[idx].readNotificationIds = merged;
+  writeDevUsers(users);
+  return merged;
 }

@@ -13,6 +13,7 @@ import {
 } from "@/components/ExamSetupModal";
 import { LeaderboardView } from "@/components/LeaderboardView";
 import { NextRankedExamCountdown } from "@/components/NextRankedExamCountdown";
+import { NotificationBell } from "@/components/NotificationBell";
 import {
   Phase1Preview,
   type PreviewQuestion,
@@ -728,26 +729,13 @@ export function HomeDashboard({
             </div>
 
             <div className="flex items-center gap-3 shrink-0 relative">
+              <NotificationBell
+                isAuthenticated={Boolean(user)}
+                onOpen={() => setProfileMenuOpen(false)}
+              />
+
               {user ? (
                 <>
-                  <button
-                    type="button"
-                    aria-label="Notifications"
-                    className="relative p-2 rounded-full text-gray-600 hover:bg-gray-100 cursor-pointer"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.9"
-                      className="w-5 h-5"
-                    >
-                      <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9Z" />
-                      <path d="M13.73 21a2 2 0 0 1-3.46 0" strokeLinecap="round" />
-                    </svg>
-                    <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white" />
-                  </button>
-
                   <button
                     type="button"
                     onClick={() => setProfileMenuOpen((v) => !v)}
