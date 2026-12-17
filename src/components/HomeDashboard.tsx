@@ -139,22 +139,25 @@ export function HomeDashboard({
       <div>
         {/* Brand Logo */}
         <div className="flex items-center gap-2.5 px-5 pt-6 pb-8">
-          <div className="w-8 h-8 rounded-lg bg-[#f5c018] flex items-center justify-center shadow-xs">
+          <div className="w-8 h-8 rounded-lg bg-[#2563eb] flex items-center justify-center shadow-xs">
             <svg
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#111827"
+              stroke="#ffffff"
               strokeWidth="2.2"
               className="w-5 h-5"
             >
               <circle cx="12" cy="12" r="7" />
-              <path d="M12 8v4l2.5 2.5M12 2v3M12 19v3M2 12h3M19 12h3" strokeLinecap="round" />
+              <path
+                d="M12 8v4l2.5 2.5M12 2v3M12 19v3M2 12h3M19 12h3"
+                strokeLinecap="round"
+              />
             </svg>
           </div>
           <span className="text-xl font-extrabold tracking-tight text-gray-900 leading-none">
             scrimm
-            <sub className="text-[#eab308] text-xs font-extrabold ml-0.5">
-              ed
+            <sub className="text-[#2563eb] text-xs font-extrabold ml-0.5">
+              edu
             </sub>
           </span>
         </div>
@@ -177,11 +180,11 @@ export function HomeDashboard({
                 }}
                 className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#fef3c7] text-gray-900 font-semibold"
+                    ? "bg-[#eff6ff] text-[#1d4ed8] font-semibold"
                     : "text-gray-600 hover:bg-gray-100 hover:text-gray-900 font-medium"
                 }`}
               >
-                <span className={active ? "text-gray-900" : "text-gray-500"}>
+                <span className={active ? "text-[#2563eb]" : "text-gray-500"}>
                   {item.icon}
                 </span>
                 <span>{item.label}</span>
@@ -191,10 +194,10 @@ export function HomeDashboard({
         </nav>
       </div>
 
-      {/* Bottom Aim Higher Promo Card + Golden Corner Wave */}
+      {/* Bottom Aim Higher Promo Card + Blue Corner Wave */}
       <div className="px-4 pb-8 pt-6 relative z-10">
-        <div className="rounded-2xl bg-[#fff8e1] border border-[#fde68a]/70 p-4 text-center shadow-xs">
-          <div className="mx-auto mb-2 w-8 h-8 flex items-center justify-center text-[#eab308]">
+        <div className="rounded-2xl bg-[#eff6ff] border border-[#bfdbfe]/80 p-4 text-center shadow-xs">
+          <div className="mx-auto mb-2 w-8 h-8 flex items-center justify-center text-[#2563eb]">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-7 h-7">
               <path d="M3.5 18.5h17v2h-17v-2Zm0-2L2 7.5l5.5 4L12 5l4.5 6.5 5.5-4-1.5 9h-17Z" />
             </svg>
@@ -208,7 +211,7 @@ export function HomeDashboard({
           <button
             type="button"
             onClick={() => openQuestionsPreview()}
-            className="mt-3 w-full bg-[#f5c018] hover:bg-[#e5b00b] transition-colors text-gray-900 font-bold text-xs py-2 px-4 rounded-full cursor-pointer shadow-xs"
+            className="mt-3 w-full bg-[#2563eb] hover:bg-[#1d4ed8] transition-colors text-white font-bold text-xs py-2 px-4 rounded-full cursor-pointer shadow-xs"
           >
             Get Started
           </button>
@@ -224,12 +227,12 @@ export function HomeDashboard({
       >
         <path
           d="M0,15 C75,10 135,35 215,70 L0,70 Z"
-          fill="#fde68a"
-          opacity="0.7"
+          fill="#bfdbfe"
+          opacity="0.75"
         />
         <path
           d="M0,32 C55,28 100,48 145,70 L0,70 Z"
-          fill="#f5c018"
+          fill="#2563eb"
           opacity="0.85"
         />
       </svg>
@@ -295,7 +298,7 @@ export function HomeDashboard({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search for subjects or exams..."
-                  className="w-full bg-[#f3f4f6] border border-transparent focus:border-[#f5c018] focus:bg-white rounded-full pl-10 pr-4 py-2 text-xs sm:text-sm text-gray-800 placeholder:text-gray-400 outline-none transition-colors"
+                  className="w-full bg-[#f3f4f6] border border-transparent focus:border-[#2563eb] focus:bg-white rounded-full pl-10 pr-4 py-2 text-xs sm:text-sm text-gray-800 placeholder:text-gray-400 outline-none transition-colors"
                 />
               </div>
             </div>
@@ -320,7 +323,7 @@ export function HomeDashboard({
               </button>
 
               <div className="flex items-center gap-1.5 cursor-pointer">
-                <div className="w-9 h-9 rounded-full bg-[#18181b] text-white text-xs font-bold flex items-center justify-center">
+                <div className="w-9 h-9 rounded-full bg-[#1e3a8a] text-white text-xs font-bold flex items-center justify-center">
                   LJ
                 </div>
                 <svg
@@ -344,10 +347,10 @@ export function HomeDashboard({
               <>
                 {/* Hero Banner */}
                 <section
-                  className="relative overflow-hidden rounded-2xl px-6 sm:px-10 py-7 sm:py-8 shadow-xs border border-[#fde68a]/60"
+                  className="relative overflow-hidden rounded-2xl px-6 sm:px-10 py-7 sm:py-8 shadow-xs border border-[#bfdbfe]/80"
                   style={{
                     background:
-                      "linear-gradient(115deg, #fff9e6 0%, #fef0be 58%, #fde38a 100%)",
+                      "linear-gradient(115deg, #f0f7ff 0%, #dbeafe 58%, #bfdbfe 100%)",
                   }}
                 >
                   <div className="relative z-10 max-w-lg space-y-3">
@@ -361,7 +364,7 @@ export function HomeDashboard({
                       <button
                         type="button"
                         onClick={() => openQuestionsPreview()}
-                        className="inline-flex items-center gap-2 bg-[#f5c018] hover:bg-[#e5b00b] transition-colors text-gray-900 font-bold text-xs sm:text-sm px-6 py-2.5 rounded-full shadow-xs cursor-pointer"
+                        className="inline-flex items-center gap-2 bg-[#2563eb] hover:bg-[#1d4ed8] transition-colors text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-full shadow-xs cursor-pointer"
                       >
                         <span>Start a Practice Test</span>
                         <span aria-hidden="true">›</span>
@@ -379,7 +382,7 @@ export function HomeDashboard({
                       {/* Spark lines */}
                       <path
                         d="M28 56 L12 44 M24 72 L6 72 M32 88 L16 100"
-                        stroke="#f5b800"
+                        stroke="#3b82f6"
                         strokeWidth="4.5"
                         strokeLinecap="round"
                       />
@@ -392,7 +395,7 @@ export function HomeDashboard({
                           height="140"
                           rx="12"
                           fill="#ffffff"
-                          opacity="0.95"
+                          opacity="0.96"
                         />
                         {[36, 70, 104].map((y, idx) => (
                           <g key={y}>
@@ -402,12 +405,12 @@ export function HomeDashboard({
                               width="20"
                               height="20"
                               rx="4"
-                              fill="#e5e7eb"
+                              fill="#dbeafe"
                             />
                             <path
                               d={`M89 ${y + 10} l4 4 l7 -8`}
                               fill="none"
-                              stroke="#111827"
+                              stroke="#1d4ed8"
                               strokeWidth="2.8"
                               strokeLinecap="round"
                               strokeLinejoin="round"
@@ -431,7 +434,7 @@ export function HomeDashboard({
                           width="74"
                           height="15"
                           rx="3"
-                          fill="#f5c018"
+                          fill="#2563eb"
                         />
                         <rect
                           x="212"
@@ -439,10 +442,10 @@ export function HomeDashboard({
                           width="14"
                           height="15"
                           rx="2"
-                          fill="#18181b"
+                          fill="#1e293b"
                         />
-                        <polygon points="145,84 130,91.5 145,99" fill="#fde68a" />
-                        <polygon points="135,89 130,91.5 135,94" fill="#18181b" />
+                        <polygon points="145,84 130,91.5 145,99" fill="#bfdbfe" />
+                        <polygon points="135,89 130,91.5 135,94" fill="#1e293b" />
                       </g>
                     </svg>
                   </div>
@@ -456,7 +459,7 @@ export function HomeDashboard({
                       subtitle: "Start practicing now",
                       onClick: () => openQuestionsPreview(),
                       icon: (
-                        <div className="w-8 h-8 rounded-full bg-[#18181b] text-white flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-full bg-[#2563eb] text-white flex items-center justify-center">
                           <svg
                             viewBox="0 0 24 24"
                             fill="currentColor"
@@ -472,7 +475,7 @@ export function HomeDashboard({
                       subtitle: `${summary.validCount} questions ready`,
                       onClick: () => openQuestionsPreview(),
                       icon: (
-                        <div className="w-8 h-8 rounded-lg text-[#18181b] flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-lg text-[#1e3a8a] flex items-center justify-center">
                           <svg
                             viewBox="0 0 24 24"
                             fill="none"
@@ -493,7 +496,7 @@ export function HomeDashboard({
                       subtitle: "Track your progress",
                       onClick: () => setSection("results"),
                       icon: (
-                        <div className="w-8 h-8 rounded-lg text-[#18181b] flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-lg text-[#1e3a8a] flex items-center justify-center">
                           <svg
                             viewBox="0 0 24 24"
                             fill="currentColor"
@@ -511,7 +514,7 @@ export function HomeDashboard({
                       subtitle: "Quick access",
                       onClick: () => setSection("bookmarks"),
                       icon: (
-                        <div className="w-8 h-8 rounded-lg text-[#18181b] flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-lg text-[#1e3a8a] flex items-center justify-center">
                           <svg
                             viewBox="0 0 24 24"
                             fill="currentColor"
@@ -527,7 +530,7 @@ export function HomeDashboard({
                       key={card.title}
                       type="button"
                       onClick={card.onClick}
-                      className="group text-left bg-white hover:border-[#f5c018] border border-gray-200/80 rounded-2xl p-5 shadow-2xs hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between min-h-[112px]"
+                      className="group text-left bg-white hover:border-[#3b82f6] border border-gray-200/80 rounded-2xl p-5 shadow-2xs hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between min-h-[112px]"
                     >
                       <div>{card.icon}</div>
                       <div className="mt-4 flex items-end justify-between gap-2">
@@ -539,7 +542,7 @@ export function HomeDashboard({
                             {card.subtitle}
                           </div>
                         </div>
-                        <span className="text-gray-400 group-hover:text-gray-800 text-lg leading-none">
+                        <span className="text-gray-400 group-hover:text-[#2563eb] text-lg leading-none">
                           ›
                         </span>
                       </div>
@@ -547,7 +550,7 @@ export function HomeDashboard({
                   ))}
                 </section>
 
-                {/* Live Subject Filter Results (when searching or quick-jumping) */}
+                {/* Live Subject Filter Results (when searching) */}
                 {searchQuery.trim() && (
                   <section className="bg-white border border-gray-200 rounded-2xl p-4">
                     <div className="text-xs font-semibold text-gray-500 mb-2">
@@ -560,7 +563,7 @@ export function HomeDashboard({
                             key={subj}
                             type="button"
                             onClick={() => openQuestionsPreview(subj)}
-                            className="px-3.5 py-1.5 rounded-full bg-[#fef3c7] hover:bg-[#f5c018] text-xs font-semibold text-gray-900 cursor-pointer transition-colors"
+                            className="px-3.5 py-1.5 rounded-full bg-[#eff6ff] hover:bg-[#2563eb] hover:text-white text-xs font-semibold text-[#1d4ed8] cursor-pointer transition-colors"
                           >
                             {subj} ({questionsBySubject[subj]?.length ?? 0} Qs) →
                           </button>
@@ -584,7 +587,7 @@ export function HomeDashboard({
                       <button
                         type="button"
                         onClick={() => setSection("results")}
-                        className="text-xs font-semibold text-gray-600 hover:text-gray-900 cursor-pointer"
+                        className="text-xs font-semibold text-[#2563eb] hover:text-[#1d4ed8] cursor-pointer"
                       >
                         See all →
                       </button>
@@ -593,7 +596,7 @@ export function HomeDashboard({
                     <button
                       type="button"
                       onClick={() => openQuestionsPreview("Mathematics")}
-                      className="w-full text-left bg-white hover:border-[#f5c018] border border-gray-200/80 rounded-2xl p-4 sm:p-5 shadow-2xs transition-all flex items-center justify-between gap-4 cursor-pointer"
+                      className="w-full text-left bg-white hover:border-[#3b82f6] border border-gray-200/80 rounded-2xl p-4 sm:p-5 shadow-2xs transition-all flex items-center justify-between gap-4 cursor-pointer"
                     >
                       <div className="flex items-center gap-4 min-w-0">
                         <div className="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
@@ -634,7 +637,7 @@ export function HomeDashboard({
                           key={subj}
                           type="button"
                           onClick={() => openQuestionsPreview(subj)}
-                          className="text-xs font-semibold px-3 py-1 rounded-full bg-white border border-gray-200 hover:border-[#f5c018] hover:bg-[#fff8e1] text-gray-700 cursor-pointer transition-colors"
+                          className="text-xs font-semibold px-3 py-1 rounded-full bg-white border border-gray-200 hover:border-[#3b82f6] hover:bg-[#eff6ff] hover:text-[#1d4ed8] text-gray-700 cursor-pointer transition-colors"
                         >
                           {subj} ({questionsBySubject[subj]?.length ?? 0})
                         </button>
@@ -643,9 +646,9 @@ export function HomeDashboard({
                   </div>
 
                   {/* Keep Going! Card */}
-                  <div className="lg:col-span-4 rounded-2xl bg-[#fff8e1] border border-[#fde68a]/70 p-6 relative overflow-hidden flex flex-col justify-between min-h-[168px]">
+                  <div className="lg:col-span-4 rounded-2xl bg-[#eff6ff] border border-[#bfdbfe]/80 p-6 relative overflow-hidden flex flex-col justify-between min-h-[168px]">
                     <div className="relative z-10">
-                      <div className="text-[#eab308] mb-3">
+                      <div className="text-[#2563eb] mb-3">
                         <svg
                           viewBox="0 0 24 24"
                           fill="currentColor"
@@ -664,12 +667,12 @@ export function HomeDashboard({
 
                     {/* Decorative ascending bars */}
                     <div
-                      className="flex items-end gap-2 self-end mt-2 opacity-60"
+                      className="flex items-end gap-2 self-end mt-2 opacity-75"
                       aria-hidden="true"
                     >
-                      <span className="w-3.5 h-6 rounded-t bg-[#f5c018]" />
-                      <span className="w-3.5 h-10 rounded-t bg-[#f5c018]" />
-                      <span className="w-3.5 h-14 rounded-t bg-[#eab308]" />
+                      <span className="w-3.5 h-6 rounded-t bg-[#93c5fd]" />
+                      <span className="w-3.5 h-10 rounded-t bg-[#60a5fa]" />
+                      <span className="w-3.5 h-14 rounded-t bg-[#2563eb]" />
                     </div>
                   </div>
                 </section>
@@ -706,7 +709,7 @@ export function HomeDashboard({
                   <button
                     type="button"
                     onClick={() => openQuestionsPreview()}
-                    className="px-5 py-2 rounded-full bg-[#f5c018] hover:bg-[#e5b00b] text-xs font-bold text-gray-900 cursor-pointer"
+                    className="px-5 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-xs font-bold text-white cursor-pointer"
                   >
                     Browse Past Questions
                   </button>

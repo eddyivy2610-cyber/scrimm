@@ -84,7 +84,7 @@ export default function HomePage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#f5f6f8] flex items-center justify-center text-sm text-gray-600">
-          Loading scrimmed...
+          Loading scrimm edu...
         </div>
       }
     >
