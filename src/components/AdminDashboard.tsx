@@ -122,6 +122,7 @@ function formatLagosDateTime(iso: string): string {
 export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
   const router = useRouter();
   const [activeModule, setActiveModule] = useState<AdminModule>("overview");
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
@@ -812,46 +813,97 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
             </Link>
           </div>
 
-          <nav className="space-y-4">
-            {navGroups.map((group, gi) => (
-              <div key={gi} className="space-y-1">
-                {group.heading && (
-                  <div className="px-3 text-[10px] font-extrabold uppercase tracking-wider text-neutral-400">
-                    {group.heading}
-                  </div>
-                )}
-                <div className="flex lg:flex-col gap-0.5 overflow-x-auto pb-1 lg:pb-0">
-                  {group.items.map((item) => {
-                    const active = activeModule === item.id;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => setActiveModule(item.id)}
-                        className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                          active
-                            ? "bg-black text-white"
-                            : "text-neutral-600 hover:bg-neutral-100 hover:text-black"
+          <nav className="space-y-1.5">
+            {navGroups.map((group, gi) => {
+              const groupKey = group.heading ?? `top-${gi}`;
+              const hasActiveChild = group.items.some(
+                (i) => i.id === activeModule
+              );
+              const isExpanded =
+                !group.heading ||
+                (openGroups[groupKey] ?? hasActiveChild);
+
+              return (
+                <div key={groupKey} className="space-y-1">
+                  {group.heading && (
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() =>
+                        setOpenGroups((prev) => ({
+                          ...prev,
+                          [groupKey]: !(prev[groupKey] ?? hasActiveChild),
+                        }))
+                      }
+                      className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-neutral-500 hover:bg-neutral-100 hover:text-black transition-colors cursor-pointer"
+                    >
+                      <span>{group.heading}</span>
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        className={`w-3.5 h-3.5 shrink-0 transition-transform ${
+                          isExpanded ? "rotate-180" : ""
                         }`}
+                        aria-hidden="true"
                       >
-                        <span>{item.label}</span>
-                        {item.badge !== undefined && item.badge > 0 && (
-                          <span
-                            className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
+                        <path
+                          d="m6 9 6 6 6-6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </button>
+                  )}
+
+                  {isExpanded && (
+                    <div
+                      className={`flex lg:flex-col gap-0.5 overflow-x-auto pb-1 lg:pb-0 ${
+                        group.heading ? "lg:pl-2" : ""
+                      }`}
+                    >
+                      {group.items.map((item) => {
+                        const active = activeModule === item.id;
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => {
+                              setActiveModule(item.id);
+                              if (group.heading) {
+                                setOpenGroups((prev) => ({
+                                  ...prev,
+                                  [groupKey]: true,
+                                }));
+                              }
+                            }}
+                            className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                               active
-                                ? "bg-white/20 text-white"
-                                : "bg-neutral-100 text-neutral-700"
+                                ? "bg-black text-white"
+                                : "text-neutral-600 hover:bg-neutral-100 hover:text-black"
                             }`}
                           >
-                            {item.badge}
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })}
+                            <span>{item.label}</span>
+                            {item.badge !== undefined && item.badge > 0 && (
+                              <span
+                                className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
+                                  active
+                                    ? "bg-white/20 text-white"
+                                    : "bg-neutral-100 text-neutral-700"
+                                }`}
+                              >
+                                {item.badge}
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </nav>
         </div>
 
