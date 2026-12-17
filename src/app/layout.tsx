@@ -31,8 +31,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${ltAvocado.variable} h-full antialiased`}>
-      <body className="min-h-full bg-white text-gray-900 font-sans">
+    <html
+      lang="en"
+      className={`${ltAvocado.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <body
+        className="min-h-full bg-white text-gray-900 font-sans"
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>
