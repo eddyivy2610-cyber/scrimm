@@ -294,7 +294,7 @@ export function AuthView({
                       required
                       value={loginEmail}
                       onChange={(e) => setLoginEmail(e.target.value)}
-                      placeholder="you@example.com"
+                      placeholder="you@gmail.com"
                       className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb]"
                     />
                   </label>
@@ -369,6 +369,9 @@ export function AuthView({
                       placeholder="e.g. Chidinma Okafor"
                       className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb]"
                     />
+                    <span className="block text-[11px] text-gray-400">
+                      Letters, spaces, hyphens, and apostrophes only.
+                    </span>
                   </label>
 
                   <label className="block space-y-1.5">
@@ -380,9 +383,12 @@ export function AuthView({
                       required
                       value={signupEmail}
                       onChange={(e) => setSignupEmail(e.target.value)}
-                      placeholder="you@example.com"
+                      placeholder="you@gmail.com"
                       className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb]"
                     />
+                    <span className="block text-[11px] text-gray-400">
+                      Use a real, verifiable email address (disposable emails are blocked).
+                    </span>
                   </label>
 
                   <label className="block space-y-1.5">
@@ -421,6 +427,9 @@ export function AuthView({
                       placeholder="e.g. Chidinma O."
                       className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb]"
                     />
+                    <span className="block text-[11px] text-gray-400">
+                      2–30 characters (letters, numbers, spaces, dots, hyphens, underscores). Reserved names are not allowed.
+                    </span>
                   </label>
 
                   <label className="flex items-start gap-2.5 cursor-pointer pt-1">

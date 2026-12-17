@@ -1,6 +1,7 @@
 import { requireAuth } from "@/lib/auth-guard";
 import { assertSameOrigin, noStoreJson } from "@/lib/security";
 import { updateUserProfile, type StudyField } from "@/lib/user-store";
+import { validateDisplayName } from "@/lib/validation";
 
 export async function GET() {
   const auth = await requireAuth();
@@ -29,11 +30,9 @@ export async function PATCH(request: Request) {
 
     if (typeof body.displayName === "string") {
       const trimmed = body.displayName.trim();
-      if (!trimmed || trimmed.length > 40) {
-        return noStoreJson(
-          { error: "Display name must be between 1 and 40 characters." },
-          { status: 400 }
-        );
+      const check = validateDisplayName(trimmed);
+      if (!check.valid) {
+        return noStoreJson({ error: check.error }, { status: 400 });
       }
       updates.displayName = trimmed;
     }

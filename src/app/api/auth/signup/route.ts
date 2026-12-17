@@ -10,6 +10,11 @@ import {
 } from "@/lib/rate-limit";
 import { assertSameOrigin, noStoreJson } from "@/lib/security";
 import { createUserAccount } from "@/lib/user-store";
+import {
+  validateDisplayName,
+  validateFullName,
+  validateVerifiableEmail,
+} from "@/lib/validation";
 
 const FIFTEEN_MINUTES_MS = 15 * 60 * 1000;
 
@@ -47,18 +52,14 @@ export async function POST(request: Request) {
       typeof body.displayName === "string" ? body.displayName.trim() : "";
     const consent = body.consent === true;
 
-    if (!fullName || fullName.length > 100) {
-      return noStoreJson(
-        { error: "Full name is required (max 100 characters)." },
-        { status: 400 }
-      );
+    const fullNameCheck = validateFullName(fullName);
+    if (!fullNameCheck.valid) {
+      return noStoreJson({ error: fullNameCheck.error }, { status: 400 });
     }
 
-    if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return noStoreJson(
-        { error: "A valid email address is required." },
-        { status: 400 }
-      );
+    const emailCheck = await validateVerifiableEmail(email);
+    if (!emailCheck.valid) {
+      return noStoreJson({ error: emailCheck.error }, { status: 400 });
     }
 
     const passwordError = validatePasswordStrength(password);
@@ -66,11 +67,9 @@ export async function POST(request: Request) {
       return noStoreJson({ error: passwordError }, { status: 400 });
     }
 
-    if (!displayName || displayName.length > 40) {
-      return noStoreJson(
-        { error: "Display name for the leaderboard is required (max 40 characters)." },
-        { status: 400 }
-      );
+    const displayNameCheck = validateDisplayName(displayName);
+    if (!displayNameCheck.valid) {
+      return noStoreJson({ error: displayNameCheck.error }, { status: 400 });
     }
 
     if (!consent) {
