@@ -70,6 +70,9 @@ export function Phase1Preview({
   const [flaggedByHash, setFlaggedByHash] = useState<Record<string, boolean>>(
     {}
   );
+  const [visitedByHash, setVisitedByHash] = useState<Record<string, boolean>>(
+    {}
+  );
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [showDataBadge, setShowDataBadge] = useState(false);
@@ -81,16 +84,18 @@ export function Phase1Preview({
   const currentIndex = indexBySubject[activeSubject] ?? 0;
   const currentQuestion = questions[currentIndex];
 
-  const attemptedInSubject = useMemo(() => {
-    let count = 0;
-    for (const q of questions) {
-      if (selectedByHash[q.sourceHash]) count++;
+  const markVisited = (idx: number) => {
+    const q = questions[idx];
+    if (q) {
+      setVisitedByHash((prev) =>
+        prev[q.sourceHash] ? prev : { ...prev, [q.sourceHash]: true }
+      );
     }
-    return count;
-  }, [questions, selectedByHash]);
+  };
 
   const setCurrentIndex = (nextIdx: number) => {
     if (nextIdx < 0 || nextIdx >= questions.length) return;
+    markVisited(currentIndex);
     setIndexBySubject((prev) => ({ ...prev, [activeSubject]: nextIdx }));
   };
 
@@ -112,17 +117,9 @@ export function Phase1Preview({
       }
       const key = e.key.toUpperCase();
       if (key === "N") {
-        setIndexBySubject((prev) => {
-          const cur = prev[activeSubject] ?? 0;
-          return cur + 1 < questions.length
-            ? { ...prev, [activeSubject]: cur + 1 }
-            : prev;
-        });
+        setCurrentIndex(currentIndex + 1);
       } else if (key === "P") {
-        setIndexBySubject((prev) => {
-          const cur = prev[activeSubject] ?? 0;
-          return cur > 0 ? { ...prev, [activeSubject]: cur - 1 } : prev;
-        });
+        setCurrentIndex(currentIndex - 1);
       } else if (
         (key === "A" || key === "B" || key === "C" || key === "D") &&
         currentQuestion
@@ -135,163 +132,152 @@ export function Phase1Preview({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeSubject, questions.length, currentQuestion, calculatorOpen]);
+  });
 
   const renderNavigatorSidebar = () => (
-    <div className="flex flex-col h-full justify-between p-5 bg-white">
-      <div className="space-y-5 overflow-y-auto pr-0.5">
-        {/* Brand Logo */}
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-[#2563eb] flex items-center justify-center shadow-xs">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#ffffff"
-              strokeWidth="2.2"
-              className="w-5 h-5"
-            >
-              <circle cx="12" cy="12" r="7" />
-              <path
-                d="M12 8v4l2.5 2.5M12 2v3M12 19v3M2 12h3M19 12h3"
-                strokeLinecap="round"
-              />
-            </svg>
-          </div>
-          <span className="text-xl font-extrabold tracking-tight text-gray-900 leading-none">
-            scrimm
-            <sub className="text-[#2563eb] text-xs font-extrabold ml-0.5">
-              edu
-            </sub>
-          </span>
-        </div>
-
-        {/* Question Navigator Heading */}
-        <div>
-          <h2 className="text-sm font-bold text-gray-900">
-            Question Navigator
-          </h2>
-          <p className="text-xs text-gray-500 mt-0.5">
-            Question {questions.length ? currentIndex + 1 : 0} of{" "}
-            {questions.length} · {attemptedInSubject} answered
-          </p>
-        </div>
-
-        {/* 5-Column Number Grid matching reference */}
-        <div className="grid grid-cols-5 gap-2">
-          {questions.map((q, idx) => {
-            const isCurrent = idx === currentIndex;
-            const isAnswered = Boolean(selectedByHash[q.sourceHash]);
-            const isFlagged = Boolean(flaggedByHash[q.sourceHash]);
-            return (
-              <button
-                key={q.sourceHash}
-                type="button"
-                onClick={() => {
-                  setCurrentIndex(idx);
-                  setMobileNavOpen(false);
-                }}
-                className={`relative h-9 rounded-lg text-xs font-semibold transition-all cursor-pointer border ${
-                  isCurrent
-                    ? "bg-[#2563eb] border-[#2563eb] text-white shadow-xs"
-                    : isFlagged
-                      ? "bg-[#eff6ff] border-[#60a5fa] text-[#1d4ed8]"
-                      : isAnswered
-                        ? "bg-white border-gray-300 text-gray-900 hover:border-[#2563eb]"
-                        : "bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100"
-                }`}
-              >
-                {idx + 1}
-                {isAnswered && !isCurrent && (
-                  <span
-                    className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 text-white flex items-center justify-center ring-2 ring-white"
-                    aria-label="Answered"
-                  >
-                    <svg
-                      viewBox="0 0 12 12"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      className="w-2.5 h-2.5"
-                    >
-                      <path
-                        d="m2.5 6.2 2.2 2.2 4.8-4.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                )}
-                {isFlagged && !isCurrent && (
-                  <span
-                    className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#2563eb] ring-2 ring-white"
-                    aria-label="Flagged for review"
-                  />
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Legend */}
-        <div className="space-y-2 pt-2 border-t border-gray-100 text-xs text-gray-600">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#2563eb]" />
-            <span>Current</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-emerald-600 font-bold leading-none">✓</span>
-            <span>Answered</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#60a5fa] border border-[#2563eb]" />
-            <span>Review Later</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-gray-200" />
-            <span>Not Answered</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom Time Remaining & Calculator */}
-      <div className="pt-4 space-y-2.5">
-        <button
-          type="button"
-          onClick={() => setCalculatorOpen(true)}
-          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-gray-200 bg-white hover:bg-[#eff6ff] hover:border-[#93c5fd] text-xs font-semibold text-gray-700 hover:text-[#1d4ed8] transition-colors cursor-pointer"
-        >
+    <div className="flex flex-col h-full bg-white">
+      {/* Brand Header matching top bar height */}
+      <div className="px-5 py-4 border-b border-gray-100 flex items-center gap-2.5 shrink-0">
+        <div className="w-8 h-8 rounded-lg bg-[#2563eb] flex items-center justify-center shadow-xs">
           <svg
             viewBox="0 0 24 24"
             fill="none"
-            stroke="currentColor"
-            strokeWidth="1.9"
-            className="w-4 h-4"
+            stroke="#ffffff"
+            strokeWidth="2.2"
+            className="w-5 h-5"
           >
-            <rect x="5" y="3" width="14" height="18" rx="2" />
-            <path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01" strokeLinecap="round" />
+            <circle cx="12" cy="12" r="7" />
+            <path
+              d="M12 8v4l2.5 2.5M12 2v3M12 19v3M2 12h3M19 12h3"
+              strokeLinecap="round"
+            />
           </svg>
-          <span>Calculator</span>
-        </button>
+        </div>
+        <span className="text-xl font-extrabold tracking-tight text-gray-900 leading-none">
+          scrimm
+          <sub className="text-[#2563eb] text-xs font-extrabold ml-0.5">
+            edu
+          </sub>
+        </span>
+      </div>
 
-        <div className="rounded-2xl bg-[#eff6ff] border border-[#bfdbfe]/80 p-3.5 flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full bg-[#dbeafe] text-[#2563eb] flex items-center justify-center shrink-0">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              className="w-5 h-5"
-            >
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 7v5l3 2" strokeLinecap="round" />
-            </svg>
-          </div>
+      {/* Scrollable Navigator Body + Bottom Timer */}
+      <div className="flex-1 flex flex-col justify-between p-5 overflow-y-auto">
+        <div className="space-y-4">
+          {/* Question Navigator Heading */}
           <div>
-            <div className="text-[11px] font-medium text-gray-600">
-              Time Remaining
+            <h2 className="text-[15px] font-bold text-gray-900">
+              Question Navigator
+            </h2>
+            <p className="text-xs text-gray-500 mt-1">
+              Question {questions.length ? currentIndex + 1 : 0} of{" "}
+              {questions.length}
+            </p>
+          </div>
+
+          {/* 5-Column Rounded Square Grid */}
+          <div className="grid grid-cols-5 gap-2.5 pt-1">
+            {questions.map((q, idx) => {
+              const isCurrent = idx === currentIndex;
+              const isAnswered = Boolean(selectedByHash[q.sourceHash]);
+              const isVisited = Boolean(visitedByHash[q.sourceHash]);
+              return (
+                <button
+                  key={q.sourceHash}
+                  type="button"
+                  onClick={() => {
+                    setCurrentIndex(idx);
+                    setMobileNavOpen(false);
+                  }}
+                  className={`relative aspect-square w-full rounded-xl text-[13px] transition-all cursor-pointer flex items-center justify-center ${
+                    isCurrent
+                      ? "bg-[#2563eb] text-white font-bold shadow-sm"
+                      : isAnswered
+                        ? "bg-white border border-gray-200/80 text-gray-800 font-semibold shadow-[0_1px_2px_rgba(15,23,42,0.05)] hover:border-[#93c5fd]"
+                        : isVisited
+                          ? "bg-[#f1f5f9] text-gray-700 font-medium hover:bg-[#e2e8f0]"
+                          : "bg-white border border-gray-100 text-gray-800 font-medium shadow-[0_1px_2px_rgba(15,23,42,0.06)] hover:border-[#93c5fd]"
+                  }`}
+                >
+                  {idx + 1}
+                  {isAnswered && !isCurrent && (
+                    <span
+                      className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#22c55e] text-white flex items-center justify-center ring-2 ring-white"
+                      aria-label="Answered"
+                    >
+                      <svg
+                        viewBox="0 0 12 12"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        className="w-2.5 h-2.5"
+                      >
+                        <path
+                          d="m2.5 6.2 2.2 2.2 4.8-4.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Exact 3-Item Legend */}
+          <div className="space-y-2.5 pt-3 text-xs text-gray-500">
+            <div className="flex items-center gap-2.5">
+              <span className="w-3 h-3 rounded-full bg-[#2563eb] shrink-0" />
+              <span>Current</span>
             </div>
-            <div className="text-lg font-extrabold tracking-tight text-gray-900 font-mono">
-              02:00:00
+            <div className="flex items-center gap-2.5">
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="#22c55e"
+                strokeWidth="2.4"
+                className="w-3.5 h-3.5 shrink-0"
+                aria-hidden="true"
+              >
+                <path
+                  d="m3 8.5 3.2 3.2L13 4.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>Answered</span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <span className="w-3 h-3 rounded-full bg-[#dde3ec] shrink-0" />
+              <span>Not Answered</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Time Remaining Card */}
+        <div className="pt-5">
+          <div className="rounded-2xl bg-[#eff6ff] px-4 py-3.5 flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-full bg-[#dbeafe] text-[#2563eb] flex items-center justify-center shrink-0">
+              <div className="w-6 h-6 rounded-full border-2 border-[#2563eb] flex items-center justify-center">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  className="w-3.5 h-3.5"
+                >
+                  <path d="M12 7v5l3 2" strokeLinecap="round" />
+                </svg>
+              </div>
+            </div>
+            <div>
+              <div className="text-[11px] font-medium text-gray-700">
+                Time Remaining
+              </div>
+              <div className="text-xl font-extrabold tracking-tight text-gray-900 tabular-nums leading-tight">
+                02:00:00
+              </div>
             </div>
           </div>
         </div>
@@ -390,9 +376,23 @@ export function Phase1Preview({
               <button
                 type="button"
                 onClick={() => setCalculatorOpen(true)}
-                className="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gray-200 bg-white hover:bg-[#eff6ff] hover:border-[#93c5fd] text-xs font-semibold text-gray-700 hover:text-[#1d4ed8] shadow-2xs cursor-pointer transition-colors"
               >
-                Calc
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  className="w-4 h-4"
+                >
+                  <rect x="5" y="3" width="14" height="18" rx="2" />
+                  <path
+                    d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span className="hidden sm:inline">Calculator</span>
+                <span className="sm:hidden">Calc</span>
               </button>
 
               <button
