@@ -29,13 +29,18 @@ export function HomeDashboard({
   const [selectedSubject, setSelectedSubject] = useState<string>(
     subjects[0] ?? "English"
   );
+  const [testMode, setTestMode] = useState<"test" | "review">("test");
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
-  const openQuestionsPreview = (subj?: string) => {
+  const openQuestionsPreview = (
+    subj?: string,
+    mode: "test" | "review" = "test"
+  ) => {
     if (subj && subjects.includes(subj)) {
       setSelectedSubject(subj);
     }
+    setTestMode(mode);
     setSection("questions");
     setMobileNavOpen(false);
   };
@@ -54,6 +59,7 @@ export function HomeDashboard({
         questionsBySubject={questionsBySubject}
         subjects={subjects}
         initialSubject={selectedSubject}
+        initialMode={testMode}
         onBackHome={() => setSection("home")}
       />
     );
@@ -617,7 +623,7 @@ export function HomeDashboard({
 
                     <button
                       type="button"
-                      onClick={() => openQuestionsPreview("Mathematics")}
+                      onClick={() => openQuestionsPreview("Mathematics", "review")}
                       className="w-full text-left bg-white hover:border-[#3b82f6] border border-gray-200/80 rounded-2xl p-4 sm:p-5 shadow-2xs transition-all flex items-center justify-between gap-4 cursor-pointer"
                     >
                       <div className="flex items-center gap-4 min-w-0">

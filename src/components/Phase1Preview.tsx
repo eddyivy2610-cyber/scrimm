@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { AiExplanationDrop } from "@/components/AiExplanationDrop";
 import { CalculatorModal } from "@/components/CalculatorModal";
 import { MathText } from "@/components/MathText";
+import { QuestionImageCanvas } from "@/components/QuestionImageCanvas";
 import type { OptionKey } from "@/models/Question";
 
 const EXAM_DURATION_SECONDS = 2 * 60 * 60; // 2-hour UTME timer
@@ -54,6 +56,7 @@ interface Phase1PreviewProps {
   questionsBySubject: Record<string, PreviewQuestion[]>;
   subjects: string[];
   initialSubject?: string;
+  initialMode?: "test" | "review";
   onBackHome?: () => void;
 }
 
@@ -63,8 +66,12 @@ export function Phase1Preview({
   questionsBySubject,
   subjects,
   initialSubject,
+  initialMode = "test",
   onBackHome,
 }: Phase1PreviewProps) {
+  const [sessionMode, setSessionMode] = useState<"test" | "review">(
+    initialMode
+  );
   const [activeSubject, setActiveSubject] = useState<string>(
     initialSubject && subjects.includes(initialSubject)
       ? initialSubject
@@ -148,6 +155,7 @@ export function Phase1Preview({
       } else if (key === "P") {
         setCurrentIndex(currentIndex - 1);
       } else if (
+        sessionMode === "test" &&
         (key === "A" || key === "B" || key === "C" || key === "D") &&
         currentQuestion
       ) {
@@ -416,9 +424,17 @@ export function Phase1Preview({
               </div>
 
               <div className="min-w-0">
-                <h1 className="text-sm sm:text-base font-extrabold text-gray-900 truncate">
-                  {activeSubject} Practice Test
-                </h1>
+                <div className="flex items-center gap-2">
+                  <h1 className="text-sm sm:text-base font-extrabold text-gray-900 truncate">
+                    {activeSubject}{" "}
+                    {sessionMode === "review" ? "Review Mode" : "Practice Test"}
+                  </h1>
+                  {sessionMode === "review" && (
+                    <span className="px-2 py-0.5 rounded-full bg-[#eff6ff] border border-[#bfdbfe] text-[#1d4ed8] text-[10px] font-bold shrink-0">
+                      Review
+                    </span>
+                  )}
+                </div>
                 <p className="text-xs text-gray-500">
                   {questions.length} Questions · 2 Hours · Keys A–D, N, P
                 </p>
@@ -459,6 +475,22 @@ export function Phase1Preview({
                 <span className="sm:hidden">Calc</span>
               </button>
 
+              <button
+                type="button"
+                onClick={() =>
+                  setSessionMode((m) => (m === "test" ? "review" : "test"))
+                }
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow-2xs cursor-pointer transition-colors ${
+                  sessionMode === "review"
+                    ? "bg-[#eff6ff] border border-[#93c5fd] text-[#1d4ed8] hover:bg-[#dbeafe]"
+                    : "bg-[#2563eb] hover:bg-[#1d4ed8] text-white"
+                }`}
+              >
+                <span>
+                  {sessionMode === "review" ? "Back to Test" : "Submit & Review"}
+                </span>
+              </button>
+
               {onBackHome && (
                 <button
                   type="button"
@@ -478,7 +510,7 @@ export function Phase1Preview({
                       strokeLinejoin="round"
                     />
                   </svg>
-                  <span>End Test</span>
+                  <span>{sessionMode === "review" ? "Exit Review" : "End Test"}</span>
                 </button>
               )}
             </div>
@@ -577,16 +609,12 @@ export function Phase1Preview({
                       </div>
                     </div>
 
-                    {/* Diagram / Image */}
+                    {/* Diagram / Image Canvas */}
                     {currentQuestion.imageUrl && (
-                      <div>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={currentQuestion.imageUrl}
-                          alt={`Diagram for ${currentQuestion.subject} question ${currentIndex + 1}`}
-                          className="max-h-28 sm:max-h-36 w-auto object-contain rounded-xl border border-gray-200 bg-white p-1.5"
-                        />
-                      </div>
+                      <QuestionImageCanvas
+                        src={currentQuestion.imageUrl}
+                        alt={`Diagram for ${currentQuestion.subject} question ${currentIndex + 1}`}
+                      />
                     )}
                   </div>
 
@@ -595,20 +623,27 @@ export function Phase1Preview({
                     {OPTION_LIST.map((optKey) => {
                       const isSelected =
                         selectedByHash[currentQuestion.sourceHash] === optKey;
+                      const isReview = sessionMode === "review";
                       return (
                         <button
                           key={optKey}
                           type="button"
-                          onClick={() =>
+                          disabled={isReview}
+                          onClick={() => {
+                            if (isReview) return;
                             setSelectedByHash((prev) => ({
                               ...prev,
                               [currentQuestion.sourceHash]: optKey,
-                            }))
-                          }
-                          className={`w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl border transition-all cursor-pointer ${
+                            }));
+                          }}
+                          className={`w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl border transition-all ${
+                            isReview ? "cursor-default" : "cursor-pointer"
+                          } ${
                             isSelected
                               ? "border-[#2563eb] bg-[#eff6ff] ring-1 ring-[#2563eb]/20"
-                              : "border-gray-200 bg-white hover:border-[#93c5fd] hover:bg-gray-50/70"
+                              : isReview
+                                ? "border-gray-200 bg-white"
+                                : "border-gray-200 bg-white hover:border-[#93c5fd] hover:bg-gray-50/70"
                           }`}
                         >
                           <span
@@ -634,6 +669,13 @@ export function Phase1Preview({
                       );
                     })}
                   </div>
+
+                  {/* AI Explanation dropdown — strictly Review mode only, never in live tests */}
+                  {sessionMode === "review" && (
+                    <AiExplanationDrop
+                      questionKey={currentQuestion.sourceHash}
+                    />
+                  )}
                 </section>
 
                 {/* Bottom Action Bar matching reference */}
