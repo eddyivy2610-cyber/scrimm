@@ -1,22 +1,26 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { LeaderboardView } from "@/components/LeaderboardView";
 import {
   Phase1Preview,
-  type PreviewInspectionSummary,
   type PreviewQuestion,
 } from "@/components/Phase1Preview";
 
-type NavSection = "home" | "results" | "questions" | "bookmarks" | "settings";
+type NavSection =
+  | "home"
+  | "results"
+  | "leaderboard"
+  | "questions"
+  | "bookmarks"
+  | "settings";
 
 interface HomeDashboardProps {
-  summary: PreviewInspectionSummary;
   questionsBySubject: Record<string, PreviewQuestion[]>;
   subjects: string[];
 }
 
 export function HomeDashboard({
-  summary,
   questionsBySubject,
   subjects,
 }: HomeDashboardProps) {
@@ -44,7 +48,6 @@ export function HomeDashboard({
   if (section === "questions") {
     return (
       <Phase1Preview
-        summary={summary}
         questionsBySubject={questionsBySubject}
         subjects={subjects}
         initialSubject={selectedSubject}
@@ -79,6 +82,22 @@ export function HomeDashboard({
           className="w-4 h-4"
         >
           <path d="M4 20h16M7 20v-6m5 6V9m5 11V5" strokeLinecap="round" />
+        </svg>
+      ),
+    },
+    {
+      id: "leaderboard",
+      label: "Leaderboard",
+      icon: (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          className="w-4 h-4"
+        >
+          <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       ),
     },
@@ -472,7 +491,7 @@ export function HomeDashboard({
                     },
                     {
                       title: "Browse Past Questions",
-                      subtitle: `${summary.validCount} questions ready`,
+                      subtitle: "Explore questions",
                       onClick: () => openQuestionsPreview(),
                       icon: (
                         <div className="w-8 h-8 rounded-lg text-[#1e3a8a] flex items-center justify-center">
@@ -613,8 +632,7 @@ export function HomeDashboard({
                             Mathematics Practice Test
                           </div>
                           <div className="text-xs text-gray-500 mt-0.5">
-                            Sample Preview · {summary.validCount} Mock Questions
-                            Loaded ({summary.errorCount} errors)
+                            Completed · 18 Dec, 2026
                           </div>
                         </div>
                       </div>
@@ -626,23 +644,6 @@ export function HomeDashboard({
                         <span className="text-gray-400 text-lg">›</span>
                       </div>
                     </button>
-
-                    {/* Quick Subject Pills from /data */}
-                    <div className="flex flex-wrap items-center gap-2 pt-1">
-                      <span className="text-xs font-medium text-gray-500">
-                        Mock /data bank:
-                      </span>
-                      {subjects.map((subj) => (
-                        <button
-                          key={subj}
-                          type="button"
-                          onClick={() => openQuestionsPreview(subj)}
-                          className="text-xs font-semibold px-3 py-1 rounded-full bg-white border border-gray-200 hover:border-[#3b82f6] hover:bg-[#eff6ff] hover:text-[#1d4ed8] text-gray-700 cursor-pointer transition-colors"
-                        >
-                          {subj} ({questionsBySubject[subj]?.length ?? 0})
-                        </button>
-                      ))}
-                    </div>
                   </div>
 
                   {/* Keep Going! Card */}
@@ -677,6 +678,8 @@ export function HomeDashboard({
                   </div>
                 </section>
               </>
+            ) : section === "leaderboard" ? (
+              <LeaderboardView onStartTest={() => openQuestionsPreview()} />
             ) : (
               <section className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 space-y-3">
                 <h1 className="text-xl font-extrabold text-gray-900 capitalize">
@@ -688,15 +691,11 @@ export function HomeDashboard({
                 </h1>
                 <p className="text-sm text-gray-600">
                   {section === "results" &&
-                    "Per-subject mock scores, answer review, and attempt history will be wired here in Phase 3."}
+                    "Your completed mock exams and practice test scores will appear here."}
                   {section === "bookmarks" &&
-                    "Questions flagged for review during practice or mock tests will appear here in Phase 2."}
+                    "Questions you bookmark for review during practice or mock tests will appear here."}
                   {section === "settings" &&
-                    `MongoDB Atlas status: ${
-                      summary.dbConfigured
-                        ? `Connected (${summary.dbQuestionCount ?? 0} questions)`
-                        : "MONGODB_URI not set yet"
-                    }. Candidate & Admin account settings will be added in Phase 2.`}
+                    "Manage your candidate profile, target subjects, and study reminders."}
                 </p>
                 <div className="pt-2 flex gap-3">
                   <button

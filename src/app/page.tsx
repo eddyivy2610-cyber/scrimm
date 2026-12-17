@@ -1,13 +1,8 @@
 import React, { Suspense } from "react";
 import { connection } from "next/server";
 import { HomeDashboard } from "@/components/HomeDashboard";
-import {
-  type PreviewInspectionSummary,
-  type PreviewQuestion,
-} from "@/components/Phase1Preview";
+import { type PreviewQuestion } from "@/components/Phase1Preview";
 import { inspectDataDirectory } from "@/lib/data-importer";
-import { connectDB } from "@/lib/db";
-import { Question } from "@/models/Question";
 
 async function DashboardLoader() {
   await connection();
@@ -44,35 +39,8 @@ async function DashboardLoader() {
 
   const subjects = Object.keys(questionsBySubject);
 
-  let dbConfigured = false;
-  let dbQuestionCount: number | null = null;
-  if (process.env.MONGODB_URI) {
-    try {
-      await connectDB();
-      dbConfigured = true;
-      dbQuestionCount = await Question.countDocuments();
-    } catch {
-      dbConfigured = false;
-      dbQuestionCount = null;
-    }
-  }
-
-  const summary: PreviewInspectionSummary = {
-    totalFiles: report.totalFiles,
-    totalScanned: report.totalScanned,
-    validCount: report.validCount,
-    errorCount: report.errorCount,
-    warningCount: report.warningCount,
-    passageCount: report.passages.length,
-    dbConfigured,
-    dbQuestionCount,
-    bySubject: report.bySubject,
-    issues: report.issues,
-  };
-
   return (
     <HomeDashboard
-      summary={summary}
       questionsBySubject={questionsBySubject}
       subjects={subjects}
     />

@@ -50,7 +50,7 @@ export interface PreviewInspectionSummary {
 }
 
 interface Phase1PreviewProps {
-  summary: PreviewInspectionSummary;
+  summary?: PreviewInspectionSummary;
   questionsBySubject: Record<string, PreviewQuestion[]>;
   subjects: string[];
   initialSubject?: string;
@@ -60,7 +60,6 @@ interface Phase1PreviewProps {
 const OPTION_LIST: OptionKey[] = ["A", "B", "C", "D"];
 
 export function Phase1Preview({
-  summary,
   questionsBySubject,
   subjects,
   initialSubject,
@@ -85,7 +84,6 @@ export function Phase1Preview({
   );
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [showDataBadge, setShowDataBadge] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(EXAM_DURATION_SECONDS);
   const deadlineRef = useRef<number | null>(null);
 
@@ -461,14 +459,6 @@ export function Phase1Preview({
                 <span className="sm:hidden">Calc</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => setShowDataBadge((v) => !v)}
-                className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-600 cursor-pointer"
-              >
-                {showDataBadge ? "Hide /data Info" : `${summary.validCount} Qs Ready`}
-              </button>
-
               {onBackHome && (
                 <button
                   type="button"
@@ -519,21 +509,6 @@ export function Phase1Preview({
         {/* Main Question Body */}
         <main className="flex-1 min-h-0 px-4 sm:px-6 py-3 sm:py-4 overflow-hidden flex flex-col">
           <div className="max-w-5xl w-full mx-auto flex-1 min-h-0 flex flex-col gap-3">
-            {showDataBadge && (
-              <div className="bg-white border border-[#bfdbfe] rounded-xl px-3.5 py-2 text-xs text-gray-700 flex flex-wrap items-center justify-between gap-2 shrink-0">
-                <span>
-                  Mock <code>/data</code> bank: {summary.validCount}/
-                  {summary.totalScanned} valid questions, {summary.passageCount}{" "}
-                  passages, {summary.errorCount} errors.
-                </span>
-                <span>
-                  {summary.dbConfigured
-                    ? `MongoDB Atlas connected (${summary.dbQuestionCount ?? 0} in DB)`
-                    : "Previewing directly from /data (MONGODB_URI not set)"}
-                </span>
-              </div>
-            )}
-
             {currentQuestion ? (
               <>
                 <section className="flex-1 min-h-0 bg-white border border-gray-200/80 rounded-2xl p-4 sm:p-6 shadow-2xs flex flex-col justify-between gap-3 overflow-y-auto">
