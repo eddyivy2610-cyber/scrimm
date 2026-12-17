@@ -1,220 +1,29 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-
-type Timeframe = "week" | "month" | "all";
-
-interface LeaderboardEntry {
-  id: string;
-  name: string;
-  initials: string;
-  subjects: string;
-  accuracy: number;
-  score: number;
-  testsCompleted: number;
-  isCurrentUser?: boolean;
-}
-
-const LEADERBOARD_DATA: Record<Timeframe, LeaderboardEntry[]> = {
-  week: [
-    {
-      id: "1",
-      name: "Chidinma Okafor",
-      initials: "CO",
-      subjects: "ENG · MAT · PHY · CHM",
-      accuracy: 94,
-      score: 368,
-      testsCompleted: 14,
-    },
-    {
-      id: "2",
-      name: "Ibrahim Musa",
-      initials: "IM",
-      subjects: "ENG · BIO · CHM · PHY",
-      accuracy: 91,
-      score: 354,
-      testsCompleted: 12,
-    },
-    {
-      id: "3",
-      name: "Toluwani Adeyemi",
-      initials: "TA",
-      subjects: "ENG · MAT · PHY · CHM",
-      accuracy: 89,
-      score: 342,
-      testsCompleted: 11,
-    },
-    {
-      id: "4",
-      name: "Amina Bello",
-      initials: "AB",
-      subjects: "ENG · BIO · CHM · PHY",
-      accuracy: 86,
-      score: 329,
-      testsCompleted: 9,
-    },
-    {
-      id: "5",
-      name: "You (LJ)",
-      initials: "LJ",
-      subjects: "ENG · MAT · PHY · CHM",
-      accuracy: 85,
-      score: 320,
-      testsCompleted: 8,
-      isCurrentUser: true,
-    },
-    {
-      id: "6",
-      name: "Samuel Eze",
-      initials: "SE",
-      subjects: "ENG · MAT · PHY · BIO",
-      accuracy: 81,
-      score: 306,
-      testsCompleted: 7,
-    },
-    {
-      id: "7",
-      name: "Zainab Yusuf",
-      initials: "ZY",
-      subjects: "ENG · BIO · CHM · PHY",
-      accuracy: 78,
-      score: 294,
-      testsCompleted: 6,
-    },
-  ],
-  month: [
-    {
-      id: "2",
-      name: "Ibrahim Musa",
-      initials: "IM",
-      subjects: "ENG · BIO · CHM · PHY",
-      accuracy: 93,
-      score: 372,
-      testsCompleted: 29,
-    },
-    {
-      id: "1",
-      name: "Chidinma Okafor",
-      initials: "CO",
-      subjects: "ENG · MAT · PHY · CHM",
-      accuracy: 92,
-      score: 365,
-      testsCompleted: 26,
-    },
-    {
-      id: "3",
-      name: "Toluwani Adeyemi",
-      initials: "TA",
-      subjects: "ENG · MAT · PHY · CHM",
-      accuracy: 88,
-      score: 348,
-      testsCompleted: 23,
-    },
-    {
-      id: "5",
-      name: "You (LJ)",
-      initials: "LJ",
-      subjects: "ENG · MAT · PHY · CHM",
-      accuracy: 85,
-      score: 331,
-      testsCompleted: 19,
-      isCurrentUser: true,
-    },
-    {
-      id: "4",
-      name: "Amina Bello",
-      initials: "AB",
-      subjects: "ENG · BIO · CHM · PHY",
-      accuracy: 84,
-      score: 324,
-      testsCompleted: 18,
-    },
-    {
-      id: "6",
-      name: "Samuel Eze",
-      initials: "SE",
-      subjects: "ENG · MAT · PHY · BIO",
-      accuracy: 80,
-      score: 310,
-      testsCompleted: 15,
-    },
-  ],
-  all: [
-    {
-      id: "1",
-      name: "Chidinma Okafor",
-      initials: "CO",
-      subjects: "ENG · MAT · PHY · CHM",
-      accuracy: 95,
-      score: 381,
-      testsCompleted: 54,
-    },
-    {
-      id: "2",
-      name: "Ibrahim Musa",
-      initials: "IM",
-      subjects: "ENG · BIO · CHM · PHY",
-      accuracy: 93,
-      score: 374,
-      testsCompleted: 49,
-    },
-    {
-      id: "4",
-      name: "Amina Bello",
-      initials: "AB",
-      subjects: "ENG · BIO · CHM · PHY",
-      accuracy: 90,
-      score: 356,
-      testsCompleted: 42,
-    },
-    {
-      id: "3",
-      name: "Toluwani Adeyemi",
-      initials: "TA",
-      subjects: "ENG · MAT · PHY · CHM",
-      accuracy: 88,
-      score: 344,
-      testsCompleted: 38,
-    },
-    {
-      id: "5",
-      name: "You (LJ)",
-      initials: "LJ",
-      subjects: "ENG · MAT · PHY · CHM",
-      accuracy: 85,
-      score: 334,
-      testsCompleted: 28,
-      isCurrentUser: true,
-    },
-    {
-      id: "6",
-      name: "Samuel Eze",
-      initials: "SE",
-      subjects: "ENG · MAT · PHY · BIO",
-      accuracy: 82,
-      score: 318,
-      testsCompleted: 24,
-    },
-  ],
-};
+import {
+  getRankedLeaderboard,
+  type LeaderboardTimeframe,
+} from "@/lib/leaderboard";
 
 interface LeaderboardViewProps {
   onStartTest?: () => void;
 }
 
 export function LeaderboardView({ onStartTest }: LeaderboardViewProps) {
-  const [timeframe, setTimeframe] = useState<Timeframe>("week");
+  const [timeframe, setTimeframe] = useState<LeaderboardTimeframe>("week");
   const [subjectFilter, setSubjectFilter] = useState<string>("ALL");
 
   const entries = useMemo(() => {
-    const list = LEADERBOARD_DATA[timeframe];
+    const list = getRankedLeaderboard(timeframe);
     if (subjectFilter === "ALL") return list;
-    return list.filter((e) => e.subjects.includes(subjectFilter));
+    return list
+      .filter((e) => e.subjects.includes(subjectFilter))
+      .map((e, idx) => ({ ...e, rank: idx + 1 }));
   }, [timeframe, subjectFilter]);
 
   const topThree = entries.slice(0, 3);
-  const currentUserIndex = entries.findIndex((e) => e.isCurrentUser);
-  const currentUser = currentUserIndex >= 0 ? entries[currentUserIndex] : null;
+  const currentUser = entries.find((e) => e.isCurrentUser) ?? null;
 
   return (
     <div className="space-y-6">
@@ -269,9 +78,8 @@ export function LeaderboardView({ onStartTest }: LeaderboardViewProps) {
       {/* Top 3 Podium Cards */}
       {topThree.length > 0 && (
         <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {topThree.map((entry, idx) => {
-            const rank = idx + 1;
-            const isFirst = rank === 1;
+          {topThree.map((entry) => {
+            const isFirst = entry.rank === 1;
             return (
               <div
                 key={entry.id}
@@ -286,12 +94,12 @@ export function LeaderboardView({ onStartTest }: LeaderboardViewProps) {
                     className={`inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-extrabold ${
                       isFirst
                         ? "bg-[#2563eb] text-white"
-                        : rank === 2
+                        : entry.rank === 2
                           ? "bg-slate-200 text-slate-800"
                           : "bg-blue-100 text-[#1d4ed8]"
                     }`}
                   >
-                    #{rank}
+                    #{entry.rank}
                   </span>
                   <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
                     {entry.accuracy}% accuracy
@@ -340,7 +148,7 @@ export function LeaderboardView({ onStartTest }: LeaderboardViewProps) {
         <section className="rounded-2xl bg-[#eff6ff] border border-[#bfdbfe] px-5 py-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-[#2563eb] text-white text-xs font-bold flex items-center justify-center">
-              #{currentUserIndex + 1}
+              #{currentUser.rank}
             </div>
             <div>
               <div className="text-sm font-bold text-gray-900">
@@ -383,7 +191,7 @@ export function LeaderboardView({ onStartTest }: LeaderboardViewProps) {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 text-sm">
-              {entries.map((entry, idx) => (
+              {entries.map((entry) => (
                 <tr
                   key={entry.id}
                   className={
@@ -393,7 +201,7 @@ export function LeaderboardView({ onStartTest }: LeaderboardViewProps) {
                   }
                 >
                   <td className="py-3.5 px-4 sm:px-6 font-bold text-gray-700 tabular-nums">
-                    #{idx + 1}
+                    #{entry.rank}
                   </td>
                   <td className="py-3.5 px-4">
                     <div className="flex items-center gap-3">

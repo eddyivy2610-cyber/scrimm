@@ -6,6 +6,7 @@ import {
   Phase1Preview,
   type PreviewQuestion,
 } from "@/components/Phase1Preview";
+import { getTopFiveWithCurrentUser } from "@/lib/leaderboard";
 
 type NavSection =
   | "home"
@@ -45,6 +46,8 @@ export function HomeDashboard({
     return subjects.filter((s) => s.toLowerCase().includes(q));
   }, [subjects, searchQuery]);
 
+  const topFiveStudents = useMemo(() => getTopFiveWithCurrentUser("week"), []);
+
   if (section === "questions") {
     return (
       <Phase1Preview
@@ -67,21 +70,6 @@ export function HomeDashboard({
       icon: (
         <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
           <path d="M12 3.17 3.29 10.6a1 1 0 0 0 .65 1.76H6v7.14a1 1 0 0 0 1 1h3.5v-5.5h3v5.5H17a1 1 0 0 0 1-1v-7.14h2.06a1 1 0 0 0 .65-1.76L12 3.17Z" />
-        </svg>
-      ),
-    },
-    {
-      id: "results",
-      label: "My Results",
-      icon: (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          className="w-4 h-4"
-        >
-          <path d="M4 20h16M7 20v-6m5 6V9m5 11V5" strokeLinecap="round" />
         </svg>
       ),
     },
@@ -132,6 +120,21 @@ export function HomeDashboard({
             d="M6.5 4.5h11a1 1 0 0 1 1 1v15l-6.5-4-6.5 4v-15a1 1 0 0 1 1-1Z"
             strokeLinejoin="round"
           />
+        </svg>
+      ),
+    },
+    {
+      id: "results",
+      label: "My Results",
+      icon: (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          className="w-4 h-4"
+        >
+          <path d="M4 20h16M7 20v-6m5 6V9m5 11V5" strokeLinecap="round" />
         </svg>
       ),
     },
@@ -646,34 +649,83 @@ export function HomeDashboard({
                     </button>
                   </div>
 
-                  {/* Keep Going! Card */}
-                  <div className="lg:col-span-4 rounded-2xl bg-[#eff6ff] border border-[#bfdbfe]/80 p-6 relative overflow-hidden flex flex-col justify-between min-h-[168px]">
-                    <div className="relative z-10">
-                      <div className="text-[#2563eb] mb-3">
-                        <svg
-                          viewBox="0 0 24 24"
-                          fill="currentColor"
-                          className="w-8 h-8"
-                        >
-                          <path d="M18 4h-2V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v1H6a2 2 0 0 0-2 2v2a4 4 0 0 0 4 4h.2A5 5 0 0 0 11 14.9V18H8v2h8v-2h-3v-3.1A5 5 0 0 0 15.8 12h.2a4 4 0 0 0 4-4V6a2 2 0 0 0-2-2ZM6 8V6h2v4a2 2 0 0 1-2-2Zm12 0a2 2 0 0 1-2 2V6h2v2Z" />
-                        </svg>
+                  {/* Keep Going! Card — Top 4 + Account User's Real Position */}
+                  <div className="lg:col-span-4 rounded-2xl bg-[#eff6ff] border border-[#bfdbfe]/80 p-5 flex flex-col justify-between gap-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-8 h-8 rounded-full bg-[#dbeafe] text-[#2563eb] flex items-center justify-center shrink-0">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            className="w-4 h-4"
+                          >
+                            <path d="M18 4h-2V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v1H6a2 2 0 0 0-2 2v2a4 4 0 0 0 4 4h.2A5 5 0 0 0 11 14.9V18H8v2h8v-2h-3v-3.1A5 5 0 0 0 15.8 12h.2a4 4 0 0 0 4-4V6a2 2 0 0 0-2-2ZM6 8V6h2v4a2 2 0 0 1-2-2Zm12 0a2 2 0 0 1-2 2V6h2v2Z" />
+                          </svg>
+                        </div>
+                        <div>
+                          <h3 className="text-sm font-extrabold text-gray-900">
+                            Keep Going!
+                          </h3>
+                          <p className="text-[11px] text-gray-600">
+                            Top students &amp; your rank
+                          </p>
+                        </div>
                       </div>
-                      <h3 className="text-base font-extrabold text-gray-900">
-                        Keep Going!
-                      </h3>
-                      <p className="text-xs sm:text-sm text-gray-600 mt-1">
-                        You&apos;re doing great!
-                      </p>
+
+                      <button
+                        type="button"
+                        onClick={() => setSection("leaderboard")}
+                        className="text-xs font-semibold text-[#2563eb] hover:text-[#1d4ed8] cursor-pointer shrink-0"
+                      >
+                        See all →
+                      </button>
                     </div>
 
-                    {/* Decorative ascending bars */}
-                    <div
-                      className="flex items-end gap-2 self-end mt-2 opacity-75"
-                      aria-hidden="true"
-                    >
-                      <span className="w-3.5 h-6 rounded-t bg-[#93c5fd]" />
-                      <span className="w-3.5 h-10 rounded-t bg-[#60a5fa]" />
-                      <span className="w-3.5 h-14 rounded-t bg-[#2563eb]" />
+                    <div className="space-y-1.5">
+                      {topFiveStudents.map((student, idx) => {
+                        const showGap =
+                          idx === 4 && student.isCurrentUser && student.rank > 5;
+                        return (
+                          <React.Fragment key={student.id}>
+                            {showGap && (
+                              <div className="text-center text-[10px] leading-none text-gray-400 tracking-widest py-0.5">
+                                •••
+                              </div>
+                            )}
+                            <div
+                              className={`flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-xs ${
+                                student.isCurrentUser
+                                  ? "bg-[#2563eb] text-white font-bold shadow-2xs"
+                                  : "bg-white/85 text-gray-800 border border-[#dbeafe]"
+                              }`}
+                            >
+                              <div className="flex items-center gap-2 min-w-0">
+                                <span
+                                  className={`w-5 text-[11px] font-extrabold tabular-nums shrink-0 ${
+                                    student.isCurrentUser
+                                      ? "text-blue-100"
+                                      : "text-[#2563eb]"
+                                  }`}
+                                >
+                                  #{student.rank}
+                                </span>
+                                <span className="truncate font-semibold">
+                                  {student.name}
+                                </span>
+                              </div>
+                              <span
+                                className={`tabular-nums font-bold shrink-0 ${
+                                  student.isCurrentUser
+                                    ? "text-white"
+                                    : "text-gray-700"
+                                }`}
+                              >
+                                {student.score}/400
+                              </span>
+                            </div>
+                          </React.Fragment>
+                        );
+                      })}
                     </div>
                   </div>
                 </section>
