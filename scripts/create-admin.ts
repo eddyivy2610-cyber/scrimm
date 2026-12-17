@@ -1,10 +1,11 @@
-import { promoteOrCreateAdminAccount } from "../src/lib/user-store";
+import { ADMIN_ROLES, type AdminRole } from "../src/lib/admin-permissions";
+import { createOrUpdateAdminAccount } from "../src/lib/admin-store";
 
 async function main() {
-  const [emailArg, passwordArg, fullNameArg] = process.argv.slice(2);
+  const [emailArg, passwordArg, fullNameArg, roleArg] = process.argv.slice(2);
   if (!emailArg || !passwordArg) {
     console.error(
-      "Usage: npm run admin:create -- <email> <password(8+ chars)> [fullName]"
+      "Usage: npm run admin:create -- <email> <password(8+ chars)> [fullName] [super_admin|academic_admin|examination_admin|moderator|analyst]"
     );
     process.exit(1);
   }
@@ -14,16 +15,22 @@ async function main() {
     process.exit(1);
   }
 
-  const { user, promoted } = await promoteOrCreateAdminAccount({
+  const adminRole: AdminRole =
+    roleArg && ADMIN_ROLES.includes(roleArg as AdminRole)
+      ? (roleArg as AdminRole)
+      : "super_admin";
+
+  const { admin, updated } = await createOrUpdateAdminAccount({
     email: emailArg,
     password: passwordArg,
     fullName: fullNameArg || "Scrimm Admin",
+    adminRole,
   });
 
   console.log(
-    promoted
-      ? `Promoted existing user ${user.email} to role="admin" (id=${user.id}).`
-      : `Created admin user ${user.email} (id=${user.id}).`
+    updated
+      ? `Updated Admin account ${admin.email} (role=${admin.adminRole}, id=${admin.id}).`
+      : `Created Admin account ${admin.email} (role=${admin.adminRole}, id=${admin.id}).`
   );
   process.exit(0);
 }

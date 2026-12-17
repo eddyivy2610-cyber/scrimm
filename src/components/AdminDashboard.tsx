@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
 import { LeaderboardView } from "@/components/LeaderboardView";
 import { MathText } from "@/components/MathText";
@@ -21,6 +22,7 @@ import type {
   AdminQuestionItem,
   QuestionDifficulty,
 } from "@/lib/admin-questions";
+import type { PublicAdmin } from "@/lib/admin-store";
 import type { StoredQuestionFlag } from "@/lib/ai-explain";
 import type {
   StoredAuditLog,
@@ -117,7 +119,8 @@ function formatLagosDateTime(iso: string): string {
   }
 }
 
-export function AdminDashboard({ admin }: { admin: PublicUser }) {
+export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
+  const router = useRouter();
   const [activeModule, setActiveModule] = useState<AdminModule>("overview");
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -852,16 +855,29 @@ export function AdminDashboard({ admin }: { admin: PublicUser }) {
           </nav>
         </div>
 
-        <div className="hidden lg:block rounded-xl bg-neutral-50 border border-neutral-200 p-3 text-xs space-y-1">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-bold text-black truncate">
-              {admin.fullName}
-            </span>
-            <span className="px-2 py-0.5 rounded-full bg-black text-white text-[10px] font-bold shrink-0">
-              {ADMIN_ROLE_LABELS[admin.adminRole ?? "super_admin"]}
-            </span>
+        <div className="hidden lg:block rounded-xl bg-neutral-50 border border-neutral-200 p-3 text-xs space-y-2">
+          <div className="space-y-0.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-bold text-black truncate">
+                {admin.fullName}
+              </span>
+              <span className="px-2 py-0.5 rounded-full bg-black text-white text-[10px] font-bold shrink-0">
+                {ADMIN_ROLE_LABELS[admin.adminRole ?? "super_admin"]}
+              </span>
+            </div>
+            <div className="text-[11px] text-neutral-500 truncate">{admin.email}</div>
           </div>
-          <div className="text-[11px] text-neutral-500 truncate">{admin.email}</div>
+          <button
+            type="button"
+            onClick={async () => {
+              await fetch("/api/admin/auth/logout", { method: "POST" });
+              router.push("/admin/login");
+              router.refresh();
+            }}
+            className="w-full py-1.5 rounded-lg border border-neutral-300 bg-white hover:bg-black hover:text-white text-[11px] font-bold text-neutral-800 transition-colors cursor-pointer"
+          >
+            Sign out
+          </button>
         </div>
       </aside>
 

@@ -1,12 +1,15 @@
 import { connection } from "next/server";
 import { ADMIN_ROLES, type AdminRole } from "@/lib/admin-permissions";
+import {
+  listAdminsForAdmin,
+  updateAdminAccountRole,
+} from "@/lib/admin-store";
 import { requireAdminPermission } from "@/lib/auth-guard";
 import { appendAuditLog, listAllAttemptsForAdmin } from "@/lib/exam-store";
 import { assertSameOrigin, noStoreJson } from "@/lib/security";
 import {
   listUsersForAdmin,
   updateUserAccountStatus,
-  updateUserAdminRole,
   type AccountStatus,
 } from "@/lib/user-store";
 
@@ -18,6 +21,30 @@ export async function GET(request: Request) {
 
   const auth = await requireAdminPermission(permission);
   if (auth.response) return auth.response;
+
+  if (roleParam === "admin") {
+    const admins = await listAdminsForAdmin();
+    return noStoreJson({
+      total: admins.length,
+      users: admins.map((a) => ({
+        id: a.id,
+        fullName: a.fullName,
+        email: a.email,
+        displayName: a.fullName,
+        role: "admin" as const,
+        adminRole: a.adminRole,
+        accountStatus: a.status,
+        phone: "",
+        field: null,
+        subjectCombination: [],
+        targetScore: null,
+        leaderboardOptOut: true,
+        bookmarkedQuestionIds: [],
+        createdAt: a.createdAt,
+        examStats: { total: 0, ranked: 0, bestScore: null },
+      })),
+    });
+  }
 
   const statusParam = searchParams.get("status") ?? "all";
   const search = searchParams.get("search") ?? "";
@@ -123,37 +150,30 @@ export async function PATCH(request: Request) {
     const auth = await requireAdminPermission("manage_admins");
     if (auth.response) return auth.response;
 
-    const nextRole = body.role === "admin" ? "admin" : "candidate";
-    const nextAdminRole =
-      nextRole === "admin" &&
-      body.adminRole &&
-      ADMIN_ROLES.includes(body.adminRole)
+    const nextAdminRole: AdminRole =
+      body.adminRole && ADMIN_ROLES.includes(body.adminRole)
         ? body.adminRole
-        : nextRole === "admin"
-          ? "analyst"
-          : null;
+        : "analyst";
 
-    const updated = await updateUserAdminRole({
-      userId: body.userId,
-      role: nextRole,
+    const updated = await updateAdminAccountRole({
+      adminId: body.userId,
       adminRole: nextAdminRole,
     });
     if (!updated) {
-      return noStoreJson({ error: "User not found." }, { status: 404 });
+      return noStoreJson({ error: "Administrator not found." }, { status: 404 });
     }
 
     await appendAuditLog({
       adminId: auth.user.id,
       action: "UPDATE_ADMIN_ROLE",
-      targetType: "User",
+      targetType: "Admin",
       targetId: updated.id,
       reason:
-        body.reason?.trim() ||
-        `Set role=${nextRole}, adminRole=${nextAdminRole ?? "none"}`,
-      after: { role: updated.role, adminRole: updated.adminRole },
+        body.reason?.trim() || `Set adminRole=${nextAdminRole}`,
+      after: { adminRole: updated.adminRole },
     });
 
-    return noStoreJson({ user: updated });
+    return noStoreJson({ admin: updated });
   }
 
   return noStoreJson({ error: "Unsupported user action." }, { status: 400 });

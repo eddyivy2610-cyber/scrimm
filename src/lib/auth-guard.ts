@@ -1,13 +1,18 @@
 import { NextResponse } from "next/server";
+import { getAdminSessionPayload } from "@/lib/admin-auth";
 import {
   hasAdminPermission,
   type AdminPermission,
 } from "@/lib/admin-permissions";
+import {
+  findAdminWithTokenVersion,
+  type PublicAdmin,
+} from "@/lib/admin-store";
 import { getSessionPayload } from "@/lib/auth";
 import { findUserWithTokenVersion, type PublicUser } from "@/lib/user-store";
 
 /**
- * Resolves the authenticated user from the signed HTTP-only session cookie
+ * Resolves the authenticated student/candidate from `scrimm_session` cookie
  * and verifies that the token has not been revoked (`tokenVersion` match).
  */
 export async function getAuthenticatedUser(): Promise<PublicUser | null> {
@@ -42,28 +47,46 @@ export async function requireAuth(): Promise<
   return { user, response: null };
 }
 
-export async function requireAdmin(): Promise<
-  { user: PublicUser; response: null } | { user: null; response: NextResponse }
-> {
-  const auth = await requireAuth();
-  if (!auth.user) return auth;
+/**
+ * Resolves the authenticated administrator strictly from the dedicated `Admin`
+ * model and `scrimm_admin_session` cookie (completely separate from candidate `User`).
+ */
+export async function getAuthenticatedAdmin(): Promise<PublicAdmin | null> {
+  const session = await getAdminSessionPayload();
+  if (!session) return null;
 
-  if (auth.user.role !== "admin") {
+  const record = await findAdminWithTokenVersion(session.adminId);
+  if (!record) return null;
+
+  if ((session.tv ?? 0) !== (record.tokenVersion ?? 0)) {
+    return null;
+  }
+
+  return record.admin;
+}
+
+export async function requireAdmin(): Promise<
+  | { user: PublicAdmin & { role: "admin" }; response: null }
+  | { user: null; response: NextResponse }
+> {
+  const admin = await getAuthenticatedAdmin();
+  if (!admin) {
     return {
       user: null,
       response: NextResponse.json(
-        { error: "Forbidden: administrator access required." },
-        { status: 403, headers: { "Cache-Control": "no-store" } }
+        { error: "Unauthorized: administrator sign-in required." },
+        { status: 401, headers: { "Cache-Control": "no-store" } }
       ),
     };
   }
-  return { user: auth.user, response: null };
+  return { user: { ...admin, role: "admin" }, response: null };
 }
 
 export async function requireAdminPermission(
   permission: AdminPermission
 ): Promise<
-  { user: PublicUser; response: null } | { user: null; response: NextResponse }
+  | { user: PublicAdmin & { role: "admin" }; response: null }
+  | { user: null; response: NextResponse }
 > {
   const auth = await requireAdmin();
   if (!auth.user) return auth;
