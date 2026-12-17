@@ -1,6 +1,7 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   hashPassword,
   signSessionToken,
@@ -19,19 +20,21 @@ import {
   updateUserProfile,
 } from "@/lib/user-store";
 
-const DEV_USERS_FILE = path.resolve(process.cwd(), ".next", "dev-users.json");
-
 describe("Phase 2: Auth, Profile & Practice Mode", () => {
-  const backupContent = fs.existsSync(DEV_USERS_FILE)
-    ? fs.readFileSync(DEV_USERS_FILE, "utf8")
-    : null;
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "scrimm-auth-p2-"));
+  const prevStoreFile = process.env.SCRIMM_DEV_STORE_FILE;
+
+  beforeAll(() => {
+    process.env.SCRIMM_DEV_STORE_FILE = path.join(tmpDir, "users.json");
+  });
 
   afterAll(() => {
-    if (backupContent !== null) {
-      fs.writeFileSync(DEV_USERS_FILE, backupContent, "utf8");
-    } else if (fs.existsSync(DEV_USERS_FILE)) {
-      fs.rmSync(DEV_USERS_FILE, { force: true });
+    if (prevStoreFile === undefined) {
+      delete process.env.SCRIMM_DEV_STORE_FILE;
+    } else {
+      process.env.SCRIMM_DEV_STORE_FILE = prevStoreFile;
     }
+    fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
   it("enforces password length >= 8, hashes with scrypt, and signs/verifies session tokens", () => {

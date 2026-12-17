@@ -2,18 +2,15 @@ import React, { Suspense } from "react";
 import { connection } from "next/server";
 import { HomeDashboard } from "@/components/HomeDashboard";
 import { type PreviewQuestion } from "@/components/Phase1Preview";
-import { getSessionPayload } from "@/lib/auth";
+import { getAuthenticatedUser } from "@/lib/auth-guard";
 import { getPracticeQuestions } from "@/lib/question-bank";
-import { findUserById } from "@/lib/user-store";
 
 async function DashboardLoader() {
   await connection();
-  const [session, bank] = await Promise.all([
-    getSessionPayload(),
+  const [initialUser, bank] = await Promise.all([
+    getAuthenticatedUser(),
     getPracticeQuestions(),
   ]);
-
-  const initialUser = session ? await findUserById(session.userId) : null;
 
   const questionsBySubject: Record<string, PreviewQuestion[]> = {};
   for (const subj of bank.subjects) {

@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import {
+  DUMMY_PASSWORD_HASH,
   hashPassword,
   hashResetToken,
   verifyPassword,
@@ -11,6 +12,9 @@ import { connectDB } from "@/lib/db";
 import { User } from "@/models/User";
 
 export type StudyField = "science" | "arts" | "commercial";
+
+export const MAX_FAILED_LOGIN_ATTEMPTS = 5;
+export const LOCKOUT_DURATION_MS = 15 * 60 * 1000; // 15 minutes
 
 export interface PublicUser {
   id: string;
@@ -27,11 +31,19 @@ export interface PublicUser {
   createdAt: string;
 }
 
+export type AuthAttemptResult =
+  | { status: "ok"; user: PublicUser; tokenVersion: number }
+  | { status: "locked"; retryAfterSeconds: number }
+  | { status: "invalid" };
+
 interface StoredDevUser extends PublicUser {
   passwordHash: string;
   consentAcceptedAt: string;
   passwordResetTokenHash: string | null;
   passwordResetExpiresAt: string | null;
+  failedLoginAttempts: number;
+  lockoutUntil: string | null;
+  tokenVersion: number;
 }
 
 function isDbConfigured(): boolean {
@@ -45,7 +57,14 @@ function ensureDevFallbackAllowed() {
 }
 
 function getDevStorePath(): string {
-  return path.resolve(/*turbopackIgnore: true*/ process.cwd(), ".next", "dev-users.json");
+  if (process.env.SCRIMM_DEV_STORE_FILE) {
+    return process.env.SCRIMM_DEV_STORE_FILE;
+  }
+  return path.resolve(
+    /*turbopackIgnore: true*/ process.cwd(),
+    ".next",
+    "dev-users.json"
+  );
 }
 
 function readDevUsers(): StoredDevUser[] {
@@ -68,7 +87,11 @@ function writeDevUsers(users: StoredDevUser[]): void {
   if (!fs.existsSync(/*turbopackIgnore: true*/ dir)) {
     fs.mkdirSync(/*turbopackIgnore: true*/ dir, { recursive: true });
   }
-  fs.writeFileSync(/*turbopackIgnore: true*/ filePath, JSON.stringify(users, null, 2), "utf8");
+  fs.writeFileSync(
+    /*turbopackIgnore: true*/ filePath,
+    JSON.stringify(users, null, 2),
+    "utf8"
+  );
 }
 
 function sanitizeDevUser(u: StoredDevUser): PublicUser {
@@ -110,7 +133,9 @@ function sanitizeMongoUser(doc: {
     role: doc.role === "admin" ? "admin" : "candidate",
     phone: doc.phone ?? "",
     field:
-      doc.field === "science" || doc.field === "arts" || doc.field === "commercial"
+      doc.field === "science" ||
+      doc.field === "arts" ||
+      doc.field === "commercial"
         ? doc.field
         : null,
     subjectCombination: Array.isArray(doc.subjectCombination)
@@ -121,7 +146,9 @@ function sanitizeMongoUser(doc: {
     bookmarkedQuestionIds: Array.isArray(doc.bookmarkedQuestionIds)
       ? doc.bookmarkedQuestionIds
       : [],
-    createdAt: doc.createdAt ? new Date(doc.createdAt).toISOString() : new Date().toISOString(),
+    createdAt: doc.createdAt
+      ? new Date(doc.createdAt).toISOString()
+      : new Date().toISOString(),
   };
 }
 
@@ -149,6 +176,9 @@ export async function createUserAccount(input: {
       displayName: input.displayName.trim(),
       role: "candidate",
       consentAcceptedAt: now,
+      failedLoginAttempts: 0,
+      lockoutUntil: null,
+      tokenVersion: 0,
     });
     return sanitizeMongoUser(created);
   }
@@ -174,50 +204,159 @@ export async function createUserAccount(input: {
     consentAcceptedAt: now.toISOString(),
     passwordResetTokenHash: null,
     passwordResetExpiresAt: null,
+    failedLoginAttempts: 0,
+    lockoutUntil: null,
+    tokenVersion: 0,
   };
   users.push(newUser);
   writeDevUsers(users);
   return sanitizeDevUser(newUser);
 }
 
-export async function authenticateUser(
+/**
+ * Authenticates a user with brute-force lockout (5 consecutive failures => 15-min lockout)
+ * and constant-time dummy hashing when the email does not exist.
+ */
+export async function authenticateUserWithLockout(
   email: string,
   password: string
-): Promise<PublicUser | null> {
+): Promise<AuthAttemptResult> {
   ensureDevFallbackAllowed();
   const normalizedEmail = email.trim().toLowerCase();
+  const nowMs = Date.now();
 
   if (isDbConfigured()) {
     await connectDB();
     const user = await User.findOne({ email: normalizedEmail }).select(
-      "+passwordHash"
+      "+passwordHash +failedLoginAttempts +lockoutUntil"
     );
-    if (!user || !verifyPassword(password, user.passwordHash)) {
-      return null;
+
+    if (!user) {
+      verifyPassword(password, DUMMY_PASSWORD_HASH);
+      return { status: "invalid" };
     }
-    return sanitizeMongoUser(user);
+
+    if (user.lockoutUntil && user.lockoutUntil.getTime() > nowMs) {
+      const retryAfterSeconds = Math.max(
+        1,
+        Math.ceil((user.lockoutUntil.getTime() - nowMs) / 1000)
+      );
+      return { status: "locked", retryAfterSeconds };
+    }
+
+    const ok = verifyPassword(password, user.passwordHash);
+    if (!ok) {
+      const nextAttempts = (user.failedLoginAttempts ?? 0) + 1;
+      user.failedLoginAttempts = nextAttempts;
+      if (nextAttempts >= MAX_FAILED_LOGIN_ATTEMPTS) {
+        user.lockoutUntil = new Date(nowMs + LOCKOUT_DURATION_MS);
+        await user.save();
+        return {
+          status: "locked",
+          retryAfterSeconds: Math.ceil(LOCKOUT_DURATION_MS / 1000),
+        };
+      }
+      await user.save();
+      return { status: "invalid" };
+    }
+
+    if ((user.failedLoginAttempts ?? 0) > 0 || user.lockoutUntil) {
+      user.failedLoginAttempts = 0;
+      user.lockoutUntil = null;
+      await user.save();
+    }
+
+    return {
+      status: "ok",
+      user: sanitizeMongoUser(user),
+      tokenVersion: user.tokenVersion ?? 0,
+    };
   }
 
   const users = readDevUsers();
-  const user = users.find((u) => u.email === normalizedEmail);
-  if (!user || !verifyPassword(password, user.passwordHash)) {
-    return null;
+  const idx = users.findIndex((u) => u.email === normalizedEmail);
+  if (idx < 0) {
+    verifyPassword(password, DUMMY_PASSWORD_HASH);
+    return { status: "invalid" };
   }
-  return sanitizeDevUser(user);
+
+  const user = users[idx];
+  const lockoutMs = user.lockoutUntil
+    ? new Date(user.lockoutUntil).getTime()
+    : 0;
+  if (lockoutMs > nowMs) {
+    return {
+      status: "locked",
+      retryAfterSeconds: Math.max(1, Math.ceil((lockoutMs - nowMs) / 1000)),
+    };
+  }
+
+  const ok = verifyPassword(password, user.passwordHash);
+  if (!ok) {
+    const nextAttempts = (user.failedLoginAttempts ?? 0) + 1;
+    users[idx].failedLoginAttempts = nextAttempts;
+    if (nextAttempts >= MAX_FAILED_LOGIN_ATTEMPTS) {
+      users[idx].lockoutUntil = new Date(
+        nowMs + LOCKOUT_DURATION_MS
+      ).toISOString();
+      writeDevUsers(users);
+      return {
+        status: "locked",
+        retryAfterSeconds: Math.ceil(LOCKOUT_DURATION_MS / 1000),
+      };
+    }
+    writeDevUsers(users);
+    return { status: "invalid" };
+  }
+
+  if ((user.failedLoginAttempts ?? 0) > 0 || user.lockoutUntil) {
+    users[idx].failedLoginAttempts = 0;
+    users[idx].lockoutUntil = null;
+    writeDevUsers(users);
+  }
+
+  return {
+    status: "ok",
+    user: sanitizeDevUser(users[idx]),
+    tokenVersion: users[idx].tokenVersion ?? 0,
+  };
 }
 
-export async function findUserById(userId: string): Promise<PublicUser | null> {
+export async function authenticateUser(
+  email: string,
+  password: string
+): Promise<PublicUser | null> {
+  const result = await authenticateUserWithLockout(email, password);
+  return result.status === "ok" ? result.user : null;
+}
+
+export async function findUserWithTokenVersion(
+  userId: string
+): Promise<{ user: PublicUser; tokenVersion: number } | null> {
   ensureDevFallbackAllowed();
 
   if (isDbConfigured()) {
     await connectDB();
     const user = await User.findById(userId).lean();
-    return user ? sanitizeMongoUser(user) : null;
+    if (!user) return null;
+    return {
+      user: sanitizeMongoUser(user),
+      tokenVersion: user.tokenVersion ?? 0,
+    };
   }
 
   const users = readDevUsers();
   const user = users.find((u) => u.id === userId);
-  return user ? sanitizeDevUser(user) : null;
+  if (!user) return null;
+  return {
+    user: sanitizeDevUser(user),
+    tokenVersion: user.tokenVersion ?? 0,
+  };
+}
+
+export async function findUserById(userId: string): Promise<PublicUser | null> {
+  const record = await findUserWithTokenVersion(userId);
+  return record ? record.user : null;
 }
 
 export async function updateUserProfile(
@@ -334,11 +473,17 @@ export async function resetPasswordWithToken(
     const user = await User.findOne({
       passwordResetTokenHash: tokenHash,
       passwordResetExpiresAt: { $gt: new Date() },
-    }).select("+passwordHash +passwordResetTokenHash +passwordResetExpiresAt");
+    }).select(
+      "+passwordHash +passwordResetTokenHash +passwordResetExpiresAt +failedLoginAttempts +lockoutUntil"
+    );
     if (!user) return false;
     user.passwordHash = newHash;
     user.passwordResetTokenHash = null;
     user.passwordResetExpiresAt = null;
+    user.failedLoginAttempts = 0;
+    user.lockoutUntil = null;
+    // Increment tokenVersion to immediately revoke all existing sessions
+    user.tokenVersion = (user.tokenVersion ?? 0) + 1;
     await user.save();
     return true;
   }
@@ -355,6 +500,9 @@ export async function resetPasswordWithToken(
   users[idx].passwordHash = newHash;
   users[idx].passwordResetTokenHash = null;
   users[idx].passwordResetExpiresAt = null;
+  users[idx].failedLoginAttempts = 0;
+  users[idx].lockoutUntil = null;
+  users[idx].tokenVersion = (users[idx].tokenVersion ?? 0) + 1;
   writeDevUsers(users);
   return true;
 }

@@ -1,28 +1,19 @@
-import { NextResponse } from "next/server";
-import { getSessionPayload } from "@/lib/auth";
-import {
-  findUserById,
-  updateUserProfile,
-  type StudyField,
-} from "@/lib/user-store";
+import { requireAuth } from "@/lib/auth-guard";
+import { assertSameOrigin, noStoreJson } from "@/lib/security";
+import { updateUserProfile, type StudyField } from "@/lib/user-store";
 
 export async function GET() {
-  const session = await getSessionPayload();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-  const user = await findUserById(session.userId);
-  if (!user) {
-    return NextResponse.json({ error: "User not found" }, { status: 404 });
-  }
-  return NextResponse.json({ user });
+  const auth = await requireAuth();
+  if (!auth.user) return auth.response;
+  return noStoreJson({ user: auth.user });
 }
 
 export async function PATCH(request: Request) {
-  const session = await getSessionPayload();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const originError = assertSameOrigin(request);
+  if (originError) return originError;
+
+  const auth = await requireAuth();
+  if (!auth.user) return auth.response;
 
   try {
     const body = (await request.json()) as {
@@ -38,9 +29,9 @@ export async function PATCH(request: Request) {
 
     if (typeof body.displayName === "string") {
       const trimmed = body.displayName.trim();
-      if (!trimmed) {
-        return NextResponse.json(
-          { error: "Display name cannot be empty." },
+      if (!trimmed || trimmed.length > 40) {
+        return noStoreJson(
+          { error: "Display name must be between 1 and 40 characters." },
           { status: 400 }
         );
       }
@@ -48,7 +39,7 @@ export async function PATCH(request: Request) {
     }
 
     if (typeof body.phone === "string") {
-      updates.phone = body.phone.trim();
+      updates.phone = body.phone.trim().slice(0, 30);
     }
 
     if (
@@ -70,13 +61,13 @@ export async function PATCH(request: Request) {
       ];
       if (cleaned.length > 0) {
         if (!cleaned.includes("English")) {
-          return NextResponse.json(
+          return noStoreJson(
             { error: "Use of English is compulsory in a UTME combination." },
             { status: 400 }
           );
         }
         if (cleaned.length > 4) {
-          return NextResponse.json(
+          return noStoreJson(
             { error: "Select at most 4 subjects (English + 3)." },
             { status: 400 }
           );
@@ -91,7 +82,7 @@ export async function PATCH(request: Request) {
       } else {
         const num = Number(body.targetScore);
         if (!Number.isFinite(num) || num < 0 || num > 400) {
-          return NextResponse.json(
+          return noStoreJson(
             { error: "Target score must be between 0 and 400." },
             { status: 400 }
           );
@@ -104,14 +95,14 @@ export async function PATCH(request: Request) {
       updates.leaderboardOptOut = body.leaderboardOptOut;
     }
 
-    const updated = await updateUserProfile(session.userId, updates);
+    const updated = await updateUserProfile(auth.user.id, updates);
     if (!updated) {
-      return NextResponse.json({ error: "User not found" }, { status: 404 });
+      return noStoreJson({ error: "User not found" }, { status: 404 });
     }
 
-    return NextResponse.json({ user: updated });
+    return noStoreJson({ user: updated });
   } catch {
-    return NextResponse.json(
+    return noStoreJson(
       { error: "Unable to update profile." },
       { status: 500 }
     );

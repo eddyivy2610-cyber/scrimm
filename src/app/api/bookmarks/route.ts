@@ -1,12 +1,13 @@
-import { NextResponse } from "next/server";
-import { getSessionPayload } from "@/lib/auth";
+import { requireAuth } from "@/lib/auth-guard";
+import { assertSameOrigin, noStoreJson } from "@/lib/security";
 import { toggleUserBookmark } from "@/lib/user-store";
 
 export async function POST(request: Request) {
-  const session = await getSessionPayload();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const originError = assertSameOrigin(request);
+  if (originError) return originError;
+
+  const auth = await requireAuth();
+  if (!auth.user) return auth.response;
 
   try {
     const body = (await request.json()) as { questionKey?: string };
@@ -14,20 +15,20 @@ export async function POST(request: Request) {
       typeof body.questionKey === "string" ? body.questionKey.trim() : "";
 
     if (!questionKey) {
-      return NextResponse.json(
+      return noStoreJson(
         { error: "questionKey is required." },
         { status: 400 }
       );
     }
 
-    const bookmarks = await toggleUserBookmark(session.userId, questionKey);
+    const bookmarks = await toggleUserBookmark(auth.user.id, questionKey);
     if (!bookmarks) {
-      return NextResponse.json({ error: "User not found" }, { status: 404 });
+      return noStoreJson({ error: "User not found" }, { status: 404 });
     }
 
-    return NextResponse.json({ bookmarkedQuestionIds: bookmarks });
+    return noStoreJson({ bookmarkedQuestionIds: bookmarks });
   } catch {
-    return NextResponse.json(
+    return noStoreJson(
       { error: "Unable to update bookmark." },
       { status: 500 }
     );

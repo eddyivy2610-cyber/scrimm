@@ -2,13 +2,11 @@ import Link from "next/link";
 import React, { Suspense } from "react";
 import { connection } from "next/server";
 import { LeaderboardView } from "@/components/LeaderboardView";
-import { getSessionPayload } from "@/lib/auth";
-import { findUserById } from "@/lib/user-store";
+import { getAuthenticatedUser } from "@/lib/auth-guard";
 
 async function LeaderboardLoader() {
   await connection();
-  const session = await getSessionPayload();
-  const user = session ? await findUserById(session.userId) : null;
+  const user = await getAuthenticatedUser();
 
   return (
     <LeaderboardView

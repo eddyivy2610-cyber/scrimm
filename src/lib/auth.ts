@@ -7,12 +7,19 @@ export interface SessionPayload {
   userId: string;
   email: string;
   role: UserRole;
+  tv?: number;
   exp: number;
 }
 
 export const SESSION_COOKIE_NAME = "scrimm_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 const MIN_PASSWORD_LENGTH = 8;
+const MAX_PASSWORD_LENGTH = 128;
+
+// Precomputed dummy scrypt hash used when an email does not exist to equalize login timing.
+export const DUMMY_PASSWORD_HASH =
+  "0123456789abcdef0123456789abcdef:" +
+  "a".repeat(128);
 
 function getSessionSecret(): string {
   const configured = process.env.SESSION_SECRET;
@@ -28,6 +35,9 @@ function getSessionSecret(): string {
 export function validatePasswordStrength(password: string): string | null {
   if (typeof password !== "string" || password.length < MIN_PASSWORD_LENGTH) {
     return `Password must be at least ${MIN_PASSWORD_LENGTH} characters.`;
+  }
+  if (password.length > MAX_PASSWORD_LENGTH) {
+    return `Password must be at most ${MAX_PASSWORD_LENGTH} characters.`;
   }
   return null;
 }
@@ -54,11 +64,13 @@ export function signSessionToken(input: {
   userId: string;
   email: string;
   role: UserRole;
+  tv?: number;
 }): string {
   const payload: SessionPayload = {
     userId: input.userId,
     email: input.email,
     role: input.role,
+    tv: input.tv ?? 0,
     exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS,
   };
   const encoded = Buffer.from(JSON.stringify(payload), "utf8").toString(
