@@ -23,6 +23,11 @@ const ltAvocado = localFont({
 export const metadata: Metadata = {
   title: "scrimm edu — JAMB UTME CBT Practice",
   description: "JAMB UTME Computer-Based Test practice and mock exam platform",
+  icons: {
+    icon: "/Scrimm.svg",
+    shortcut: "/Scrimm.svg",
+    apple: "/Scrimm.svg",
+  },
 };
 
 export default function RootLayout({

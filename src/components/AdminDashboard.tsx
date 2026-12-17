@@ -6,6 +6,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { LeaderboardView } from "@/components/LeaderboardView";
 import { MathText } from "@/components/MathText";
 import { QuestionImageCanvas } from "@/components/QuestionImageCanvas";
+import { ScrimmLogoMark } from "@/components/ScrimmLogoMark";
 import {
   ADMIN_ROLES,
   ADMIN_ROLE_DESCRIPTIONS,
@@ -883,13 +884,16 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
       <aside className="w-full lg:w-68 bg-[#111827] border-b lg:border-b-0 lg:border-r border-slate-800 p-4 flex flex-col justify-between gap-4 shrink-0 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto">
         <div className="space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-            <Link href="/admin" className="inline-flex items-baseline gap-0.5">
-              <span className="text-xl font-extrabold tracking-tight text-white">
-                scrimm
+            <Link href="/admin" className="inline-flex items-center gap-2">
+              <ScrimmLogoMark size="sm" />
+              <span className="inline-flex items-baseline gap-0.5">
+                <span className="text-xl font-extrabold tracking-tight text-white">
+                  scrimm
+                </span>
+                <sub className="text-xs font-extrabold text-[#60a5fa] ml-0.5 uppercase tracking-wider">
+                  admin
+                </sub>
               </span>
-              <sub className="text-xs font-extrabold text-[#60a5fa] ml-0.5 uppercase tracking-wider">
-                admin
-              </sub>
             </Link>
             <Link
               href="/"

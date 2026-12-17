@@ -18,6 +18,7 @@ import {
   type PreviewQuestion,
 } from "@/components/Phase1Preview";
 import { ProfileForm } from "@/components/ProfileForm";
+import { ScrimmLogoMark } from "@/components/ScrimmLogoMark";
 import {
   formatDurationCompact,
   type LeaderboardRow,
@@ -576,21 +577,7 @@ export function HomeDashboard({
       <div>
         {/* Brand Logo */}
         <div className="flex items-center gap-2.5 px-5 pt-6 pb-8">
-          <div className="w-8 h-8 rounded-lg bg-[#2563eb] flex items-center justify-center shadow-xs">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#ffffff"
-              strokeWidth="2.2"
-              className="w-5 h-5"
-            >
-              <circle cx="12" cy="12" r="7" />
-              <path
-                d="M12 8v4l2.5 2.5M12 2v3M12 19v3M2 12h3M19 12h3"
-                strokeLinecap="round"
-              />
-            </svg>
-          </div>
+          <ScrimmLogoMark size="md" />
           <span className="text-xl font-extrabold tracking-tight text-gray-900 leading-none">
             scrimm
             <sub className="text-[#2563eb] text-xs font-extrabold ml-0.5">

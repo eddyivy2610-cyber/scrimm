@@ -5,6 +5,7 @@ import { AiExplanationDrop } from "@/components/AiExplanationDrop";
 import { CalculatorModal } from "@/components/CalculatorModal";
 import { MathText } from "@/components/MathText";
 import { QuestionImageCanvas } from "@/components/QuestionImageCanvas";
+import { ScrimmLogoMark } from "@/components/ScrimmLogoMark";
 import type { OptionKey } from "@/models/Question";
 
 const EXAM_DURATION_SECONDS = 2 * 60 * 60; // 2-hour UTME timer
@@ -445,21 +446,7 @@ export function Phase1Preview({
     <div className="flex flex-col h-full bg-white">
       {/* Brand Header matching top bar height */}
       <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2.5 shrink-0">
-        <div className="w-7 h-7 rounded-lg bg-[#2563eb] flex items-center justify-center shadow-xs">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#ffffff"
-            strokeWidth="2.2"
-            className="w-4 h-4"
-          >
-            <circle cx="12" cy="12" r="7" />
-            <path
-              d="M12 8v4l2.5 2.5M12 2v3M12 19v3M2 12h3M19 12h3"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
+        <ScrimmLogoMark size="sm" />
         <span className="text-lg font-extrabold tracking-tight text-gray-900 leading-none">
           scrimm
           <sub className="text-[#2563eb] text-[11px] font-extrabold ml-0.5">

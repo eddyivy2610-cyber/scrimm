@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
+import { ScrimmLogoMark } from "@/components/ScrimmLogoMark";
 
 export function AdminAuthView() {
   const router = useRouter();
@@ -40,13 +41,16 @@ export function AdminAuthView() {
     <main className="min-h-dvh bg-[#0b0f19] text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-1.5">
-          <Link href="/admin/login" className="inline-flex items-baseline gap-0.5">
-            <span className="text-3xl font-extrabold tracking-tight text-white">
-              scrimm
+          <Link href="/admin/login" className="inline-flex items-center gap-2.5">
+            <ScrimmLogoMark size="lg" />
+            <span className="inline-flex items-baseline gap-0.5">
+              <span className="text-3xl font-extrabold tracking-tight text-white">
+                scrimm
+              </span>
+              <sub className="text-sm font-extrabold text-[#60a5fa] ml-0.5 uppercase tracking-wider">
+                admin
+              </sub>
             </span>
-            <sub className="text-sm font-extrabold text-[#60a5fa] ml-0.5 uppercase tracking-wider">
-              admin
-            </sub>
           </Link>
           <p className="text-xs text-slate-400">
             Authorized administrators only. Verified against the Scrimm Admin directory.
