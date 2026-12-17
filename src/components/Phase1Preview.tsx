@@ -190,6 +190,31 @@ export function Phase1Preview({
         }),
       });
       if (res.ok) {
+        const submitJson = (await res.json().catch(() => ({}))) as {
+          queued?: boolean;
+        };
+
+        if (submitJson.queued) {
+          // Wait briefly while the bounded-concurrency submission queue grades this ranked attempt
+          for (let i = 0; i < 15; i++) {
+            await new Promise((r) => window.setTimeout(r, 800));
+            const pollRes = await fetch(`/api/exams/attempts/${attemptId}`, {
+              cache: "no-store",
+            });
+            if (pollRes.ok) {
+              const pollJson = (await pollRes.json()) as {
+                attempt?: { status?: string };
+              };
+              if (
+                pollJson.attempt?.status &&
+                pollJson.attempt.status !== "in_progress"
+              ) {
+                break;
+              }
+            }
+          }
+        }
+
         try {
           window.localStorage.removeItem(`scrimm_attempt_${attemptId}`);
         } catch {

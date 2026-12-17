@@ -24,6 +24,7 @@ import type {
 } from "@/lib/admin-questions";
 import type { PublicAdmin } from "@/lib/admin-store";
 import type { StoredQuestionFlag } from "@/lib/ai-explain";
+import type { CsvImportReport } from "@/lib/csv-importer";
 import type {
   StoredAuditLog,
   StoredExamAttempt,
@@ -31,6 +32,7 @@ import type {
   StoredRankedExam,
 } from "@/lib/exam-store";
 import { formatDurationCompact } from "@/lib/leaderboard-shared";
+import type { SubmissionQueueStats } from "@/lib/submission-queue";
 import type { PublicUser } from "@/lib/user-store";
 import type { OptionKey } from "@/models/Question";
 import type { ExamCategory, RankedExamStatus } from "@/models/RankedExam";
@@ -89,6 +91,7 @@ interface PlatformApiResponse {
     provider: string;
     configured: boolean;
   };
+  queueStats?: SubmissionQueueStats;
   metrics: {
     registeredStudents: number;
     activeSessions: number;
@@ -133,6 +136,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
   const [rankedExams, setRankedExams] = useState<AdminRankedExamRow[]>([]);
   const [questions, setQuestions] = useState<AdminQuestionItem[]>([]);
   const [questionsTotal, setQuestionsTotal] = useState(0);
+  const [questionYears, setQuestionYears] = useState<number[]>([]);
   const [flags, setFlags] = useState<StoredQuestionFlag[]>([]);
   const [attempts, setAttempts] = useState<AdminAttemptRow[]>([]);
   const [students, setStudents] = useState<AdminUserRow[]>([]);
@@ -141,8 +145,16 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
 
   // Filters
   const [qSubject, setQSubject] = useState("all");
+  const [qYear, setQYear] = useState<string>("all");
   const [qStatus, setQStatus] = useState<"all" | "active" | "disabled" | "flagged">("all");
   const [qSearch, setQSearch] = useState("");
+
+  // CSV Import modal state
+  const [csvModalOpen, setCsvModalOpen] = useState(false);
+  const [csvText, setCsvText] = useState("");
+  const [csvReport, setCsvReport] = useState<CsvImportReport | null>(null);
+  const [csvLoading, setCsvLoading] = useState(false);
+  const [drainingQueue, setDrainingQueue] = useState(false);
   const [studentSearch, setStudentSearch] = useState("");
   const [studentStatus, setStudentStatus] = useState<"all" | "active" | "suspended">("all");
   const [attemptFilter, setAttemptFilter] = useState<"all" | "in_progress" | "submitted" | "invalidated">("all");
@@ -225,9 +237,10 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
       try {
         const qParams = new URLSearchParams({
           subject: qSubject,
+          year: qYear,
           status: qStatus,
           search: qSearch,
-          limit: "60",
+          limit: "120",
         });
         const sParams = new URLSearchParams({
           role: "candidate",
@@ -267,9 +280,11 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
           const j = (await rQuestions.json()) as {
             questions: AdminQuestionItem[];
             total: number;
+            years?: number[];
           };
           setQuestions(j.questions ?? []);
           setQuestionsTotal(j.total ?? 0);
+          setQuestionYears(j.years ?? []);
         }
         if (rFlags.ok) {
           const j = (await rFlags.json()) as { flags: StoredQuestionFlag[] };
@@ -299,7 +314,78 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
     return () => {
       cancelled = true;
     };
-  }, [reloadTick, qSubject, qStatus, qSearch, studentSearch, studentStatus]);
+  }, [reloadTick, qSubject, qYear, qStatus, qSearch, studentSearch, studentStatus]);
+
+  const questionsByYear = useMemo(() => {
+    const map = new Map<number, AdminQuestionItem[]>();
+    for (const q of questions) {
+      const list = map.get(q.year) ?? [];
+      list.push(q);
+      map.set(q.year, list);
+    }
+    return [...map.entries()].sort((a, b) => b[0] - a[0]);
+  }, [questions]);
+
+  const handleRunCsvImport = async (dryRun: boolean) => {
+    if (!csvText.trim()) {
+      setError("Upload a CSV file or paste CSV content first.");
+      return;
+    }
+    setCsvLoading(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/admin/questions/import-csv", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ csvText, dryRun }),
+      });
+      const json = (await res.json()) as {
+        report?: CsvImportReport;
+        error?: string;
+      };
+      if (!res.ok || !json.report) {
+        setError(json.error ?? "CSV import failed.");
+        return;
+      }
+      setCsvReport(json.report);
+      if (!dryRun) {
+        setNotice(
+          `CSV import complete: ${json.report.inserted} inserted, ${json.report.updated} updated across ${Object.keys(json.report.byYear).length} year(s).`
+        );
+        refresh();
+      }
+    } finally {
+      setCsvLoading(false);
+    }
+  };
+
+  const handleDrainQueue = async () => {
+    setDrainingQueue(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/admin/platform", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ resource: "drain_queue" }),
+      });
+      const json = (await res.json()) as {
+        result?: { processed: number; failed: number };
+        error?: string;
+      };
+      if (!res.ok) {
+        setError(json.error ?? "Failed to drain submission queue.");
+        return;
+      }
+      setNotice(
+        `Submission queue drained: ${json.result?.processed ?? 0} graded, ${json.result?.failed ?? 0} failed.`
+      );
+      refresh();
+    } finally {
+      setDrainingQueue(false);
+    }
+  };
 
   const refresh = () => setReloadTick((n) => n + 1);
 
@@ -1284,6 +1370,19 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   ))}
                 </select>
                 <select
+                  aria-label="Filter by year"
+                  value={qYear}
+                  onChange={(e) => setQYear(e.target.value)}
+                  className="rounded-xl border border-slate-700 px-3 py-1.5 text-xs"
+                >
+                  <option value="all">All Years</option>
+                  {questionYears.map((yr) => (
+                    <option key={yr} value={String(yr)}>
+                      {yr}
+                    </option>
+                  ))}
+                </select>
+                <select
                   value={qStatus}
                   onChange={(e) =>
                     setQStatus(
@@ -1309,8 +1408,18 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setCreatingQuestionOpen(true)}
+                  onClick={() => {
+                    setCsvModalOpen(true);
+                    setCsvReport(null);
+                  }}
                   className="px-4 py-2 rounded-full bg-[#2563eb] hover:bg-[#3b82f6] text-white text-xs font-bold cursor-pointer"
+                >
+                  Import CSV
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCreatingQuestionOpen(true)}
+                  className="px-4 py-2 rounded-full border border-slate-700 bg-[#111827] hover:bg-slate-800 text-xs font-bold text-slate-100 cursor-pointer"
                 >
                   + Add Question
                 </button>
@@ -1318,87 +1427,112 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   type="button"
                   disabled={importing}
                   onClick={() => void handleTriggerImport()}
-                  className="px-4 py-2 rounded-full border border-slate-700 bg-[#111827] hover:bg-slate-800 text-xs font-bold text-slate-200 cursor-pointer"
+                  className="px-4 py-2 rounded-full border border-slate-700 bg-[#111827] hover:bg-slate-800 text-xs font-bold text-slate-300 cursor-pointer"
                 >
-                  {importing ? "Importing..." : "Bulk Import /data"}
+                  {importing ? "Syncing..." : "Sync /data"}
                 </button>
               </div>
             </div>
 
-            <div className="bg-[#111827] border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-slate-800">
-              {questions.map((q) => (
-                <div
-                  key={q.sourceHash}
-                  className="p-4 flex flex-wrap items-start justify-between gap-4"
-                >
-                  <div className="space-y-1 flex-1 min-w-[240px]">
-                    <div className="flex items-center gap-2 flex-wrap text-[11px]">
-                      <span className="font-bold text-[#60a5fa]">
-                        {q.subject} {q.year}
+            {questionsByYear.length === 0 ? (
+              <div className="bg-[#111827] border border-slate-800 rounded-2xl p-6 text-xs text-slate-400">
+                No questions match the selected filters. Use{" "}
+                <strong className="text-white">Import CSV</strong> to upload official past questions by year.
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {questionsByYear.map(([yr, yearQuestions]) => (
+                  <div
+                    key={yr}
+                    className="bg-[#111827] border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xs"
+                  >
+                    <div className="px-4 py-2.5 bg-[#0f172a] border-b border-slate-800 flex items-center justify-between gap-2">
+                      <span className="text-xs font-extrabold text-white tracking-wide">
+                        Year {yr}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold">
-                        Key: {q.correctOption}
+                      <span className="px-2 py-0.5 rounded-full bg-slate-800 text-[#60a5fa] text-[10px] font-bold">
+                        {yearQuestions.length}{" "}
+                        {yearQuestions.length === 1 ? "question" : "questions"}
                       </span>
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold capitalize ${
-                          q.difficulty === "hard"
-                            ? "bg-red-50 text-red-700"
-                            : q.difficulty === "easy"
-                              ? "bg-emerald-50 text-emerald-700"
-                              : "bg-slate-800 text-slate-300"
-                        }`}
-                      >
-                        {q.difficulty}
-                      </span>
-                      {q.topic && (
-                        <span className="text-slate-400">• {q.topic}</span>
-                      )}
-                      {!q.isActive && (
-                        <span className="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold">
-                          Archived
-                        </span>
-                      )}
-                      {q.aiFlagged && (
-                        <span className="px-2 py-0.5 rounded-full bg-neutral-900 text-white font-bold">
-                          AI Flagged
-                        </span>
-                      )}
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-200 line-clamp-2">
-                      {q.prompt}
-                    </p>
-                  </div>
+                    <div className="divide-y divide-slate-800">
+                      {yearQuestions.map((q) => (
+                        <div
+                          key={q.sourceHash}
+                          className="p-4 flex flex-wrap items-start justify-between gap-4"
+                        >
+                          <div className="space-y-1 flex-1 min-w-[240px]">
+                            <div className="flex items-center gap-2 flex-wrap text-[11px]">
+                              <span className="font-bold text-[#60a5fa]">
+                                {q.subject} {q.year}
+                              </span>
+                              <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold">
+                                Key: {q.correctOption}
+                              </span>
+                              <span
+                                className={`px-2 py-0.5 rounded-full text-[10px] font-bold capitalize ${
+                                  q.difficulty === "hard"
+                                    ? "bg-red-950/70 text-red-300"
+                                    : q.difficulty === "easy"
+                                      ? "bg-emerald-950/70 text-emerald-300"
+                                      : "bg-slate-800 text-slate-300"
+                                }`}
+                              >
+                                {q.difficulty}
+                              </span>
+                              {q.topic && (
+                                <span className="text-slate-400">• {q.topic}</span>
+                              )}
+                              {!q.isActive && (
+                                <span className="px-2 py-0.5 rounded-full bg-red-950/70 text-red-300 font-bold">
+                                  Archived
+                                </span>
+                              )}
+                              {q.aiFlagged && (
+                                <span className="px-2 py-0.5 rounded-full bg-amber-950/70 text-amber-300 font-bold">
+                                  AI Flagged
+                                </span>
+                              )}
+                            </div>
+                            <p className="text-xs sm:text-sm text-slate-200 line-clamp-2">
+                              {q.prompt}
+                            </p>
+                          </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => setPreviewQuestion(q)}
-                      className="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800/50 hover:bg-slate-800 text-[#60a5fa] text-xs font-semibold cursor-pointer"
-                    >
-                      Preview
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setEditingQuestion(q)}
-                      className="px-3 py-1.5 rounded-lg border border-slate-700 bg-[#111827] hover:bg-slate-800 text-xs font-semibold cursor-pointer"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => void handleToggleQuestionActive(q)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
-                        q.isActive
-                          ? "bg-red-50 text-red-700 hover:bg-red-100"
-                          : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
-                      }`}
-                    >
-                      {q.isActive ? "Archive" : "Publish"}
-                    </button>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => setPreviewQuestion(q)}
+                              className="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800/50 hover:bg-slate-800 text-[#60a5fa] text-xs font-semibold cursor-pointer"
+                            >
+                              Preview
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setEditingQuestion(q)}
+                              className="px-3 py-1.5 rounded-lg border border-slate-700 bg-[#111827] hover:bg-slate-800 text-xs font-semibold cursor-pointer"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => void handleToggleQuestionActive(q)}
+                              className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+                                q.isActive
+                                  ? "bg-red-950/60 text-red-300 hover:bg-red-950"
+                                  : "bg-emerald-950/60 text-emerald-300 hover:bg-emerald-950"
+                              }`}
+                            >
+                              {q.isActive ? "Archive" : "Publish"}
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
@@ -1847,6 +1981,54 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
         {/* 9. LIVE ATTEMPT MONITORING */}
         {activeModule === "attempt_monitoring" && (
           <div className="space-y-4">
+            {/* Ranked Submission Queue Monitor */}
+            {platform?.queueStats && (
+              <div className="bg-[#111827] border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#60a5fa]">
+                    Ranked Exam Submission Queue (Server Preservation)
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300">
+                    <span>
+                      Queued:{" "}
+                      <strong className="text-white">
+                        {platform.queueStats.queued}
+                      </strong>
+                    </span>
+                    <span>
+                      Processing:{" "}
+                      <strong className="text-white">
+                        {platform.queueStats.processing}
+                      </strong>
+                    </span>
+                    <span>
+                      Completed:{" "}
+                      <strong className="text-emerald-400">
+                        {platform.queueStats.completed}
+                      </strong>
+                    </span>
+                    <span>
+                      Failed:{" "}
+                      <strong className="text-red-400">
+                        {platform.queueStats.failed}
+                      </strong>
+                    </span>
+                    <span className="text-slate-400">
+                      (Max concurrency: {platform.queueStats.concurrencyLimit})
+                    </span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  disabled={drainingQueue}
+                  onClick={() => void handleDrainQueue()}
+                  className="px-4 py-1.5 rounded-full bg-[#2563eb] hover:bg-[#3b82f6] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+                >
+                  {drainingQueue ? "Draining..." : "Drain Queue Now"}
+                </button>
+              </div>
+            )}
+
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex rounded-full bg-[#111827] border border-slate-700 p-1">
                 {(["all", "in_progress", "submitted", "invalidated"] as const).map(
@@ -2488,6 +2670,145 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
           </div>
         )}
       </main>
+
+      {/* MODAL: Import Questions via CSV */}
+      {csvModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <div className="bg-[#111827] border border-slate-700 rounded-2xl max-w-2xl w-full p-5 space-y-4 max-h-[90dvh] overflow-y-auto shadow-xl text-xs">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div>
+                <h3 className="text-sm font-extrabold text-white">
+                  Import Official Questions (CSV)
+                </h3>
+                <p className="text-[11px] text-slate-400">
+                  Organized by year. Upload your AI-extracted CSV, validate first, then import.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setCsvModalOpen(false)}
+                className="text-slate-400 hover:text-white cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0f172a] border border-slate-800 rounded-xl p-3">
+              <span className="text-slate-300">
+                Use the standard 18-column Scrimm CSV format (supports passages &amp; year grouping).
+              </span>
+              <a
+                href="/api/admin/questions/import-csv"
+                download="scrimm-questions-template.csv"
+                className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[#60a5fa] font-bold shrink-0"
+              >
+                Download CSV Template ↓
+              </a>
+            </div>
+
+            <div className="space-y-2">
+              <label className="block space-y-1">
+                <span className="font-bold text-slate-300">
+                  Choose `.csv` file
+                </span>
+                <input
+                  type="file"
+                  accept=".csv,text/csv"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    const text = await file.text();
+                    setCsvText(text);
+                    setCsvReport(null);
+                  }}
+                  className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
+                />
+              </label>
+
+              <label className="block space-y-1">
+                <span className="font-bold text-slate-300">
+                  Or paste CSV content directly
+                </span>
+                <textarea
+                  rows={6}
+                  value={csvText}
+                  onChange={(e) => {
+                    setCsvText(e.target.value);
+                    setCsvReport(null);
+                  }}
+                  placeholder="subject,year,question_number,topic,difficulty,question_type,passage_id,passage_title,passage_body,instruction,prompt,option_a,option_b,option_c,option_d,correct_option,explanation,image_url"
+                  className="w-full rounded-xl border border-slate-700 px-3 py-2 font-mono text-[11px]"
+                />
+              </label>
+            </div>
+
+            {csvReport && (
+              <div className="rounded-xl bg-[#0f172a] border border-slate-700 p-3.5 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <strong className="text-white">
+                    {csvReport.dryRun ? "Validation Preview" : "Import Completed"}
+                  </strong>
+                  <span className="text-emerald-400 font-bold">
+                    {csvReport.validCount} / {csvReport.totalRows} valid rows •{" "}
+                    {csvReport.passagesCount} passages
+                  </span>
+                </div>
+
+                {Object.keys(csvReport.byYear).length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {Object.entries(csvReport.byYear)
+                      .sort((a, b) => Number(b[0]) - Number(a[0]))
+                      .map(([yr, count]) => (
+                        <span
+                          key={yr}
+                          className="px-2 py-0.5 rounded-full bg-slate-800 text-[#60a5fa] text-[10px] font-bold"
+                        >
+                          {yr}: {count}
+                        </span>
+                      ))}
+                  </div>
+                )}
+
+                {csvReport.issues.length > 0 && (
+                  <div className="max-h-32 overflow-y-auto space-y-1 pt-1 border-t border-slate-800">
+                    {csvReport.issues.slice(0, 30).map((iss, idx) => (
+                      <div
+                        key={idx}
+                        className={
+                          iss.severity === "error"
+                            ? "text-red-300"
+                            : "text-amber-300"
+                        }
+                      >
+                        Row {iss.row} [{iss.severity.toUpperCase()}]: {iss.message}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className="flex flex-wrap justify-end gap-2 pt-2">
+              <button
+                type="button"
+                disabled={csvLoading}
+                onClick={() => void handleRunCsvImport(true)}
+                className="px-4 py-2 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer"
+              >
+                {csvLoading ? "Checking..." : "1. Validate Preview"}
+              </button>
+              <button
+                type="button"
+                disabled={csvLoading || !csvText.trim()}
+                onClick={() => void handleRunCsvImport(false)}
+                className="px-5 py-2 rounded-xl bg-[#2563eb] hover:bg-[#3b82f6] disabled:opacity-50 text-white font-bold cursor-pointer"
+              >
+                {csvLoading ? "Importing..." : "2. Import Valid Questions"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* MODAL: Add Question Manually */}
       {creatingQuestionOpen && (

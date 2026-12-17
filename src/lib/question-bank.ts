@@ -1,3 +1,4 @@
+import { readLocalImportedQuestions } from "@/lib/csv-importer";
 import { inspectDataDirectory } from "@/lib/data-importer";
 import { connectDB } from "@/lib/db";
 import { Passage } from "@/models/Passage";
@@ -108,7 +109,50 @@ export async function getPracticeQuestions(filters?: {
   const passageMap = new Map(report.passages.map((p) => [p.sourceKey, p]));
   const subjects = Object.keys(report.bySubject).sort();
 
-  const visible = report.validQuestions.filter((q) =>
+  const csvImported = readLocalImportedQuestions();
+  const csvHashes = new Set(csvImported.map((q) => q.sourceHash));
+
+  const combined = [
+    ...csvImported.map((q) => ({
+      sourceHash: q.sourceHash,
+      sourceId: q.sourceId,
+      subject: q.subject,
+      year: q.year,
+      topic: q.topic,
+      questionType: q.questionType,
+      passageTitle: q.passageTitle || undefined,
+      passageBody: q.passageBody || undefined,
+      instruction: q.instruction,
+      prompt: q.prompt,
+      imageUrl: q.imageUrl,
+      options: q.options,
+    })),
+    ...report.validQuestions
+      .filter((q) => !csvHashes.has(q.sourceHash))
+      .map((q) => {
+        const passage = q.passageSourceKey
+          ? passageMap.get(q.passageSourceKey)
+          : undefined;
+        return {
+          sourceHash: q.sourceHash,
+          sourceId: q.sourceId,
+          subject: q.subject,
+          year: q.year,
+          topic: q.topic,
+          questionType: q.questionType,
+          passageTitle: passage?.title,
+          passageBody: passage?.body,
+          instruction: q.instruction,
+          prompt: q.prompt,
+          imageUrl: q.imageUrl,
+          options: q.options,
+        };
+      }),
+  ];
+
+  const allSubjects = [...new Set([...subjects, ...combined.map((q) => q.subject)])].sort();
+
+  const visible = combined.filter((q) =>
     excluded && excluded.size > 0 ? !excluded.has(q.sourceHash) : true
   );
 
@@ -127,27 +171,9 @@ export async function getPracticeQuestions(filters?: {
   );
 
   return {
-    questions: filtered.map((q) => {
-      const passage = q.passageSourceKey
-        ? passageMap.get(q.passageSourceKey)
-        : undefined;
-      return {
-        sourceHash: q.sourceHash,
-        sourceId: q.sourceId,
-        subject: q.subject,
-        year: q.year,
-        topic: q.topic,
-        questionType: q.questionType,
-        passageTitle: passage?.title,
-        passageBody: passage?.body,
-        instruction: q.instruction,
-        prompt: q.prompt,
-        imageUrl: q.imageUrl,
-        options: q.options,
-      };
-    }),
+    questions: filtered,
     years,
-    subjects,
+    subjects: allSubjects,
   };
 }
 
@@ -216,10 +242,41 @@ export async function getQuestionsByHashes(
 
   const report = inspectDataDirectory();
   const passageMap = new Map(report.passages.map((p) => [p.sourceKey, p]));
+  const csvByHash = new Map(
+    readLocalImportedQuestions().map((q) => [q.sourceHash, q])
+  );
   const byHash = new Map(report.validQuestions.map((q) => [q.sourceHash, q]));
 
   const results: Array<ClientQuestion | ServerGradedQuestion> = [];
   for (const h of hashes) {
+    const csvQ = csvByHash.get(h);
+    if (csvQ) {
+      const base: ClientQuestion = {
+        sourceHash: csvQ.sourceHash,
+        sourceId: csvQ.sourceId,
+        subject: csvQ.subject,
+        year: csvQ.year,
+        topic: csvQ.topic,
+        questionType: csvQ.questionType,
+        passageTitle: csvQ.passageTitle || undefined,
+        passageBody: csvQ.passageBody || undefined,
+        instruction: csvQ.instruction,
+        prompt: csvQ.prompt,
+        imageUrl: csvQ.imageUrl,
+        options: csvQ.options,
+      };
+      results.push(
+        includeAnswers
+          ? {
+              ...base,
+              correctOption: csvQ.correctOption,
+              explanation: csvQ.explanation ?? "",
+            }
+          : base
+      );
+      continue;
+    }
+
     const q = byHash.get(h);
     if (!q) continue;
     const passage = q.passageSourceKey
@@ -278,6 +335,17 @@ export async function checkPracticeAnswer(
       isCorrect: doc.correctOption === selectedOption,
       correctOption: doc.correctOption,
       explanation: doc.explanation ?? "",
+    };
+  }
+
+  const csvMatch = readLocalImportedQuestions().find(
+    (item) => item.sourceHash === sourceHash
+  );
+  if (csvMatch) {
+    return {
+      isCorrect: csvMatch.correctOption === selectedOption,
+      correctOption: csvMatch.correctOption,
+      explanation: csvMatch.explanation ?? "",
     };
   }
 

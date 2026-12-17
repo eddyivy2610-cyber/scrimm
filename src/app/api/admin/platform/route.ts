@@ -14,6 +14,10 @@ import { resolveAiConfig } from "@/lib/ai-explain";
 import { requireAdmin, requireAdminPermission } from "@/lib/auth-guard";
 import { listAllAttemptsForAdmin } from "@/lib/exam-store";
 import { assertSameOrigin, noStoreJson } from "@/lib/security";
+import {
+  drainSubmissionQueue,
+  getSubmissionQueueStats,
+} from "@/lib/submission-queue";
 import { listUsersForAdmin } from "@/lib/user-store";
 
 export async function GET() {
@@ -21,10 +25,11 @@ export async function GET() {
   const auth = await requireAdmin();
   if (auth.response) return auth.response;
 
-  const [snapshot, studentsRes, attempts] = await Promise.all([
+  const [snapshot, studentsRes, attempts, queueStats] = await Promise.all([
     Promise.resolve(getPlatformSnapshot()),
     listUsersForAdmin({ role: "candidate", limit: 1 }),
     listAllAttemptsForAdmin({ limit: 500 }),
+    getSubmissionQueueStats(),
   ]);
 
   const activeSessions = attempts.filter((a) => a.status === "in_progress").length;
@@ -49,6 +54,7 @@ export async function GET() {
       provider: aiConfig.provider,
       configured: Boolean(aiConfig.apiKey),
     },
+    queueStats,
     metrics: {
       registeredStudents: studentsRes.total,
       activeSessions,
@@ -65,7 +71,7 @@ export async function POST(request: Request) {
   if (csrfError) return csrfError;
 
   let body: {
-    resource?: "subject" | "announcement";
+    resource?: "subject" | "announcement" | "drain_queue";
     name?: string;
     code?: string;
     field?: StoredSubject["field"];
@@ -106,6 +112,14 @@ export async function POST(request: Request) {
         audience: body.audience ?? "all",
       });
       return noStoreJson({ announcement }, { status: 201 });
+    }
+
+    if (body.resource === "drain_queue") {
+      const auth = await requireAdminPermission("monitor_attempts");
+      if (auth.response) return auth.response;
+      const result = await drainSubmissionQueue(100);
+      const queueStats = await getSubmissionQueueStats();
+      return noStoreJson({ result, queueStats });
     }
 
     return noStoreJson({ error: "Unsupported resource." }, { status: 400 });

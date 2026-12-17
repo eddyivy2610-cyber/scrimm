@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { readLocalImportedQuestions } from "@/lib/csv-importer";
 import { inspectDataDirectory } from "@/lib/data-importer";
 import { connectDB } from "@/lib/db";
 import { appendAuditLog } from "@/lib/exam-store";
@@ -161,7 +162,34 @@ export async function listQuestionsForAdmin(filters?: {
   const report = inspectDataDirectory();
   const overrides = readDevOverrides();
 
-  const baseHashes = new Set(report.validQuestions.map((q) => q.sourceHash));
+  const csvImported = readLocalImportedQuestions();
+  const csvHashes = new Set(csvImported.map((q) => q.sourceHash));
+  const baseHashes = new Set([
+    ...csvHashes,
+    ...report.validQuestions.map((q) => q.sourceHash),
+  ]);
+  const csvItems: AdminQuestionItem[] = csvImported.map((q) => {
+    const ov = overrides[q.sourceHash] ?? {};
+    return {
+      sourceHash: q.sourceHash,
+      sourceId: q.sourceId,
+      subject: q.subject,
+      year: q.year,
+      topic: ov.topic ?? q.topic,
+      difficulty: ov.difficulty ?? q.difficulty,
+      questionType: q.questionType,
+      instruction: ov.instruction ?? q.instruction,
+      prompt: ov.prompt ?? q.prompt,
+      imageUrl: ov.imageUrl !== undefined ? ov.imageUrl : q.imageUrl,
+      options: ov.options ?? q.options,
+      correctOption: ov.correctOption ?? q.correctOption,
+      explanation: ov.explanation ?? q.explanation,
+      isActive: ov.isActive ?? true,
+      aiFlagged: ov.aiFlagged ?? false,
+      aiFlagReason: "",
+      aiSuggestedOption: null,
+    };
+  });
   const manualItems: AdminQuestionItem[] = Object.entries(overrides)
     .filter(([hash, ov]) => ov.isManual && !baseHashes.has(hash))
     .map(([hash, ov]) => ({
@@ -185,7 +213,10 @@ export async function listQuestionsForAdmin(filters?: {
 
   const all: AdminQuestionItem[] = [
     ...manualItems,
-    ...report.validQuestions.map((q) => {
+    ...csvItems,
+    ...report.validQuestions
+      .filter((q) => !csvHashes.has(q.sourceHash))
+      .map((q) => {
       const ov = overrides[q.sourceHash] ?? {};
       return {
         sourceHash: q.sourceHash,
