@@ -140,45 +140,42 @@ export function LeaderboardPageSkeleton() {
 
 export function AuthPageSkeleton() {
   return (
-    <div className="relative min-h-screen flex flex-col overflow-x-hidden">
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 -z-20 bg-cover bg-center bg-no-repeat scale-[1.02]"
-        style={{ backgroundImage: "url('/auth-cbt-bg.jpg')" }}
-      />
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 -z-10 bg-gradient-to-br from-[#0f172a]/70 via-[#1e3a8a]/50 to-[#0f172a]/75 backdrop-blur-[2px]"
-      />
-      <header className="bg-white/15 backdrop-blur-md border-b border-white/20 px-4 sm:px-8 py-4">
-        <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-white/20 animate-pulse" />
-            <div className="h-5 w-24 rounded-lg bg-white/20 animate-pulse" />
-          </div>
-          <div className="h-7 w-32 rounded-full bg-white/20 animate-pulse" />
+    <div className="min-h-screen bg-white grid grid-cols-1 lg:grid-cols-2">
+      {/* Left blue panel skeleton */}
+      <div className="hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-[#1d4ed8] via-[#1e40af] to-[#172554]">
+        <div className="flex items-center gap-2.5">
+          <div className="w-9 h-9 rounded-xl bg-white/15 animate-pulse" />
+          <div className="h-5 w-24 rounded-lg bg-white/15 animate-pulse" />
         </div>
-      </header>
-      <main className="flex-1 flex items-center justify-center px-4 py-8">
-        <div className="w-full max-w-lg bg-white/80 backdrop-blur-xl border border-white/55 rounded-3xl shadow-2xl p-6 sm:p-8 space-y-5">
-          <div className="h-10 rounded-full skeleton-shimmer" />
-          <div className="space-y-2">
-            <div className="h-6 w-44 rounded-lg skeleton-shimmer" />
-            <div className="h-3.5 w-64 rounded-md skeleton-shimmer" />
-          </div>
-          <div className="space-y-4">
-            <div className="space-y-1.5">
-              <div className="h-3 w-16 rounded skeleton-shimmer" />
-              <div className="h-10 rounded-xl skeleton-shimmer" />
-            </div>
-            <div className="space-y-1.5">
-              <div className="h-3 w-20 rounded skeleton-shimmer" />
-              <div className="h-10 rounded-xl skeleton-shimmer" />
-            </div>
-          </div>
-          <div className="h-11 rounded-full skeleton-shimmer-blue" />
+        <div className="space-y-3 max-w-md">
+          <div className="h-9 w-full rounded-lg bg-white/15 animate-pulse" />
+          <div className="h-9 w-5/6 rounded-lg bg-white/15 animate-pulse" />
+          <div className="h-4 w-2/3 rounded bg-white/15 animate-pulse" />
         </div>
-      </main>
+        <div className="h-36 max-w-md rounded-2xl bg-white/10 animate-pulse" />
+      </div>
+
+      {/* Right white column skeleton */}
+      <div className="flex flex-col min-h-screen bg-white">
+        <div className="px-8 py-5 flex justify-end">
+          <div className="h-4 w-28 rounded skeleton-shimmer" />
+        </div>
+        <div className="flex-1 flex items-center justify-center px-6">
+          <div className="w-full max-w-[380px] space-y-5">
+            <div className="space-y-2">
+              <div className="h-7 w-40 rounded-lg skeleton-shimmer" />
+              <div className="h-3.5 w-56 rounded skeleton-shimmer" />
+            </div>
+            <div className="h-11 rounded-lg skeleton-shimmer-blue" />
+            <div className="h-px bg-gray-200" />
+            <div className="h-11 rounded-lg skeleton-shimmer" />
+            <div className="h-3.5 w-48 mx-auto rounded skeleton-shimmer" />
+          </div>
+        </div>
+        <div className="py-5 flex justify-center">
+          <div className="h-3 w-64 rounded skeleton-shimmer" />
+        </div>
+      </div>
     </div>
   );
 }
