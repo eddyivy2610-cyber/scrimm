@@ -5,7 +5,7 @@ interface ScrimmLogoMarkProps {
 }
 
 /**
- * Renders the official `/Scrimm.svg` brand emblem, zoomed cleanly to its centered mark.
+ * Renders the tightly cropped official Scrimm brand emblem with zero excess whitespace.
  */
 export function ScrimmLogoMark({ size = "md" }: ScrimmLogoMarkProps) {
   const boxClass =
@@ -17,13 +17,13 @@ export function ScrimmLogoMark({ size = "md" }: ScrimmLogoMarkProps) {
 
   return (
     <span
-      className={`${boxClass} overflow-hidden inline-flex items-center justify-center bg-white shadow-xs shrink-0`}
+      className={`${boxClass} overflow-hidden inline-flex items-center justify-center shrink-0`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/Scrimm.svg"
+        src="/scrimm-logo.png"
         alt="scrimm logo"
-        className="w-full h-full object-cover scale-[2.3]"
+        className="w-full h-full object-contain"
       />
     </span>
   );
