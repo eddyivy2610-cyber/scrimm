@@ -1,0 +1,591 @@
+{
+  "subject": "Physics",
+  "questions": [
+    {
+      "id": "phy-001",
+      "year": 2023,
+      "topic": "Current Electricity",
+      "prompt": "In the circuit diagram shown, a $12\\text{ V}$ battery of negligible internal resistance is connected across two parallel resistors of $4\\ \\Omega$ and $12\\ \\Omega$. Calculate the total current drawn from the battery.",
+      "imageUrl": "/images/questions/physics-circuit.svg",
+      "options": {
+        "A": "$1.5\\text{ A}$",
+        "B": "$3.0\\text{ A}$",
+        "C": "$4.0\\text{ A}$",
+        "D": "$6.0\\text{ A}$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "phy-002",
+      "year": 2023,
+      "topic": "Kinematics",
+      "prompt": "A car accelerates uniformly from rest at $3\\text{ m s}^{-2}$ for $8\\text{ s}$. What distance does it cover?",
+      "options": {
+        "A": "$24\\text{ m}$",
+        "B": "$48\\text{ m}$",
+        "C": "$96\\text{ m}$",
+        "D": "$192\\text{ m}$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "phy-003",
+      "year": 2023,
+      "topic": "Dynamics",
+      "prompt": "A body of mass $5\\text{ kg}$ is acted upon by a net force of $20\\text{ N}$. Calculate its acceleration using $F = ma$.",
+      "options": {
+        "A": "$0.25\\text{ m s}^{-2}$",
+        "B": "$4\\text{ m s}^{-2}$",
+        "C": "$15\\text{ m s}^{-2}$",
+        "D": "$100\\text{ m s}^{-2}$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "phy-004",
+      "year": 2023,
+      "topic": "Work, Energy & Power",
+      "prompt": "Calculate the kinetic energy of a $2\\text{ kg}$ stone moving at $10\\text{ m s}^{-1}$.",
+      "options": {
+        "A": "$20\\text{ J}$",
+        "B": "$50\\text{ J}$",
+        "C": "$100\\text{ J}$",
+        "D": "$200\\text{ J}$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "phy-005",
+      "year": 2023,
+      "topic": "Machines",
+      "prompt": "A machine has a mechanical advantage of $4$ and a velocity ratio of $5$. What is its efficiency?",
+      "options": {
+        "A": "$20\\%$",
+        "B": "$60\\%$",
+        "C": "$80\\%$",
+        "D": "$125\\%$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "phy-006",
+      "year": 2023,
+      "topic": "Waves",
+      "prompt": "A wave has frequency $50\\text{ Hz}$ and wavelength $0.6\\text{ m}$. Calculate its speed.",
+      "options": {
+        "A": "$30\\text{ m s}^{-1}$",
+        "B": "$83.3\\text{ m s}^{-1}$",
+        "C": "$300\\text{ m s}^{-1}$",
+        "D": "$3.0\\text{ m s}^{-1}$"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "phy-007",
+      "year": 2023,
+      "topic": "Optics",
+      "prompt": "An object is placed $15\\text{ cm}$ in front of a converging lens of focal length $10\\text{ cm}$. Calculate the image distance.",
+      "options": {
+        "A": "$6\\text{ cm}$",
+        "B": "$25\\text{ cm}$",
+        "C": "$30\\text{ cm}$",
+        "D": "$50\\text{ cm}$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "phy-008",
+      "year": 2023,
+      "topic": "Heat",
+      "prompt": "How much heat is required to raise the temperature of $2\\text{ kg}$ of water from $20^\\circ\\text{C}$ to $70^\\circ\\text{C}$? ($c = 4200\\text{ J kg}^{-1}\\text{K}^{-1}$)",
+      "options": {
+        "A": "$8.4 \\times 10^4\\text{ J}$",
+        "B": "$4.2 \\times 10^5\\text{ J}$",
+        "C": "$5.88 \\times 10^5\\text{ J}$",
+        "D": "$2.1 \\times 10^5\\text{ J}$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "phy-009",
+      "year": 2023,
+      "topic": "Electrostatics",
+      "prompt": "Two capacitors of $3\\ \\mu\\text{F}$ and $6\\ \\mu\\text{F}$ are connected in series. What is their equivalent capacitance?",
+      "options": {
+        "A": "$2\\ \\mu\\text{F}$",
+        "B": "$4.5\\ \\mu\\text{F}$",
+        "C": "$9\\ \\mu\\text{F}$",
+        "D": "$18\\ \\mu\\text{F}$"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "phy-010",
+      "year": 2023,
+      "topic": "Nuclear Physics",
+      "prompt": "A radioactive sample has a half-life of $4\\text{ days}$. What fraction of the sample remains undecayed after $12\\text{ days}$?",
+      "options": {
+        "A": "$\\frac{1}{3}$",
+        "B": "$\\frac{1}{4}$",
+        "C": "$\\frac{1}{8}$",
+        "D": "$\\frac{1}{16}$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "phy-011",
+      "year": 2023,
+      "topic": "Units & Measurement",
+      "prompt": "Which of the following is a derived unit?",
+      "options": {
+        "A": "Kilogram",
+        "B": "Kelvin",
+        "C": "Newton",
+        "D": "Ampere"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "phy-012",
+      "year": 2023,
+      "topic": "Projectiles",
+      "prompt": "A ball is projected vertically upwards with velocity $30\\text{ m s}^{-1}$. Taking $g = 10\\text{ m s}^{-2}$, find the maximum height reached.",
+      "options": {
+        "A": "$15\\text{ m}$",
+        "B": "$30\\text{ m}$",
+        "C": "$45\\text{ m}$",
+        "D": "$90\\text{ m}$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "phy-013",
+      "year": 2023,
+      "topic": "Pressure",
+      "prompt": "A force of $600\\text{ N}$ acts normally on an area of $0.02\\text{ m}^2$. Calculate the pressure exerted.",
+      "options": {
+        "A": "$12\\text{ Pa}$",
+        "B": "$300\\text{ Pa}$",
+        "C": "$1.2 \\times 10^4\\text{ Pa}$",
+        "D": "$3.0 \\times 10^4\\text{ Pa}$"
+      },
+      "correctOption": "D"
+    },
+    {
+      "id": "phy-014",
+      "year": 2023,
+      "topic": "Electromagnetism",
+      "prompt": "A transformer has $200$ turns in the primary coil and $1000$ turns in the secondary coil. If the input voltage is $24\\text{ V}$ a.c., find the ideal output voltage.",
+      "options": {
+        "A": "$4.8\\text{ V}$",
+        "B": "$48\\text{ V}$",
+        "C": "$120\\text{ V}$",
+        "D": "$240\\text{ V}$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "phy-015",
+      "year": 2023,
+      "topic": "Sound",
+      "prompt": "A boy stands $340\\text{ m}$ from a cliff and claps his hands. If the speed of sound in air is $340\\text{ m s}^{-1}$, after what time will he hear the echo?",
+      "options": {
+        "A": "$0.5\\text{ s}$",
+        "B": "$1.0\\text{ s}$",
+        "C": "$2.0\\text{ s}$",
+        "D": "$4.0\\text{ s}$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "phy-016",
+      "year": 2022,
+      "topic": "Vectors",
+      "prompt": "Two perpendicular forces of $6\\text{ N}$ and $8\\text{ N}$ act at a point. Find the magnitude of their resultant.",
+      "options": {
+        "A": "$2\\text{ N}$",
+        "B": "$10\\text{ N}$",
+        "C": "$14\\text{ N}$",
+        "D": "$48\\text{ N}$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "phy-017",
+      "year": 2022,
+      "topic": "Elasticity",
+      "prompt": "A spring of force constant $200\\text{ N m}^{-1}$ is stretched by $0.05\\text{ m}$. Calculate the elastic potential energy stored.",
+      "options": {
+        "A": "$0.25\\text{ J}$",
+        "B": "$0.50\\text{ J}$",
+        "C": "$2.50\\text{ J}$",
+        "D": "$10.0\\text{ J}$"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "phy-018",
+      "year": 2022,
+      "topic": "Momentum",
+      "prompt": "A $4\\text{ kg}$ trolley moving at $5\\text{ m s}^{-1}$ collides and sticks to a stationary $1\\text{ kg}$ trolley. Find their common velocity after collision.",
+      "options": {
+        "A": "$1\\text{ m s}^{-1}$",
+        "B": "$4\\text{ m s}^{-1}$",
+        "C": "$5\\text{ m s}^{-1}$",
+        "D": "$20\\text{ m s}^{-1}$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "phy-019",
+      "year": 2022,
+      "topic": "Gravitation",
+      "prompt": "What is the weight of an object of mass $12\\text{ kg}$ on the Moon where $g = 1.6\\text{ m s}^{-2}$?",
+      "options": {
+        "A": "$7.5\\text{ N}$",
+        "B": "$12.0\\text{ N}$",
+        "C": "$19.2\\text{ N}$",
+        "D": "$120.0\\text{ N}$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "phy-020",
+      "year": 2022,
+      "topic": "Gas Laws",
+      "prompt": "A fixed mass of gas occupies $200\\text{ cm}^3$ at $27^\\circ\\text{C}$. At constant pressure, what volume will it occupy at $177^\\circ\\text{C}$?",
+      "options": {
+        "A": "$133\\text{ cm}^3$",
+        "B": "$300\\text{ cm}^3$",
+        "C": "$400\\text{ cm}^3$",
+        "D": "$1311\\text{ cm}^3$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "phy-021",
+      "year": 2022,
+      "topic": "Optics",
+      "prompt": "Light travels from air into glass of refractive index $1.5$. If the speed of light in air is $3.0 \\times 10^8\\text{ m s}^{-1}$, calculate its speed in glass.",
+      "options": {
+        "A": "$1.5 \\times 10^8\\text{ m s}^{-1}$",
+        "B": "$2.0 \\times 10^8\\text{ m s}^{-1}$",
+        "C": "$3.0 \\times 10^8\\text{ m s}^{-1}$",
+        "D": "$4.5 \\times 10^8\\text{ m s}^{-1}$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "phy-022",
+      "year": 2022,
+      "topic": "Current Electricity",
+      "prompt": "An electric kettle rated $1500\\text{ W}$ is used for $20\\text{ minutes}$. Calculate the electrical energy consumed in kilowatt-hours.",
+      "options": {
+        "A": "$0.5\\text{ kWh}$",
+        "B": "$1.5\\text{ kWh}$",
+        "C": "$3.0\\text{ kWh}$",
+        "D": "$30.0\\text{ kWh}$"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "phy-023",
+      "year": 2022,
+      "topic": "Magnetism",
+      "prompt": "Which material is most suitable for making the core of an electromagnet?",
+      "options": {
+        "A": "Hard steel",
+        "B": "Soft iron",
+        "C": "Copper",
+        "D": "Aluminium"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "phy-024",
+      "year": 2022,
+      "topic": "Photoelectric Effect",
+      "prompt": "In the photoelectric equation $E_k = hf - \\phi$, the symbol $\\phi$ represents",
+      "options": {
+        "A": "threshold frequency",
+        "B": "Planck's constant",
+        "C": "work function",
+        "D": "stopping potential"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "phy-025",
+      "year": 2022,
+      "topic": "Simple Harmonic Motion",
+      "prompt": "A simple pendulum has a period of $2.0\\text{ s}$. What is its frequency?",
+      "options": {
+        "A": "$0.25\\text{ Hz}$",
+        "B": "$0.50\\text{ Hz}$",
+        "C": "$2.0\\text{ Hz}$",
+        "D": "$4.0\\text{ Hz}$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "phy-026",
+      "year": 2022,
+      "topic": "Thermal Expansion",
+      "prompt": "A metal rod of length $2.0\\text{ m}$ has linear expansivity $1.5 \\times 10^{-5}\\text{ K}^{-1}$. Find its increase in length for a temperature rise of $100\\text{ K}$.",
+      "options": {
+        "A": "$1.5 \\times 10^{-3}\\text{ m}$",
+        "B": "$3.0 \\times 10^{-3}\\text{ m}$",
+        "C": "$3.0 \\times 10^{-2}\\text{ m}$",
+        "D": "$1.5 \\times 10^{-2}\\text{ m}$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "phy-027",
+      "year": 2022,
+      "topic": "Equilibrium",
+      "prompt": "A uniform metre rule balances at the $50\\text{ cm}$ mark. A $40\\text{ g}$ mass is hung at the $20\\text{ cm}$ mark. Where must a $60\\text{ g}$ mass be hung to restore balance?",
+      "options": {
+        "A": "$60\\text{ cm}$ mark",
+        "B": "$70\\text{ cm}$ mark",
+        "C": "$80\\text{ cm}$ mark",
+        "D": "$90\\text{ cm}$ mark"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "phy-028",
+      "year": 2022,
+      "topic": "AC Circuits",
+      "prompt": "What is the peak voltage of an alternating supply whose root-mean-square voltage is $220\\text{ V}$?",
+      "options": {
+        "A": "$110\\text{ V}$",
+        "B": "$155.6\\text{ V}$",
+        "C": "$311.1\\text{ V}$",
+        "D": "$440\\text{ V}$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "phy-029",
+      "year": 2022,
+      "topic": "Electronics",
+      "prompt": "A p-type semiconductor is formed by doping pure silicon with",
+      "options": {
+        "A": "phosphorus",
+        "B": "arsenic",
+        "C": "boron",
+        "D": "antimony"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "phy-030",
+      "year": 2022,
+      "topic": "Fluids",
+      "prompt": "An object weighs $50\\text{ N}$ in air and $38\\text{ N}$ when completely immersed in water. What is the upthrust on the object?",
+      "options": {
+        "A": "$12\\text{ N}$",
+        "B": "$38\\text{ N}$",
+        "C": "$50\\text{ N}$",
+        "D": "$88\\text{ N}$"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "phy-031",
+      "year": 2021,
+      "topic": "Circular Motion",
+      "prompt": "A $2\\text{ kg}$ stone tied to a string moves in a horizontal circle of radius $0.5\\text{ m}$ at $4\\text{ m s}^{-1}$. Find the centripetal force.",
+      "options": {
+        "A": "$16\\text{ N}$",
+        "B": "$32\\text{ N}$",
+        "C": "$64\\text{ N}$",
+        "D": "$128\\text{ N}$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "phy-032",
+      "year": 2021,
+      "topic": "Power",
+      "prompt": "A crane lifts a $500\\text{ kg}$ load vertically through $12\\text{ m}$ in $10\\text{ s}$ ($g = 10\\text{ m s}^{-2}$). What is its output power?",
+      "options": {
+        "A": "$600\\text{ W}$",
+        "B": "$6000\\text{ W}$",
+        "C": "$60000\\text{ W}$",
+        "D": "$5000\\text{ W}$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "phy-033",
+      "year": 2021,
+      "topic": "Heat",
+      "prompt": "Convert $37^\\circ\\text{C}$ to the Kelvin scale.",
+      "options": {
+        "A": "$236\\text{ K}$",
+        "B": "$273\\text{ K}$",
+        "C": "$310\\text{ K}$",
+        "D": "$337\\text{ K}$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "phy-034",
+      "year": 2021,
+      "topic": "Current Electricity",
+      "prompt": "A wire of resistance $8\\ \\Omega$ carries a current of $2.5\\text{ A}$ for $10\\text{ s}$. How much heat is dissipated?",
+      "options": {
+        "A": "$200\\text{ J}$",
+        "B": "$250\\text{ J}$",
+        "C": "$500\\text{ J}$",
+        "D": "$800\\text{ J}$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "phy-035",
+      "year": 2021,
+      "topic": "Optics",
+      "prompt": "Which eye defect is corrected using a diverging (concave) lens?",
+      "options": {
+        "A": "Hypermetropia",
+        "B": "Myopia",
+        "C": "Presbyopia",
+        "D": "Astigmatism"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "phy-036",
+      "year": 2021,
+      "topic": "Waves",
+      "prompt": "Which of the following waves is longitudinal?",
+      "options": {
+        "A": "Radio wave",
+        "B": "Light wave",
+        "C": "Sound wave in air",
+        "D": "X-ray"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "phy-037",
+      "year": 2021,
+      "topic": "Electrostatics",
+      "prompt": "The potential difference between two points is $12\\text{ V}$. How much work is done in moving a charge of $4\\text{ C}$ between them?",
+      "options": {
+        "A": "$3\\text{ J}$",
+        "B": "$8\\text{ J}$",
+        "C": "$16\\text{ J}$",
+        "D": "$48\\text{ J}$"
+      },
+      "correctOption": "D"
+    },
+    {
+      "id": "phy-038",
+      "year": 2021,
+      "topic": "Electromagnetism",
+      "prompt": "A straight conductor of length $0.5\\text{ m}$ carrying $4\\text{ A}$ is placed perpendicular to a uniform magnetic field of $0.3\\text{ T}$. Find the magnetic force on it.",
+      "options": {
+        "A": "$0.6\\text{ N}$",
+        "B": "$1.2\\text{ N}$",
+        "C": "$2.4\\text{ N}$",
+        "D": "$6.0\\text{ N}$"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "phy-039",
+      "year": 2021,
+      "topic": "Atomic Physics",
+      "prompt": "In the notation $^{23}_{11}\\text{Na}$, the number of neutrons in the nucleus is",
+      "options": {
+        "A": "$11$",
+        "B": "$12$",
+        "C": "$23$",
+        "D": "$34$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "phy-040",
+      "year": 2021,
+      "topic": "Measurement",
+      "prompt": "Which instrument is best suited for measuring the diameter of a thin copper wire?",
+      "options": {
+        "A": "Metre rule",
+        "B": "Spring balance",
+        "C": "Micrometer screw gauge",
+        "D": "Measuring cylinder"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "phy-041",
+      "year": 2021,
+      "topic": "Thermodynamics",
+      "prompt": "Specific latent heat of fusion is the heat required to change unit mass of a substance from",
+      "options": {
+        "A": "liquid to gas at constant temperature",
+        "B": "solid to liquid at constant temperature",
+        "C": "solid to gas directly",
+        "D": "gas to liquid with a $1\\text{ K}$ drop"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "phy-042",
+      "year": 2021,
+      "topic": "Surface Tension",
+      "prompt": "Water rises in a narrow glass capillary tube primarily because",
+      "options": {
+        "A": "cohesion exceeds adhesion",
+        "B": "adhesion between water and glass exceeds cohesion in water",
+        "C": "atmospheric pressure pushes it downward",
+        "D": "water has zero viscosity"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "phy-043",
+      "year": 2021,
+      "topic": "Cells & EMF",
+      "prompt": "A cell of e.m.f. $1.5\\text{ V}$ and internal resistance $0.5\\ \\Omega$ is connected to an external resistor of $2.5\\ \\Omega$. Find the current in the circuit.",
+      "options": {
+        "A": "$0.5\\text{ A}$",
+        "B": "$0.6\\text{ A}$",
+        "C": "$3.0\\text{ A}$",
+        "D": "$4.5\\text{ A}$"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "phy-044",
+      "year": 2021,
+      "topic": "Optics",
+      "prompt": "Total internal reflection occurs when light travels from",
+      "options": {
+        "A": "a rarer medium to a denser medium at any angle",
+        "B": "a denser medium to a rarer medium at an angle greater than the critical angle",
+        "C": "air to water along the normal",
+        "D": "vacuum into glass at $45^\\circ$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "phy-045",
+      "year": 2021,
+      "topic": "Motion",
+      "prompt": "The area under a velocity-time graph represents",
+      "options": {
+        "A": "acceleration",
+        "B": "jerk",
+        "C": "displacement",
+        "D": "momentum"
+      },
+      "correctOption": "C"
+    }
+  ]
+}

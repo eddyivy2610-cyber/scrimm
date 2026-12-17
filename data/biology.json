@@ -1,0 +1,591 @@
+{
+  "subject": "Biology",
+  "questions": [
+    {
+      "id": "bio-001",
+      "year": 2023,
+      "topic": "Cell Structure",
+      "prompt": "In the diagram of a plant cell shown, the organelle labelled I that occupies most of the cell volume and maintains turgidity is the",
+      "imageUrl": "/images/questions/biology-cell.svg",
+      "options": {
+        "A": "mitochondrion",
+        "B": "central vacuole",
+        "C": "Golgi apparatus",
+        "D": "ribosome"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-002",
+      "year": 2023,
+      "topic": "Cell Biology",
+      "prompt": "Which organelle is primarily responsible for cellular respiration and ATP synthesis?",
+      "options": {
+        "A": "Lysosome",
+        "B": "Mitochondrion",
+        "C": "Centriole",
+        "D": "Plasmodesma"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-003",
+      "year": 2023,
+      "topic": "Genetics",
+      "prompt": "In a monohybrid cross between two heterozygous tall pea plants ($Tt \\times Tt$), what fraction of the offspring is expected to be dwarf ($tt$)?",
+      "options": {
+        "A": "$\\frac{1}{4}$",
+        "B": "$\\frac{1}{2}$",
+        "C": "$\\frac{3}{4}$",
+        "D": "$\\frac{2}{3}$"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "bio-004",
+      "year": 2023,
+      "topic": "Photosynthesis",
+      "prompt": "Which gas is released as a by-product during the light-dependent stage of photosynthesis?",
+      "options": {
+        "A": "Carbon(IV) oxide",
+        "B": "Nitrogen",
+        "C": "Oxygen",
+        "D": "Methane"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "bio-005",
+      "year": 2023,
+      "topic": "Transport in Plants",
+      "prompt": "Manufactured food substances (sucrose) are translocated from leaves to other parts of a flowering plant through the",
+      "options": {
+        "A": "xylem vessels",
+        "B": "phloem sieve tubes",
+        "C": "root hairs",
+        "D": "cambium ring"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-006",
+      "year": 2023,
+      "topic": "Circulatory System",
+      "prompt": "Which blood vessel carries oxygenated blood from the lungs back to the left atrium of the mammalian heart?",
+      "options": {
+        "A": "Pulmonary artery",
+        "B": "Pulmonary vein",
+        "C": "Superior vena cava",
+        "D": "Aorta"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-007",
+      "year": 2023,
+      "topic": "Excretion",
+      "prompt": "The basic functional unit of the mammalian kidney is the",
+      "options": {
+        "A": "neuron",
+        "B": "alveolus",
+        "C": "nephron",
+        "D": "villus"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "bio-008",
+      "year": 2023,
+      "topic": "Ecology",
+      "prompt": "An association between two organisms in which one benefits while the other is neither harmed nor helped is",
+      "options": {
+        "A": "parasitism",
+        "B": "mutualism",
+        "C": "commensalism",
+        "D": "predation"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "bio-009",
+      "year": 2023,
+      "topic": "Enzymes",
+      "prompt": "Salivary amylase begins the chemical digestion of starch into",
+      "options": {
+        "A": "amino acids",
+        "B": "maltose",
+        "C": "fatty acids",
+        "D": "lactose"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-010",
+      "year": 2023,
+      "topic": "Classification",
+      "prompt": "Which organism belongs to the phylum Arthropoda?",
+      "options": {
+        "A": "Earthworm",
+        "B": "Snail",
+        "C": "Grasshopper",
+        "D": "Tapeworm"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "bio-011",
+      "year": 2023,
+      "topic": "Cell Division",
+      "prompt": "Meiosis results in daughter cells that",
+      "options": {
+        "A": "are genetically identical diploids",
+        "B": "have half the chromosome number of the parent cell",
+        "C": "lack nuclear membranes permanently",
+        "D": "have double the parent chromosome number"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-012",
+      "year": 2023,
+      "topic": "Nervous System",
+      "prompt": "The gap across which a nerve impulse passes chemically from one neuron to the next is called a",
+      "options": {
+        "A": "myelin sheath",
+        "B": "synapse",
+        "C": "dendrite",
+        "D": "ganglion"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-013",
+      "year": 2023,
+      "topic": "Hormones",
+      "prompt": "Which hormone lowers elevated blood glucose levels by promoting glycogen storage in the liver?",
+      "options": {
+        "A": "Adrenaline",
+        "B": "Insulin",
+        "C": "Thyroxine",
+        "D": "Glucagon"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-014",
+      "year": 2023,
+      "topic": "Plant Reproduction",
+      "prompt": "After fertilization in a flowering plant, the ovule develops into the",
+      "options": {
+        "A": "fruit",
+        "B": "seed",
+        "C": "sepal",
+        "D": "anther"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-015",
+      "year": 2023,
+      "topic": "Ecology",
+      "prompt": "Which instrument is used to measure wind speed in an ecological study?",
+      "options": {
+        "A": "Hygrometer",
+        "B": "Barometer",
+        "C": "Anemometer",
+        "D": "Secchi disc"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "bio-016",
+      "year": 2022,
+      "topic": "Osmosis",
+      "prompt": "When a red blood cell is placed in distilled water, it swells and eventually bursts because water enters by",
+      "options": {
+        "A": "active transport",
+        "B": "osmosis",
+        "C": "transpiration",
+        "D": "pinocytosis"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-017",
+      "year": 2022,
+      "topic": "Nutrition",
+      "prompt": "Deficiency of Vitamin C in the human diet leads to",
+      "options": {
+        "A": "rickets",
+        "B": "beriberi",
+        "C": "scurvy",
+        "D": "kwashiorkor"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "bio-018",
+      "year": 2022,
+      "topic": "Respiration",
+      "prompt": "In yeast during anaerobic respiration, glucose is converted into ethanol and",
+      "options": {
+        "A": "lactic acid",
+        "B": "carbon(IV) oxide",
+        "C": "oxygen",
+        "D": "ammonia"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-019",
+      "year": 2022,
+      "topic": "Nitrogen Cycle",
+      "prompt": "Bacteria of the genus Rhizobium living in root nodules of legumes convert atmospheric nitrogen into",
+      "options": {
+        "A": "ammonia/nitrogen compounds usable by plants",
+        "B": "free nitrogen gas",
+        "C": "carbonates",
+        "D": "phosphates"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "bio-020",
+      "year": 2022,
+      "topic": "Blood Groups",
+      "prompt": "A person with blood group O is often called a universal donor for red blood cells because their red cells lack",
+      "options": {
+        "A": "haemoglobin",
+        "B": "A and B antigens",
+        "C": "plasma proteins",
+        "D": "platelets"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-021",
+      "year": 2022,
+      "topic": "Support & Movement",
+      "prompt": "Which joint allows movement in almost all directions, such as at the shoulder and hip?",
+      "options": {
+        "A": "Hinge joint",
+        "B": "Pivot joint",
+        "C": "Ball-and-socket joint",
+        "D": "Gliding joint"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "bio-022",
+      "year": 2022,
+      "topic": "Sense Organs",
+      "prompt": "The light-sensitive inner layer of the mammalian eye where images are formed is the",
+      "options": {
+        "A": "cornea",
+        "B": "sclera",
+        "C": "retina",
+        "D": "choroid"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "bio-023",
+      "year": 2022,
+      "topic": "Ecology",
+      "prompt": "In a food chain: Grass $\\rightarrow$ Grasshopper $\\rightarrow$ Lizard $\\rightarrow$ Hawk, the lizard occupies which trophic level?",
+      "options": {
+        "A": "Producer",
+        "B": "Primary consumer",
+        "C": "Secondary consumer",
+        "D": "Decomposer"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "bio-024",
+      "year": 2022,
+      "topic": "Evolution",
+      "prompt": "The theory of natural selection was jointly proposed by Charles Darwin and",
+      "options": {
+        "A": "Gregor Mendel",
+        "B": "Jean-Baptiste Lamarck",
+        "C": "Alfred Russel Wallace",
+        "D": "Louis Pasteur"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "bio-025",
+      "year": 2022,
+      "topic": "Disease Vectors",
+      "prompt": "The vector that transmits the malaria parasite Plasmodium to humans is the",
+      "options": {
+        "A": "tsetse fly",
+        "B": "female Anopheles mosquito",
+        "C": "housefly",
+        "D": "Aedes mosquito"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-026",
+      "year": 2022,
+      "topic": "Plant Tropisms",
+      "prompt": "Growth movement of a plant shoot toward a unilateral light source is known as",
+      "options": {
+        "A": "positive geotropism",
+        "B": "positive phototropism",
+        "C": "negative hydrotropism",
+        "D": "thigmotropism"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-027",
+      "year": 2022,
+      "topic": "Homeostasis",
+      "prompt": "Vasodilation of skin capillaries in mammals helps to",
+      "options": {
+        "A": "conserve heat in cold weather",
+        "B": "increase heat loss from the body surface",
+        "C": "stop sweat production",
+        "D": "raise blood pressure inside the kidneys"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-028",
+      "year": 2022,
+      "topic": "Genetics",
+      "prompt": "Which sex chromosome combination normally produces a human male?",
+      "options": {
+        "A": "$XX$",
+        "B": "$XY$",
+        "C": "$XO$",
+        "D": "$YY$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-029",
+      "year": 2022,
+      "topic": "Microorganisms",
+      "prompt": "Penicillin is an antibiotic originally obtained from a",
+      "options": {
+        "A": "bacterium",
+        "B": "virus",
+        "C": "fungus (mould)",
+        "D": "protozoan"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "bio-030",
+      "year": 2022,
+      "topic": "Digestive System",
+      "prompt": "Bile produced by the liver assists fat digestion primarily by",
+      "options": {
+        "A": "hydrolyzing starch into glucose",
+        "B": "emulsifying fats into tiny droplets",
+        "C": "clotting milk proteins",
+        "D": "lowering stomach pH to 1"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-031",
+      "year": 2021,
+      "topic": "Adaptation",
+      "prompt": "Pneumatophores (breathing roots) are characteristic adaptations of plants growing in",
+      "options": {
+        "A": "arid deserts",
+        "B": "mangrove swamps",
+        "C": "alpine grasslands",
+        "D": "savannah woodland"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-032",
+      "year": 2021,
+      "topic": "Dentition",
+      "prompt": "Which tooth type is specialized for tearing flesh in carnivores?",
+      "options": {
+        "A": "Incisors",
+        "B": "Canines",
+        "C": "Premolars",
+        "D": "Molars"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-033",
+      "year": 2021,
+      "topic": "Gaseous Exchange",
+      "prompt": "In bony fish, gaseous exchange takes place across the thin filaments of the",
+      "options": {
+        "A": "spiracles",
+        "B": "gills",
+        "C": "lungs",
+        "D": "swim bladder"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-034",
+      "year": 2021,
+      "topic": "Plant Cells",
+      "prompt": "Unlike animal cells, mature plant cells possess a rigid outer wall made mainly of",
+      "options": {
+        "A": "chitin",
+        "B": "cellulose",
+        "C": "glycogen",
+        "D": "keratin"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-035",
+      "year": 2021,
+      "topic": "Coordination",
+      "prompt": "Which part of the brain controls balance and muscular coordination?",
+      "options": {
+        "A": "Cerebrum",
+        "B": "Cerebellum",
+        "C": "Medulla oblongata",
+        "D": "Hypothalamus"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-036",
+      "year": 2021,
+      "topic": "Ecology",
+      "prompt": "The gradual replacement of one biological community by another over time on a bare rock is called",
+      "options": {
+        "A": "primary succession",
+        "B": "eutrophication",
+        "C": "biomagnification",
+        "D": "speciation"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "bio-037",
+      "year": 2021,
+      "topic": "Reproduction",
+      "prompt": "Vegetative propagation in yam occurs naturally through modified underground",
+      "options": {
+        "A": "bulbs",
+        "B": "stem tubers",
+        "C": "runners",
+        "D": "suckers"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-038",
+      "year": 2021,
+      "topic": "Blood",
+      "prompt": "Which component of mammalian blood is primarily involved in clotting at a wound?",
+      "options": {
+        "A": "Erythrocytes",
+        "B": "Leucocytes",
+        "C": "Platelets (thrombocytes)",
+        "D": "Lymphocytes"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "bio-039",
+      "year": 2021,
+      "topic": "Transpiration",
+      "prompt": "Which environmental factor decreases the rate of transpiration in plants?",
+      "options": {
+        "A": "High wind speed",
+        "B": "High relative humidity",
+        "C": "High temperature",
+        "D": "Bright sunlight"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-040",
+      "year": 2021,
+      "topic": "Classification",
+      "prompt": "In binomial nomenclature, the first part of an organism's scientific name (e.g., Homo in Homo sapiens) denotes the",
+      "options": {
+        "A": "family",
+        "B": "order",
+        "C": "genus",
+        "D": "species"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "bio-041",
+      "year": 2021,
+      "topic": "Food Tests",
+      "prompt": "Adding iodine solution to boiled yam turns the mixture blue-black, confirming the presence of",
+      "options": {
+        "A": "reducing sugar",
+        "B": "starch",
+        "C": "protein",
+        "D": "lipid"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-042",
+      "year": 2021,
+      "topic": "Pollination",
+      "prompt": "Flowers that are small, dull-coloured, lack nectar, and produce abundant light pollen grains are typically pollinated by",
+      "options": {
+        "A": "insects",
+        "B": "birds",
+        "C": "wind",
+        "D": "bats"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "bio-043",
+      "year": 2021,
+      "topic": "Soil Science",
+      "prompt": "Which soil type has the highest water-retaining capacity and smallest pore spaces?",
+      "options": {
+        "A": "Sandy soil",
+        "B": "Clay soil",
+        "C": "Loamy soil",
+        "D": "Gravel"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "bio-044",
+      "year": 2021,
+      "topic": "Genetics",
+      "prompt": "Continuous variation in humans is best illustrated by",
+      "options": {
+        "A": "ABO blood groups",
+        "B": "ability to roll the tongue",
+        "C": "adult height",
+        "D": "attached versus free earlobes"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "bio-045",
+      "year": 2021,
+      "topic": "Conservation",
+      "prompt": "Which practice helps prevent soil erosion on steep farmlands?",
+      "options": {
+        "A": "Overgrazing",
+        "B": "Contour ploughing and terracing",
+        "C": "Bush burning",
+        "D": "Deforestation"
+      },
+      "correctOption": "B"
+    }
+  ]
+}

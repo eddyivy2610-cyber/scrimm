@@ -1,0 +1,591 @@
+{
+  "subject": "Mathematics",
+  "questions": [
+    {
+      "id": "math-001",
+      "year": 2023,
+      "topic": "Geometry",
+      "prompt": "In the diagram shown, $O$ is the centre of the circle of radius $10\\text{ cm}$. If $OM \\perp AB$ and $OM = 6\\text{ cm}$, find the length of chord $AB$.",
+      "imageUrl": "/images/questions/math-circle-chord.svg",
+      "options": {
+        "A": "$8\\text{ cm}$",
+        "B": "$12\\text{ cm}$",
+        "C": "$16\\text{ cm}$",
+        "D": "$20\\text{ cm}$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "math-002",
+      "year": 2023,
+      "topic": "Calculus",
+      "prompt": "Evaluate $\\int_0^2 (3x^2 - 2x)\\,dx$.",
+      "options": {
+        "A": "$2$",
+        "B": "$4$",
+        "C": "$6$",
+        "D": "$8$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "math-003",
+      "year": 2023,
+      "topic": "Algebra",
+      "prompt": "Solve for $x$ if $2^{2x-1} = 16$.",
+      "options": {
+        "A": "$\\frac{3}{2}$",
+        "B": "$2$",
+        "C": "$\\frac{5}{2}$",
+        "D": "$3$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "math-004",
+      "year": 2023,
+      "topic": "Logarithms",
+      "prompt": "If $\\log_{10} 2 = 0.3010$ and $\\log_{10} 3 = 0.4771$, evaluate $\\log_{10} 18$.",
+      "options": {
+        "A": "$1.0791$",
+        "B": "$1.2552$",
+        "C": "$1.3010$",
+        "D": "$0.7781$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "math-005",
+      "year": 2023,
+      "topic": "Quadratic Equations",
+      "prompt": "If $\\alpha$ and $\\beta$ are the roots of $2x^2 - 5x + 3 = 0$, find $\\alpha + \\beta$.",
+      "options": {
+        "A": "$-\\frac{5}{2}$",
+        "B": "$\\frac{3}{2}$",
+        "C": "$\\frac{5}{2}$",
+        "D": "$5$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "math-006",
+      "year": 2023,
+      "topic": "Surds",
+      "prompt": "Simplify $\\sqrt{75} - \\sqrt{27} + \\sqrt{12}$.",
+      "options": {
+        "A": "$2\\sqrt{3}$",
+        "B": "$4\\sqrt{3}$",
+        "C": "$6\\sqrt{3}$",
+        "D": "$8\\sqrt{3}$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "math-007",
+      "year": 2023,
+      "topic": "Trigonometry",
+      "prompt": "Given that $\\sin\\theta = \\frac{3}{5}$ and $0^\\circ < \\theta < 90^\\circ$, find $\\tan\\theta$.",
+      "options": {
+        "A": "$\\frac{3}{4}$",
+        "B": "$\\frac{4}{5}$",
+        "C": "$\\frac{4}{3}$",
+        "D": "$\\frac{5}{4}$"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "math-008",
+      "year": 2023,
+      "topic": "Sequences",
+      "prompt": "The 5th term of an arithmetic progression is $17$ and the 9th term is $33$. Find the common difference.",
+      "options": {
+        "A": "$3$",
+        "B": "$4$",
+        "C": "$5$",
+        "D": "$6$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "math-009",
+      "year": 2023,
+      "topic": "Matrices",
+      "prompt": "Find the determinant of the matrix $A = \\begin{pmatrix} 4 & 3 \\\\ 2 & 5 \\end{pmatrix}$.",
+      "options": {
+        "A": "$14$",
+        "B": "$26$",
+        "C": "$10$",
+        "D": "$8$"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "math-010",
+      "year": 2023,
+      "topic": "Coordinate Geometry",
+      "prompt": "Find the gradient of the line passing through points $(-2, 5)$ and $(4, -7)$.",
+      "options": {
+        "A": "$2$",
+        "B": "$-2$",
+        "C": "$-\\frac{1}{2}$",
+        "D": "$\\frac{1}{2}$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "math-011",
+      "year": 2023,
+      "topic": "Sets",
+      "prompt": "In a class of $40$ students, $25$ offer Physics, $20$ offer Chemistry, and $5$ offer neither. How many offer both subjects?",
+      "options": {
+        "A": "$5$",
+        "B": "$10$",
+        "C": "$15$",
+        "D": "$20$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "math-012",
+      "year": 2023,
+      "topic": "Probability",
+      "prompt": "A fair die is thrown once. What is the probability of obtaining a prime number?",
+      "options": {
+        "A": "$\\frac{1}{6}$",
+        "B": "$\\frac{1}{3}$",
+        "C": "$\\frac{1}{2}$",
+        "D": "$\\frac{2}{3}$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "math-013",
+      "year": 2023,
+      "topic": "Calculus",
+      "prompt": "Differentiate $y = 4x^3 - 5x + 7$ with respect to $x$.",
+      "options": {
+        "A": "$12x^2 - 5$",
+        "B": "$12x^2 - 5x$",
+        "C": "$4x^2 - 5$",
+        "D": "$12x^3 - 5$"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "math-014",
+      "year": 2023,
+      "topic": "Variation",
+      "prompt": "If $y$ varies directly as $x^2$ and $y = 36$ when $x = 3$, find $y$ when $x = 5$.",
+      "options": {
+        "A": "$60$",
+        "B": "$75$",
+        "C": "$100$",
+        "D": "$120$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "math-015",
+      "year": 2023,
+      "topic": "Number Bases",
+      "prompt": "Convert $11011_2$ to base ten.",
+      "options": {
+        "A": "$25$",
+        "B": "$27$",
+        "C": "$29$",
+        "D": "$31$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "math-016",
+      "year": 2022,
+      "topic": "Algebra",
+      "prompt": "Factorize $6x^2 + 7x - 3$ completely.",
+      "options": {
+        "A": "$(3x - 1)(2x + 3)$",
+        "B": "$(3x + 1)(2x - 3)$",
+        "C": "$(6x - 1)(x + 3)$",
+        "D": "$(2x + 1)(3x - 3)$"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "math-017",
+      "year": 2022,
+      "topic": "Inequalities",
+      "prompt": "Find the range of values of $x$ for which $3x - 5 < 5x + 7$.",
+      "options": {
+        "A": "$x < -6$",
+        "B": "$x > -6$",
+        "C": "$x > 6$",
+        "D": "$x < 6$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "math-018",
+      "year": 2022,
+      "topic": "Mensuration",
+      "prompt": "Calculate the total surface area of a closed cylinder of radius $7\\text{ cm}$ and height $10\\text{ cm}$ (take $\\pi = \\frac{22}{7}$).",
+      "options": {
+        "A": "$440\\text{ cm}^2$",
+        "B": "$594\\text{ cm}^2$",
+        "C": "$748\\text{ cm}^2$",
+        "D": "$1540\\text{ cm}^2$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "math-019",
+      "year": 2022,
+      "topic": "Statistics",
+      "prompt": "Find the median of the numbers $12, 7, 15, 9, 20, 14, 11$.",
+      "options": {
+        "A": "$11$",
+        "B": "$12$",
+        "C": "$14$",
+        "D": "$15$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "math-020",
+      "year": 2022,
+      "topic": "Permutations",
+      "prompt": "In how many ways can the letters of the word LEVEL be arranged?",
+      "options": {
+        "A": "$120$",
+        "B": "$60$",
+        "C": "$30$",
+        "D": "$20$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "math-021",
+      "year": 2022,
+      "topic": "Sequences",
+      "prompt": "Find the sum to infinity of the geometric series $12 + 6 + 3 + \\cdots$.",
+      "options": {
+        "A": "$18$",
+        "B": "$21$",
+        "C": "$24$",
+        "D": "$36$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "math-022",
+      "year": 2022,
+      "topic": "Geometry",
+      "prompt": "Each interior angle of a regular polygon is $140^\\circ$. How many sides does the polygon have?",
+      "options": {
+        "A": "$7$",
+        "B": "$8$",
+        "C": "$9$",
+        "D": "$10$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "math-023",
+      "year": 2022,
+      "topic": "Commercial Arithmetic",
+      "prompt": "A trader bought an item for $\\text{N}8,000$ and sold it at a profit of $15\\%$. What was the selling price?",
+      "options": {
+        "A": "$\\text{N}8,800$",
+        "B": "$\\text{N}9,000$",
+        "C": "$\\text{N}9,200$",
+        "D": "$\\text{N}9,400$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "math-024",
+      "year": 2022,
+      "topic": "Calculus",
+      "prompt": "Find the $x$-coordinate of the turning point of $y = x^2 - 6x + 11$.",
+      "options": {
+        "A": "$-3$",
+        "B": "$2$",
+        "C": "$3$",
+        "D": "$6$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "math-025",
+      "year": 2022,
+      "topic": "Indices",
+      "prompt": "Simplify $\\left(\\frac{27}{8}\\right)^{-2/3}$.",
+      "options": {
+        "A": "$\\frac{4}{9}$",
+        "B": "$\\frac{9}{4}$",
+        "C": "$\\frac{2}{3}$",
+        "D": "$\\frac{3}{2}$"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "math-026",
+      "year": 2022,
+      "topic": "Functions",
+      "prompt": "If $f(x) = 3x - 2$ and $g(x) = x^2 + 1$, find $f(g(2))$.",
+      "options": {
+        "A": "$13$",
+        "B": "$17$",
+        "C": "$19$",
+        "D": "$21$"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "math-027",
+      "year": 2022,
+      "topic": "Vectors",
+      "prompt": "If $\\mathbf{u} = 3\\mathbf{i} - 4\\mathbf{j}$, find $|\\mathbf{u}|$.",
+      "options": {
+        "A": "$1$",
+        "B": "$5$",
+        "C": "$7$",
+        "D": "$25$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "math-028",
+      "year": 2022,
+      "topic": "Trigonometry",
+      "prompt": "Simplify $\\cos^2 30^\\circ - \\sin^2 30^\\circ$.",
+      "options": {
+        "A": "$0$",
+        "B": "$\\frac{1}{2}$",
+        "C": "$\\frac{\\sqrt{3}}{2}$",
+        "D": "$1$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "math-029",
+      "year": 2022,
+      "topic": "Probability",
+      "prompt": "A bag contains $4$ red balls and $6$ blue balls. If one ball is drawn at random, what is the probability that it is red?",
+      "options": {
+        "A": "$\\frac{1}{5}$",
+        "B": "$\\frac{2}{5}$",
+        "C": "$\\frac{3}{5}$",
+        "D": "$\\frac{2}{3}$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "math-030",
+      "year": 2022,
+      "topic": "Coordinate Geometry",
+      "prompt": "Find the distance between points $P(1, 2)$ and $Q(7, 10)$.",
+      "options": {
+        "A": "$6$",
+        "B": "$8$",
+        "C": "$10$",
+        "D": "$14$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "math-031",
+      "year": 2021,
+      "topic": "Algebra",
+      "prompt": "Make $r$ the subject of the formula $V = \\pi r^2 h$.",
+      "options": {
+        "A": "$r = \\frac{V}{\\pi h}$",
+        "B": "$r = \\sqrt{\\frac{V}{\\pi h}}$",
+        "C": "$r = \\sqrt{\\frac{\\pi h}{V}}$",
+        "D": "$r = \\frac{\\sqrt{V}}{\\pi h}$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "math-032",
+      "year": 2021,
+      "topic": "Simultaneous Equations",
+      "prompt": "Solve $2x + y = 7$ and $x - y = 2$ simultaneously.",
+      "options": {
+        "A": "$x = 3, y = 1$",
+        "B": "$x = 1, y = 3$",
+        "C": "$x = 4, y = -1$",
+        "D": "$x = 2, y = 3$"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "math-033",
+      "year": 2021,
+      "topic": "Mensuration",
+      "prompt": "Calculate the volume of a cone of radius $3\\text{ cm}$ and perpendicular height $7\\text{ cm}$ (take $\\pi = \\frac{22}{7}$).",
+      "options": {
+        "A": "$22\\text{ cm}^3$",
+        "B": "$44\\text{ cm}^3$",
+        "C": "$66\\text{ cm}^3$",
+        "D": "$198\\text{ cm}^3$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "math-034",
+      "year": 2021,
+      "topic": "Binary Operations",
+      "prompt": "An operation $*$ is defined by $a * b = a + b + 2ab$. Evaluate $3 * 4$.",
+      "options": {
+        "A": "$19$",
+        "B": "$24$",
+        "C": "$31$",
+        "D": "$35$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "math-035",
+      "year": 2021,
+      "topic": "Logarithms",
+      "prompt": "Solve for $x$ if $\\log_3 x = 4$.",
+      "options": {
+        "A": "$12$",
+        "B": "$64$",
+        "C": "$81$",
+        "D": "$243$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "math-036",
+      "year": 2021,
+      "topic": "Statistics",
+      "prompt": "The mean of five numbers $4, 8, x, 10, 12$ is $9$. Find the value of $x$.",
+      "options": {
+        "A": "$9$",
+        "B": "$10$",
+        "C": "$11$",
+        "D": "$12$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "math-037",
+      "year": 2021,
+      "topic": "Combinations",
+      "prompt": "Evaluate $\\binom{6}{2}$.",
+      "options": {
+        "A": "$12$",
+        "B": "$15$",
+        "C": "$30$",
+        "D": "$36$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "math-038",
+      "year": 2021,
+      "topic": "Polynomials",
+      "prompt": "Find the remainder when $x^3 - 2x^2 + 5x - 4$ is divided by $(x - 1)$.",
+      "options": {
+        "A": "$-2$",
+        "B": "$0$",
+        "C": "$2$",
+        "D": "$4$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "math-039",
+      "year": 2021,
+      "topic": "Locus & Bearings",
+      "prompt": "The bearing of $Q$ from $P$ is $135^\\circ$. What is the bearing of $P$ from $Q$?",
+      "options": {
+        "A": "$045^\\circ$",
+        "B": "$225^\\circ$",
+        "C": "$315^\\circ$",
+        "D": "$325^\\circ$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "math-040",
+      "year": 2021,
+      "topic": "Simple Interest",
+      "prompt": "Find the simple interest on $\\text{N}15,000$ for $3$ years at $8\\%$ per annum.",
+      "options": {
+        "A": "$\\text{N}2,400$",
+        "B": "$\\text{N}3,200$",
+        "C": "$\\text{N}3,600$",
+        "D": "$\\text{N}4,200$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "math-041",
+      "year": 2021,
+      "topic": "Number Bases",
+      "prompt": "Evaluate $23_5 + 14_5$ in base five.",
+      "options": {
+        "A": "$37_5$",
+        "B": "$42_5$",
+        "C": "$41_5$",
+        "D": "$102_5$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "math-042",
+      "year": 2021,
+      "topic": "Matrices",
+      "prompt": "If $P = \\begin{pmatrix} 2 & -1 \\\\ 0 & 3 \\end{pmatrix}$ and $Q = \\begin{pmatrix} 1 & 4 \\\\ 2 & -2 \\end{pmatrix}$, find $P + Q$.",
+      "options": {
+        "A": "$\\begin{pmatrix} 3 & 3 \\\\ 2 & 1 \\end{pmatrix}$",
+        "B": "$\\begin{pmatrix} 3 & 5 \\\\ 2 & 1 \\end{pmatrix}$",
+        "C": "$\\begin{pmatrix} 1 & 3 \\\\ 2 & 5 \\end{pmatrix}$",
+        "D": "$\\begin{pmatrix} 3 & 3 \\\\ 0 & 1 \\end{pmatrix}$"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "math-043",
+      "year": 2021,
+      "topic": "Modular Arithmetic",
+      "prompt": "Find the least positive value of $x$ satisfying $17 \\equiv x \\pmod{5}$.",
+      "options": {
+        "A": "$1$",
+        "B": "$2$",
+        "C": "$3$",
+        "D": "$4$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "math-044",
+      "year": 2021,
+      "topic": "Geometry",
+      "prompt": "The sum of the interior angles of a pentagon is",
+      "options": {
+        "A": "$360^\\circ$",
+        "B": "$540^\\circ$",
+        "C": "$720^\\circ$",
+        "D": "$900^\\circ$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "math-045",
+      "year": 2021,
+      "topic": "Calculus",
+      "prompt": "If $\\frac{dy}{dx} = 6x + 2$ and $y = 5$ when $x = 1$, find $y$ in terms of $x$.",
+      "options": {
+        "A": "$y = 3x^2 + 2x$",
+        "B": "$y = 3x^2 + 2x + 5$",
+        "C": "$y = 6x^2 + 2x - 3$",
+        "D": "$y = 3x^2 + 2x + 1$"
+      },
+      "correctOption": "A"
+    }
+  ]
+}

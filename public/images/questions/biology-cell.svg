@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180" width="280" height="180">
+  <rect width="280" height="180" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+  <polygon points="90,30 190,30 225,90 190,150 90,150 55,90" fill="#ecfdf5" stroke="#15803d" stroke-width="3"/>
+  <polygon points="94,37 186,37 217,90 186,143 94,143 63,90" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <!-- Large vacuole -->
+  <ellipse cx="155" cy="95" rx="42" ry="30" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="138" y="99" font-family="Arial, sans-serif" font-size="12" fill="#1e40af">I</text>
+  <!-- Nucleus -->
+  <circle cx="98" cy="78" r="18" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+  <text x="94" y="82" font-family="Arial, sans-serif" font-size="12" fill="#92400e">II</text>
+  <!-- Chloroplast -->
+  <ellipse cx="105" cy="122" rx="14" ry="7" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/>
+  <text x="102" y="126" font-family="Arial, sans-serif" font-size="10" fill="#ffffff">III</text>
+</svg>

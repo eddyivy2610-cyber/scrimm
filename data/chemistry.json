@@ -1,0 +1,590 @@
+{
+  "subject": "Chemistry",
+  "questions": [
+    {
+      "id": "chem-001",
+      "year": 2023,
+      "topic": "Acids, Bases & Salts",
+      "prompt": "Calculate the $\\text{pH}$ of a $0.001\\text{ mol dm}^{-3}$ solution of $\\text{HCl}$ assuming complete ionization.",
+      "options": {
+        "A": "$1$",
+        "B": "$2$",
+        "C": "$3$",
+        "D": "$4$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "chem-002",
+      "year": 2023,
+      "topic": "Stoichiometry",
+      "prompt": "In the balanced equation $2\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O}$, how many moles of oxygen gas react completely with $6\\text{ moles}$ of hydrogen?",
+      "options": {
+        "A": "$2\\text{ moles}$",
+        "B": "$3\\text{ moles}$",
+        "C": "$6\\text{ moles}$",
+        "D": "$12\\text{ moles}$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-003",
+      "year": 2023,
+      "topic": "Atomic Structure",
+      "prompt": "What is the electronic configuration of magnesium ($Z = 12$) in its ground state?",
+      "options": {
+        "A": "$1s^2 2s^2 2p^6 3s^1$",
+        "B": "$1s^2 2s^2 2p^6 3s^2$",
+        "C": "$1s^2 2s^2 2p^5 3s^2 3p^1$",
+        "D": "$1s^2 2s^2 2p^6 3p^2$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-004",
+      "year": 2023,
+      "topic": "Chemical Bonding",
+      "prompt": "Which type of bond is formed between sodium and chlorine in $\\text{NaCl}$?",
+      "options": {
+        "A": "Covalent bond",
+        "B": "Electrovalent (ionic) bond",
+        "C": "Metallic bond",
+        "D": "Hydrogen bond"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-005",
+      "year": 2023,
+      "topic": "Gas Laws",
+      "prompt": "What volume does $2\\text{ moles}$ of an ideal gas occupy at s.t.p. (molar volume $= 22.4\\text{ dm}^3$)?",
+      "options": {
+        "A": "$11.2\\text{ dm}^3$",
+        "B": "$22.4\\text{ dm}^3$",
+        "C": "$44.8\\text{ dm}^3$",
+        "D": "$67.2\\text{ dm}^3$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "chem-006",
+      "year": 2023,
+      "topic": "Mole Concept",
+      "prompt": "Calculate the molar mass of calcium carbonate, $\\text{CaCO}_3$ ($\\text{Ca} = 40, \\text{C} = 12, \\text{O} = 16$).",
+      "options": {
+        "A": "$84\\text{ g mol}^{-1}$",
+        "B": "$100\\text{ g mol}^{-1}$",
+        "C": "$106\\text{ g mol}^{-1}$",
+        "D": "$120\\text{ g mol}^{-1}$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-007",
+      "year": 2023,
+      "topic": "Redox Reactions",
+      "prompt": "What is the oxidation number of manganese in $\\text{KMnO}_4$?",
+      "options": {
+        "A": "$+3$",
+        "B": "$+5$",
+        "C": "$+6$",
+        "D": "$+7$"
+      },
+      "correctOption": "D"
+    },
+    {
+      "id": "chem-008",
+      "year": 2023,
+      "topic": "Electrolysis",
+      "prompt": "During the electrolysis of molten $\\text{NaCl}$ using inert electrodes, which substance is discharged at the cathode?",
+      "options": {
+        "A": "Chlorine gas",
+        "B": "Oxygen gas",
+        "C": "Sodium metal",
+        "D": "Hydrogen gas"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "chem-009",
+      "year": 2023,
+      "topic": "Organic Chemistry",
+      "prompt": "What is the general formula of alkanes?",
+      "options": {
+        "A": "$\\text{C}_n\\text{H}_{2n}$",
+        "B": "$\\text{C}_n\\text{H}_{2n+2}$",
+        "C": "$\\text{C}_n\\text{H}_{2n-2}$",
+        "D": "$\\text{C}_n\\text{H}_{2n+1}\\text{OH}$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-010",
+      "year": 2023,
+      "topic": "Organic Chemistry",
+      "prompt": "Which reagent distinguishes an alkene from an alkane at room temperature?",
+      "options": {
+        "A": "Aqueous $\\text{NaOH}$",
+        "B": "Bromine water",
+        "C": "Dilute $\\text{H}_2\\text{SO}_4$",
+        "D": "Limewater"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-011",
+      "year": 2023,
+      "topic": "Periodic Table",
+      "prompt": "Across a period from left to right in the Periodic Table, atomic radius generally",
+      "options": {
+        "A": "increases",
+        "B": "decreases",
+        "C": "remains constant",
+        "D": "doubles at the noble gases"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-012",
+      "year": 2023,
+      "topic": "Separation Techniques",
+      "prompt": "Which technique is best used to separate a mixture of miscible liquids with different boiling points such as ethanol and water?",
+      "options": {
+        "A": "Filtration",
+        "B": "Sublimation",
+        "C": "Fractional distillation",
+        "D": "Magnetic separation"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "chem-013",
+      "year": 2023,
+      "topic": "Chemical Equilibrium",
+      "prompt": "In the Haber process, $\\text{N}_2(g) + 3\\text{H}_2(g) \\rightleftharpoons 2\\text{NH}_3(g)$, increasing pressure shifts the equilibrium to the",
+      "options": {
+        "A": "left",
+        "B": "right",
+        "C": "reactant side only at low temperature",
+        "D": "no shift occurs"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-014",
+      "year": 2023,
+      "topic": "Rates of Reaction",
+      "prompt": "A catalyst increases the rate of a chemical reaction by",
+      "options": {
+        "A": "increasing the enthalpy change $\\Delta H$",
+        "B": "lowering the activation energy",
+        "C": "increasing the mass of reactants",
+        "D": "shifting equilibrium permanently to products"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-015",
+      "year": 2023,
+      "topic": "Volumetric Analysis",
+      "prompt": "If $25.0\\text{ cm}^3$ of $0.10\\text{ mol dm}^{-3}$ $\\text{NaOH}$ neutralizes $25.0\\text{ cm}^3$ of $\\text{HCl}$, what is the molar concentration of the acid?",
+      "options": {
+        "A": "$0.05\\text{ mol dm}^{-3}$",
+        "B": "$0.10\\text{ mol dm}^{-3}$",
+        "C": "$0.20\\text{ mol dm}^{-3}$",
+        "D": "$0.25\\text{ mol dm}^{-3}$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-016",
+      "year": 2022,
+      "topic": "Isotopes",
+      "prompt": "Isotopes of the same element have the same number of protons but different numbers of",
+      "options": {
+        "A": "electrons",
+        "B": "valence shells",
+        "C": "neutrons",
+        "D": "atomic charges"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "chem-017",
+      "year": 2022,
+      "topic": "Water & Solutions",
+      "prompt": "Temporary hardness of water is caused by the presence of dissolved",
+      "options": {
+        "A": "calcium chloride",
+        "B": "calcium hydrogen trioxocarbonate(IV)",
+        "C": "magnesium tetraoxosulphate(VI)",
+        "D": "sodium chloride"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-018",
+      "year": 2022,
+      "topic": "Organic Chemistry",
+      "prompt": "What functional group is present in ethanoic acid, $\\text{CH}_3\\text{COOH}$?",
+      "options": {
+        "A": "Hydroxyl group",
+        "B": "Carbonyl group",
+        "C": "Carboxyl group",
+        "D": "Ester group"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "chem-019",
+      "year": 2022,
+      "topic": "Metals & Extraction",
+      "prompt": "Aluminium is extracted industrially from bauxite by",
+      "options": {
+        "A": "reduction with carbon in a blast furnace",
+        "B": "electrolysis of molten alumina in cryolite",
+        "C": "roasting in excess air",
+        "D": "displacement with zinc"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-020",
+      "year": 2022,
+      "topic": "Gases",
+      "prompt": "Which gas turns damp red litmus paper blue?",
+      "options": {
+        "A": "Hydrogen chloride",
+        "B": "Sulphur(IV) oxide",
+        "C": "Ammonia",
+        "D": "Carbon(IV) oxide"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "chem-021",
+      "year": 2022,
+      "topic": "Thermochemistry",
+      "prompt": "An exothermic reaction is one in which",
+      "options": {
+        "A": "heat is absorbed from the surroundings ($\\Delta H > 0$)",
+        "B": "heat is released to the surroundings ($\\Delta H < 0$)",
+        "C": "no energy change occurs",
+        "D": "temperature of the container always drops"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-022",
+      "year": 2022,
+      "topic": "Polymers",
+      "prompt": "Polythene is formed by the addition polymerization of",
+      "options": {
+        "A": "ethane",
+        "B": "ethene",
+        "C": "ethyne",
+        "D": "ethanol"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-023",
+      "year": 2022,
+      "topic": "Allotropes",
+      "prompt": "Which allotrope of carbon conducts electricity due to delocalized electrons?",
+      "options": {
+        "A": "Diamond",
+        "B": "Graphite",
+        "C": "Charcoal only at $0\\text{ K}$",
+        "D": "Coke"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-024",
+      "year": 2022,
+      "topic": "Stoichiometry",
+      "prompt": "What is the percentage by mass of nitrogen in $\\text{NH}_4\\text{NO}_3$? ($\\text{N}=14, \\text{H}=1, \\text{O}=16$)",
+      "options": {
+        "A": "$17.5\\%$",
+        "B": "$28.0\\%$",
+        "C": "$35.0\\%$",
+        "D": "$52.5\\%$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "chem-025",
+      "year": 2022,
+      "topic": "Halogens",
+      "prompt": "Which halogen is a liquid at room temperature and pressure?",
+      "options": {
+        "A": "Fluorine",
+        "B": "Chlorine",
+        "C": "Bromine",
+        "D": "Iodine"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "chem-026",
+      "year": 2022,
+      "topic": "Esterification",
+      "prompt": "Reaction between ethanoic acid and ethanol in the presence of concentrated $\\text{H}_2\\text{SO}_4$ produces",
+      "options": {
+        "A": "ethyl ethanoate and water",
+        "B": "ethene and sodium ethanoate",
+        "C": "methanal and water",
+        "D": "diethyl ether and hydrogen"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "chem-027",
+      "year": 2022,
+      "topic": "Faraday's Laws",
+      "prompt": "How many Faradays are required to deposit $1\\text{ mole}$ of copper from $\\text{CuSO}_4(aq)$ via $\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}$?",
+      "options": {
+        "A": "$1\\text{ F}$",
+        "B": "$2\\text{ F}$",
+        "C": "$3\\text{ F}$",
+        "D": "$4\\text{ F}$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-028",
+      "year": 2022,
+      "topic": "Empirical Formula",
+      "prompt": "A hydrocarbon contains $80\\%$ carbon and $20\\%$ hydrogen by mass. Find its empirical formula ($\\text{C}=12, \\text{H}=1$).",
+      "options": {
+        "A": "$\\text{CH}$",
+        "B": "$\\text{CH}_2$",
+        "C": "$\\text{CH}_3$",
+        "D": "$\\text{C}_2\\text{H}_5$"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "chem-029",
+      "year": 2022,
+      "topic": "Molecular Shape",
+      "prompt": "What is the geometric shape of a methane ($\\text{CH}_4$) molecule?",
+      "options": {
+        "A": "Linear",
+        "B": "Trigonal planar",
+        "C": "Tetrahedral",
+        "D": "Octahedral"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "chem-030",
+      "year": 2022,
+      "topic": "Air & Pollution",
+      "prompt": "Which gas is mainly responsible for acid rain when oxidized in the atmosphere?",
+      "options": {
+        "A": "Nitrogen",
+        "B": "Argon",
+        "C": "Sulphur(IV) oxide",
+        "D": "Neon"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "chem-031",
+      "year": 2021,
+      "topic": "Qualitative Analysis",
+      "prompt": "When aqueous $\\text{BaCl}_2$ is added to a solution acidified with dilute $\\text{HCl}$, a white precipitate indicates the presence of",
+      "options": {
+        "A": "$\\text{CO}_3^{2-}$",
+        "B": "$\\text{SO}_4^{2-}$",
+        "C": "$\\text{NO}_3^-$",
+        "D": "$\\text{Cl}^-$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-032",
+      "year": 2021,
+      "topic": "Solubility",
+      "prompt": "A solution that contains more dissolved solute than it can normally hold at a given temperature is described as",
+      "options": {
+        "A": "dilute",
+        "B": "unsaturated",
+        "C": "saturated",
+        "D": "supersaturated"
+      },
+      "correctOption": "D"
+    },
+    {
+      "id": "chem-033",
+      "year": 2021,
+      "topic": "Periodic Table",
+      "prompt": "Elements in Group $0$ (Group $18$) are chemically unreactive mainly because they",
+      "options": {
+        "A": "have high densities",
+        "B": "have completely filled valence shells",
+        "C": "are all metals",
+        "D": "form strong metallic lattices"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-034",
+      "year": 2021,
+      "topic": "Graham's Law",
+      "prompt": "Compare the rate of diffusion of $\\text{H}_2$ (molar mass $2$) to $\\text{O}_2$ (molar mass $32$) at the same temperature and pressure.",
+      "options": {
+        "A": "$2$ times faster",
+        "B": "$4$ times faster",
+        "C": "$8$ times faster",
+        "D": "$16$ times faster"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-035",
+      "year": 2021,
+      "topic": "Petroleum",
+      "prompt": "Cracking of heavy petroleum fractions is carried out industrially to",
+      "options": {
+        "A": "increase the boiling point of kerosene",
+        "B": "produce more petrol and useful alkenes",
+        "C": "remove sulphur impurities using water",
+        "D": "convert alkanes directly into coal"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-036",
+      "year": 2021,
+      "topic": "Isomerism",
+      "prompt": "How many structural isomers exist for butane, $\\text{C}_4\\text{H}_{10}$?",
+      "options": {
+        "A": "$1$",
+        "B": "$2$",
+        "C": "$3$",
+        "D": "$4$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-037",
+      "year": 2021,
+      "topic": "Alloys",
+      "prompt": "Brass is an alloy consisting primarily of",
+      "options": {
+        "A": "copper and tin",
+        "B": "copper and zinc",
+        "C": "iron and carbon",
+        "D": "lead and tin"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-038",
+      "year": 2021,
+      "topic": "Oxidation & Reduction",
+      "prompt": "In the reaction $\\text{Zn}(s) + \\text{Cu}^{2+}(aq) \\rightarrow \\text{Zn}^{2+}(aq) + \\text{Cu}(s)$, which species is the reducing agent?",
+      "options": {
+        "A": "$\\text{Zn}(s)$",
+        "B": "$\\text{Cu}^{2+}(aq)$",
+        "C": "$\\text{Zn}^{2+}(aq)$",
+        "D": "$\\text{Cu}(s)$"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "chem-039",
+      "year": 2021,
+      "topic": "Salts",
+      "prompt": "Which salt is hygroscopic and commonly used as a drying agent in desiccators?",
+      "options": {
+        "A": "Anhydrous calcium chloride",
+        "B": "Sodium nitrate",
+        "C": "Copper(II) oxide",
+        "D": "Barium sulphate"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "chem-040",
+      "year": 2021,
+      "topic": "Saponification",
+      "prompt": "Soap is produced by boiling fats or oils with",
+      "options": {
+        "A": "dilute hydrochloric acid",
+        "B": "caustic alkali (such as $\\text{NaOH}$)",
+        "C": "aqueous ammonia",
+        "D": "concentrated nitric acid"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-041",
+      "year": 2021,
+      "topic": "Nitrogen Compounds",
+      "prompt": "In the laboratory preparation of ammonia, the gas is dried using",
+      "options": {
+        "A": "concentrated $\\text{H}_2\\text{SO}_4$",
+        "B": "calcium oxide (quicklime)",
+        "C": "anhydrous $\\text{CaCl}_2$",
+        "D": "phosphorus(V) oxide"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-042",
+      "year": 2021,
+      "topic": "Kinetic Theory",
+      "prompt": "Sublimation is the direct change of state from",
+      "options": {
+        "A": "liquid to solid",
+        "B": "solid to gas without passing through liquid",
+        "C": "gas to liquid on cooling",
+        "D": "liquid to vapour below boiling point"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-043",
+      "year": 2021,
+      "topic": "Transition Metals",
+      "prompt": "Which property is characteristic of transition elements?",
+      "options": {
+        "A": "Fixed $+1$ oxidation state only",
+        "B": "Formation of coloured ions and variable oxidation states",
+        "C": "Complete inability to act as catalysts",
+        "D": "Very low melting points below $50^\\circ\\text{C}$"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-044",
+      "year": 2021,
+      "topic": "Organic Chemistry",
+      "prompt": "Fermentation of glucose in the presence of yeast enzymes produces",
+      "options": {
+        "A": "methanol and oxygen",
+        "B": "ethanol and carbon(IV) oxide",
+        "C": "ethanoic acid and hydrogen",
+        "D": "propane and water"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "chem-045",
+      "year": 2021,
+      "topic": "Mole Concept",
+      "prompt": "How many molecules are present in $0.5\\text{ mole}$ of nitrogen gas ($N_A = 6.02 \\times 10^{23}\\text{ mol}^{-1}$)?",
+      "options": {
+        "A": "$1.505 \\times 10^{23}$",
+        "B": "$3.01 \\times 10^{23}$",
+        "C": "$6.02 \\times 10^{23}$",
+        "D": "$1.204 \\times 10^{24}$"
+      },
+      "correctOption": "B"
+    }
+  ]
+}

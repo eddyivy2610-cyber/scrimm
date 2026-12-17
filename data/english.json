@@ -1,0 +1,943 @@
+{
+  "subject": "English",
+  "passages": {
+    "eng-2023-p1": {
+      "title": "Passage I — Urban Agriculture in West Africa",
+      "body": "Rapid urbanization across West African cities has reshaped how households secure fresh food. Where open plots once lay fallow along peri-urban wetlands and railway corridors, small-scale growers now cultivate leafy vegetables, maize, and okra year-round. This practice cushions low-income families against seasonal price spikes and reduces transport spoilage because produce reaches neighborhood markets within hours of harvest. However, urban planners warn that unregulated irrigation from industrial drains introduces heavy metals into the soil. Rather than outlawing city farming altogether, municipal authorities are increasingly pairing land-use permits with borehole access and routine produce testing so food security and public health advance together."
+    },
+    "eng-2022-p2": {
+      "title": "Passage II — The Discipline of Deep Reading",
+      "body": "Digital feeds reward speed: headlines are skimmed, paragraphs are sampled, and attention darts from one alert to the next. Yet complex reasoning requires sustained immersion in an extended argument. Cognitive researchers observe that when readers follow a long text on paper or in a distraction-free interface, they construct a mental map of claims, evidence, and counterarguments. Without that architecture, facts remain isolated fragments easily swayed by confident rhetoric. Cultivating deep reading is therefore not nostalgia for print; it is intellectual hygiene for citizens navigating dense civic and scientific debates."
+    }
+  },
+  "questions": [
+    {
+      "id": "eng-001",
+      "year": 2023,
+      "topic": "Literature",
+      "instruction": "This question is based on S.L. Manyinka's IN DEPENDENCE.",
+      "prompt": "Tayo regarded Yusuf's establishment of several Christian television stations as",
+      "options": {
+        "A": "humanitarian",
+        "B": "hypocritic",
+        "C": "true belief in christ",
+        "D": "opportunistic"
+      },
+      "correctOption": "D"
+    },
+    {
+      "id": "eng-002",
+      "year": 2023,
+      "topic": "Comprehension",
+      "questionType": "comprehension",
+      "passageKey": "eng-2023-p1",
+      "instruction": "Read Passage I carefully and answer the question.",
+      "prompt": "According to the passage, why does urban agriculture reduce transport spoilage?",
+      "options": {
+        "A": "Growers use refrigerated trucks within the city",
+        "B": "Produce reaches nearby markets shortly after harvest",
+        "C": "Wetland crops naturally resist decay for weeks",
+        "D": "Municipal authorities subsidize cold storage"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-003",
+      "year": 2023,
+      "topic": "Comprehension",
+      "questionType": "comprehension",
+      "passageKey": "eng-2023-p1",
+      "instruction": "Read Passage I carefully and answer the question.",
+      "prompt": "What public health concern do urban planners raise in Passage I?",
+      "options": {
+        "A": "Loss of railway corridors to housing estates",
+        "B": "Overproduction of leafy vegetables in dry seasons",
+        "C": "Contamination of soil by heavy metals from industrial drains",
+        "D": "High cost of borehole maintenance for farmers"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-004",
+      "year": 2023,
+      "topic": "Comprehension",
+      "questionType": "comprehension",
+      "passageKey": "eng-2023-p1",
+      "instruction": "Read Passage I carefully and answer the question.",
+      "prompt": "The word 'cushions' as used in the passage means",
+      "options": {
+        "A": "protects",
+        "B": "replaces",
+        "C": "decorates",
+        "D": "delays"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "eng-005",
+      "year": 2023,
+      "topic": "Comprehension",
+      "questionType": "comprehension",
+      "passageKey": "eng-2023-p1",
+      "instruction": "Read Passage I carefully and answer the question.",
+      "prompt": "What solution are municipal authorities adopting instead of banning urban farming?",
+      "options": {
+        "A": "Relocating all markets outside the city",
+        "B": "Issuing permits alongside borehole access and produce testing",
+        "C": "Restricting farming strictly to maize cultivation",
+        "D": "Importing all vegetables from rural cooperatives"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-006",
+      "year": 2023,
+      "topic": "Comprehension",
+      "questionType": "comprehension",
+      "passageKey": "eng-2023-p1",
+      "instruction": "Read Passage I carefully and answer the question.",
+      "prompt": "Which of the following best describes the tone of Passage I?",
+      "options": {
+        "A": "Sarcastic",
+        "B": "Alarmist",
+        "C": "Balanced and pragmatic",
+        "D": "Indifferent"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-007",
+      "year": 2022,
+      "topic": "Comprehension",
+      "questionType": "comprehension",
+      "passageKey": "eng-2022-p2",
+      "instruction": "Read Passage II carefully and answer the question.",
+      "prompt": "According to Passage II, what mental advantage does deep reading provide?",
+      "options": {
+        "A": "Faster scrolling through breaking news",
+        "B": "Building a structured mental map of claims and evidence",
+        "C": "Memorizing headlines without context",
+        "D": "Avoiding scientific terminology altogether"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-008",
+      "year": 2022,
+      "topic": "Comprehension",
+      "questionType": "comprehension",
+      "passageKey": "eng-2022-p2",
+      "instruction": "Read Passage II carefully and answer the question.",
+      "prompt": "The phrase 'intellectual hygiene' in Passage II suggests that deep reading is",
+      "options": {
+        "A": "an outdated habit from the print era",
+        "B": "only useful for professional librarians",
+        "C": "essential for sound civic and critical thinking",
+        "D": "incompatible with all digital screens"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-009",
+      "year": 2022,
+      "topic": "Comprehension",
+      "questionType": "comprehension",
+      "passageKey": "eng-2022-p2",
+      "instruction": "Read Passage II carefully and answer the question.",
+      "prompt": "What happens when facts remain 'isolated fragments' according to the writer?",
+      "options": {
+        "A": "Readers become easily swayed by confident rhetoric",
+        "B": "Scientific debates are resolved more quickly",
+        "C": "Counterarguments disappear naturally",
+        "D": "Paper books become unnecessary"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "eng-010",
+      "year": 2022,
+      "topic": "Comprehension",
+      "questionType": "comprehension",
+      "passageKey": "eng-2022-p2",
+      "instruction": "Read Passage II carefully and answer the question.",
+      "prompt": "The word 'darts' in the first sentence most nearly means",
+      "options": {
+        "A": "anchors",
+        "B": "deepens",
+        "C": "flits rapidly",
+        "D": "withdraws slowly"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-011",
+      "year": 2023,
+      "topic": "Nearest in Meaning",
+      "instruction": "Choose the option nearest in meaning to the word in quotes.",
+      "prompt": "The committee decided to 'rescind' its earlier directive after reviewing fresh evidence.",
+      "options": {
+        "A": "enforce",
+        "B": "revoke",
+        "C": "postpone",
+        "D": "publicize"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-012",
+      "year": 2023,
+      "topic": "Nearest in Meaning",
+      "instruction": "Choose the option nearest in meaning to the word in quotes.",
+      "prompt": "Her 'laconic' reply left the reporters wishing she had elaborated further.",
+      "options": {
+        "A": "brief",
+        "B": "hostile",
+        "C": "lengthy",
+        "D": "ambiguous"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "eng-013",
+      "year": 2023,
+      "topic": "Nearest in Meaning",
+      "instruction": "Choose the option nearest in meaning to the word in quotes.",
+      "prompt": "The witness gave a 'candid' account of what transpired at the meeting.",
+      "options": {
+        "A": "rehearsed",
+        "B": "frank",
+        "C": "vague",
+        "D": "reluctant"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-014",
+      "year": 2023,
+      "topic": "Nearest in Meaning",
+      "instruction": "Choose the option nearest in meaning to the word in quotes.",
+      "prompt": "Unchecked erosion will 'exacerbate' the flooding problem in the valley.",
+      "options": {
+        "A": "relieve",
+        "B": "explain",
+        "C": "worsen",
+        "D": "contain"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-015",
+      "year": 2023,
+      "topic": "Nearest in Meaning",
+      "instruction": "Choose the option nearest in meaning to the word in quotes.",
+      "prompt": "The engineer's 'meticulous' inspection prevented a costly breakdown.",
+      "options": {
+        "A": "hasty",
+        "B": "routine",
+        "C": "thorough",
+        "D": "expensive"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-016",
+      "year": 2022,
+      "topic": "Nearest in Meaning",
+      "instruction": "Choose the option nearest in meaning to the word in quotes.",
+      "prompt": "After years of drought, the villagers welcomed the 'copious' rainfall.",
+      "options": {
+        "A": "abundant",
+        "B": "sudden",
+        "C": "mild",
+        "D": "unseasonal"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "eng-017",
+      "year": 2022,
+      "topic": "Nearest in Meaning",
+      "instruction": "Choose the option nearest in meaning to the word in quotes.",
+      "prompt": "The manager refused to 'condone' lateness among the new interns.",
+      "options": {
+        "A": "report",
+        "B": "punish",
+        "C": "tolerate",
+        "D": "record"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-018",
+      "year": 2022,
+      "topic": "Nearest in Meaning",
+      "instruction": "Choose the option nearest in meaning to the word in quotes.",
+      "prompt": "The speaker made a 'cogent' case for investing in vocational schools.",
+      "options": {
+        "A": "convincing",
+        "B": "circular",
+        "C": "hesitant",
+        "D": "emotional"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "eng-019",
+      "year": 2022,
+      "topic": "Nearest in Meaning",
+      "instruction": "Choose the option nearest in meaning to the word in quotes.",
+      "prompt": "His 'frugality' enabled him to save enough capital to open a workshop.",
+      "options": {
+        "A": "generosity",
+        "B": "thrift",
+        "C": "ambition",
+        "D": "impatience"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-020",
+      "year": 2021,
+      "topic": "Nearest in Meaning",
+      "instruction": "Choose the option nearest in meaning to the word in quotes.",
+      "prompt": "The diplomat used 'tact' to defuse the heated dispute.",
+      "options": {
+        "A": "force",
+        "B": "delay",
+        "C": "diplomacy",
+        "D": "secrecy"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-021",
+      "year": 2023,
+      "topic": "Opposite in Meaning",
+      "instruction": "Choose the option most nearly opposite in meaning to the word in quotes.",
+      "prompt": "While the principal remained 'optimistic' about the results, the coach sounded quite",
+      "options": {
+        "A": "enthusiastic",
+        "B": "pessimistic",
+        "C": "neutral",
+        "D": "confident"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-022",
+      "year": 2023,
+      "topic": "Opposite in Meaning",
+      "instruction": "Choose the option most nearly opposite in meaning to the word in quotes.",
+      "prompt": "The once 'arid' plains were transformed into fertile farmland by irrigation.",
+      "options": {
+        "A": "dusty",
+        "B": "rocky",
+        "C": "lush",
+        "D": "barren"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-023",
+      "year": 2023,
+      "topic": "Opposite in Meaning",
+      "instruction": "Choose the option most nearly opposite in meaning to the word in quotes.",
+      "prompt": "Far from being 'ephemeral', the treaty established lasting peace.",
+      "options": {
+        "A": "fragile",
+        "B": "permanent",
+        "C": "secret",
+        "D": "unpopular"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-024",
+      "year": 2023,
+      "topic": "Opposite in Meaning",
+      "instruction": "Choose the option most nearly opposite in meaning to the word in quotes.",
+      "prompt": "The suspect's 'evasive' answers contrasted sharply with his colleague's",
+      "options": {
+        "A": "direct",
+        "B": "nervous",
+        "C": "brief",
+        "D": "guarded"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "eng-025",
+      "year": 2022,
+      "topic": "Opposite in Meaning",
+      "instruction": "Choose the option most nearly opposite in meaning to the word in quotes.",
+      "prompt": "Rather than 'aggravate' the disagreement, the mediator sought to",
+      "options": {
+        "A": "expose",
+        "B": "widen",
+        "C": "appease",
+        "D": "ignore"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-026",
+      "year": 2022,
+      "topic": "Opposite in Meaning",
+      "instruction": "Choose the option most nearly opposite in meaning to the word in quotes.",
+      "prompt": "His 'indolent' habits were unacceptable to an otherwise hardworking team.",
+      "options": {
+        "A": "careless",
+        "B": "diligent",
+        "C": "arrogant",
+        "D": "timid"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-027",
+      "year": 2022,
+      "topic": "Opposite in Meaning",
+      "instruction": "Choose the option most nearly opposite in meaning to the word in quotes.",
+      "prompt": "The professor gave a 'lucid' explanation of a topic students usually find",
+      "options": {
+        "A": "obscure",
+        "B": "vivid",
+        "C": "practical",
+        "D": "elementary"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "eng-028",
+      "year": 2021,
+      "topic": "Opposite in Meaning",
+      "instruction": "Choose the option most nearly opposite in meaning to the word in quotes.",
+      "prompt": "Though the hall appeared 'sparse' at noon, it was packed by evening.",
+      "options": {
+        "A": "empty",
+        "B": "quiet",
+        "C": "dense",
+        "D": "dim"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-029",
+      "year": 2021,
+      "topic": "Opposite in Meaning",
+      "instruction": "Choose the option most nearly opposite in meaning to the word in quotes.",
+      "prompt": "A 'benevolent' ruler earns loyalty where a cruel one breeds fear.",
+      "options": {
+        "A": "malevolent",
+        "B": "generous",
+        "C": "patient",
+        "D": "cautious"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "eng-030",
+      "year": 2021,
+      "topic": "Opposite in Meaning",
+      "instruction": "Choose the option most nearly opposite in meaning to the word in quotes.",
+      "prompt": "Her 'spontaneous' applause differed from the audience's calculated silence.",
+      "options": {
+        "A": "loud",
+        "B": "premeditated",
+        "C": "warm",
+        "D": "sincere"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-031",
+      "year": 2023,
+      "topic": "Structure & Grammar",
+      "instruction": "Choose the option that best completes the sentence.",
+      "prompt": "Neither the principal nor the teachers _____ aware of the sudden schedule change.",
+      "options": {
+        "A": "was",
+        "B": "is",
+        "C": "were",
+        "D": "has been"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-032",
+      "year": 2023,
+      "topic": "Structure & Grammar",
+      "instruction": "Choose the option that best completes the sentence.",
+      "prompt": "Scarcely had the train pulled out of the station _____ the rain began to pour.",
+      "options": {
+        "A": "than",
+        "B": "when",
+        "C": "then",
+        "D": "while"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-033",
+      "year": 2023,
+      "topic": "Structure & Grammar",
+      "instruction": "Choose the option that best completes the sentence.",
+      "prompt": "The board insisted that the treasurer _____ the financial statement before Friday.",
+      "options": {
+        "A": "submits",
+        "B": "submitted",
+        "C": "submit",
+        "D": "will submit"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-034",
+      "year": 2023,
+      "topic": "Structure & Grammar",
+      "instruction": "Choose the option that best completes the sentence.",
+      "prompt": "By this time next year, Ngozi _____ her clinical rotation in Ibadan.",
+      "options": {
+        "A": "will have completed",
+        "B": "has completed",
+        "C": "would complete",
+        "D": "is completing"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "eng-035",
+      "year": 2023,
+      "topic": "Structure & Grammar",
+      "instruction": "Choose the option that best completes the sentence.",
+      "prompt": "Had Chidi checked the fuel gauge earlier, he _____ stranded on the expressway.",
+      "options": {
+        "A": "will not be",
+        "B": "would not have been",
+        "C": "had not been",
+        "D": "was not"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-036",
+      "year": 2023,
+      "topic": "Structure & Grammar",
+      "instruction": "Choose the option that best completes the sentence.",
+      "prompt": "The committee congratulated the laureate _____ her groundbreaking research.",
+      "options": {
+        "A": "for",
+        "B": "with",
+        "C": "on",
+        "D": "over"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-037",
+      "year": 2022,
+      "topic": "Structure & Grammar",
+      "instruction": "Choose the option that best completes the sentence.",
+      "prompt": "Each of the shortlisted candidates _____ asked to bring original certificates.",
+      "options": {
+        "A": "were",
+        "B": "are",
+        "C": "have been",
+        "D": "was"
+      },
+      "correctOption": "D"
+    },
+    {
+      "id": "eng-038",
+      "year": 2022,
+      "topic": "Structure & Grammar",
+      "instruction": "Choose the option that best completes the sentence.",
+      "prompt": "You haven't submitted your laboratory report yet, _____?",
+      "options": {
+        "A": "haven't you",
+        "B": "have you",
+        "C": "did you",
+        "D": "aren't you"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-039",
+      "year": 2022,
+      "topic": "Structure & Grammar",
+      "instruction": "Choose the option that best completes the sentence.",
+      "prompt": "The twins resemble each other so closely that I can hardly tell one _____ the other.",
+      "options": {
+        "A": "from",
+        "B": "to",
+        "C": "against",
+        "D": "with"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "eng-040",
+      "year": 2022,
+      "topic": "Structure & Grammar",
+      "instruction": "Choose the option that best completes the sentence.",
+      "prompt": "No sooner had the referee blown the whistle _____ the crowd erupted in cheers.",
+      "options": {
+        "A": "when",
+        "B": "until",
+        "C": "than",
+        "D": "before"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-041",
+      "year": 2022,
+      "topic": "Structure & Grammar",
+      "instruction": "Choose the option that best completes the sentence.",
+      "prompt": "The new bridge, together with two feeder roads, _____ commissioned last month.",
+      "options": {
+        "A": "were",
+        "B": "are",
+        "C": "have been",
+        "D": "was"
+      },
+      "correctOption": "D"
+    },
+    {
+      "id": "eng-042",
+      "year": 2022,
+      "topic": "Structure & Grammar",
+      "instruction": "Choose the option that best completes the sentence.",
+      "prompt": "She prefers reading historical novels _____ watching late-night television.",
+      "options": {
+        "A": "than",
+        "B": "to",
+        "C": "more than",
+        "D": "over"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-043",
+      "year": 2021,
+      "topic": "Structure & Grammar",
+      "instruction": "Choose the option that best completes the sentence.",
+      "prompt": "If I _____ you, I would verify the dosage with the pharmacist first.",
+      "options": {
+        "A": "was",
+        "B": "am",
+        "C": "were",
+        "D": "will be"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-044",
+      "year": 2021,
+      "topic": "Structure & Grammar",
+      "instruction": "Choose the option that best completes the sentence.",
+      "prompt": "The accused was acquitted _____ all charges after the alibi held up.",
+      "options": {
+        "A": "of",
+        "B": "from",
+        "C": "with",
+        "D": "against"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "eng-045",
+      "year": 2021,
+      "topic": "Structure & Grammar",
+      "instruction": "Choose the option that best completes the sentence.",
+      "prompt": "It is high time we _____ serious attention to preventive healthcare.",
+      "options": {
+        "A": "pay",
+        "B": "paid",
+        "C": "are paying",
+        "D": "will pay"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-046",
+      "year": 2021,
+      "topic": "Structure & Grammar",
+      "instruction": "Choose the option that best completes the sentence.",
+      "prompt": "Hardly _____ the lecture begun when the power supply flickered.",
+      "options": {
+        "A": "had",
+        "B": "was",
+        "C": "did",
+        "D": "has"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "eng-047",
+      "year": 2021,
+      "topic": "Structure & Grammar",
+      "instruction": "Choose the option that best completes the sentence.",
+      "prompt": "The technician advised us against _____ the voltage regulator without earthing.",
+      "options": {
+        "A": "operate",
+        "B": "to operate",
+        "C": "operating",
+        "D": "operated"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-048",
+      "year": 2021,
+      "topic": "Structure & Grammar",
+      "instruction": "Choose the option that best completes the sentence.",
+      "prompt": "One of the microscopes in the biology laboratory _____ out of calibration.",
+      "options": {
+        "A": "are",
+        "B": "were",
+        "C": "is",
+        "D": "have been"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-049",
+      "year": 2023,
+      "topic": "Idioms & Usage",
+      "instruction": "Choose the option that best explains the meaning of the idiomatic expression.",
+      "prompt": "When the auditor arrived unannounced, the clerk was caught 'red-handed'. This means he was",
+      "options": {
+        "A": "caught in the very act of wrongdoing",
+        "B": "injured while handling red ink",
+        "C": "praised for keeping tidy ledgers",
+        "D": "dismissed without a hearing"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "eng-050",
+      "year": 2023,
+      "topic": "Idioms & Usage",
+      "instruction": "Choose the option that best explains the meaning of the idiomatic expression.",
+      "prompt": "After failing twice, Bola decided to 'turn over a new leaf'. This means she",
+      "options": {
+        "A": "dropped out of the program",
+        "B": "changed her conduct for the better",
+        "C": "blamed her study partner",
+        "D": "submitted the exact same notes"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-051",
+      "year": 2022,
+      "topic": "Idioms & Usage",
+      "instruction": "Choose the option that best explains the meaning of the idiomatic expression.",
+      "prompt": "To 'burn the midnight oil' means to",
+      "options": {
+        "A": "waste household fuel carelessly",
+        "B": "work or study late into the night",
+        "C": "start an argument over minor details",
+        "D": "retire early before dusk"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-052",
+      "year": 2022,
+      "topic": "Idioms & Usage",
+      "instruction": "Choose the option that best explains the meaning of the idiomatic expression.",
+      "prompt": "The new policy turned out to be 'a blessing in disguise' because it",
+      "options": {
+        "A": "seemed unfortunate at first but brought good results",
+        "B": "failed immediately after launch",
+        "C": "was drafted behind closed doors",
+        "D": "favored only senior officials"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "eng-053",
+      "year": 2021,
+      "topic": "Idioms & Usage",
+      "instruction": "Choose the option that best explains the meaning of the idiomatic expression.",
+      "prompt": "Saying that two rivals 'buried the hatchet' means they",
+      "options": {
+        "A": "hid evidence from the police",
+        "B": "ended their quarrel and made peace",
+        "C": "postponed a scheduled match",
+        "D": "competed for the same prize"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-054",
+      "year": 2023,
+      "topic": "Oral English",
+      "instruction": "Choose the word that has the SAME vowel sound as the capitalized letters.",
+      "prompt": "sEEk",
+      "options": {
+        "A": "sit",
+        "B": "bread",
+        "C": "key",
+        "D": "great"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-055",
+      "year": 2023,
+      "topic": "Oral English",
+      "instruction": "Choose the word that has the SAME consonant sound as the capitalized letters.",
+      "prompt": "CHair",
+      "options": {
+        "A": "machine",
+        "B": "chemistry",
+        "C": "nature",
+        "D": "chaos"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-056",
+      "year": 2023,
+      "topic": "Oral English",
+      "instruction": "Choose the option with the correct primary stress pattern.",
+      "prompt": "photography",
+      "options": {
+        "A": "PHO-to-gra-phy",
+        "B": "pho-TO-gra-phy",
+        "C": "pho-to-GRA-phy",
+        "D": "pho-to-gra-PHY"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-057",
+      "year": 2022,
+      "topic": "Oral English",
+      "instruction": "Choose the word that has the SAME vowel sound as the capitalized letters.",
+      "prompt": "cOUp",
+      "options": {
+        "A": "cup",
+        "B": "shoe",
+        "C": "look",
+        "D": "cough"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-058",
+      "year": 2022,
+      "topic": "Oral English",
+      "instruction": "Choose the word that has the SAME consonant sound as the capitalized letters.",
+      "prompt": "THough",
+      "options": {
+        "A": "thin",
+        "B": "breath",
+        "C": "breathe",
+        "D": "thank"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-059",
+      "year": 2022,
+      "topic": "Oral English",
+      "instruction": "Choose the option with the correct primary stress pattern.",
+      "prompt": "information",
+      "options": {
+        "A": "IN-for-ma-tion",
+        "B": "in-FOR-ma-tion",
+        "C": "in-for-MA-tion",
+        "D": "in-for-ma-TION"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-060",
+      "year": 2021,
+      "topic": "Oral English",
+      "instruction": "Choose the word that has the SAME vowel sound as the capitalized letters.",
+      "prompt": "bIRd",
+      "options": {
+        "A": "beard",
+        "B": "bed",
+        "C": "nurse",
+        "D": "bar"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-061",
+      "year": 2021,
+      "topic": "Oral English",
+      "instruction": "Choose the word that rhymes with the given word.",
+      "prompt": "reign",
+      "options": {
+        "A": "foreign",
+        "B": "brain",
+        "C": "sign",
+        "D": "mean"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-062",
+      "year": 2021,
+      "topic": "Emphatic Stress",
+      "instruction": "Choose the question to which the sentence gives the best answer, focusing on the capitalized word.",
+      "prompt": "ADEBISI travelled to Kano by train yesterday.",
+      "options": {
+        "A": "Where did Adebisi travel to yesterday?",
+        "B": "How did Adebisi travel to Kano yesterday?",
+        "C": "Who travelled to Kano by train yesterday?",
+        "D": "When did Adebisi travel to Kano by train?"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-063",
+      "year": 2021,
+      "topic": "Structure & Grammar",
+      "instruction": "Choose the option that best completes the sentence.",
+      "prompt": "The library has ordered twenty copies of _____ edition of the atlas.",
+      "options": {
+        "A": "the most latest",
+        "B": "the latest",
+        "C": "a more latest",
+        "D": "latest"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "eng-064",
+      "year": 2021,
+      "topic": "Nearest in Meaning",
+      "instruction": "Choose the option nearest in meaning to the word in quotes.",
+      "prompt": "The committee reached a 'unanimous' decision to modernize the lab.",
+      "options": {
+        "A": "divided",
+        "B": "tentative",
+        "C": "fully agreed",
+        "D": "delayed"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "eng-065",
+      "year": 2021,
+      "topic": "Opposite in Meaning",
+      "instruction": "Choose the option most nearly opposite in meaning to the word in quotes.",
+      "prompt": "Instead of remaining 'rigid' on the deadline, the supervisor was",
+      "options": {
+        "A": "strict",
+        "B": "flexible",
+        "C": "harsh",
+        "D": "silent"
+      },
+      "correctOption": "B"
+    }
+  ]
+}

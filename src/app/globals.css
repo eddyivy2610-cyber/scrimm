@@ -2,21 +2,13 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --foreground: #1f2937;
+  --jamb-green: #32681d;
+  --jamb-green-dark: #255015;
+  --jamb-crimson: #9f3318;
+  --jamb-timer: #ee4216;
+  --jamb-blue: #1a56db;
+  --jamb-next: #249b4e;
 }
 
 body {
