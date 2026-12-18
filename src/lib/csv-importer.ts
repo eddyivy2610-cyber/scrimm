@@ -443,60 +443,71 @@ export async function importQuestionsFromCsv(input: {
     await connectDB();
 
     const passageObjectIds = new Map<string, unknown>();
-    for (const [key, p] of passagesByKey.entries()) {
-      const passageHash = crypto
-        .createHash("sha256")
-        .update(`${key}|${p.body}`)
-        .digest("hex");
-      const doc = await Passage.findOneAndUpdate(
-        { sourceHash: passageHash },
-        {
-          $set: {
-            sourceHash: passageHash,
-            sourceId: key,
-            subject: p.subject,
-            year: p.year,
-            title: p.title,
-            body: p.body,
+    const passageEntries = [...passagesByKey.entries()];
+    if (passageEntries.length > 0) {
+      await Passage.bulkWrite(
+        passageEntries.map(([key, p]) => ({
+          updateOne: {
+            filter: { sourceKey: key },
+            update: {
+              $set: {
+                sourceKey: key,
+                subject: p.subject,
+                year: p.year,
+                title: p.title,
+                body: p.body,
+              },
+            },
+            upsert: true,
           },
-        },
-        { upsert: true, returnDocument: "after" }
-      ).lean();
-      if (doc) passageObjectIds.set(key, doc._id);
+        })),
+        { ordered: false }
+      );
+
+      const savedPassages = await Passage.find({
+        sourceKey: { $in: passageEntries.map(([key]) => key) },
+      })
+        .select("_id sourceKey")
+        .lean();
+      for (const doc of savedPassages) {
+        passageObjectIds.set(doc.sourceKey, doc._id);
+      }
     }
 
-    for (const q of validQuestions) {
-      const existing = await Question.findOne({ sourceHash: q.sourceHash })
-        .select("_id")
-        .lean();
-      await Question.findOneAndUpdate(
-        { sourceHash: q.sourceHash },
-        {
-          $set: {
-            sourceHash: q.sourceHash,
-            sourceId: q.sourceId,
-            sourceFile: "admin-csv-import",
-            subject: q.subject,
-            year: q.year,
-            topic: q.topic,
-            difficulty: q.difficulty,
-            questionType: q.questionType,
-            passageId: q.passageKey
-              ? (passageObjectIds.get(q.passageKey) ?? null)
-              : null,
-            instruction: q.instruction,
-            prompt: q.prompt,
-            imageUrl: q.imageUrl,
-            options: q.options,
-            correctOption: q.correctOption,
-            explanation: q.explanation,
-            isActive: true,
+    if (validQuestions.length > 0) {
+      const bulkResult = await Question.bulkWrite(
+        validQuestions.map((q) => ({
+          updateOne: {
+            filter: { sourceHash: q.sourceHash },
+            update: {
+              $set: {
+                sourceHash: q.sourceHash,
+                sourceId: q.sourceId,
+                sourceFile: "admin-csv-import",
+                subject: q.subject,
+                year: q.year,
+                topic: q.topic,
+                difficulty: q.difficulty,
+                questionType: q.questionType,
+                passageId: q.passageKey
+                  ? (passageObjectIds.get(q.passageKey) ?? null)
+                  : null,
+                instruction: q.instruction,
+                prompt: q.prompt,
+                imageUrl: q.imageUrl,
+                options: q.options,
+                correctOption: q.correctOption,
+                explanation: q.explanation,
+                isActive: true,
+              },
+            },
+            upsert: true,
           },
-        },
-        { upsert: true }
+        })),
+        { ordered: false }
       );
-      if (existing) updated++;
-      else inserted++;
+      inserted = bulkResult.upsertedCount ?? 0;
+      updated = bulkResult.matchedCount ?? 0;
     }
   } else {
     const existingList = readLocalImportedQuestions();

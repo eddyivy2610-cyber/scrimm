@@ -6,6 +6,8 @@ import {
 } from "@/lib/csv-importer";
 import { assertSameOrigin, noStoreJson } from "@/lib/security";
 
+export const maxDuration = 60;
+
 export async function GET() {
   const auth = await requireAdminPermission("manage_questions");
   if (auth.response) return auth.response;
@@ -51,11 +53,24 @@ export async function POST(request: Request) {
     );
   }
 
-  const report = await importQuestionsFromCsv({
-    csvText,
-    adminId: auth.user.id,
-    dryRun: Boolean(body.dryRun),
-  });
+  try {
+    const report = await importQuestionsFromCsv({
+      csvText,
+      adminId: auth.user.id,
+      dryRun: Boolean(body.dryRun),
+    });
 
-  return noStoreJson({ report });
+    return noStoreJson({ report });
+  } catch (err) {
+    console.error("[import-csv] failed:", err);
+    return noStoreJson(
+      {
+        error:
+          err instanceof Error
+            ? `CSV import failed: ${err.message}`
+            : "CSV import failed due to a server error.",
+      },
+      { status: 500 }
+    );
+  }
 }

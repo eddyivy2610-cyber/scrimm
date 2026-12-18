@@ -1,5 +1,13 @@
+import dns from "node:dns";
 import { ADMIN_ROLES, type AdminRole } from "../src/lib/admin-permissions";
 import { createOrUpdateAdminAccount } from "../src/lib/admin-store";
+
+// Avoid Windows/ISP DNS SRV failures (querySrv EBADRESP / ECONNREFUSED) when connecting to MongoDB Atlas from CLI
+try {
+  dns.setServers(["8.8.8.8", "1.1.1.1"]);
+} catch {
+  // fall back to system DNS if restricted
+}
 
 async function main() {
   const [emailArg, passwordArg, fullNameArg, roleArg] = process.argv.slice(2);
