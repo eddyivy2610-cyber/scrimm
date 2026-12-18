@@ -1,0 +1,1223 @@
+{
+  "subject": "English",
+  "passages": [
+    {
+      "_id": "2018-A",
+      "year": 2018,
+      "label": "PASSAGE A",
+      "type": "comprehension",
+      "text": "Returning home after a decade and half abroad, our Geography master remained incurably addicted to foreign ways and ideas for years after landing here. He would forever stick to his theory of Africans suffering from a curse inflicted on them by the Almighty God for some heinous sins committed centuries ago. He would, in support of this theory, ask listeners: \"Why would our mosquito inflict deadly malaria on us whereas the British mosquito does not bite? Why aren't there poisonous snakes in Britain whereas here most snakes are deadly? Why should the deadly sickle cell disease be peculiar to the black race?\" Of course, he hardly waits for answers to these and similar questions before jumping to the same inevitable conclusion. However, he met his match one day when a new student joined the class and heard the litany we were used to. The new boy calmly said, \"Sir, I happen to know a few white men who suffer from the sickle cell disease; some are Italians and some are Spanish. The mosquito is equally deadly in India, South-east Asian Countries and South America. The United States and some other South American Countries have their deadly snakes. And, Sir, I know many white men, some of them British, who would prefer our brilliant sunshine to their horribly cold winter.\" And he sat down. I had never, before that day, seen our master so consumed with anger. He directed a burning look at the poor boy, who had no answer to this new battle. Without as much as saying a single word, the master stalked out of the classroom. Needless to say, our anger was turned on the new boy, who had decided to rock the boat without taking the time to sound the water. A delegation was sent to the master to apologise to him. He was appeased. But we all noticed something rather unusual thereafter never again did he dwell on the issue of Africans being the cursed People.",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-B",
+      "year": 2018,
+      "label": "Passage B",
+      "type": "cloze",
+      "text": "Mankind has been ravaged by many virus and ...7... diseases such as measles, tuberculosis, diarrhoea and many others including ...8... known also as the ...9... cold. Outbreaks of many of these diseases have been brought under control in the last fifty years. Some ...10... like measles and whooping cough still pose a great danger to younger children. The ...11... of measles are more easily ...12... than those of whooping cough. Unlike that of many others, the virus of measles more easily remain ...13... for hundreds of years. However, once you have had an ...14... of this dreadful disease, you develop an ...15... which is almost complete and long lasting. Modern science has made available ...16... to prevent many childhood diseases and this is the only guarantee of ...17... from these scourges. More effective treatment of complication arising from these childhood diseases using penicillin and other ...18... has also helped to reduce the ...19... rate among children. It is universally accepted that good ...20... is the right of every human being and children. You do not have to die from these diseases which wiped out the whole ...21... in the Middle Ages. We have today ...22... drugs which give protection against most childhood diseases.",
+      "parseStatus": "ok"
+    }
+  ],
+  "questions": [
+    {
+      "_id": "2018-1",
+      "year": 2018,
+      "number": 1,
+      "passageId": "2018-A",
+      "novel": null,
+      "instruction": "Read the following passage and answer the questions that follow.",
+      "stem": "What point of view is the Geography master fond of advancing?",
+      "targetSpan": null,
+      "options": {
+        "A": "Africans are infested with all kinds of problem",
+        "B": "Only the white men are free from deadly diseases",
+        "C": "The Almighty God is punishing Africans for sins they committed long ago.",
+        "D": "God did not curse the white people."
+      },
+      "answer": "C",
+      "topic": "comprehension",
+      "subtopic": "reading_comp",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-2",
+      "year": 2018,
+      "number": 2,
+      "passageId": "2018-A",
+      "novel": null,
+      "instruction": "Read the following passage and answer the questions that follow.",
+      "stem": "Which of the following arguments did he not use to support his views?",
+      "targetSpan": null,
+      "options": {
+        "A": "In Africa, the mosquito causes deadly malaria whereas in Britain, it doesn't bite or cause malaria",
+        "B": "There is malaria both in Britain and in African Countries",
+        "C": "The snakes in Africa are deadly but those in Britain are harmless",
+        "D": "The sickle cell disease is peculiar to the black race."
+      },
+      "answer": "B",
+      "topic": "comprehension",
+      "subtopic": "reading_comp",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-3",
+      "year": 2018,
+      "number": 3,
+      "passageId": "2018-A",
+      "novel": null,
+      "instruction": "Read the following passage and answer the questions that follow.",
+      "stem": "\"...rock the boat\" What figure of speech is this expression?",
+      "targetSpan": "rock the boat",
+      "options": {
+        "A": "Simile",
+        "B": "Metaphor",
+        "C": "Personification",
+        "D": "Hyperbole"
+      },
+      "answer": "B",
+      "topic": "comprehension",
+      "subtopic": "reading_comp",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-4",
+      "year": 2018,
+      "number": 4,
+      "passageId": "2018-A",
+      "novel": null,
+      "instruction": "Read the following passage and answer the questions that follow.",
+      "stem": "What extra argument did the new boy offer after countering each of the master's points?",
+      "targetSpan": null,
+      "options": {
+        "A": "There are problems especially in Africa",
+        "B": "There are deadly snakes both in America and Africa",
+        "C": "There are harmless snakes in Britain",
+        "D": "Many white men prefer the African climate to their own."
+      },
+      "answer": "D",
+      "topic": "comprehension",
+      "subtopic": "reading_comp",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-5",
+      "year": 2018,
+      "number": 5,
+      "passageId": "2018-A",
+      "novel": null,
+      "instruction": "Read the following passage and answer the questions that follow.",
+      "stem": "Why do you think the master fought back with his look rather than with further argument?",
+      "targetSpan": null,
+      "options": {
+        "A": "He knew that the boy's points were valid",
+        "B": "He had answers to the boy's argument",
+        "C": "He went out to sort for the boy's argument",
+        "D": "He already made up his mind on his points."
+      },
+      "answer": "A",
+      "topic": "comprehension",
+      "subtopic": "reading_comp",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-6",
+      "year": 2018,
+      "number": 6,
+      "passageId": "2018-A",
+      "novel": null,
+      "instruction": "Read the following passage and answer the questions that follow.",
+      "stem": "\"...who had no answer to this new battle\". What grammatical name is given to the above passage expression as it is used in the passage?",
+      "targetSpan": "who had no answer to this new battle",
+      "options": {
+        "A": "(non-defining) relative clause",
+        "B": "Adverbial clause",
+        "C": "Subordinate clause",
+        "D": "Main clause"
+      },
+      "answer": "A",
+      "topic": "comprehension",
+      "subtopic": "reading_comp",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-7",
+      "year": 2018,
+      "number": 7,
+      "passageId": "2018-B",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 7 in Passage B",
+      "targetSpan": null,
+      "options": {
+        "A": "germ",
+        "B": "bacterial",
+        "C": "dirty",
+        "D": "mosquito"
+      },
+      "answer": "B",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-8",
+      "year": 2018,
+      "number": 8,
+      "passageId": "2018-B",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 8 in Passage B",
+      "targetSpan": null,
+      "options": {
+        "A": "catarrh",
+        "B": "runny-nose",
+        "C": "headache",
+        "D": "influenza"
+      },
+      "answer": "A",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-9",
+      "year": 2018,
+      "number": 9,
+      "passageId": "2018-B",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 9 in Passage B",
+      "targetSpan": null,
+      "options": {
+        "A": "common",
+        "B": "sporadic",
+        "C": "universal",
+        "D": "regular"
+      },
+      "answer": "A",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-10",
+      "year": 2018,
+      "number": 10,
+      "passageId": "2018-B",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 10 in Passage B",
+      "targetSpan": null,
+      "options": {
+        "A": "pains",
+        "B": "fevers",
+        "C": "infection",
+        "D": "traces"
+      },
+      "answer": "C",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-11",
+      "year": 2018,
+      "number": 11,
+      "passageId": "2018-B",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 11 in Passage B",
+      "targetSpan": null,
+      "options": {
+        "A": "symptoms",
+        "B": "appearance",
+        "C": "feels",
+        "D": "signs"
+      },
+      "answer": "A",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-12",
+      "year": 2018,
+      "number": 12,
+      "passageId": "2018-B",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 12 in Passage B",
+      "targetSpan": null,
+      "options": {
+        "A": "diagnosed",
+        "B": "treated",
+        "C": "dealt with",
+        "D": "handled"
+      },
+      "answer": "A",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-13",
+      "year": 2018,
+      "number": 13,
+      "passageId": "2018-B",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 13 in Passage B",
+      "targetSpan": null,
+      "options": {
+        "A": "unchanged",
+        "B": "constant",
+        "C": "undiscovered",
+        "D": "erratic"
+      },
+      "answer": "A",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-14",
+      "year": 2018,
+      "number": 14,
+      "passageId": "2018-B",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 14 in Passage B",
+      "targetSpan": null,
+      "options": {
+        "A": "epidemic",
+        "B": "encounter",
+        "C": "attack",
+        "D": "indisposition"
+      },
+      "answer": "C",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-15",
+      "year": 2018,
+      "number": 15,
+      "passageId": "2018-B",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 15 in Passage B",
+      "targetSpan": null,
+      "options": {
+        "A": "impurity",
+        "B": "armour",
+        "C": "immunity",
+        "D": "ability"
+      },
+      "answer": "C",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-16",
+      "year": 2018,
+      "number": 16,
+      "passageId": "2018-B",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 16 in Passage B",
+      "targetSpan": null,
+      "options": {
+        "A": "injections",
+        "B": "medicine",
+        "C": "tablets",
+        "D": "vaccines"
+      },
+      "answer": "D",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-17",
+      "year": 2018,
+      "number": 17,
+      "passageId": "2018-B",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 17 in Passage B",
+      "targetSpan": null,
+      "options": {
+        "A": "freedom",
+        "B": "discharge",
+        "C": "cure",
+        "D": "protection"
+      },
+      "answer": "D",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-18",
+      "year": 2018,
+      "number": 18,
+      "passageId": "2018-B",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 18 in Passage B",
+      "targetSpan": null,
+      "options": {
+        "A": "relievers",
+        "B": "treatments",
+        "C": "antibiotics",
+        "D": "pills"
+      },
+      "answer": "C",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-19",
+      "year": 2018,
+      "number": 19,
+      "passageId": "2018-B",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 19 in Passage B",
+      "targetSpan": null,
+      "options": {
+        "A": "high",
+        "B": "mortality",
+        "C": "killing",
+        "D": "dangerous"
+      },
+      "answer": "B",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-20",
+      "year": 2018,
+      "number": 20,
+      "passageId": "2018-B",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 20 in Passage B",
+      "targetSpan": null,
+      "options": {
+        "A": "health",
+        "B": "body",
+        "C": "sense",
+        "D": "development"
+      },
+      "answer": "A",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-21",
+      "year": 2018,
+      "number": 21,
+      "passageId": "2018-B",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 21 in Passage B",
+      "targetSpan": null,
+      "options": {
+        "A": "countries",
+        "B": "areas",
+        "C": "communities",
+        "D": "states"
+      },
+      "answer": "C",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-22",
+      "year": 2018,
+      "number": 22,
+      "passageId": "2018-B",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 22 in Passage B",
+      "targetSpan": null,
+      "options": {
+        "A": "bitter",
+        "B": "lovely",
+        "C": "potent",
+        "D": "marvelous"
+      },
+      "answer": "C",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-23",
+      "year": 2018,
+      "number": 23,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the interpretation that you consider appropriate for each sentence.",
+      "stem": "When asked to state her side of the story, Bunmi started by beating about the bush. This means that Bunmi",
+      "targetSpan": null,
+      "options": {
+        "A": "went straight to the point",
+        "B": "was lost in great thought",
+        "C": "followed a bush path",
+        "D": "approached the subject without coming to the point."
+      },
+      "answer": "D",
+      "topic": "lexis",
+      "subtopic": "sentence_interpretation",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-24",
+      "year": 2018,
+      "number": 24,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the interpretation that you consider appropriate for each sentence.",
+      "stem": "The amount he donated was small. He said it was his widow's mite. This means that",
+      "targetSpan": null,
+      "options": {
+        "A": "he was a widow",
+        "B": "he was misery.",
+        "C": "it was all he could honestly afford",
+        "D": "he could have given more."
+      },
+      "answer": "C",
+      "topic": "lexis",
+      "subtopic": "sentence_interpretation",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-25",
+      "year": 2018,
+      "number": 25,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the interpretation that you consider appropriate for each sentence.",
+      "stem": "The friendship between Segun and Shehu has turned sour. This means that Segun and Shehu are",
+      "targetSpan": null,
+      "options": {
+        "A": "no longer friends",
+        "B": "still friends",
+        "C": "better friends now",
+        "D": "getting to understand each other."
+      },
+      "answer": "A",
+      "topic": "lexis",
+      "subtopic": "sentence_interpretation",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-26",
+      "year": 2018,
+      "number": 26,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the interpretation that you consider appropriate for each sentence.",
+      "stem": "The driver smelled a rat when the policemen asked him to stop. This means that the driver was",
+      "targetSpan": null,
+      "options": {
+        "A": "reckless",
+        "B": "suspicious",
+        "C": "careful",
+        "D": "offensive."
+      },
+      "answer": "B",
+      "topic": "lexis",
+      "subtopic": "sentence_interpretation",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-27",
+      "year": 2018,
+      "number": 27,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the interpretation that you consider appropriate for each sentence.",
+      "stem": "The students were advised to face their studies and let the sleeping dog lie. This means that the students should",
+      "targetSpan": null,
+      "options": {
+        "A": "obey the authorities",
+        "B": "organise them properly",
+        "C": "leave matters as they are now",
+        "D": "be as watchful as sleeping dogs."
+      },
+      "answer": "C",
+      "topic": "lexis",
+      "subtopic": "sentence_interpretation",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-28",
+      "year": 2018,
+      "number": 28,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the interpretation that you consider appropriate for each sentence.",
+      "stem": "From the way Ngozi behaves, it is obvious she is a greenhorn. This means that Ngozi is",
+      "targetSpan": null,
+      "options": {
+        "A": "arrogant",
+        "B": "cautious",
+        "C": "inexperienced",
+        "D": "uncivilised."
+      },
+      "answer": "C",
+      "topic": "lexis",
+      "subtopic": "sentence_interpretation",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-29",
+      "year": 2018,
+      "number": 29,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the interpretation that you consider appropriate for each sentence.",
+      "stem": "The economic situation is so bad that many wage earners are hardly able to make both ends meet. This means that",
+      "targetSpan": null,
+      "options": {
+        "A": "people's income exceed their expenditure",
+        "B": "most people are extravagant with their income",
+        "C": "people's earnings are not sufficient for their essential needs",
+        "D": "most people engage in activities that bring them extra pay."
+      },
+      "answer": "C",
+      "topic": "lexis",
+      "subtopic": "sentence_interpretation",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-30",
+      "year": 2018,
+      "number": 30,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the interpretation that you consider appropriate for each sentence.",
+      "stem": "Since I found out his hypocritical nature, I have been keeping him at arm's length. This means that I",
+      "targetSpan": null,
+      "options": {
+        "A": "avoid being familiar with him",
+        "B": "ignore his advice",
+        "C": "report him to the authority",
+        "D": "stop visiting him."
+      },
+      "answer": "A",
+      "topic": "lexis",
+      "subtopic": "sentence_interpretation",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-31",
+      "year": 2018,
+      "number": 31,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the interpretation that you consider appropriate for each sentence.",
+      "stem": "I knew Okoronkwo's father very well and I must say that his son is a chip off the old block. This means that Okoronkwo",
+      "targetSpan": null,
+      "options": {
+        "A": "has chosen the same career as his father",
+        "B": "is very much like his father",
+        "C": "is an extremely different sort of person from his father.",
+        "D": "has taken up a different profession from his father's."
+      },
+      "answer": "B",
+      "topic": "lexis",
+      "subtopic": "sentence_interpretation",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-32",
+      "year": 2018,
+      "number": 32,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the interpretation that you consider appropriate for each sentence.",
+      "stem": "The debating team was warned to make convincing points and not to play to the gallery. This means that the team should not",
+      "targetSpan": null,
+      "options": {
+        "A": "be selfish",
+        "B": "underrate opponents",
+        "C": "be over-confident",
+        "D": "attempt to win cheap popularity."
+      },
+      "answer": "D",
+      "topic": "lexis",
+      "subtopic": "sentence_interpretation",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-33",
+      "year": 2018,
+      "number": 33,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the interpretation that you consider appropriate for each sentence.",
+      "stem": "Anyone who thinks that he can succeed in life without working hard is living in a fool's paradise. This means that such a person",
+      "targetSpan": null,
+      "options": {
+        "A": "is having an illusion",
+        "B": "thinks other people are fools",
+        "C": "thinks that working is merely a joke.",
+        "D": "is on the verge of insanity."
+      },
+      "answer": "A",
+      "topic": "lexis",
+      "subtopic": "sentence_interpretation",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-34",
+      "year": 2018,
+      "number": 34,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option opposite in meaning to the word or phrase in italics.",
+      "stem": "I am happy to inform you that your boys are conscientious",
+      "targetSpan": "conscientious",
+      "options": {
+        "A": "industrious",
+        "B": "carefree",
+        "C": "careful",
+        "D": "corrupt"
+      },
+      "answer": "B",
+      "topic": "lexis",
+      "subtopic": "antonyms",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-35",
+      "year": 2018,
+      "number": 35,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option opposite in meaning to the word or phrase in italics.",
+      "stem": "My father is a very prosperous businessman.",
+      "targetSpan": "prosperous",
+      "options": {
+        "A": "ungrateful",
+        "B": "unscrupulous",
+        "C": "unskilled",
+        "D": "unsuccessful"
+      },
+      "answer": "D",
+      "topic": "lexis",
+      "subtopic": "antonyms",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-36",
+      "year": 2018,
+      "number": 36,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option opposite in meaning to the word or phrase in italics.",
+      "stem": "My hostess greeted her guest in a very relaxed manner",
+      "targetSpan": "relaxed",
+      "options": {
+        "A": "energetic",
+        "B": "athletic",
+        "C": "stiff",
+        "D": "perplexed"
+      },
+      "answer": "C",
+      "topic": "lexis",
+      "subtopic": "antonyms",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-37",
+      "year": 2018,
+      "number": 37,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option opposite in meaning to the word or phrase in italics.",
+      "stem": "Ayo takes his studies rather lightly",
+      "targetSpan": "lightly",
+      "options": {
+        "A": "humorously",
+        "B": "tediously",
+        "C": "carefully",
+        "D": "seriously"
+      },
+      "answer": "D",
+      "topic": "lexis",
+      "subtopic": "antonyms",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-38",
+      "year": 2018,
+      "number": 38,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option opposite in meaning to the word or phrase in italics.",
+      "stem": "The doctor was very gentle with his patients in the examining room",
+      "targetSpan": "gentle",
+      "options": {
+        "A": "harsh",
+        "B": "rude",
+        "C": "rough",
+        "D": "unkind"
+      },
+      "answer": "A",
+      "topic": "lexis",
+      "subtopic": "antonyms",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-39",
+      "year": 2018,
+      "number": 39,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option opposite in meaning to the word or phrase in italics.",
+      "stem": "The President took exception to the ignoble role the young man played in the matter",
+      "targetSpan": "ignoble",
+      "options": {
+        "A": "honourable",
+        "B": "embarrassing",
+        "C": "dishonourable",
+        "D": "extraordinary"
+      },
+      "answer": "A",
+      "topic": "lexis",
+      "subtopic": "antonyms",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-40",
+      "year": 2018,
+      "number": 40,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option opposite in meaning to the word or phrase in italics.",
+      "stem": "The man who had been seriously ill was convalescing at a seaside resort",
+      "targetSpan": "convalescing",
+      "options": {
+        "A": "regaining health",
+        "B": "deteriorating in health",
+        "C": "recuperating",
+        "D": "relaxing"
+      },
+      "answer": "B",
+      "topic": "lexis",
+      "subtopic": "antonyms",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-41",
+      "year": 2018,
+      "number": 41,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option opposite in meaning to the word or phrase in italics.",
+      "stem": "For millions of years, the world resources have remained boundless",
+      "targetSpan": "boundless",
+      "options": {
+        "A": "unlimited",
+        "B": "scarce",
+        "C": "indomitable",
+        "D": "limited"
+      },
+      "answer": "D",
+      "topic": "lexis",
+      "subtopic": "antonyms",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-42",
+      "year": 2018,
+      "number": 42,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option opposite in meaning to the word or phrase in italics.",
+      "stem": "The difference between the experimental procedures was imperceptible to me",
+      "targetSpan": "imperceptible",
+      "options": {
+        "A": "negligible",
+        "B": "significant",
+        "C": "obvious",
+        "D": "obscure"
+      },
+      "answer": "C",
+      "topic": "lexis",
+      "subtopic": "antonyms",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-43",
+      "year": 2018,
+      "number": 43,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option opposite in meaning to the word or phrase in italics.",
+      "stem": "His antipathy to religious ideas makes him unpopular",
+      "targetSpan": "antipathy",
+      "options": {
+        "A": "remedy",
+        "B": "Consciousness",
+        "C": "hostility",
+        "D": "receptiveness"
+      },
+      "answer": "D",
+      "topic": "lexis",
+      "subtopic": "antonyms",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-44",
+      "year": 2018,
+      "number": 44,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that best completes the gap(s).",
+      "stem": "He was _____ by the trickster.",
+      "targetSpan": null,
+      "options": {
+        "A": "assisted",
+        "B": "duped",
+        "C": "enjoined",
+        "D": "encouraged"
+      },
+      "answer": "B",
+      "topic": "structure",
+      "subtopic": "grammar",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-45",
+      "year": 2018,
+      "number": 45,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that best completes the gap(s).",
+      "stem": "When the soldiers saw that resistance was _____, they stopped fighting",
+      "targetSpan": null,
+      "options": {
+        "A": "inadequate",
+        "B": "inefficient",
+        "C": "futile",
+        "D": "successful"
+      },
+      "answer": "C",
+      "topic": "structure",
+      "subtopic": "grammar",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-46",
+      "year": 2018,
+      "number": 46,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that best completes the gap(s).",
+      "stem": "You should read all the _____ carefully before you decide where to go on holiday.",
+      "targetSpan": null,
+      "options": {
+        "A": "brochures",
+        "B": "prospectus",
+        "C": "tickets",
+        "D": "handouts"
+      },
+      "answer": "A",
+      "topic": "structure",
+      "subtopic": "grammar",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-47",
+      "year": 2018,
+      "number": 47,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that best completes the gap(s).",
+      "stem": "The Emir and Conqueror of the enemy territories _____ next week.",
+      "targetSpan": null,
+      "options": {
+        "A": "arrives",
+        "B": "are to arrive",
+        "C": "arrive",
+        "D": "are arriving"
+      },
+      "answer": "A",
+      "topic": "structure",
+      "subtopic": "grammar",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-48",
+      "year": 2018,
+      "number": 48,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that best completes the gap(s).",
+      "stem": "We ought to have visited the Governor, _____?",
+      "targetSpan": null,
+      "options": {
+        "A": "isn't it",
+        "B": "oughtn't we",
+        "C": "shouldn't we",
+        "D": "haven't"
+      },
+      "answer": "B",
+      "topic": "structure",
+      "subtopic": "grammar",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-49",
+      "year": 2018,
+      "number": 49,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that best completes the gap(s).",
+      "stem": "He didn't sense Obi's presence in the room, did he? _____",
+      "targetSpan": null,
+      "options": {
+        "A": "yes, he did",
+        "B": "No, he did",
+        "C": "Yes, he didn't",
+        "D": "No, he didn't"
+      },
+      "answer": "D",
+      "topic": "structure",
+      "subtopic": "grammar",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-50",
+      "year": 2018,
+      "number": 50,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that best completes the gap(s).",
+      "stem": "You can stay here _____ as you are quiet.",
+      "targetSpan": null,
+      "options": {
+        "A": "as long",
+        "B": "so long",
+        "C": "in a much",
+        "D": "for as long"
+      },
+      "answer": "A",
+      "topic": "structure",
+      "subtopic": "grammar",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-51",
+      "year": 2018,
+      "number": 51,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option nearest in meaning to the word(s) or phrase in italics.",
+      "stem": "The witness averred that she had seen Dosun at the scene of the crime",
+      "targetSpan": "averred",
+      "options": {
+        "A": "argued",
+        "B": "confirmed",
+        "C": "denied",
+        "D": "affirmed"
+      },
+      "answer": "D",
+      "topic": "lexis",
+      "subtopic": "synonyms",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-52",
+      "year": 2018,
+      "number": 52,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option nearest in meaning to the word(s) or phrase in italics.",
+      "stem": "The high cost of living these days calls for a lot of Frugality",
+      "targetSpan": "Frugality",
+      "options": {
+        "A": "extravagance",
+        "B": "economy",
+        "C": "recklessness",
+        "D": "prudence."
+      },
+      "answer": "B",
+      "topic": "lexis",
+      "subtopic": "synonyms",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-53",
+      "year": 2018,
+      "number": 53,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option nearest in meaning to the word(s) or phrase in italics.",
+      "stem": "Tunde's reaction underscores the points I was making.",
+      "targetSpan": "underscores",
+      "options": {
+        "A": "justifies",
+        "B": "summarizes",
+        "C": "emphasizes",
+        "D": "clarifies"
+      },
+      "answer": "C",
+      "topic": "lexis",
+      "subtopic": "synonyms",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-54",
+      "year": 2018,
+      "number": 54,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option nearest in meaning to the word(s) or phrase in italics.",
+      "stem": "Everyone admired the manager's adroit handling of the crisis in the company",
+      "targetSpan": "adroit",
+      "options": {
+        "A": "emphasised",
+        "B": "skillful",
+        "C": "tactless",
+        "D": "clumsy"
+      },
+      "answer": "B",
+      "topic": "lexis",
+      "subtopic": "synonyms",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-55",
+      "year": 2018,
+      "number": 55,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option nearest in meaning to the word(s) or phrase in italics.",
+      "stem": "The principal took exception to the ignoble role the teacher played in the matter",
+      "targetSpan": "ignoble",
+      "options": {
+        "A": "embarrassing",
+        "B": "honourable",
+        "C": "extraordinary",
+        "D": "dishonourable"
+      },
+      "answer": "D",
+      "topic": "lexis",
+      "subtopic": "synonyms",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-56",
+      "year": 2018,
+      "number": 56,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that has the same vowel sound as the one represented by the letter(s) underlined.",
+      "stem": "key",
+      "targetSpan": "ey",
+      "options": {
+        "A": "sit",
+        "B": "bet",
+        "C": "seat",
+        "D": "tread"
+      },
+      "answer": "C",
+      "topic": "oral",
+      "subtopic": "vowel_sound",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-57",
+      "year": 2018,
+      "number": 57,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that has the same vowel sound as the one represented by the letter(s) underlined.",
+      "stem": "taught",
+      "targetSpan": "augh",
+      "options": {
+        "A": "law",
+        "B": "aunt",
+        "C": "count",
+        "D": "plateau"
+      },
+      "answer": "A",
+      "topic": "oral",
+      "subtopic": "vowel_sound",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-58",
+      "year": 2018,
+      "number": 58,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the appropriate stress pattern from the options. The syllables are written in capital letters.",
+      "stem": "comfortable",
+      "targetSpan": null,
+      "options": {
+        "A": "COMfortable",
+        "B": "comFORtable",
+        "C": "comfortaBLE",
+        "D": "comforTABLE"
+      },
+      "answer": "A",
+      "topic": "oral",
+      "subtopic": "word_stress",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-59",
+      "year": 2018,
+      "number": 59,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the appropriate stress pattern from the options. The syllables are written in capital letters.",
+      "stem": "incapacitate",
+      "targetSpan": null,
+      "options": {
+        "A": "inCApacitate",
+        "B": "incaPAcitate",
+        "C": "INcapacitate",
+        "D": "incapaciTATE."
+      },
+      "answer": "B",
+      "topic": "oral",
+      "subtopic": "word_stress",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2018-60",
+      "year": 2018,
+      "number": 60,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the appropriate stress pattern from the options. The syllables are written in capital letters.",
+      "stem": "encouragement",
+      "targetSpan": null,
+      "options": {
+        "A": "Encouragement",
+        "B": "enCOUragement",
+        "C": "encouRAgement",
+        "D": "encouragement"
+      },
+      "answer": "B",
+      "topic": "oral",
+      "subtopic": "word_stress",
+      "parseStatus": "ok"
+    }
+  ]
+}
