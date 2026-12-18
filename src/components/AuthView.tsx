@@ -21,27 +21,27 @@ interface AuthViewProps {
   initialTab?: "login" | "signup";
 }
 
-const TESTIMONIALS = [
+const SCRIMM_HIGHLIGHTS = [
   {
     quote:
-      "Scrimm Edu's timed mocks and step-by-step AI explanations helped me push my JAMB score above 310.",
-    initials: "CO",
-    name: "Chidinma Okafor",
-    meta: "UNILAG · Medicine & Surgery",
+      "Scrimm is built to make learning fun by introducing competitive tracking of learners' activity across programming, general examinations, and more.",
+    badge: "SC",
+    title: "The Scrimm Platform",
+    meta: "Competitive Learning · Activity Tracking",
   },
   {
     quote:
-      "Practising past questions by year with the real CBT timer made the actual UTME exam hall feel familiar.",
-    initials: "IA",
-    name: "Ibrahim Abdullahi",
-    meta: "ABU Zaria · Computer Engineering",
+      "Scrimm Edu is our dedicated CBT sub-app — realistic computer-based test simulations with real timers, instant practice feedback, and structured review.",
+    badge: "ED",
+    title: "Scrimm Edu",
+    meta: "CBT Simulation · Timed Mocks",
   },
   {
     quote:
-      "The weekly ranked exams and leaderboard kept me consistent every single week leading up to UTME.",
-    initials: "TA",
-    name: "Toluwanimi Adeyemi",
-    meta: "UI · Law",
+      "Compete in weekly ranked exams, track your growth on Official and Personal Best leaderboards, and unlock step-by-step AI explanations after every test.",
+    badge: "RK",
+    title: "Ranked Exams & AI Review",
+    meta: "Leaderboards · Step-by-Step Explanations",
   },
 ];
 
@@ -144,7 +144,7 @@ export function AuthView({
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % TESTIMONIALS.length);
+      setSlideIdx((prev) => (prev + 1) % SCRIMM_HIGHLIGHTS.length);
     }, 5500);
     return () => window.clearInterval(timer);
   }, []);
@@ -313,7 +313,7 @@ export function AuthView({
     }
   };
 
-  const activeTestimonial = TESTIMONIALS[slideIdx];
+  const activeHighlight = SCRIMM_HIGHLIGHTS[slideIdx];
 
   return (
     <div className="min-h-screen bg-white text-gray-900 grid grid-cols-1 lg:grid-cols-2">
@@ -352,20 +352,21 @@ export function AuthView({
         {/* Middle Headline */}
         <div className="relative z-10 max-w-md space-y-4 my-auto py-10">
           <h2 className="text-4xl xl:text-[42px] font-extrabold leading-[1.12] tracking-tight">
-            Pass your exam with past questions that explain themselves.
+            Make learning fun. Compete, simulate, and level up.
           </h2>
-          <p className="text-sm xl:text-base text-blue-100/90 font-medium">
-            JAMB UTME · Timed Mocks · Weekly Ranked Exams · AI Explanations.
+          <p className="text-sm xl:text-base text-blue-100/90 font-medium leading-relaxed">
+            Scrimm Edu · Competitive Activity Tracking · CBT Simulation ·
+            Weekly Ranked Exams · AI Explanations.
           </p>
         </div>
 
-        {/* Bottom Testimonial Carousel Card */}
+        {/* Bottom Scrimm Highlights Carousel Card */}
         <div className="relative z-10 max-w-md rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-6 space-y-5">
           <p
             key={slideIdx}
             className="text-sm leading-relaxed text-blue-50/95 animate-fade-up"
           >
-            &ldquo;{activeTestimonial.quote}&rdquo;
+            {activeHighlight.quote}
           </p>
 
           <div
@@ -373,24 +374,24 @@ export function AuthView({
             className="flex items-center gap-3 animate-fade-up"
           >
             <div className="w-9 h-9 rounded-lg bg-white/15 border border-white/20 flex items-center justify-center text-xs font-extrabold text-white shrink-0">
-              {activeTestimonial.initials}
+              {activeHighlight.badge}
             </div>
             <div>
               <div className="text-xs font-bold text-white">
-                {activeTestimonial.name}
+                {activeHighlight.title}
               </div>
               <div className="text-[11px] text-blue-200/85">
-                {activeTestimonial.meta}
+                {activeHighlight.meta}
               </div>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5 pt-1">
-            {TESTIMONIALS.map((item, idx) => (
+            {SCRIMM_HIGHLIGHTS.map((item, idx) => (
               <button
-                key={item.name}
+                key={item.title}
                 type="button"
-                aria-label={`View testimonial ${idx + 1}`}
+                aria-label={`View highlight ${idx + 1}`}
                 onClick={() => setSlideIdx(idx)}
                 className={`h-1 rounded-full transition-all duration-300 cursor-pointer ${
                   idx === slideIdx

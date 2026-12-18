@@ -10,8 +10,9 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "scrimm edu — JAMB UTME CBT Practice",
-  description: "JAMB UTME Computer-Based Test practice and mock exam platform",
+  title: "scrimm edu — Competitive CBT Simulation & Exam Practice",
+  description:
+    "Scrimm Edu is Scrimm's educational CBT simulation platform for timed mocks, weekly ranked exams, leaderboards, and AI explanations.",
 };
 
 export default function RootLayout({
