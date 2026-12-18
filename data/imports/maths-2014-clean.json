@@ -1,0 +1,1110 @@
+{
+  "subject": "Mathematics",
+  "year": 2014,
+  "questions": [
+    {
+      "_id": "2014-1",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 1,
+      "topic": "Number & Numeration",
+      "difficulty": "easy",
+      "stem": "Find the value of $110111_2 + 10100_2$.",
+      "options": {
+        "A": "$1101011_2$",
+        "B": "$1001001_2$",
+        "C": "$1001011_2$",
+        "D": "$1001111_2$"
+      },
+      "answer": "C",
+      "explanation": "Converting to base $10$: $110111_2 = 55$ and $10100_2 = 20$. Their sum is $55 + 20 = 75 = 64 + 8 + 2 + 1 = 1001011_2$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-2",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 2,
+      "topic": "Commercial Maths",
+      "difficulty": "easy",
+      "stem": "A woman bought a grinder for N60,000. She sold it at a loss of $15\\%$. How much did she sell it?",
+      "options": {
+        "A": "N53,000",
+        "B": "N52,000",
+        "C": "N51,000",
+        "D": "N50,000"
+      },
+      "answer": "C",
+      "explanation": "At a $15\\%$ loss, the selling price is $85\\%$ of the cost price: $0.85 \\times 60,000 = 51,000$, so she sold it for N51,000.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-3",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 3,
+      "topic": "Number & Numeration",
+      "difficulty": "easy",
+      "stem": "Express the product of $0.00043$ and $2000$ in standard form.",
+      "options": {
+        "A": "$8.6 \\times 10^{-3}$",
+        "B": "$8.3 \\times 10^{-2}$",
+        "C": "$8.6 \\times 10^{-1}$",
+        "D": "$8.6 \\times 10$"
+      },
+      "answer": "C",
+      "explanation": "$0.00043 \\times 2000 = (4.3 \\times 10^{-4}) \\times (2 \\times 10^3) = 8.6 \\times 10^{-1}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-4",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 4,
+      "topic": "Commercial Maths",
+      "difficulty": "easy",
+      "stem": "A man donates $10\\%$ of his monthly net earnings to his church. If it amounts to N4,500, what is his net monthly income?",
+      "options": {
+        "A": "N40,500",
+        "B": "N45,000",
+        "C": "N52,500",
+        "D": "N62,000"
+      },
+      "answer": "B",
+      "explanation": "Let $M$ be his net monthly income. Then $0.10M = 4500 \\Rightarrow M = \\frac{4500}{0.10} = 45,000$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-5",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 5,
+      "topic": "Number & Numeration",
+      "difficulty": "medium",
+      "stem": "If $\\log 7.5 = 0.8751$, evaluate $2\\log 75 + \\log 750$.",
+      "options": {
+        "A": "$6.6252$",
+        "B": "$6.6253$",
+        "C": "$66.252$",
+        "D": "$66.253$"
+      },
+      "answer": "B",
+      "explanation": "$\\log 75 = \\log(7.5 \\times 10) = 1.8751$ and $\\log 750 = \\log(7.5 \\times 100) = 2.8751$. Therefore, $2(1.8751) + 2.8751 = 3.7502 + 2.8751 = 6.6253$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-6",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 6,
+      "topic": "Number & Numeration",
+      "difficulty": "easy",
+      "stem": "Solve for $x$ in $8x^{-2} = \\frac{2}{25}$.",
+      "options": {
+        "A": "$4$",
+        "B": "$6$",
+        "C": "$8$",
+        "D": "$10$"
+      },
+      "answer": "D",
+      "explanation": "Divide both sides by $8$: $x^{-2} = \\frac{2}{200} = \\frac{1}{100}$, so $x^2 = 100 \\Rightarrow x = 10$ (taking the positive root).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-7",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 7,
+      "topic": "Number & Numeration",
+      "difficulty": "medium",
+      "stem": "Simplify $\\frac{2\\sqrt{2} - \\sqrt{3}}{\\sqrt{2} + \\sqrt{3}}$.",
+      "options": {
+        "A": "$3\\sqrt{6} - 7$",
+        "B": "$3\\sqrt{6} - 7$",
+        "C": "$3\\sqrt{6} - 1$",
+        "D": "$3\\sqrt{6} + 1$"
+      },
+      "answer": "A",
+      "explanation": "Rationalizing the denominator: $\\frac{(2\\sqrt{2} - \\sqrt{3})(\\sqrt{2} - \\sqrt{3})}{2 - 3} = \\frac{4 - 2\\sqrt{6} - \\sqrt{6} + 3}{-1} = \\frac{7 - 3\\sqrt{6}}{-1} = 3\\sqrt{6} - 7$.",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Options A and B are duplicated as $3\\sqrt{6} - 7$ in the PDF."
+    },
+    {
+      "_id": "2014-8",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 8,
+      "topic": "Number & Numeration",
+      "difficulty": "easy",
+      "stem": "Evaluate $\\log_2 8 + \\log_2 16 - \\log_2 4$.",
+      "options": {
+        "A": "$3$",
+        "B": "$4$",
+        "C": "$5$",
+        "D": "$6$"
+      },
+      "answer": "C",
+      "explanation": "Using logarithm laws: $\\log_2\\left(\\frac{8 \\times 16}{4}\\right) = \\log_2 32 = \\log_2 2^5 = 5$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-9",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 9,
+      "topic": "Sets & Logic",
+      "difficulty": "easy",
+      "stem": "If $P = \\{1, 2, 3, 4, 5\\}$ and $P \\cup Q = \\{1, 2, 3, 4, 5, 6, 7\\}$, list the elements in $Q$.",
+      "options": {
+        "A": "$\\{6\\}$",
+        "B": "$\\{7\\}$",
+        "C": "$\\{6, 7\\}$",
+        "D": "$\\{5, 6\\}$"
+      },
+      "answer": "C",
+      "explanation": "The elements in $P \\cup Q$ that are not in $P$ are $6$ and $7$, so $Q = \\{6, 7\\}$ (assuming disjoint sets as intended).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-10",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 10,
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "stem": "If $gt^2 - k - w = 0$, make $g$ the subject of the formula.",
+      "options": {
+        "A": "$\\frac{k + w}{t^2}$",
+        "B": "$\\frac{k - w}{t^2}$",
+        "C": "$\\frac{k + w}{t}$",
+        "D": "$\\frac{k - w}{t}$"
+      },
+      "answer": "A",
+      "explanation": "Add $k + w$ to both sides to get $gt^2 = k + w$, then divide by $t^2$: $g = \\frac{k + w}{t^2}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-11",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 11,
+      "topic": "Algebra",
+      "difficulty": "medium",
+      "stem": "Factorize $2y^2 - 15xy + 18x^2$.",
+      "options": {
+        "A": "$(2y - 3x)(y + 6x)$",
+        "B": "$(2y - 3x)(y - 6x)$",
+        "C": "$(2y + 3x)(y - 6x)$",
+        "D": "$(3y + 2x)(y - 6x)$"
+      },
+      "answer": "B",
+      "explanation": "Split the middle term: $2y^2 - 12xy - 3xy + 18x^2 = 2y(y - 6x) - 3x(y - 6x) = (2y - 3x)(y - 6x)$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-12",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 12,
+      "topic": "Algebra",
+      "difficulty": "medium",
+      "stem": "Find the value of $k$ if $y - 1$ is a factor of $y^3 + 4y^2 + ky - 6$.",
+      "options": {
+        "A": "$-6$",
+        "B": "$-4$",
+        "C": "$0$",
+        "D": "$1$"
+      },
+      "answer": "D",
+      "explanation": "By the Factor Theorem, $f(1) = 0$: $(1)^3 + 4(1)^2 + k(1) - 6 = 0 \\Rightarrow 5 + k - 6 = 0 \\Rightarrow k = 1$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-13",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 13,
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "stem": "$y$ varies directly as $w^2$. When $y = 8$, $w = 2$. Find $y$ when $w = 3$.",
+      "options": {
+        "A": "$18$",
+        "B": "$12$",
+        "C": "$9$",
+        "D": "$6$"
+      },
+      "answer": "A",
+      "explanation": "$y = kw^2 \\Rightarrow 8 = k(2^2) \\Rightarrow k = 2$. When $w = 3$, $y = 2(3^2) = 18$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-14",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 14,
+      "topic": "Algebra",
+      "difficulty": "medium",
+      "stem": "$P$ varies directly as $Q$ and inversely as $R$. When $Q = 36$ and $R = 16$, $P = 27$. Find the relation between $P$, $Q$ and $R$.",
+      "options": {
+        "A": "$P = \\frac{Q}{12R}$",
+        "B": "$P = \\frac{12Q}{R}$",
+        "C": "$P = 12QR$",
+        "D": "$P = \\frac{12}{QR}$"
+      },
+      "answer": "B",
+      "explanation": "$P = \\frac{kQ}{R} \\Rightarrow 27 = \\frac{36k}{16} \\Rightarrow k = \\frac{27 \\times 16}{36} = 12$. Hence $P = \\frac{12Q}{R}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-15",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 15,
+      "topic": "Algebra",
+      "difficulty": "medium",
+      "stem": "What is the solution of $\\frac{x - 5}{x + 3} < -1$?",
+      "options": {
+        "A": "$-3 < x < 1$",
+        "B": "$x < -3$ or $x > 1$",
+        "C": "$-3 < x < 5$",
+        "D": "$x < -3$ or $x > 5$"
+      },
+      "answer": "A",
+      "explanation": "Add $1$ to both sides: $\\frac{x - 5 + x + 3}{x + 3} < 0 \\Rightarrow \\frac{2(x - 1)}{x + 3} < 0$. The fraction is negative between the critical points $x = -3$ and $x = 1$, giving $-3 < x < 1$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-16",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 16,
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "stem": "Evaluate the inequality $\\frac{x}{2} + \\frac{3}{4} \\le \\frac{5x}{6} - \\frac{7}{12}$.",
+      "options": {
+        "A": "$x \\ge 4$",
+        "B": "$x \\le 3$",
+        "C": "$x \\ge -3$",
+        "D": "$x \\le -4$"
+      },
+      "answer": "A",
+      "explanation": "Multiply through by $12$: $6x + 9 \\le 10x - 7 \\Rightarrow 16 \\le 4x \\Rightarrow x \\ge 4$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-17",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 17,
+      "topic": "Algebra",
+      "difficulty": "medium",
+      "stem": "The $4\\text{th}$ term of an A.P. is $13$ while the $10\\text{th}$ term is $31$. Find the $24\\text{th}$ term.",
+      "options": {
+        "A": "$89$",
+        "B": "$75$",
+        "C": "$73$",
+        "D": "$69$"
+      },
+      "answer": "C",
+      "explanation": "From $a + 3d = 13$ and $a + 9d = 31$, subtracting gives $6d = 18 \\Rightarrow d = 3$ and $a = 4$. Thus $T_{24} = 4 + 23(3) = 73$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-18",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 18,
+      "topic": "Algebra",
+      "difficulty": "medium",
+      "stem": "What is the common ratio of the G.P. $(\\sqrt{10} + \\sqrt{5}) + (\\sqrt{10} + 2\\sqrt{5}) + \\dots$?",
+      "options": {
+        "A": "$\\sqrt{2}$",
+        "B": "$\\sqrt{5}$",
+        "C": "$3$",
+        "D": "$5$"
+      },
+      "answer": "A",
+      "explanation": "$r = \\frac{\\sqrt{10} + 2\\sqrt{5}}{\\sqrt{10} + \\sqrt{5}} = \\frac{\\sqrt{5}(\\sqrt{2} + 2)}{\\sqrt{5}(\\sqrt{2} + 1)} = \\frac{\\sqrt{2}(\\sqrt{2} + 1)}{\\sqrt{2} + 1} = \\sqrt{2}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-19",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 19,
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "stem": "A binary operation $*$ is defined by $x * y = x^y$. If $x * 2 = 12 - x$, find the possible values of $x$.",
+      "options": {
+        "A": "$3, 4$",
+        "B": "$3, -4$",
+        "C": "$-3, 4$",
+        "D": "$-3, -4$"
+      },
+      "answer": "B",
+      "explanation": "$x * 2 = x^2 = 12 - x \\Rightarrow x^2 + x - 12 = 0 \\Rightarrow (x - 3)(x + 4) = 0$, so $x = 3$ or $x = -4$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-20",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 20,
+      "topic": "Matrices & Determinants",
+      "difficulty": "medium",
+      "stem": "Find $y$, if $\\begin{pmatrix} 5 & -6 \\\\ 2 & -7 \\end{pmatrix}\\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} 7 \\\\ -11 \\end{pmatrix}$.",
+      "options": {
+        "A": "$8$",
+        "B": "$5$",
+        "C": "$3$",
+        "D": "$2$"
+      },
+      "answer": "C",
+      "explanation": "Multiplying out gives $5x - 6y = 7$ and $2x - 7y = -11$. Eliminating $x$: $2(5x - 6y) - 5(2x - 7y) = 14 - (-55) \\Rightarrow 23y = 69 \\Rightarrow y = 3$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Column vector $(x, y)^T$ restored from the worked solution."
+    },
+    {
+      "_id": "2014-21",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 21,
+      "topic": "Matrices & Determinants",
+      "difficulty": "easy",
+      "stem": "If $\\begin{vmatrix} -x & 12 \\\\ -1 & 4 \\end{vmatrix} = -12$, find $x$.",
+      "options": {
+        "A": "$-6$",
+        "B": "$-2$",
+        "C": "$3$",
+        "D": "$6$"
+      },
+      "answer": "D",
+      "explanation": "Evaluating the determinant: $(-x)(4) - (12)(-1) = -12 \\Rightarrow -4x + 12 = -12 \\Rightarrow -4x = -24 \\Rightarrow x = 6$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-22",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 22,
+      "topic": "Matrices & Determinants",
+      "difficulty": "medium",
+      "stem": "Find the value of $\\begin{vmatrix} 0 & 3 & 2 \\\\ 1 & 7 & 8 \\\\ 0 & 5 & 4 \\end{vmatrix}$.",
+      "options": {
+        "A": "$12$",
+        "B": "$10$",
+        "C": "$-1$",
+        "D": "$-2$"
+      },
+      "answer": "D",
+      "explanation": "Expanding along the first column: $-1 \\begin{vmatrix} 3 & 2 \\\\ 5 & 4 \\end{vmatrix} = -(3 \\times 4 - 2 \\times 5) = -(12 - 10) = -2$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-23",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 23,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "easy",
+      "stem": "How many sides has a regular polygon whose interior angle is $135^\\circ$?",
+      "options": {
+        "A": "$12$",
+        "B": "$10$",
+        "C": "$9$",
+        "D": "$8$"
+      },
+      "answer": "D",
+      "explanation": "Each exterior angle is $180^\\circ - 135^\\circ = 45^\\circ$. The number of sides is $\\frac{360^\\circ}{45^\\circ} = 8$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-24",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 24,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "medium",
+      "stem": "A cylindrical tank has a capacity of $6160\\,\\text{m}^3$. What is the depth of the tank if the radius of its base is $28\\,\\text{m}$?",
+      "options": {
+        "A": "$8.0\\,\\text{m}$",
+        "B": "$7.5\\,\\text{m}$",
+        "C": "$5.0\\,\\text{m}$",
+        "D": "$2.5\\,\\text{m}$"
+      },
+      "answer": "D",
+      "explanation": "Using $V = \\pi r^2 h$ with $\\pi = \\frac{22}{7}$: $6160 = \\frac{22}{7} \\times 28^2 \\times h = 2464h \\Rightarrow h = \\frac{6160}{2464} = 2.5\\,\\text{m}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF stem prints radius as 28cm, which is a unit typo for 28m as used in the PDF solution."
+    },
+    {
+      "_id": "2014-25",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 25,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "easy",
+      "stem": "The locus of a dog tethered to a pole with a rope of $4\\,\\text{m}$ is a",
+      "options": {
+        "A": "circle with diameter $4\\,\\text{m}$",
+        "B": "circle with radius $4\\,\\text{m}$",
+        "C": "semi-circle with diameter $4\\,\\text{m}$",
+        "D": "semi-circle with radius $4\\,\\text{m}$"
+      },
+      "answer": "B",
+      "explanation": "The locus of a point moving at a fixed distance $4\\,\\text{m}$ from a fixed point (the pole) in a plane is a circle of radius $4\\,\\text{m}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-26",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 26,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "easy",
+      "stem": "Find the midpoint of $S(-5, 4)$ and $T(-3, -2)$.",
+      "options": {
+        "A": "$(-4, 2)$",
+        "B": "$(4, -2)$",
+        "C": "$(-4, 1)$",
+        "D": "$(4, -1)$"
+      },
+      "answer": "C",
+      "explanation": "The midpoint is $\\left(\\frac{-5 + (-3)}{2}, \\frac{4 + (-2)}{2}\\right) = (-4, 1)$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-27",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 27,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "easy",
+      "stem": "The gradient of a line joining $(x, 4)$ and $(1, 2)$ is $\\frac{1}{2}$. Find the value of $x$.",
+      "options": {
+        "A": "$5$",
+        "B": "$3$",
+        "C": "$-3$",
+        "D": "$-5$"
+      },
+      "answer": "A",
+      "explanation": "$\\frac{2 - 4}{1 - x} = \\frac{1}{2} \\Rightarrow \\frac{-2}{1 - x} = \\frac{1}{2} \\Rightarrow 1 - x = -4 \\Rightarrow x = 5$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-28",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 28,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "medium",
+      "stem": "Calculate the midpoint of the line segment $y - 4x + 3 = 0$, which lies between the $x$-axis and $y$-axis.",
+      "options": {
+        "A": "$\\left(\\frac{3}{8}, -\\frac{3}{2}\\right)$",
+        "B": "$\\left(\\frac{3}{8}, \\frac{3}{2}\\right)$",
+        "C": "",
+        "D": ""
+      },
+      "answer": "A",
+      "explanation": "The line meets the $x$-axis at $\\left(\\frac{3}{4}, 0\\right)$ and the $y$-axis at $(0, -3)$. Their midpoint is $\\left(\\frac{3/4 + 0}{2}, \\frac{0 - 3}{2}\\right) = \\left(\\frac{3}{8}, -\\frac{3}{2}\\right)$.",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Options C and D are garbled/unreadable in the PDF."
+    },
+    {
+      "_id": "2014-29",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 29,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "medium",
+      "stem": "Find the equation of the straight line through $(-2, 3)$ and perpendicular to $4x + 3y - 5 = 0$.",
+      "options": {
+        "A": "$3x - 4y + 18 = 0$",
+        "B": "$3x + 2y - 18 = 0$",
+        "C": "$4x + 5y + 3 = 0$",
+        "D": "$5x - 2y - 11 = 0$"
+      },
+      "answer": "A",
+      "explanation": "The given line has gradient $-\\frac{4}{3}$, so the perpendicular line has gradient $\\frac{3}{4}$. Using point-slope form: $y - 3 = \\frac{3}{4}(x + 2) \\Rightarrow 4y - 12 = 3x + 6 \\Rightarrow 3x - 4y + 18 = 0$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-30",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 30,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "easy",
+      "stem": "If $\\sin\\theta = \\frac{12}{13}$, find the value of $1 + \\cos\\theta$.",
+      "options": {
+        "A": "$\\frac{25}{13}$",
+        "B": "$\\frac{18}{13}$",
+        "C": "$\\frac{8}{13}$",
+        "D": "$\\frac{5}{13}$"
+      },
+      "answer": "B",
+      "explanation": "For an acute angle $\\theta$, $\\cos\\theta = \\sqrt{1 - \\left(\\frac{12}{13}\\right)^2} = \\frac{5}{13}$. Hence $1 + \\cos\\theta = 1 + \\frac{5}{13} = \\frac{18}{13}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-31",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 31,
+      "topic": "Calculus",
+      "difficulty": "easy",
+      "stem": "If $y = 4x^3 - 2x^2 + x$, find $\\frac{dy}{dx}$.",
+      "options": {
+        "A": "$8x^2 - 2x + 1$",
+        "B": "$8x^2 - 4x + 1$",
+        "C": "$12x^2 - 2x + 1$",
+        "D": "$12x^2 - 4x + 1$"
+      },
+      "answer": "D",
+      "explanation": "Differentiating term by term: $\\frac{dy}{dx} = 4(3x^2) - 2(2x) + 1 = 12x^2 - 4x + 1$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-32",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 32,
+      "topic": "Calculus",
+      "difficulty": "easy",
+      "stem": "If $y = \\cos 3x$, find $\\frac{dy}{dx}$.",
+      "options": {
+        "A": "$\\frac{1}{3}\\sin 3x$",
+        "B": "$-\\frac{1}{3}\\sin 3x$",
+        "C": "$3\\sin 3x$",
+        "D": "$-3\\sin 3x$"
+      },
+      "answer": "D",
+      "explanation": "By the chain rule, $\\frac{dy}{dx} = -\\sin(3x) \\cdot 3 = -3\\sin 3x$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-33",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 33,
+      "topic": "Calculus",
+      "difficulty": "easy",
+      "stem": "Find the minimum value of $y = x^2 - 2x - 3$.",
+      "options": {
+        "A": "$4$",
+        "B": "$1$",
+        "C": "$-1$",
+        "D": "$-4$"
+      },
+      "answer": "D",
+      "explanation": "Set $\\frac{dy}{dx} = 2x - 2 = 0 \\Rightarrow x = 1$. Substituting $x = 1$ gives $y_{\\min} = (1)^2 - 2(1) - 3 = -4$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-34",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 34,
+      "topic": "Calculus",
+      "difficulty": "easy",
+      "stem": "Evaluate $\\int \\sin 2x\\,dx$.",
+      "options": {
+        "A": "$\\cos 2x + k$",
+        "B": "$\\frac{1}{2}\\cos 2x + k$",
+        "C": "$-\\frac{1}{2}\\cos 2x + k$",
+        "D": "$-\\cos 2x + k$"
+      },
+      "answer": "C",
+      "explanation": "Using $\\int \\sin(ax)\\,dx = -\\frac{1}{a}\\cos(ax) + k$, we get $\\int \\sin 2x\\,dx = -\\frac{1}{2}\\cos 2x + k$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-35",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 35,
+      "topic": "Calculus",
+      "difficulty": "medium",
+      "stem": "Evaluate $\\int (2x + 3)^{\\frac{1}{2}}\\,dx$.",
+      "options": {
+        "A": "$\\frac{1}{12}(2x + 3)^6 + k$",
+        "B": "$\\frac{1}{3}(2x + 3)^{\\frac{1}{2}} + k$",
+        "C": "$\\frac{1}{3}(2x + 3)^{\\frac{3}{2}} + k$",
+        "D": "$\\frac{1}{12}(2x + 3)^{\\frac{3}{4}} + k$"
+      },
+      "answer": "C",
+      "explanation": "Let $u = 2x + 3$, so $dx = \\frac{du}{2}$. Then $\\frac{1}{2}\\int u^{\\frac{1}{2}}\\,du = \\frac{1}{2} \\cdot \\frac{2}{3}u^{\\frac{3}{2}} + k = \\frac{1}{3}(2x + 3)^{\\frac{3}{2}} + k$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-36",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 36,
+      "topic": "Statistics & Probability",
+      "difficulty": "easy",
+      "stem": "The mean of $2 - t$, $4 + t$, $3 - 2t$, $2 + t$ and $t - 1$ is",
+      "options": {
+        "A": "$t$",
+        "B": "$-t$",
+        "C": "$2$",
+        "D": "$-2$"
+      },
+      "answer": "C",
+      "explanation": "The sum of the $5$ terms is $(2 - t) + (4 + t) + (3 - 2t) + (2 + t) + (t - 1) = 10$. Dividing by $5$ gives a mean of $\\frac{10}{5} = 2$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR omitted '$2 + t$' and misread '$2 - t$' as '$2 - 4$'; restored from the PDF's worked solution."
+    },
+    {
+      "_id": "2014-37",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 37,
+      "topic": "Statistics & Probability",
+      "difficulty": "easy",
+      "stem": "Find the mode of the distribution below: Values: $0, 1, 2, 3, 4$; Frequency: $1, 2, 2, 1, 9$.",
+      "options": {
+        "A": "$1$",
+        "B": "$2$",
+        "C": "$3$",
+        "D": "$4$"
+      },
+      "answer": "D",
+      "explanation": "The mode is the value with the highest frequency. Value $4$ has the highest frequency ($9$), so the mode is $4$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-38",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 38,
+      "topic": "Statistics & Probability",
+      "difficulty": "easy",
+      "stem": "Find the median of $5, 9, 1, 10, 3, 8, 9, 2, 4, 5, 5, 5, 7, 3$ and $6$.",
+      "options": {
+        "A": "$6$",
+        "B": "$5$",
+        "C": "$4$",
+        "D": "$3$"
+      },
+      "answer": "B",
+      "explanation": "Arranging the $15$ numbers in ascending order: $1, 2, 3, 3, 4, 5, 5, 5, 5, 6, 7, 8, 9, 9, 10$. The middle ($8\\text{th}$) term is $5$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-39",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 39,
+      "topic": "Statistics & Probability",
+      "difficulty": "easy",
+      "stem": "Find the standard deviation of $5, 4, 3, 2, 1$.",
+      "options": {
+        "A": "$\\sqrt{2}$",
+        "B": "$\\sqrt{3}$",
+        "C": "$\\sqrt{6}$",
+        "D": "$\\sqrt{10}$"
+      },
+      "answer": "A",
+      "explanation": "The mean is $\\frac{5 + 4 + 3 + 2 + 1}{5} = 3$. The variance is $\\frac{2^2 + 1^2 + 0^2 + (-1)^2 + (-2)^2}{5} = \\frac{10}{5} = 2$, so the standard deviation is $\\sqrt{2}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-40",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 40,
+      "topic": "Statistics & Probability",
+      "difficulty": "easy",
+      "stem": "In how many ways can a team of $3$ girls be selected from $7$ girls?",
+      "options": {
+        "A": "$\\frac{7!}{3!}$",
+        "B": "$\\frac{7!}{4!}$",
+        "C": "$\\frac{7!}{3!4!}$",
+        "D": "$\\frac{7!}{2!5!}$"
+      },
+      "answer": "C",
+      "explanation": "The number of combinations of $3$ girls from $7$ is $\\binom{7}{3} = \\frac{7!}{3!(7 - 3)!} = \\frac{7!}{3!4!}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-41",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 41,
+      "topic": "Statistics & Probability",
+      "difficulty": "easy",
+      "stem": "The table below represents the outcome of throwing a die $100$ times. Numbers: $1, 2, 3, 4, 5, 6$; Frequency: $18, 22, 20, 16, 10, 14$. What is the probability of obtaining at least a $4$?",
+      "options": {
+        "A": "$\\frac{1}{5}$",
+        "B": "$\\frac{1}{2}$",
+        "C": "$\\frac{2}{5}$",
+        "D": "$\\frac{3}{4}$"
+      },
+      "answer": "C",
+      "explanation": "The frequency of obtaining $4, 5,$ or $6$ is $16 + 10 + 14 = 40$. Thus the probability is $\\frac{40}{100} = \\frac{2}{5}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-42",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 42,
+      "topic": "Statistics & Probability",
+      "difficulty": "easy",
+      "stem": "A number is chosen at random from $10$ to $30$ both inclusive. What is the probability that the number is divisible by $3$?",
+      "options": {
+        "A": "$\\frac{2}{15}$",
+        "B": "$\\frac{1}{10}$",
+        "C": "$\\frac{1}{3}$",
+        "D": "$\\frac{2}{5}$"
+      },
+      "answer": "C",
+      "explanation": "There are $30 - 10 + 1 = 21$ numbers in total, of which $7$ ($12, 15, 18, 21, 24, 27, 30$) are divisible by $3$. Thus $P = \\frac{7}{21} = \\frac{1}{3}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-43",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 43,
+      "topic": "Sets & Logic",
+      "difficulty": "easy",
+      "stem": "From the Venn diagram above, the shaded parts represent",
+      "options": {
+        "A": "$(P \\cap Q) \\cup (P \\cap R)$",
+        "B": "$(P \\cup Q) \\cap (P \\cap R)$",
+        "C": "$(P \\cup Q) \\cup (P \\cup R)$",
+        "D": "$(P \\cap Q) \\cup (P \\cup R)$"
+      },
+      "answer": "A",
+      "explanation": "The shaded region consists of the elements common to $P$ and $Q$ together with those common to $P$ and $R$, which is $(P \\cap Q) \\cup (P \\cap R)$.",
+      "imageUrl": "/images/mathematics/2014/2014-43.png",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-44",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 44,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "medium",
+      "stem": "In the figure above, $KL \\parallel NM$ and $LN$ bisects $\\angle KNM$. If $\\angle KLN = 54^\\circ$ and $\\angle MKN = 35^\\circ$, calculate the size of $\\angle KMN$.",
+      "options": {
+        "A": "$91^\\circ$",
+        "B": "$89^\\circ$",
+        "C": "$37^\\circ$",
+        "D": "$19^\\circ$"
+      },
+      "answer": "C",
+      "explanation": "Since $KL \\parallel NM$, alternate angles give $\\angle LNM = \\angle KLN = 54^\\circ$, so $\\angle KNM = 2(54^\\circ) = 108^\\circ$. In $\\triangle KMN$, $\\angle KMN = 180^\\circ - (35^\\circ + 108^\\circ) = 37^\\circ$.",
+      "imageUrl": "/images/mathematics/2014/2014-44.png",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-45",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 45,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "easy",
+      "stem": "From the figure above, what is the value of $p$?",
+      "options": {
+        "A": "$135^\\circ$",
+        "B": "$90^\\circ$",
+        "C": "$60^\\circ$",
+        "D": "$45^\\circ$"
+      },
+      "answer": "B",
+      "explanation": "Vertically opposite angles give $q = 30^\\circ$. Angles on a straight line sum to $180^\\circ$: $(p + 2q) + 30^\\circ = 180^\\circ \\Rightarrow p + 90^\\circ = 180^\\circ \\Rightarrow p = 90^\\circ$.",
+      "imageUrl": "/images/mathematics/2014/2014-45.png",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-46",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 46,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "medium",
+      "stem": "Find the value of $x$ in the figure above.",
+      "options": {
+        "A": "$20\\sqrt{3}\\,\\text{cm}$",
+        "B": "$10\\sqrt{3}\\,\\text{cm}$",
+        "C": "$5\\sqrt{3}\\,\\text{cm}$",
+        "D": "$4\\sqrt{3}\\,\\text{cm}$"
+      },
+      "answer": "B",
+      "explanation": "By the sine rule, $\\frac{x}{\\sin 60^\\circ} = \\frac{10}{\\sin 30^\\circ} \\Rightarrow x = 10 \\times \\frac{\\sqrt{3}/2}{1/2} = 10\\sqrt{3}\\,\\text{cm}$.",
+      "imageUrl": "/images/mathematics/2014/2014-46.png",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-47",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 47,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "easy",
+      "stem": "In the figure above, what is the equation of the line that passes the $y$-axis at $(0, 5)$ and passes the $x$-axis at $(5, 0)$?",
+      "options": {
+        "A": "$y = x + 5$",
+        "B": "$y = -x + 5$",
+        "C": "$y = x - 5$",
+        "D": "$y = -x - 5$"
+      },
+      "answer": "B",
+      "explanation": "The gradient is $m = \\frac{0 - 5}{5 - 0} = -1$ and the $y$-intercept is $c = 5$, giving $y = -x + 5$.",
+      "imageUrl": "/images/mathematics/2014/2014-47.png",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2014-48",
+      "subject": "Mathematics",
+      "year": 2014,
+      "number": 48,
+      "topic": "Statistics & Probability",
+      "difficulty": "easy",
+      "stem": "The pie chart above shows the monthly distribution of a man's salary on food items. If he spent N8,000 on rice, how much did he spend on yam?",
+      "options": {
+        "A": "N42,000",
+        "B": "N18,000",
+        "C": "N16,000",
+        "D": "N12,000"
+      },
+      "answer": "C",
+      "explanation": "The sector angle for yam is $360^\\circ - (70^\\circ + 80^\\circ + 50^\\circ) = 160^\\circ$. Since $80^\\circ$ represents N8,000, $160^\\circ$ represents $2 \\times \\text{N}8,000 = \\text{N}16,000$.",
+      "imageUrl": "/images/mathematics/2014/2014-48.png",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    }
+  ]
+}
