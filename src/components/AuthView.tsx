@@ -199,7 +199,7 @@ export function AuthView({
           : data.user.role === "admin"
             ? "/devmod"
             : "/";
-      router.push(safeNext);
+      router.replace(safeNext);
       router.refresh();
     } catch {
       setError("Network error while signing in.");
@@ -437,11 +437,11 @@ export function AuthView({
                   subtitle="Optional profile setup — add your UTME combination now or skip and set it before your first mock."
                   submitLabel="Save & Go to Dashboard"
                   onSaved={() => {
-                    router.push("/");
+                    router.replace("/");
                     router.refresh();
                   }}
                   onSkip={() => {
-                    router.push("/");
+                    router.replace("/");
                     router.refresh();
                   }}
                 />

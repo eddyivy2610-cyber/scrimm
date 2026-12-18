@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { ExamEndedModal } from "@/components/ExamEndedModal";
 import {
   ExamResultView,
   type GradedAttemptSummary,
@@ -93,6 +94,8 @@ export function HomeDashboard({
   const [activeExam, setActiveExam] = useState<ActiveServerExam | null>(null);
   const [selectedResult, setSelectedResult] =
     useState<GradedAttemptSummary | null>(null);
+  const [examEndedModalOpen, setExamEndedModalOpen] = useState(false);
+  const [examEndedLoading, setExamEndedLoading] = useState(false);
   const [examError, setExamError] = useState<string | null>(null);
   const [setupModalOpen, setSetupModalOpen] = useState(false);
   const [authGateReason, setAuthGateReason] = useState<string | null>(null);
@@ -105,6 +108,47 @@ export function HomeDashboard({
   const [bookmarks, setBookmarks] = useState<string[]>(
     initialUser?.bookmarkedQuestionIds ?? []
   );
+  const pushedHistoryRef = useRef(false);
+
+  // Sync browser Back button so returning from an exam or result view goes back to the dashboard
+  // instead of popping back to /auth or an external OAuth referrer.
+  useEffect(() => {
+    const isSubView = section === "questions" || section === "result_detail";
+    if (isSubView && !pushedHistoryRef.current) {
+      try {
+        window.history.pushState({ scrimmSection: section }, "");
+        pushedHistoryRef.current = true;
+      } catch {
+        // Ignore history pushState errors in restricted contexts
+      }
+    } else if (!isSubView) {
+      pushedHistoryRef.current = false;
+    }
+  }, [section]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      pushedHistoryRef.current = false;
+      setExamEndedModalOpen(false);
+      setExamEndedLoading(false);
+      setSelectedResult(null);
+      setActiveExam(null);
+      setSection((prev) =>
+        prev === "questions" || prev === "result_detail" ? "home" : prev
+      );
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const returnToDashboard = () => {
+    setExamEndedModalOpen(false);
+    setExamEndedLoading(false);
+    setSelectedResult(null);
+    setActiveExam(null);
+    setSection("home");
+    void refreshAttempts();
+  };
 
   const groupQuestionsBySubject = (
     list: PreviewQuestion[],
@@ -226,8 +270,16 @@ export function HomeDashboard({
     }
   };
 
-  const openAttemptById = async (attemptId: string, directReview = false) => {
+  const openAttemptById = async (
+    attemptId: string,
+    directReview = false,
+    options?: { showCompletionModal?: boolean }
+  ) => {
     setExamError(null);
+    if (options?.showCompletionModal) {
+      setExamEndedModalOpen(true);
+      setExamEndedLoading(true);
+    }
     try {
       const res = await fetch(`/api/exams/attempts/${attemptId}`, {
         cache: "no-store",
@@ -246,6 +298,8 @@ export function HomeDashboard({
         error?: string;
       };
       if (!res.ok || !data.attempt || !data.questions) {
+        setExamEndedModalOpen(false);
+        setExamEndedLoading(false);
         setExamError(data.error ?? "Unable to load attempt.");
         return;
       }
@@ -254,6 +308,8 @@ export function HomeDashboard({
       const grouped = groupQuestionsBySubject(data.questions, orderedSubjs);
 
       if (data.attempt.status === "in_progress") {
+        setExamEndedModalOpen(false);
+        setExamEndedLoading(false);
         setActiveExam({
           attemptId: data.attempt.id,
           sessionToken: data.attempt.sessionToken,
@@ -295,7 +351,9 @@ export function HomeDashboard({
         reviewAnswersMap: reviewMap,
       });
 
-      if (directReview && summary.reviewAllowed) {
+      if (options?.showCompletionModal) {
+        setExamEndedLoading(false);
+      } else if (directReview && summary.reviewAllowed) {
         setExamSubjects(orderedSubjs);
         setSelectedSubject(orderedSubjs[0] ?? "English");
         setTestMode("review");
@@ -305,6 +363,8 @@ export function HomeDashboard({
       }
       void refreshAttempts();
     } catch {
+      setExamEndedModalOpen(false);
+      setExamEndedLoading(false);
       setExamError("Network error while loading exam attempt.");
     }
   };
@@ -432,10 +492,7 @@ export function HomeDashboard({
           setTestMode("review");
           setSection("questions");
         }}
-        onBackHome={() => {
-          setSection("home");
-          void refreshAttempts();
-        }}
+        onBackHome={returnToDashboard}
       />
     );
   }
@@ -463,13 +520,25 @@ export function HomeDashboard({
           reviewAnswersMap={
             testMode === "review" ? activeExam?.reviewAnswersMap : undefined
           }
-          onExamSubmitted={(id) => void openAttemptById(id, false)}
+          onExamSubmitted={(id) =>
+            void openAttemptById(id, false, { showCompletionModal: true })
+          }
           onToggleBookmark={handleToggleBookmark}
           onRequireAuth={(reason) => setAuthGateReason(reason)}
-          onBackHome={() => {
-            setSection("home");
-            void refreshAttempts();
+          onBackHome={returnToDashboard}
+        />
+        <ExamEndedModal
+          open={examEndedModalOpen}
+          loading={examEndedLoading}
+          result={selectedResult}
+          onViewResults={() => {
+            setExamEndedModalOpen(false);
+            setExamEndedLoading(false);
+            if (selectedResult) {
+              setSection("result_detail");
+            }
           }}
+          onBackHome={returnToDashboard}
         />
         {authPromptModal}
       </>

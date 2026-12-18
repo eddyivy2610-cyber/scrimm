@@ -240,7 +240,7 @@ export function Phase1Preview({
         : Date.now() + EXAM_DURATION_SECONDS * 1000;
     }
     const tick = () => {
-      if (!deadlineRef.current) return;
+      if (!deadlineRef.current || submittedRef.current) return;
       const remaining = Math.max(
         0,
         Math.ceil((deadlineRef.current - Date.now()) / 1000)
