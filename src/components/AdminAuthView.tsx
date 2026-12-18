@@ -1,12 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { ScrimmLogoMark } from "@/components/ScrimmLogoMark";
 
 export function AdminAuthView() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -28,8 +26,7 @@ export function AdminAuthView() {
         setError(data.error ?? "Invalid admin email or password.");
         return;
       }
-      router.push("/devmod");
-      router.refresh();
+      window.location.assign("/devmod");
     } catch {
       setError("Network error while signing in.");
     } finally {

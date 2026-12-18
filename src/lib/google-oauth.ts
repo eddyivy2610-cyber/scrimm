@@ -34,7 +34,14 @@ export function getGoogleRedirectUri(requestOrigin: string): string {
 export function sanitizeNextPath(raw: string | null | undefined): string {
   if (!raw || typeof raw !== "string") return "/";
   const trimmed = raw.trim();
-  if (!trimmed.startsWith("/") || trimmed.startsWith("//")) return "/";
+  if (
+    !trimmed.startsWith("/") ||
+    trimmed.startsWith("//") ||
+    trimmed === "/admin" ||
+    trimmed.startsWith("/admin/")
+  ) {
+    return "/";
+  }
   return trimmed;
 }
 

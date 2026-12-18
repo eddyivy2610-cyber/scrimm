@@ -190,7 +190,11 @@ export function AuthView({
       const params = new URLSearchParams(window.location.search);
       const nextParam = params.get("next");
       const safeNext =
-        nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//")
+        nextParam &&
+        nextParam.startsWith("/") &&
+        !nextParam.startsWith("//") &&
+        nextParam !== "/admin" &&
+        !nextParam.startsWith("/admin/")
           ? nextParam
           : data.user.role === "admin"
             ? "/devmod"
