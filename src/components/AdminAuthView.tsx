@@ -28,7 +28,7 @@ export function AdminAuthView() {
         setError(data.error ?? "Invalid admin email or password.");
         return;
       }
-      router.push("/admin");
+      router.push("/devmod");
       router.refresh();
     } catch {
       setError("Network error while signing in.");
@@ -41,7 +41,7 @@ export function AdminAuthView() {
     <main className="min-h-dvh bg-[#0b0f19] text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6">
       <div className="w-full max-w-md space-y-6 animate-scale-in">
         <div className="text-center space-y-1.5">
-          <Link href="/admin/login" className="inline-flex items-center gap-2.5">
+          <Link href="/devmod/login" className="inline-flex items-center gap-2.5">
             <ScrimmLogoMark size="lg" />
             <span className="inline-flex items-baseline gap-0.5">
               <span className="text-3xl font-extrabold tracking-tight text-white">

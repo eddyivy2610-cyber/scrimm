@@ -52,6 +52,7 @@ export const RESERVED_NAMES = new Set([
   "superadmin",
   "sysadmin",
   "moderator",
+  "devmod",
   "mod",
   "staff",
   "support",

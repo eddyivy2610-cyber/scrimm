@@ -193,7 +193,7 @@ export function AuthView({
         nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//")
           ? nextParam
           : data.user.role === "admin"
-            ? "/admin"
+            ? "/devmod"
             : "/";
       router.push(safeNext);
       router.refresh();

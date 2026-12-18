@@ -80,7 +80,7 @@ export async function GET(req: NextRequest) {
       stored.next && stored.next !== "/"
         ? stored.next
         : result.user.role === "admin"
-          ? "/admin"
+          ? "/devmod"
           : "/";
 
     return NextResponse.redirect(new URL(destination, origin));

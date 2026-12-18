@@ -1,21 +1,19 @@
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { AdminDashboard } from "@/components/AdminDashboard";
+import { AdminAuthView } from "@/components/AdminAuthView";
 import { getAuthenticatedAdmin } from "@/lib/auth-guard";
 
-async function AdminGate() {
+async function AdminLoginGate() {
   await connection();
   const admin = await getAuthenticatedAdmin();
-
-  if (!admin) {
-    redirect("/admin/login");
+  if (admin) {
+    redirect("/devmod");
   }
-
-  return <AdminDashboard admin={admin} />;
+  return <AdminAuthView />;
 }
 
-export default function AdminPage() {
+export default function AdminLoginPage() {
   return (
     <Suspense
       fallback={
@@ -24,7 +22,7 @@ export default function AdminPage() {
         </div>
       }
     >
-      <AdminGate />
+      <AdminLoginGate />
     </Suspense>
   );
 }
