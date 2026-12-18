@@ -687,7 +687,7 @@ export function HomeDashboard({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Search & Profile Header */}
-        <header className="bg-white/80 backdrop-blur-xs border-b border-gray-200/70 px-4 sm:px-8 py-3.5">
+        <header className="relative z-30 bg-white/85 backdrop-blur-xs border-b border-gray-200/70 px-4 sm:px-8 py-3.5">
           <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 flex-1 max-w-md">
               <button
