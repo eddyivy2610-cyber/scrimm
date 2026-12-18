@@ -906,13 +906,13 @@ export function Phase1Preview({
 
                     {/* Comprehension Passage (if present) */}
                     {currentQuestion.passageBody && (
-                      <aside className="rounded-xl border border-[#bfdbfe] bg-[#f8fbff] p-3 text-xs sm:text-sm leading-relaxed text-gray-800 max-h-28 sm:max-h-36 overflow-y-auto">
+                      <aside className="font-reading rounded-xl border border-[#bfdbfe] bg-[#f8fbff] px-4 py-3.5 text-[13.5px] sm:text-[14.5px] leading-[1.7] text-gray-800 max-h-[44vh] sm:max-h-[360px] overflow-y-auto">
                         {currentQuestion.passageTitle && (
-                          <h2 className="font-bold text-[#1d4ed8] mb-1">
+                          <h2 className="font-semibold text-[#1d4ed8] text-xs sm:text-sm tracking-wide uppercase mb-1.5">
                             {currentQuestion.passageTitle}
                           </h2>
                         )}
-                        <p className="whitespace-pre-line">
+                        <p className="whitespace-pre-line font-normal">
                           {currentQuestion.passageBody}
                         </p>
                       </aside>

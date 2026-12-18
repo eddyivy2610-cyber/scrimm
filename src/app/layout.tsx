@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
+import { Poppins } from "next/font/google";
 import localFont from "next/font/local";
 import "katex/dist/katex.min.css";
 import "./globals.css";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins",
+  display: "swap",
+});
 
 const ltAvocado = localFont({
   src: [
@@ -33,7 +41,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${ltAvocado.variable} h-full antialiased`}
+      className={`${ltAvocado.variable} ${poppins.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body

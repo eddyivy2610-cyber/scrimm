@@ -13,6 +13,11 @@
 
 @theme inline {
   --font-sans: var(--font-avocado), sans-serif;
+  --font-reading: var(--font-poppins), system-ui, -apple-system, sans-serif;
+}
+
+.font-reading {
+  font-family: var(--font-poppins), system-ui, -apple-system, sans-serif;
 }
 
 body {
