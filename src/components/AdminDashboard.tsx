@@ -26,6 +26,7 @@ import type {
 import type { PublicAdmin } from "@/lib/admin-store";
 import type { StoredQuestionFlag } from "@/lib/ai-explain";
 import type { CsvImportReport } from "@/lib/csv-importer";
+import type { JsonImportReport } from "@/lib/json-importer";
 import type {
   StoredAuditLog,
   StoredExamAttempt,
@@ -150,10 +151,15 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
   const [qStatus, setQStatus] = useState<"all" | "active" | "disabled" | "flagged">("all");
   const [qSearch, setQSearch] = useState("");
 
-  // CSV Import modal state
+  // CSV / JSON Import modal state
   const [csvModalOpen, setCsvModalOpen] = useState(false);
+  const [importMode, setImportMode] = useState<"csv" | "json">("csv");
   const [csvText, setCsvText] = useState("");
   const [csvReport, setCsvReport] = useState<CsvImportReport | null>(null);
+  const [jsonText, setJsonText] = useState("");
+  const [jsonDefaultSubject, setJsonDefaultSubject] = useState("English");
+  const [jsonSkipNovels, setJsonSkipNovels] = useState(true);
+  const [jsonReport, setJsonReport] = useState<JsonImportReport | null>(null);
   const [csvLoading, setCsvLoading] = useState(false);
   const [drainingQueue, setDrainingQueue] = useState(false);
   const [studentSearch, setStudentSearch] = useState("");
@@ -341,12 +347,13 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ csvText, dryRun }),
       });
-      const json = (await res.json()) as {
+      const raw = await res.text();
+      const json = (raw ? JSON.parse(raw) : {}) as {
         report?: CsvImportReport;
         error?: string;
       };
       if (!res.ok || !json.report) {
-        setError(json.error ?? "CSV import failed.");
+        setError(json.error ?? `CSV import failed (HTTP ${res.status}).`);
         return;
       }
       setCsvReport(json.report);
@@ -356,6 +363,50 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
         );
         refresh();
       }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "CSV import failed.");
+    } finally {
+      setCsvLoading(false);
+    }
+  };
+
+  const handleRunJsonImport = async (dryRun: boolean) => {
+    if (!jsonText.trim()) {
+      setError("Upload a .json / .jsonl file or paste JSON content first.");
+      return;
+    }
+    setCsvLoading(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/admin/questions/import-json", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          jsonText,
+          defaultSubject: jsonDefaultSubject,
+          skipNovels: jsonSkipNovels,
+          dryRun,
+        }),
+      });
+      const raw = await res.text();
+      const json = (raw ? JSON.parse(raw) : {}) as {
+        report?: JsonImportReport;
+        error?: string;
+      };
+      if (!res.ok || !json.report) {
+        setError(json.error ?? `JSON import failed (HTTP ${res.status}).`);
+        return;
+      }
+      setJsonReport(json.report);
+      if (!dryRun) {
+        setNotice(
+          `JSON import complete: ${json.report.inserted} inserted, ${json.report.updated} updated across ${Object.keys(json.report.byYear).length} year(s).`
+        );
+        refresh();
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "JSON import failed.");
     } finally {
       setCsvLoading(false);
     }
@@ -1413,10 +1464,22 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                 <button
                   type="button"
                   onClick={() => {
+                    setImportMode("json");
+                    setCsvModalOpen(true);
+                    setJsonReport(null);
+                  }}
+                  className="px-4 py-2 rounded-full bg-[#2563eb] hover:bg-[#3b82f6] text-white text-xs font-bold cursor-pointer"
+                >
+                  Import JSON / JSONL
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setImportMode("csv");
                     setCsvModalOpen(true);
                     setCsvReport(null);
                   }}
-                  className="px-4 py-2 rounded-full bg-[#2563eb] hover:bg-[#3b82f6] text-white text-xs font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-full border border-[#2563eb]/60 bg-[#1e3a8a]/30 hover:bg-[#1e3a8a]/50 text-[#93c5fd] text-xs font-bold cursor-pointer"
                 >
                   Import CSV
                 </button>
@@ -2682,10 +2745,10 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>
                 <h3 className="text-sm font-extrabold text-white">
-                  Import Official Questions (CSV)
+                  Import Official Questions ({importMode === "json" ? "JSON / JSONL" : "CSV"})
                 </h3>
                 <p className="text-[11px] text-slate-400">
-                  Organized by year. Upload your AI-extracted CSV, validate first, then import.
+                  Organized by year. Upload your structured JSON/JSONL or CSV, validate first, then import.
                 </p>
               </div>
               <button
@@ -2697,119 +2760,320 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0f172a] border border-slate-800 rounded-xl p-3">
-              <span className="text-slate-300">
-                Use the standard 18-column Scrimm CSV format (supports passages &amp; year grouping).
-              </span>
-              <a
-                href="/api/admin/questions/import-csv"
-                download="scrimm-questions-template.csv"
-                className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[#60a5fa] font-bold shrink-0"
+            <div className="inline-flex rounded-xl bg-[#0f172a] border border-slate-800 p-1">
+              <button
+                type="button"
+                onClick={() => setImportMode("json")}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
+                  importMode === "json"
+                    ? "bg-[#2563eb] text-white"
+                    : "text-slate-400 hover:text-white"
+                }`}
               >
-                Download CSV Template ↓
-              </a>
+                JSON / JSONL (Recommended)
+              </button>
+              <button
+                type="button"
+                onClick={() => setImportMode("csv")}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
+                  importMode === "csv"
+                    ? "bg-[#2563eb] text-white"
+                    : "text-slate-400 hover:text-white"
+                }`}
+              >
+                CSV (18-Column)
+              </button>
             </div>
 
-            <div className="space-y-2">
-              <label className="block space-y-1">
-                <span className="font-bold text-slate-300">
-                  Choose `.csv` file
-                </span>
-                <input
-                  type="file"
-                  accept=".csv,text/csv"
-                  onChange={async (e) => {
-                    const file = e.target.files?.[0];
-                    if (!file) return;
-                    const text = await file.text();
-                    setCsvText(text);
-                    setCsvReport(null);
-                  }}
-                  className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
-                />
-              </label>
-
-              <label className="block space-y-1">
-                <span className="font-bold text-slate-300">
-                  Or paste CSV content directly
-                </span>
-                <textarea
-                  rows={6}
-                  value={csvText}
-                  onChange={(e) => {
-                    setCsvText(e.target.value);
-                    setCsvReport(null);
-                  }}
-                  placeholder="subject,year,question_number,topic,difficulty,question_type,passage_id,passage_title,passage_body,instruction,prompt,option_a,option_b,option_c,option_d,correct_option,explanation,image_url"
-                  className="w-full rounded-xl border border-slate-700 px-3 py-2 font-mono text-[11px]"
-                />
-              </label>
-            </div>
-
-            {csvReport && (
-              <div className="rounded-xl bg-[#0f172a] border border-slate-700 p-3.5 space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <strong className="text-white">
-                    {csvReport.dryRun ? "Validation Preview" : "Import Completed"}
-                  </strong>
-                  <span className="text-emerald-400 font-bold">
-                    {csvReport.validCount} / {csvReport.totalRows} valid rows •{" "}
-                    {csvReport.passagesCount} passages
+            {importMode === "json" ? (
+              <>
+                <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0f172a] border border-slate-800 rounded-xl p-3">
+                  <span className="text-slate-300">
+                    Accepts <code>{`{ passages, questions }`}</code>, JSON arrays, or JSONL. Auto-skips Paper Type meta questions and failed parses.
                   </span>
+                  <a
+                    href="/api/admin/questions/import-json"
+                    download="scrimm-questions-template.json"
+                    className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[#60a5fa] font-bold shrink-0"
+                  >
+                    Download JSON Template ↓
+                  </a>
                 </div>
 
-                {Object.keys(csvReport.byYear).length > 0 && (
-                  <div className="flex flex-wrap gap-1.5">
-                    {Object.entries(csvReport.byYear)
-                      .sort((a, b) => Number(b[0]) - Number(a[0]))
-                      .map(([yr, count]) => (
-                        <span
-                          key={yr}
-                          className="px-2 py-0.5 rounded-full bg-slate-800 text-[#60a5fa] text-[10px] font-bold"
-                        >
-                          {yr}: {count}
-                        </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label className="block space-y-1">
+                    <span className="font-bold text-slate-300">Default Subject</span>
+                    <select
+                      value={jsonDefaultSubject}
+                      onChange={(e) => setJsonDefaultSubject(e.target.value)}
+                      className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
+                    >
+                      {activeSubjects.map((s) => (
+                        <option key={s.id} value={s.name}>
+                          {s.name}
+                        </option>
                       ))}
-                  </div>
-                )}
+                    </select>
+                  </label>
+                  <label className="flex items-center gap-2.5 pt-5 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={jsonSkipNovels}
+                      onChange={(e) => setJsonSkipNovels(e.target.checked)}
+                      className="w-4 h-4 accent-[#2563eb] rounded cursor-pointer"
+                    />
+                    <span className="text-xs font-semibold text-slate-300">
+                      Skip novel-based questions (recommended)
+                    </span>
+                  </label>
+                </div>
 
-                {csvReport.issues.length > 0 && (
-                  <div className="max-h-32 overflow-y-auto space-y-1 pt-1 border-t border-slate-800">
-                    {csvReport.issues.slice(0, 30).map((iss, idx) => (
-                      <div
-                        key={idx}
-                        className={
-                          iss.severity === "error"
-                            ? "text-red-300"
-                            : "text-amber-300"
-                        }
-                      >
-                        Row {iss.row} [{iss.severity.toUpperCase()}]: {iss.message}
+                <div className="space-y-2">
+                  <label className="block space-y-1">
+                    <span className="font-bold text-slate-300">
+                      Choose `.json` or `.jsonl` file
+                    </span>
+                    <input
+                      type="file"
+                      accept=".json,.jsonl,.ndjson,application/json,text/plain"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        const text = await file.text();
+                        setJsonText(text);
+                        setJsonReport(null);
+                      }}
+                      className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
+                    />
+                  </label>
+
+                  <label className="block space-y-1">
+                    <span className="font-bold text-slate-300">
+                      Or paste JSON / JSONL directly
+                    </span>
+                    <textarea
+                      rows={6}
+                      value={jsonText}
+                      onChange={(e) => {
+                        setJsonText(e.target.value);
+                        setJsonReport(null);
+                      }}
+                      placeholder='{"subject":"English","passages":[...],"questions":[...]}'
+                      className="w-full rounded-xl border border-slate-700 px-3 py-2 font-mono text-[11px]"
+                    />
+                  </label>
+                </div>
+
+                {jsonReport && (
+                  <div className="rounded-xl bg-[#0f172a] border border-slate-700 p-3.5 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <strong className="text-white">
+                        {jsonReport.dryRun ? "Validation Preview" : "Import Completed"}
+                      </strong>
+                      <span className="text-emerald-400 font-bold">
+                        {jsonReport.validCount} / {jsonReport.totalQuestions} valid •{" "}
+                        {jsonReport.passagesCount} passages
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5 text-[10px] text-slate-300">
+                      {jsonReport.skipped.novel > 0 && (
+                        <span className="px-2 py-0.5 rounded-full bg-slate-800">
+                          Skipped novels: {jsonReport.skipped.novel}
+                        </span>
+                      )}
+                      {jsonReport.skipped.meta > 0 && (
+                        <span className="px-2 py-0.5 rounded-full bg-slate-800">
+                          Skipped Paper Type meta: {jsonReport.skipped.meta}
+                        </span>
+                      )}
+                      {jsonReport.skipped.failedParse > 0 && (
+                        <span className="px-2 py-0.5 rounded-full bg-amber-950 text-amber-300">
+                          Failed parse: {jsonReport.skipped.failedParse}
+                        </span>
+                      )}
+                      {jsonReport.skipped.missingPassage > 0 && (
+                        <span className="px-2 py-0.5 rounded-full bg-red-950 text-red-300">
+                          Missing passage: {jsonReport.skipped.missingPassage}
+                        </span>
+                      )}
+                      {jsonReport.skipped.invalidFields > 0 && (
+                        <span className="px-2 py-0.5 rounded-full bg-red-950 text-red-300">
+                          Invalid fields: {jsonReport.skipped.invalidFields}
+                        </span>
+                      )}
+                    </div>
+
+                    {Object.keys(jsonReport.byYear).length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {Object.entries(jsonReport.byYear)
+                          .sort((a, b) => Number(b[0]) - Number(a[0]))
+                          .map(([yr, count]) => (
+                            <span
+                              key={yr}
+                              className="px-2 py-0.5 rounded-full bg-slate-800 text-[#60a5fa] text-[10px] font-bold"
+                            >
+                              {yr}: {count}
+                            </span>
+                          ))}
                       </div>
-                    ))}
+                    )}
+
+                    {jsonReport.issues.length > 0 && (
+                      <div className="max-h-32 overflow-y-auto space-y-1 pt-1 border-t border-slate-800">
+                        {jsonReport.issues.slice(0, 30).map((iss, idx) => (
+                          <div
+                            key={idx}
+                            className={
+                              iss.severity === "error"
+                                ? "text-red-300"
+                                : "text-amber-300"
+                            }
+                          >
+                            Item {iss.row} [{iss.severity.toUpperCase()}]: {iss.message}
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
-              </div>
-            )}
 
-            <div className="flex flex-wrap justify-end gap-2 pt-2">
-              <button
-                type="button"
-                disabled={csvLoading}
-                onClick={() => void handleRunCsvImport(true)}
-                className="px-4 py-2 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer"
-              >
-                {csvLoading ? "Checking..." : "1. Validate Preview"}
-              </button>
-              <button
-                type="button"
-                disabled={csvLoading || !csvText.trim()}
-                onClick={() => void handleRunCsvImport(false)}
-                className="px-5 py-2 rounded-xl bg-[#2563eb] hover:bg-[#3b82f6] disabled:opacity-50 text-white font-bold cursor-pointer"
-              >
-                {csvLoading ? "Importing..." : "2. Import Valid Questions"}
-              </button>
-            </div>
+                <div className="flex flex-wrap justify-end gap-2 pt-2">
+                  <button
+                    type="button"
+                    disabled={csvLoading}
+                    onClick={() => void handleRunJsonImport(true)}
+                    className="px-4 py-2 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer"
+                  >
+                    {csvLoading ? "Checking..." : "1. Validate Preview"}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={csvLoading || !jsonText.trim()}
+                    onClick={() => void handleRunJsonImport(false)}
+                    className="px-5 py-2 rounded-xl bg-[#2563eb] hover:bg-[#3b82f6] disabled:opacity-50 text-white font-bold cursor-pointer"
+                  >
+                    {csvLoading ? "Importing..." : "2. Import Valid Questions"}
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0f172a] border border-slate-800 rounded-xl p-3">
+                  <span className="text-slate-300">
+                    Use the standard 18-column Scrimm CSV format (supports passages &amp; year grouping).
+                  </span>
+                  <a
+                    href="/api/admin/questions/import-csv"
+                    download="scrimm-questions-template.csv"
+                    className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[#60a5fa] font-bold shrink-0"
+                  >
+                    Download CSV Template ↓
+                  </a>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="block space-y-1">
+                    <span className="font-bold text-slate-300">
+                      Choose `.csv` file
+                    </span>
+                    <input
+                      type="file"
+                      accept=".csv,text/csv"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        const text = await file.text();
+                        setCsvText(text);
+                        setCsvReport(null);
+                      }}
+                      className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
+                    />
+                  </label>
+
+                  <label className="block space-y-1">
+                    <span className="font-bold text-slate-300">
+                      Or paste CSV content directly
+                    </span>
+                    <textarea
+                      rows={6}
+                      value={csvText}
+                      onChange={(e) => {
+                        setCsvText(e.target.value);
+                        setCsvReport(null);
+                      }}
+                      placeholder="subject,year,question_number,topic,difficulty,question_type,passage_id,passage_title,passage_body,instruction,prompt,option_a,option_b,option_c,option_d,correct_option,explanation,image_url"
+                      className="w-full rounded-xl border border-slate-700 px-3 py-2 font-mono text-[11px]"
+                    />
+                  </label>
+                </div>
+
+                {csvReport && (
+                  <div className="rounded-xl bg-[#0f172a] border border-slate-700 p-3.5 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <strong className="text-white">
+                        {csvReport.dryRun ? "Validation Preview" : "Import Completed"}
+                      </strong>
+                      <span className="text-emerald-400 font-bold">
+                        {csvReport.validCount} / {csvReport.totalRows} valid rows •{" "}
+                        {csvReport.passagesCount} passages
+                      </span>
+                    </div>
+
+                    {Object.keys(csvReport.byYear).length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {Object.entries(csvReport.byYear)
+                          .sort((a, b) => Number(b[0]) - Number(a[0]))
+                          .map(([yr, count]) => (
+                            <span
+                              key={yr}
+                              className="px-2 py-0.5 rounded-full bg-slate-800 text-[#60a5fa] text-[10px] font-bold"
+                            >
+                              {yr}: {count}
+                            </span>
+                          ))}
+                      </div>
+                    )}
+
+                    {csvReport.issues.length > 0 && (
+                      <div className="max-h-32 overflow-y-auto space-y-1 pt-1 border-t border-slate-800">
+                        {csvReport.issues.slice(0, 30).map((iss, idx) => (
+                          <div
+                            key={idx}
+                            className={
+                              iss.severity === "error"
+                                ? "text-red-300"
+                                : "text-amber-300"
+                            }
+                          >
+                            Row {iss.row} [{iss.severity.toUpperCase()}]: {iss.message}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <div className="flex flex-wrap justify-end gap-2 pt-2">
+                  <button
+                    type="button"
+                    disabled={csvLoading}
+                    onClick={() => void handleRunCsvImport(true)}
+                    className="px-4 py-2 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer"
+                  >
+                    {csvLoading ? "Checking..." : "1. Validate Preview"}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={csvLoading || !csvText.trim()}
+                    onClick={() => void handleRunCsvImport(false)}
+                    className="px-5 py-2 rounded-xl bg-[#2563eb] hover:bg-[#3b82f6] disabled:opacity-50 text-white font-bold cursor-pointer"
+                  >
+                    {csvLoading ? "Importing..." : "2. Import Valid Questions"}
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}

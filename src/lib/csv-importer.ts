@@ -198,7 +198,7 @@ export function readLocalImportedQuestions(): ParsedCsvQuestion[] {
   }
 }
 
-function writeLocalImportedQuestions(items: ParsedCsvQuestion[]): void {
+export function writeLocalImportedQuestions(items: ParsedCsvQuestion[]): void {
   const filePath = getLocalImportedBankPath();
   const dir = path.dirname(filePath);
   if (!fs.existsSync(/*turbopackIgnore: true*/ dir)) {
