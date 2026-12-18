@@ -170,6 +170,9 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
   const [editingQuestion, setEditingQuestion] = useState<AdminQuestionItem | null>(null);
   const [previewQuestion, setPreviewQuestion] = useState<AdminQuestionItem | null>(null);
   const [creatingQuestionOpen, setCreatingQuestionOpen] = useState(false);
+  const [expandedQuestionYears, setExpandedQuestionYears] = useState<
+    Record<string, boolean>
+  >({});
   const [newQuestion, setNewQuestion] = useState({
     subject: "English",
     year: new Date().getFullYear(),
@@ -1458,6 +1461,32 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   placeholder="Search question or topic..."
                   className="rounded-xl border border-slate-700 px-3 py-1.5 text-xs w-56"
                 />
+                {questionsByYear.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const allOpen = questionsByYear.every(
+                        ([yr]) => Boolean(expandedQuestionYears[String(yr)])
+                      );
+                      if (allOpen) {
+                        setExpandedQuestionYears({});
+                      } else {
+                        const next: Record<string, boolean> = {};
+                        for (const [yr] of questionsByYear) {
+                          next[String(yr)] = true;
+                        }
+                        setExpandedQuestionYears(next);
+                      }
+                    }}
+                    className="px-3 py-1.5 rounded-xl border border-slate-700 bg-slate-800/50 hover:bg-slate-800 text-slate-300 text-xs font-semibold cursor-pointer transition-colors"
+                  >
+                    {questionsByYear.every(
+                      ([yr]) => Boolean(expandedQuestionYears[String(yr)])
+                    )
+                      ? "Collapse All"
+                      : "Expand All"}
+                  </button>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -1507,97 +1536,163 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                 <strong className="text-white">Import CSV</strong> to upload official past questions by year.
               </div>
             ) : (
-              <div className="space-y-4">
-                {questionsByYear.map(([yr, yearQuestions]) => (
-                  <div
-                    key={yr}
-                    className="bg-[#111827] border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xs"
-                  >
-                    <div className="px-4 py-2.5 bg-[#0f172a] border-b border-slate-800 flex items-center justify-between gap-2">
-                      <span className="text-xs font-extrabold text-white tracking-wide">
-                        Year {yr}
-                      </span>
-                      <span className="px-2 py-0.5 rounded-full bg-slate-800 text-[#60a5fa] text-[10px] font-bold">
-                        {yearQuestions.length}{" "}
-                        {yearQuestions.length === 1 ? "question" : "questions"}
-                      </span>
-                    </div>
-                    <div className="divide-y divide-slate-800">
-                      {yearQuestions.map((q) => (
-                        <div
-                          key={q.sourceHash}
-                          className="p-4 flex flex-wrap items-start justify-between gap-4"
-                        >
-                          <div className="space-y-1 flex-1 min-w-[240px]">
-                            <div className="flex items-center gap-2 flex-wrap text-[11px]">
-                              <span className="font-bold text-[#60a5fa]">
-                                {q.subject} {q.year}
-                              </span>
-                              <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold">
-                                Key: {q.correctOption}
-                              </span>
-                              <span
-                                className={`px-2 py-0.5 rounded-full text-[10px] font-bold capitalize ${
-                                  q.difficulty === "hard"
-                                    ? "bg-red-950/70 text-red-300"
-                                    : q.difficulty === "easy"
-                                      ? "bg-emerald-950/70 text-emerald-300"
-                                      : "bg-slate-800 text-slate-300"
-                                }`}
-                              >
-                                {q.difficulty}
-                              </span>
-                              {q.topic && (
-                                <span className="text-slate-400">• {q.topic}</span>
-                              )}
-                              {!q.isActive && (
-                                <span className="px-2 py-0.5 rounded-full bg-red-950/70 text-red-300 font-bold">
-                                  Archived
-                                </span>
-                              )}
-                              {q.aiFlagged && (
-                                <span className="px-2 py-0.5 rounded-full bg-amber-950/70 text-amber-300 font-bold">
-                                  AI Flagged
-                                </span>
-                              )}
-                            </div>
-                            <p className="text-xs sm:text-sm text-slate-200 line-clamp-2">
-                              {q.prompt}
-                            </p>
-                          </div>
+              <div className="space-y-3">
+                {questionsByYear.map(([yr, yearQuestions]) => {
+                  const yearKey = String(yr);
+                  const isExpanded = Boolean(expandedQuestionYears[yearKey]);
+                  const subjectCounts = Array.from(
+                    yearQuestions.reduce((acc, q) => {
+                      acc.set(q.subject, (acc.get(q.subject) ?? 0) + 1);
+                      return acc;
+                    }, new Map<string, number>())
+                  );
 
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            <button
-                              type="button"
-                              onClick={() => setPreviewQuestion(q)}
-                              className="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800/50 hover:bg-slate-800 text-[#60a5fa] text-xs font-semibold cursor-pointer"
-                            >
-                              Preview
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setEditingQuestion(q)}
-                              className="px-3 py-1.5 rounded-lg border border-slate-700 bg-[#111827] hover:bg-slate-800 text-xs font-semibold cursor-pointer"
-                            >
-                              Edit
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => void handleToggleQuestionActive(q)}
-                              className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
-                                q.isActive
-                                  ? "bg-red-950/60 text-red-300 hover:bg-red-950"
-                                  : "bg-emerald-950/60 text-emerald-300 hover:bg-emerald-950"
-                              }`}
-                            >
-                              {q.isActive ? "Archive" : "Publish"}
-                            </button>
+                  return (
+                    <div
+                      key={yr}
+                      className="bg-[#111827] border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xs"
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={isExpanded}
+                        onClick={() =>
+                          setExpandedQuestionYears((prev) => ({
+                            ...prev,
+                            [yearKey]: !prev[yearKey],
+                          }))
+                        }
+                        className={`w-full px-4 py-3 bg-[#0f172a] hover:bg-slate-800/70 transition-colors flex flex-wrap items-center justify-between gap-2 text-left cursor-pointer ${
+                          isExpanded ? "border-b border-slate-800" : ""
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.2"
+                            className={`w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0 ${
+                              isExpanded ? "rotate-180 text-[#60a5fa]" : ""
+                            }`}
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="m6 9 6 6 6-6"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                          <span className="text-xs sm:text-sm font-extrabold text-white tracking-wide">
+                            Year {yr}
+                          </span>
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {subjectCounts.map(([subj, count]) => (
+                              <span
+                                key={subj}
+                                className="px-2 py-0.5 rounded-full bg-slate-800/90 border border-slate-700/80 text-[10px] font-semibold text-slate-300"
+                              >
+                                {subj} · {count}
+                              </span>
+                            ))}
                           </div>
                         </div>
-                      ))}
+
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="px-2.5 py-0.5 rounded-full bg-slate-800 text-[#60a5fa] text-[10px] font-bold">
+                            {yearQuestions.length}{" "}
+                            {yearQuestions.length === 1
+                              ? "question"
+                              : "questions"}
+                          </span>
+                          <span className="text-[11px] font-semibold text-slate-400">
+                            {isExpanded ? "Hide" : "Show"}
+                          </span>
+                        </div>
+                      </button>
+
+                      {isExpanded && (
+                        <div className="divide-y divide-slate-800">
+                          {yearQuestions.map((q) => (
+                            <div
+                              key={q.sourceHash}
+                              className="p-4 flex flex-wrap items-start justify-between gap-4"
+                            >
+                              <div className="space-y-1 flex-1 min-w-[240px]">
+                                <div className="flex items-center gap-2 flex-wrap text-[11px]">
+                                  <span className="font-bold text-[#60a5fa]">
+                                    {q.subject} {q.year}
+                                  </span>
+                                  <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold">
+                                    Key: {q.correctOption}
+                                  </span>
+                                  <span
+                                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold capitalize ${
+                                      q.difficulty === "hard"
+                                        ? "bg-red-950/70 text-red-300"
+                                        : q.difficulty === "easy"
+                                          ? "bg-emerald-950/70 text-emerald-300"
+                                          : "bg-slate-800 text-slate-300"
+                                    }`}
+                                  >
+                                    {q.difficulty}
+                                  </span>
+                                  {q.topic && (
+                                    <span className="text-slate-400">
+                                      • {q.topic}
+                                    </span>
+                                  )}
+                                  {!q.isActive && (
+                                    <span className="px-2 py-0.5 rounded-full bg-red-950/70 text-red-300 font-bold">
+                                      Archived
+                                    </span>
+                                  )}
+                                  {q.aiFlagged && (
+                                    <span className="px-2 py-0.5 rounded-full bg-amber-950/70 text-amber-300 font-bold">
+                                      AI Flagged
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="text-xs sm:text-sm text-slate-200 line-clamp-2">
+                                  {q.prompt}
+                                </p>
+                              </div>
+
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                <button
+                                  type="button"
+                                  onClick={() => setPreviewQuestion(q)}
+                                  className="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800/50 hover:bg-slate-800 text-[#60a5fa] text-xs font-semibold cursor-pointer"
+                                >
+                                  Preview
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setEditingQuestion(q)}
+                                  className="px-3 py-1.5 rounded-lg border border-slate-700 bg-[#111827] hover:bg-slate-800 text-xs font-semibold cursor-pointer"
+                                >
+                                  Edit
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    void handleToggleQuestionActive(q)
+                                  }
+                                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+                                    q.isActive
+                                      ? "bg-red-950/60 text-red-300 hover:bg-red-950"
+                                      : "bg-emerald-950/60 text-emerald-300 hover:bg-emerald-950"
+                                  }`}
+                                >
+                                  {q.isActive ? "Archive" : "Publish"}
+                                </button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
