@@ -11,9 +11,9 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "scrimm edu — Competitive CBT Simulation & Exam Practice",
+  title: "Scrimm Educational — Competitive CBT Simulation & Exam Practice",
   description:
-    "Scrimm Edu is Scrimm's educational CBT simulation platform for timed mocks, weekly ranked exams, leaderboards, and AI explanations.",
+    "Scrimm Educational is Scrimm's educational CBT simulation platform for timed mocks, weekly ranked exams, leaderboards, and AI explanations.",
 };
 
 export default function RootLayout({

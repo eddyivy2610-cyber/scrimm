@@ -937,7 +937,7 @@ export function HomeDashboard({
                     <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900">
                       {user
                         ? `Hello ${getFirstName(user.fullName, user.displayName)}, ready for your next challenge?`
-                        : "Welcome to Scrimm edu"}
+                        : "Welcome to Scrimm Educational"}
                     </h1>
                     <p className="text-sm sm:text-base text-gray-700">
                       Let&apos;s get you ready for your next exam.

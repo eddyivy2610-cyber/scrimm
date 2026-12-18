@@ -4,9 +4,9 @@ import React from "react";
 import { ScrimmLogoMark } from "@/components/ScrimmLogoMark";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — scrimm edu",
+  title: "Privacy Policy — Scrimm Educational",
   description:
-    "How scrimm edu collects, uses, and protects student account and examination data.",
+    "How Scrimm Educational collects, uses, and protects student account and examination data.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -50,7 +50,7 @@ export default function PrivacyPolicyPage() {
               Privacy Policy
             </h1>
             <p className="text-xs text-gray-500">
-              Effective Date: December 17, 2026 · Platform: scrimm edu
+              Effective Date: December 17, 2026 · Platform: Scrimm Educational
             </p>
           </div>
 
@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p>
               When you create an account or practise on{" "}
-              <strong>scrimm edu</strong>, we collect only the information
+              <strong>Scrimm Educational</strong>, we collect only the information
               needed to operate your UTME CBT practice and ranked examination
               experience:
             </p>
@@ -130,7 +130,7 @@ export default function PrivacyPolicyPage() {
               4. Cookies &amp; Authentication
             </h2>
             <p>
-              scrimm edu uses strictly necessary, signed{" "}
+              Scrimm Educational uses strictly necessary, signed{" "}
               <code>HttpOnly</code> cookies to keep you signed in and protect
               OAuth sign-in flows against CSRF attacks. We do not use
               third-party advertising trackers.

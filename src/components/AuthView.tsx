@@ -31,9 +31,9 @@ const SCRIMM_HIGHLIGHTS = [
   },
   {
     quote:
-      "Scrimm Edu is our dedicated CBT sub-app — realistic computer-based test simulations with real timers, instant practice feedback, and structured review.",
+      "Scrimm Educational is our dedicated CBT sub-app — realistic computer-based test simulations with real timers, instant practice feedback, and structured review.",
     badge: "ED",
-    title: "Scrimm Edu",
+    title: "Scrimm Educational",
     meta: "CBT Simulation · Timed Mocks",
   },
   {
@@ -355,7 +355,7 @@ export function AuthView({
             Make learning fun. Compete, simulate, and level up.
           </h2>
           <p className="text-sm xl:text-base text-blue-100/90 font-medium leading-relaxed">
-            Scrimm Edu · Competitive Activity Tracking · CBT Simulation ·
+            Scrimm Educational · Competitive Activity Tracking · CBT Simulation ·
             Weekly Ranked Exams · AI Explanations.
           </p>
         </div>
@@ -512,7 +512,7 @@ export function AuthView({
                     </div>
 
                     <p className="text-center text-xs text-gray-500 pt-1">
-                      New to scrimm edu?{" "}
+                      New to Scrimm Educational?{" "}
                       <button
                         type="button"
                         onClick={() => goTo("signup_choice")}
@@ -668,7 +668,7 @@ export function AuthView({
                     </button>
 
                     <p className="text-center text-xs text-gray-500 pt-1">
-                      New to scrimm edu?{" "}
+                      New to Scrimm Educational?{" "}
                       <button
                         type="button"
                         onClick={() => goTo("signup_email")}

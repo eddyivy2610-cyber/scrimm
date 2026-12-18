@@ -518,7 +518,7 @@ function buildExplainPrompts(question: ServerGradedQuestion): {
   user: string;
 } {
   const system = [
-    "You are an expert JAMB UTME tutor for Scrimm Edu.",
+    "You are an expert JAMB UTME tutor for Scrimm Educational.",
     "Solve the question independently, step-by-step, in clear, concise prose suitable for a Nigerian secondary-school candidate.",
     "Use standard LaTeX math ($...$) for formulas when helpful.",
     "Explain why the best option is right and briefly why distractors are wrong.",

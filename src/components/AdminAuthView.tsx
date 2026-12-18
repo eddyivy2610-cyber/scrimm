@@ -129,7 +129,7 @@ export function AdminAuthView() {
             href="/"
             className="text-xs font-semibold text-slate-400 hover:text-white"
           >
-            ← Return to Scrimm Edu Student App
+            ← Return to Scrimm Educational Student App
           </Link>
         </div>
       </div>

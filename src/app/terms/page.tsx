@@ -4,9 +4,9 @@ import React from "react";
 import { ScrimmLogoMark } from "@/components/ScrimmLogoMark";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — scrimm edu",
+  title: "Terms of Service — Scrimm Educational",
   description:
-    "Terms of Use and fair-play rules for scrimm edu JAMB UTME CBT practice and ranked examinations.",
+    "Terms of Use and fair-play rules for Scrimm Educational CBT practice and ranked examinations.",
 };
 
 export default function TermsOfServicePage() {
@@ -50,7 +50,7 @@ export default function TermsOfServicePage() {
               Terms of Service
             </h1>
             <p className="text-xs text-gray-500">
-              Effective Date: December 17, 2026 · Platform: scrimm edu
+              Effective Date: December 17, 2026 · Platform: Scrimm Educational
             </p>
           </div>
 
@@ -59,7 +59,7 @@ export default function TermsOfServicePage() {
               1. Acceptance of Terms
             </h2>
             <p>
-              By accessing or creating an account on <strong>scrimm edu</strong>
+              By accessing or creating an account on <strong>Scrimm Educational</strong>
               , you agree to these Terms of Service and our{" "}
               <Link
                 href="/privacy"
@@ -77,9 +77,9 @@ export default function TermsOfServicePage() {
               2. Independent Educational Platform
             </h2>
             <p>
-              scrimm edu is an independent Computer-Based Testing (CBT)
+              Scrimm Educational is an independent Computer-Based Testing (CBT)
               preparation platform built to help candidates prepare for the
-              Unified Tertiary Matriculation Examination (UTME). scrimm edu is{" "}
+              Unified Tertiary Matriculation Examination (UTME). Scrimm Educational is{" "}
               <strong>not</strong> affiliated with, sponsored by, or officially
               endorsed by the Joint Admissions and Matriculation Board (JAMB).
             </p>
@@ -120,7 +120,7 @@ export default function TermsOfServicePage() {
               <li>
                 <strong>Server-Authoritative Timing &amp; Scoring:</strong> All
                 timers, deadlines, auto-submissions, and scores are controlled
-                exclusively by scrimm edu servers.
+                exclusively by Scrimm Educational servers.
               </li>
               <li>
                 <strong>Prohibited Conduct:</strong> Using multiple accounts,
@@ -155,7 +155,7 @@ export default function TermsOfServicePage() {
               6. Service Availability &amp; Changes
             </h2>
             <p>
-              We work to keep scrimm edu fast and reliable, including on mobile
+              We work to keep Scrimm Educational fast and reliable, including on mobile
               and low-bandwidth networks, but we may perform maintenance or
               update features and these terms as the platform grows. Continued
               use after updates constitutes acceptance of the revised terms.

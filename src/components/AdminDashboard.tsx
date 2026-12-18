@@ -1082,7 +1082,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
               {currentModuleLabel}
             </h1>
             <p className="text-xs sm:text-sm text-slate-400">
-              Scrimm Edu Central Control Room — Content, Exam Operations &amp; Platform Administration.
+              Scrimm Educational Central Control Room — Content, Exam Operations &amp; Platform Administration.
             </p>
           </div>
           <button

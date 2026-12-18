@@ -109,14 +109,14 @@ export default function AboutPage() {
 
           <div className="rounded-2xl bg-white/90 border border-[#bfdbfe]/80 p-4 sm:p-5 max-w-2xl">
             <div className="text-xs font-extrabold uppercase tracking-wider text-[#2563eb]">
-              What is Scrimm Edu?
+              What is Scrimm Educational?
             </div>
             <p className="text-xs sm:text-sm text-gray-700 mt-1.5 leading-relaxed">
-              This app is <strong>Scrimm Edu</strong> — Scrimm&apos;s dedicated
-              sub-app for educational Computer-Based Tests (CBT) through
-              realistic exam simulation. Practise real past questions, take
-              timed mocks, climb official leaderboards, and review mistakes with
-              AI explanations.
+              This app is <strong>Scrimm Educational</strong> — Scrimm&apos;s
+              dedicated sub-app for educational Computer-Based Tests (CBT)
+              through realistic exam simulation. Practise real past questions,
+              take timed mocks, climb official leaderboards, and review mistakes
+              with AI explanations.
             </p>
           </div>
         </section>
@@ -165,11 +165,11 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* How to Use Scrimm Edu */}
+        {/* How to Use Scrimm Educational */}
         <section className="space-y-4">
           <div>
             <h2 className="text-lg sm:text-xl font-extrabold text-gray-900">
-              How to Use Scrimm Edu
+              How to Use Scrimm Educational
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
               Everything you need to go from daily practice to exam-day
