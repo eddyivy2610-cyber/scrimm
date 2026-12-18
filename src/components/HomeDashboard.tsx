@@ -12,8 +12,6 @@ import {
   ExamSetupModal,
   type ExamSetupSelection,
 } from "@/components/ExamSetupModal";
-import { LeaderboardView } from "@/components/LeaderboardView";
-import { NextRankedExamCountdown } from "@/components/NextRankedExamCountdown";
 import { NotificationBell } from "@/components/NotificationBell";
 import {
   Phase1Preview,
@@ -32,6 +30,7 @@ type NavSection =
   | "home"
   | "results"
   | "leaderboard"
+  | "past_questions"
   | "questions"
   | "result_detail"
   | "bookmarks"
@@ -74,8 +73,6 @@ function getFirstName(fullName: string, fallback: string): string {
 export function HomeDashboard({
   initialUser,
   initialAttempts,
-  initialTopEntries,
-  initialCurrentUserRank,
   questionsBySubject,
   subjects,
 }: HomeDashboardProps) {
@@ -411,17 +408,6 @@ export function HomeDashboard({
     return subjects.filter((s) => s.toLowerCase().includes(q));
   }, [subjects, searchQuery]);
 
-  const keepGoingRows = useMemo<LeaderboardRow[]>(() => {
-    if (!user || user.leaderboardOptOut || !initialCurrentUserRank) {
-      return initialTopEntries.slice(0, 5);
-    }
-    const topFour = initialTopEntries.slice(0, 4);
-    if (topFour.some((r) => r.userId === initialCurrentUserRank.userId)) {
-      return initialTopEntries.slice(0, 5);
-    }
-    return [...topFour, initialCurrentUserRank];
-  }, [user, initialTopEntries, initialCurrentUserRank]);
-
   const activeInProgressAttempt = useMemo(
     () => attempts.find((a) => a.status === "in_progress") ?? null,
     [attempts]
@@ -548,6 +534,7 @@ export function HomeDashboard({
   const navItems: Array<{
     id: NavSection;
     label: string;
+    comingSoon?: boolean;
     icon: React.ReactNode;
   }> = [
     {
@@ -562,6 +549,7 @@ export function HomeDashboard({
     {
       id: "leaderboard",
       label: "Leaderboard",
+      comingSoon: true,
       icon: (
         <svg
           viewBox="0 0 24 24"
@@ -576,8 +564,9 @@ export function HomeDashboard({
       ),
     },
     {
-      id: "questions",
+      id: "past_questions",
       label: "Past Questions",
+      comingSoon: true,
       icon: (
         <svg
           viewBox="0 0 24 24"
@@ -665,23 +654,26 @@ export function HomeDashboard({
                 key={item.id}
                 type="button"
                 onClick={() => {
-                  if (item.id === "questions") {
-                    openQuestionsPreview();
-                  } else {
-                    setSection(item.id);
-                    setMobileNavOpen(false);
-                  }
+                  setSection(item.id);
+                  setMobileNavOpen(false);
                 }}
-                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm transition-colors cursor-pointer ${
+                className={`w-full flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl text-sm transition-colors cursor-pointer ${
                   active
                     ? "bg-[#eff6ff] text-[#1d4ed8] font-semibold"
                     : "text-gray-600 hover:bg-gray-100 hover:text-gray-900 font-medium"
                 }`}
               >
-                <span className={active ? "text-[#2563eb]" : "text-gray-500"}>
-                  {item.icon}
+                <span className="flex items-center gap-3 min-w-0">
+                  <span className={active ? "text-[#2563eb]" : "text-gray-500"}>
+                    {item.icon}
+                  </span>
+                  <span className="truncate">{item.label}</span>
                 </span>
-                <span>{item.label}</span>
+                {item.comingSoon && (
+                  <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-bold shrink-0">
+                    Soon
+                  </span>
+                )}
               </button>
             );
           })}
@@ -1057,7 +1049,7 @@ export function HomeDashboard({
                         <button
                           key={subj}
                           type="button"
-                          onClick={() => openQuestionsPreview(subj, "practice")}
+                          onClick={openMockSetup}
                           className="px-3 py-1 rounded-full bg-white hover:bg-[#eff6ff] border border-gray-200 hover:border-[#93c5fd] text-xs font-semibold text-gray-700 hover:text-[#1d4ed8] transition-colors cursor-pointer"
                         >
                           {subj}
@@ -1072,6 +1064,7 @@ export function HomeDashboard({
                       {
                         title: "Take a JAMB Mock",
                         subtitle: "Choose field & up to 4 subjects",
+                        comingSoon: false,
                         onClick: openMockSetup,
                         icon: (
                           <div className="w-8 h-8 rounded-full bg-[#2563eb] text-white flex items-center justify-center">
@@ -1087,9 +1080,9 @@ export function HomeDashboard({
                       },
                       {
                         title: "Browse Past Questions",
-                        subtitle: "Practice by year with feedback",
-                        onClick: () =>
-                          openQuestionsPreview(undefined, "practice"),
+                        subtitle: "Year-by-year practice bank",
+                        comingSoon: true,
+                        onClick: () => setSection("past_questions"),
                         icon: (
                           <div className="w-8 h-8 rounded-lg text-[#1e3a8a] flex items-center justify-center">
                             <svg
@@ -1110,6 +1103,7 @@ export function HomeDashboard({
                       {
                         title: "View Results",
                         subtitle: "Track your UTME progress",
+                        comingSoon: false,
                         onClick: () => setSection("results"),
                         icon: (
                           <div className="w-8 h-8 rounded-lg text-[#1e3a8a] flex items-center justify-center">
@@ -1134,6 +1128,7 @@ export function HomeDashboard({
                       {
                         title: "My Bookmarks",
                         subtitle: "Saved revision questions",
+                        comingSoon: false,
                         onClick: () => setSection("bookmarks"),
                         icon: (
                           <div className="w-8 h-8 rounded-lg text-[#1e3a8a] flex items-center justify-center">
@@ -1154,7 +1149,14 @@ export function HomeDashboard({
                         onClick={card.onClick}
                         className="group text-left bg-white hover:border-[#3b82f6] border border-gray-200/80 rounded-2xl p-5 shadow-2xs hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between min-h-[112px]"
                       >
-                        <div>{card.icon}</div>
+                        <div className="flex items-start justify-between gap-2">
+                          <div>{card.icon}</div>
+                          {card.comingSoon && (
+                            <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-bold">
+                              Coming Soon
+                            </span>
+                          )}
+                        </div>
                         <div className="mt-4 flex items-end justify-between gap-2">
                           <div>
                             <div className="text-sm font-bold text-gray-900">
@@ -1304,7 +1306,7 @@ export function HomeDashboard({
                     )}
                   </div>
 
-                  {/* Keep Going! Card */}
+                  {/* Keep Going! / Leaderboards Coming Soon Card */}
                   <div className="lg:col-span-4 rounded-2xl bg-[#eff6ff] border border-[#bfdbfe]/80 p-5 flex flex-col justify-between gap-3">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
@@ -1319,91 +1321,129 @@ export function HomeDashboard({
                         </div>
                         <div>
                           <h3 className="text-sm font-extrabold text-gray-900">
-                            Keep Going!
+                            Leaderboards
                           </h3>
                           <p className="text-[11px] text-gray-600">
-                            {user && !user.leaderboardOptOut
-                              ? "Top students & your rank"
-                              : "Top 5 students"}
+                            Weekly ranked exams &amp; rankings
                           </p>
                         </div>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => setSection("leaderboard")}
-                        className="text-xs font-semibold text-[#2563eb] hover:text-[#1d4ed8] cursor-pointer shrink-0"
-                      >
-                        See all →
-                      </button>
+                      <span className="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-bold shrink-0">
+                        Coming Soon
+                      </span>
                     </div>
 
-                    <NextRankedExamCountdown variant="compact" />
-
-                    {keepGoingRows.length > 0 ? (
-                      <div className="space-y-1.5">
-                        {keepGoingRows.map((student, idx) => {
-                          const showGap =
-                            idx === 4 &&
-                            student.isCurrentUser &&
-                            student.rank > 5;
-                          return (
-                            <React.Fragment key={student.userId}>
-                              {showGap && (
-                                <div className="text-center text-[10px] leading-none text-gray-400 tracking-widest py-0.5">
-                                  •••
-                                </div>
-                              )}
-                              <div
-                                className={`flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-xs ${
-                                  student.isCurrentUser
-                                    ? "bg-[#2563eb] text-white font-bold shadow-2xs"
-                                    : "bg-white/85 text-gray-800 border border-[#dbeafe]"
-                                }`}
-                              >
-                                <div className="flex items-center gap-2 min-w-0">
-                                  <span
-                                    className={`w-5 text-[11px] font-extrabold tabular-nums shrink-0 ${
-                                      student.isCurrentUser
-                                        ? "text-blue-100"
-                                        : "text-[#2563eb]"
-                                    }`}
-                                  >
-                                    #{student.rank}
-                                  </span>
-                                  <span className="truncate font-semibold">
-                                    {student.displayName}
-                                  </span>
-                                </div>
-                                <span
-                                  className={`tabular-nums font-bold shrink-0 ${
-                                    student.isCurrentUser
-                                      ? "text-white"
-                                      : "text-gray-700"
-                                  }`}
-                                >
-                                  {student.score}/{student.maxScore}
-                                </span>
-                              </div>
-                            </React.Fragment>
-                          );
-                        })}
-                      </div>
-                    ) : (
-                      <div className="rounded-xl bg-white/80 border border-[#dbeafe] p-3.5 text-xs text-gray-600 leading-relaxed">
-                        No rankings available yet. Complete a timed mock exam to
-                        appear on the weekly board!
-                      </div>
-                    )}
+                    <div className="rounded-xl bg-white/85 border border-[#dbeafe] p-4 space-y-2.5">
+                      <p className="text-xs text-gray-600 leading-relaxed">
+                        Official &amp; Personal Best leaderboards are being
+                        finalized. Keep sharpening your score with timed mocks
+                        in the meantime.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={openMockSetup}
+                        className="w-full py-2 px-4 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold transition-colors cursor-pointer"
+                      >
+                        Start a Mock Exam
+                      </button>
+                    </div>
                   </div>
                 </section>
               </>
             ) : section === "leaderboard" ? (
-              <LeaderboardView
-                isAuthenticated={Boolean(user)}
-                availableSubjects={subjects}
-                onStartTest={openMockSetup}
-              />
+              <section className="bg-white border border-gray-200/80 rounded-3xl p-8 sm:p-12 text-center space-y-4 shadow-2xs animate-fade-up">
+                <div className="mx-auto w-14 h-14 rounded-2xl bg-[#eff6ff] border border-[#bfdbfe] text-[#2563eb] flex items-center justify-center">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className="w-7 h-7"
+                  >
+                    <path
+                      d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+                  Coming Soon
+                </span>
+                <h1 className="text-2xl font-extrabold text-gray-900">
+                  Leaderboards &amp; Ranked Exams
+                </h1>
+                <p className="text-sm text-gray-600 max-w-md mx-auto leading-relaxed">
+                  We&apos;re putting the finishing touches on Weekly Ranked
+                  Exams, Official &amp; Personal Best boards, and live
+                  competition tracking. Take timed mock exams now to stay sharp.
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setSection("home")}
+                    className="px-5 py-2.5 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-xs sm:text-sm font-semibold text-gray-800 cursor-pointer"
+                  >
+                    ← Back to Home
+                  </button>
+                  <button
+                    type="button"
+                    onClick={openMockSetup}
+                    className="px-5 py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-bold shadow-xs cursor-pointer"
+                  >
+                    Take a JAMB Mock
+                  </button>
+                </div>
+              </section>
+            ) : section === "past_questions" ? (
+              <section className="bg-white border border-gray-200/80 rounded-3xl p-8 sm:p-12 text-center space-y-4 shadow-2xs animate-fade-up">
+                <div className="mx-auto w-14 h-14 rounded-2xl bg-[#eff6ff] border border-[#bfdbfe] text-[#2563eb] flex items-center justify-center">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className="w-7 h-7"
+                  >
+                    <rect x="5" y="3.5" width="14" height="17" rx="2" />
+                    <path d="M9 8h6M9 12h6M9 16h4" strokeLinecap="round" />
+                  </svg>
+                </div>
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+                  Coming Soon
+                </span>
+                <h1 className="text-2xl font-extrabold text-gray-900">
+                  Past Questions Practice Bank
+                </h1>
+                <p className="text-sm text-gray-600 max-w-md mx-auto leading-relaxed">
+                  We&apos;re auditing and organizing verified year-by-year past
+                  questions across all subjects so every answer key and
+                  explanation is accurate. Launch a timed mock exam in the
+                  meantime.
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setSection("home")}
+                    className="px-5 py-2.5 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-xs sm:text-sm font-semibold text-gray-800 cursor-pointer"
+                  >
+                    ← Back to Home
+                  </button>
+                  <button
+                    type="button"
+                    onClick={openMockSetup}
+                    className="px-5 py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-bold shadow-xs cursor-pointer"
+                  >
+                    Take a JAMB Mock
+                  </button>
+                </div>
+              </section>
             ) : section === "settings" ? (
               <section className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8">
                 {user ? (
