@@ -1,30 +1,11 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
-import localFont from "next/font/local";
+import { Geist } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 
-const poppins = Poppins({
+const geist = Geist({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
-  display: "swap",
-});
-
-const ltAvocado = localFont({
-  src: [
-    {
-      path: "../../public/LTAvocado-Regular.ttf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../public/LTAvocado-Bold.ttf",
-      weight: "700",
-      style: "normal",
-    },
-  ],
-  variable: "--font-avocado",
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -41,7 +22,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${ltAvocado.variable} ${poppins.variable} h-full antialiased`}
+      className={`${geist.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body
