@@ -37,38 +37,6 @@ type NavSection =
   | "bookmarks"
   | "settings";
 
-type ExamBoardKey = "jamb" | "waec" | "neco";
-
-const EXAM_BOARD_CATALOG: Array<{
-  id: ExamBoardKey;
-  name: string;
-  shortTag: string;
-  subtitle: string;
-  available: boolean;
-}> = [
-  {
-    id: "jamb",
-    name: "JAMB / UTME",
-    shortTag: "UTME",
-    subtitle: "UTME past questions, 4-subject CBT mocks & ranked exams",
-    available: true,
-  },
-  {
-    id: "waec",
-    name: "WAEC / GCE",
-    shortTag: "SSCE",
-    subtitle: "WAEC & GCE objective past questions and CBT practice",
-    available: false,
-  },
-  {
-    id: "neco",
-    name: "NECO / GCE",
-    shortTag: "SSCE",
-    subtitle: "NECO & GCE past questions and timed exam simulation",
-    available: false,
-  },
-];
-
 interface HomeDashboardProps {
   initialUser: PublicUser | null;
   initialAttempts: GradedAttemptSummary[];
@@ -116,7 +84,6 @@ export function HomeDashboard({
   const [attempts, setAttempts] =
     useState<GradedAttemptSummary[]>(initialAttempts);
   const [section, setSection] = useState<NavSection>("home");
-  const [activeBoard, setActiveBoard] = useState<ExamBoardKey>("jamb");
   const [selectedSubject, setSelectedSubject] = useState<string>(
     subjects[0] ?? "English"
   );
@@ -1074,257 +1041,137 @@ export function HomeDashboard({
                   </div>
                 </section>
 
-                {/* Examination Boards Categorization */}
-                <section className="space-y-3">
+                {/* JAMB UTME Hub */}
+                <section className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
+                    <div className="flex items-center gap-2">
                       <h2 className="text-base sm:text-lg font-extrabold text-gray-900">
-                        Examination Boards
+                        JAMB UTME Hub
                       </h2>
-                      <p className="text-xs text-gray-500">
-                        Choose an exam category to browse past questions or
-                        launch a CBT simulation.
-                      </p>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#eff6ff] border border-[#bfdbfe] text-[#1d4ed8] text-[11px] font-bold">
+                        {subjects.length} Subjects
+                      </span>
                     </div>
-                    <Link
-                      href="/about"
-                      className="text-xs font-semibold text-[#2563eb] hover:text-[#1d4ed8]"
-                    >
-                      About Scrimm Edu →
-                    </Link>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-                    {EXAM_BOARD_CATALOG.map((board) => {
-                      const isSelected = activeBoard === board.id;
-                      return (
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {subjects.map((subj) => (
                         <button
-                          key={board.id}
+                          key={subj}
                           type="button"
-                          onClick={() => setActiveBoard(board.id)}
-                          className={`group text-left rounded-2xl border p-4 transition-all cursor-pointer flex items-start justify-between gap-3 ${
-                            isSelected
-                              ? "bg-[#eff6ff]/70 border-[#2563eb] ring-2 ring-[#2563eb]/15 shadow-xs"
-                              : board.available
-                                ? "bg-white border-gray-200/80 hover:border-[#93c5fd] shadow-2xs"
-                                : "bg-white/75 border-gray-200/80 hover:border-gray-300"
-                          }`}
+                          onClick={() => openQuestionsPreview(subj, "practice")}
+                          className="px-3 py-1 rounded-full bg-white hover:bg-[#eff6ff] border border-gray-200 hover:border-[#93c5fd] text-xs font-semibold text-gray-700 hover:text-[#1d4ed8] transition-colors cursor-pointer"
                         >
-                          <div className="flex items-start gap-3 min-w-0">
-                            <div
-                              className={`w-10 h-10 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ${
-                                board.available
-                                  ? isSelected
-                                    ? "bg-[#2563eb] text-white"
-                                    : "bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe]"
-                                  : "bg-gray-100 text-gray-500 border border-gray-200"
-                              }`}
-                            >
-                              {board.shortTag}
-                            </div>
-                            <div className="min-w-0">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-sm font-extrabold text-gray-900">
-                                  {board.name}
-                                </span>
-                                <span
-                                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                                    board.available
-                                      ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                      : "bg-amber-50 text-amber-700 border border-amber-200"
-                                  }`}
-                                >
-                                  {board.available ? "Available" : "Coming Soon"}
-                                </span>
-                              </div>
-                              <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-                                {board.subtitle}
-                              </p>
-                            </div>
-                          </div>
-                          <span
-                            className={`text-base leading-none mt-0.5 shrink-0 ${
-                              isSelected
-                                ? "text-[#2563eb]"
-                                : "text-gray-300 group-hover:text-gray-500"
-                            }`}
-                          >
-                            ›
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </section>
-
-                {/* Active Board Hub: JAMB Live vs WAEC/NECO Coming Soon */}
-                {activeBoard === "jamb" ? (
-                  <section className="space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <h2 className="text-base sm:text-lg font-extrabold text-gray-900">
-                          JAMB UTME Hub
-                        </h2>
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#eff6ff] border border-[#bfdbfe] text-[#1d4ed8] text-[11px] font-bold">
-                          {subjects.length} Subjects
-                        </span>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {subjects.map((subj) => (
-                          <button
-                            key={subj}
-                            type="button"
-                            onClick={() => openQuestionsPreview(subj, "practice")}
-                            className="px-3 py-1 rounded-full bg-white hover:bg-[#eff6ff] border border-gray-200 hover:border-[#93c5fd] text-xs font-semibold text-gray-700 hover:text-[#1d4ed8] transition-colors cursor-pointer"
-                          >
-                            {subj}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* 4 Quick Action Cards */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                      {[
-                        {
-                          title: "Take a JAMB Mock",
-                          subtitle: "Choose field & up to 4 subjects",
-                          onClick: openMockSetup,
-                          icon: (
-                            <div className="w-8 h-8 rounded-full bg-[#2563eb] text-white flex items-center justify-center">
-                              <svg
-                                viewBox="0 0 24 24"
-                                fill="currentColor"
-                                className="w-4 h-4 ml-0.5"
-                              >
-                                <path d="M8 5.5v13l11-6.5-11-6.5Z" />
-                              </svg>
-                            </div>
-                          ),
-                        },
-                        {
-                          title: "Browse Past Questions",
-                          subtitle: "Practice by year with feedback",
-                          onClick: () =>
-                            openQuestionsPreview(undefined, "practice"),
-                          icon: (
-                            <div className="w-8 h-8 rounded-lg text-[#1e3a8a] flex items-center justify-center">
-                              <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2.4"
-                                className="w-6 h-6"
-                              >
-                                <path
-                                  d="M4 7h10M4 12h16M4 17h12"
-                                  strokeLinecap="round"
-                                />
-                              </svg>
-                            </div>
-                          ),
-                        },
-                        {
-                          title: "View Results",
-                          subtitle: "Track your UTME progress",
-                          onClick: () => setSection("results"),
-                          icon: (
-                            <div className="w-8 h-8 rounded-lg text-[#1e3a8a] flex items-center justify-center">
-                              <svg
-                                viewBox="0 0 24 24"
-                                fill="currentColor"
-                                className="w-6 h-6"
-                              >
-                                <rect x="4" y="13" width="3.5" height="7" rx="1" />
-                                <rect
-                                  x="10.25"
-                                  y="9"
-                                  width="3.5"
-                                  height="11"
-                                  rx="1"
-                                />
-                                <rect x="16.5" y="4" width="3.5" height="16" rx="1" />
-                              </svg>
-                            </div>
-                          ),
-                        },
-                        {
-                          title: "My Bookmarks",
-                          subtitle: "Saved revision questions",
-                          onClick: () => setSection("bookmarks"),
-                          icon: (
-                            <div className="w-8 h-8 rounded-lg text-[#1e3a8a] flex items-center justify-center">
-                              <svg
-                                viewBox="0 0 24 24"
-                                fill="currentColor"
-                                className="w-6 h-6"
-                              >
-                                <path d="M6 3.5h12a1 1 0 0 1 1 1v16l-7-4.2-7 4.2v-16a1 1 0 0 1 1-1Z" />
-                              </svg>
-                            </div>
-                          ),
-                        },
-                      ].map((card) => (
-                        <button
-                          key={card.title}
-                          type="button"
-                          onClick={card.onClick}
-                          className="group text-left bg-white hover:border-[#3b82f6] border border-gray-200/80 rounded-2xl p-5 shadow-2xs hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between min-h-[112px]"
-                        >
-                          <div>{card.icon}</div>
-                          <div className="mt-4 flex items-end justify-between gap-2">
-                            <div>
-                              <div className="text-sm font-bold text-gray-900">
-                                {card.title}
-                              </div>
-                              <div className="text-xs text-gray-500 mt-0.5">
-                                {card.subtitle}
-                              </div>
-                            </div>
-                            <span className="text-gray-400 group-hover:text-[#2563eb] text-lg leading-none">
-                              ›
-                            </span>
-                          </div>
+                          {subj}
                         </button>
                       ))}
                     </div>
-                  </section>
-                ) : (
-                  <section className="rounded-2xl bg-white border border-gray-200/80 p-6 sm:p-8 shadow-2xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 animate-fade-up">
-                    <div className="space-y-2 max-w-xl">
-                      <span className="inline-flex items-center px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">
-                        Coming Soon · {activeBoard === "waec" ? "WAEC / GCE" : "NECO / GCE"}
-                      </span>
-                      <h3 className="text-lg sm:text-xl font-extrabold text-gray-900">
-                        {activeBoard === "waec"
-                          ? "WAEC / GCE CBT Simulator is on the way"
-                          : "NECO / GCE CBT Simulator is on the way"}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                        We&apos;re curating verified{" "}
-                        {activeBoard === "waec" ? "WAEC" : "NECO"} past
-                        questions, year-by-year drills, and timed CBT mocks so
-                        you can practise and compete on Scrimm Edu. In the
-                        meantime, sharpen your speed with JAMB UTME.
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  </div>
+
+                  {/* 4 Quick Action Cards */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {[
+                      {
+                        title: "Take a JAMB Mock",
+                        subtitle: "Choose field & up to 4 subjects",
+                        onClick: openMockSetup,
+                        icon: (
+                          <div className="w-8 h-8 rounded-full bg-[#2563eb] text-white flex items-center justify-center">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="currentColor"
+                              className="w-4 h-4 ml-0.5"
+                            >
+                              <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+                            </svg>
+                          </div>
+                        ),
+                      },
+                      {
+                        title: "Browse Past Questions",
+                        subtitle: "Practice by year with feedback",
+                        onClick: () =>
+                          openQuestionsPreview(undefined, "practice"),
+                        icon: (
+                          <div className="w-8 h-8 rounded-lg text-[#1e3a8a] flex items-center justify-center">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.4"
+                              className="w-6 h-6"
+                            >
+                              <path
+                                d="M4 7h10M4 12h16M4 17h12"
+                                strokeLinecap="round"
+                              />
+                            </svg>
+                          </div>
+                        ),
+                      },
+                      {
+                        title: "View Results",
+                        subtitle: "Track your UTME progress",
+                        onClick: () => setSection("results"),
+                        icon: (
+                          <div className="w-8 h-8 rounded-lg text-[#1e3a8a] flex items-center justify-center">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="currentColor"
+                              className="w-6 h-6"
+                            >
+                              <rect x="4" y="13" width="3.5" height="7" rx="1" />
+                              <rect
+                                x="10.25"
+                                y="9"
+                                width="3.5"
+                                height="11"
+                                rx="1"
+                              />
+                              <rect x="16.5" y="4" width="3.5" height="16" rx="1" />
+                            </svg>
+                          </div>
+                        ),
+                      },
+                      {
+                        title: "My Bookmarks",
+                        subtitle: "Saved revision questions",
+                        onClick: () => setSection("bookmarks"),
+                        icon: (
+                          <div className="w-8 h-8 rounded-lg text-[#1e3a8a] flex items-center justify-center">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="currentColor"
+                              className="w-6 h-6"
+                            >
+                              <path d="M6 3.5h12a1 1 0 0 1 1 1v16l-7-4.2-7 4.2v-16a1 1 0 0 1 1-1Z" />
+                            </svg>
+                          </div>
+                        ),
+                      },
+                    ].map((card) => (
                       <button
+                        key={card.title}
                         type="button"
-                        onClick={() => setActiveBoard("jamb")}
-                        className="px-5 py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors cursor-pointer"
+                        onClick={card.onClick}
+                        className="group text-left bg-white hover:border-[#3b82f6] border border-gray-200/80 rounded-2xl p-5 shadow-2xs hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between min-h-[112px]"
                       >
-                        Switch to JAMB UTME
+                        <div>{card.icon}</div>
+                        <div className="mt-4 flex items-end justify-between gap-2">
+                          <div>
+                            <div className="text-sm font-bold text-gray-900">
+                              {card.title}
+                            </div>
+                            <div className="text-xs text-gray-500 mt-0.5">
+                              {card.subtitle}
+                            </div>
+                          </div>
+                          <span className="text-gray-400 group-hover:text-[#2563eb] text-lg leading-none">
+                            ›
+                          </span>
+                        </div>
                       </button>
-                      <Link
-                        href="/about"
-                        className="px-4 py-2.5 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-xs sm:text-sm font-semibold text-gray-700 transition-colors"
-                      >
-                        Learn More
-                      </Link>
-                    </div>
-                  </section>
-                )}
+                    ))}
+                  </div>
+                </section>
 
                 {/* Live Subject Filter Results (when searching) */}
                 {searchQuery.trim() && (
