@@ -13,6 +13,12 @@ import {
   ExamSetupModal,
   type ExamSetupSelection,
 } from "@/components/ExamSetupModal";
+import { LeaderboardView } from "@/components/LeaderboardView";
+import {
+  LiveCompetitionsPanel,
+  type StartedRankedAttemptPayload,
+} from "@/components/LiveCompetitionsPanel";
+import { NextRankedExamCountdown } from "@/components/NextRankedExamCountdown";
 import { NotificationBell } from "@/components/NotificationBell";
 import {
   Phase1Preview,
@@ -75,6 +81,7 @@ function getFirstName(fullName: string, fallback: string): string {
 export function HomeDashboard({
   initialUser,
   initialAttempts,
+  initialTopEntries,
   questionsBySubject,
   subjects,
 }: HomeDashboardProps) {
@@ -269,6 +276,29 @@ export function HomeDashboard({
     } catch {
       setExamError("Network error while starting mock exam.");
     }
+  };
+
+  const handleRankedAttemptStarted = (payload: StartedRankedAttemptPayload) => {
+    const orderedSubjs = payload.subjects.length ? payload.subjects : ["English"];
+    setActiveExam({
+      attemptId: payload.attemptId,
+      mode: "ranked",
+      sessionToken: payload.sessionToken,
+      deadlineAt: payload.deadlineAt,
+      subjects: orderedSubjs,
+      questionsBySubject: groupQuestionsBySubject(payload.questions, orderedSubjs),
+      savedAnswers: payload.savedAnswers ?? {},
+    });
+    setExamSubjects(orderedSubjs);
+    setExamFieldLabel(
+      payload.sitting
+        ? `Ranked Competition · ${payload.sitting === "morning" ? "Morning" : "Evening"} Sitting`
+        : "Ranked Competition"
+    );
+    setSelectedSubject(orderedSubjs[0] ?? "English");
+    setSelectedQuestionIndex(0);
+    setTestMode("test");
+    setSection("questions");
   };
 
   const openAttemptById = async (
@@ -623,7 +653,6 @@ export function HomeDashboard({
     {
       id: "leaderboard",
       label: "Leaderboard",
-      comingSoon: true,
       icon: (
         <svg
           viewBox="0 0 24 24"
@@ -1403,78 +1432,71 @@ export function HomeDashboard({
                         </div>
                       </div>
 
-                      <span className="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-bold shrink-0">
-                        Coming Soon
-                      </span>
-                    </div>
-
-                    <div className="rounded-xl bg-white/85 border border-[#dbeafe] p-4 space-y-2.5">
-                      <p className="text-xs text-gray-600 leading-relaxed">
-                        Official &amp; Personal Best leaderboards are being
-                        finalized. Keep sharpening your score with timed mocks
-                        in the meantime.
-                      </p>
                       <button
                         type="button"
-                        onClick={openMockSetup}
+                        onClick={() => setSection("leaderboard")}
+                        className="px-2.5 py-1 rounded-full bg-[#eff6ff] hover:bg-[#dbeafe] text-[#1d4ed8] text-[11px] font-bold shrink-0 cursor-pointer transition-colors"
+                      >
+                        View All →
+                      </button>
+                    </div>
+
+                    <NextRankedExamCountdown variant="compact" />
+
+                    <div className="rounded-xl bg-white/85 border border-[#dbeafe] p-3.5 space-y-2">
+                      {initialTopEntries.length > 0 ? (
+                        <div className="space-y-1.5">
+                          {initialTopEntries.slice(0, 3).map((row) => (
+                            <div
+                              key={row.userId}
+                              className="flex items-center justify-between text-xs py-1 border-b border-gray-100 last:border-b-0"
+                            >
+                              <span className="font-bold text-gray-800 truncate">
+                                #{row.rank} {row.displayName}
+                              </span>
+                              <span className="font-extrabold text-[#1d4ed8] tabular-nums shrink-0 ml-2">
+                                {row.score}/{row.maxScore}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="text-xs text-gray-600 leading-relaxed">
+                          Compete in timed ranked sittings to appear on Official &amp; Subject leaderboards.
+                        </p>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setSection("leaderboard")}
                         className="w-full py-2 px-4 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold transition-colors cursor-pointer"
                       >
-                        Start a Mock Exam
+                        Open Leaderboard
                       </button>
                     </div>
                   </div>
                 </section>
+
+                <LiveCompetitionsPanel
+                  isAuthenticated={Boolean(user)}
+                  onRequireAuth={(reason) => setAuthGateReason(reason)}
+                  onStartedAttempt={handleRankedAttemptStarted}
+                  onOpenAttempt={(id) => void openAttemptById(id, false)}
+                />
               </>
             ) : section === "leaderboard" ? (
-              <section className="bg-white border border-gray-200/80 rounded-3xl p-8 sm:p-12 text-center space-y-4 shadow-2xs animate-fade-up">
-                <div className="mx-auto w-14 h-14 rounded-2xl bg-[#eff6ff] border border-[#bfdbfe] text-[#2563eb] flex items-center justify-center">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    className="w-7 h-7"
-                  >
-                    <path
-                      d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
-                  Coming Soon
-                </span>
-                <h1 className="text-2xl font-extrabold text-gray-900">
-                  Leaderboards &amp; Ranked Exams
-                </h1>
-                <p className="text-sm text-gray-600 max-w-md mx-auto leading-relaxed">
-                  We&apos;re putting the finishing touches on Weekly Ranked
-                  Exams, Official &amp; Personal Best boards, and live
-                  competition tracking. Take timed mock exams now to stay sharp.
-                </p>
-                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setSection("home")}
-                    className="px-5 py-2.5 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-xs sm:text-sm font-semibold text-gray-800 cursor-pointer"
-                  >
-                    ← Back to Home
-                  </button>
-                  <button
-                    type="button"
-                    onClick={openMockSetup}
-                    className="px-5 py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-bold shadow-xs cursor-pointer"
-                  >
-                    Take a JAMB Mock
-                  </button>
-                </div>
-              </section>
+              <div className="space-y-6 animate-fade-up">
+                <LiveCompetitionsPanel
+                  isAuthenticated={Boolean(user)}
+                  onRequireAuth={(reason) => setAuthGateReason(reason)}
+                  onStartedAttempt={handleRankedAttemptStarted}
+                  onOpenAttempt={(id) => void openAttemptById(id, false)}
+                />
+                <LeaderboardView
+                  isAuthenticated={Boolean(user)}
+                  availableSubjects={subjects}
+                  onStartTest={openMockSetup}
+                />
+              </div>
             ) : section === "past_questions" ? (
               <section className="bg-white border border-gray-200/80 rounded-3xl p-8 sm:p-12 text-center space-y-4 shadow-2xs animate-fade-up">
                 <div className="mx-auto w-14 h-14 rounded-2xl bg-[#eff6ff] border border-[#bfdbfe] text-[#2563eb] flex items-center justify-center">
