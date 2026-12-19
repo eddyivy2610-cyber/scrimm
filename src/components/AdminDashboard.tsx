@@ -2292,13 +2292,22 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                               </span>
                             </td>
                             <td className="px-4 py-3">
-                              {suspiciousFast ? (
+                              {a.invalidation ? (
+                                <span className="text-[11px] text-red-400">
+                                  {a.invalidation.reason}
+                                </span>
+                              ) : a.flaggedReason ? (
+                                <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-950/80 border border-amber-500/40 text-amber-300 text-[10px] font-bold">
+                                  {a.flaggedReason}
+                                </span>
+                              ) : (a.tabSwitchCount ?? 0) > 0 ? (
+                                <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-950/60 border border-amber-500/30 text-amber-300 text-[10px] font-semibold">
+                                  {a.tabSwitchCount} tab switch
+                                  {a.tabSwitchCount === 1 ? "" : "es"}
+                                </span>
+                              ) : suspiciousFast ? (
                                 <span className="px-2 py-0.5 rounded-full bg-neutral-900 text-white text-[10px] font-bold">
                                   Fast High Score
-                                </span>
-                              ) : a.invalidation ? (
-                                <span className="text-[11px] text-red-600">
-                                  {a.invalidation.reason}
                                 </span>
                               ) : (
                                 <span className="text-slate-500">Normal</span>

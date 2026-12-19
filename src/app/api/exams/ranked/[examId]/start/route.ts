@@ -18,6 +18,7 @@ export async function POST(
     const body = (await request.json()) as {
       sitting?: SittingType;
       sessionToken?: string;
+      selectedSubjects?: string[];
     };
 
     if (body.sitting !== "morning" && body.sitting !== "evening") {
@@ -32,6 +33,9 @@ export async function POST(
       rankedExamId: examId,
       sitting: body.sitting,
       sessionToken: body.sessionToken,
+      selectedSubjects: Array.isArray(body.selectedSubjects)
+        ? body.selectedSubjects
+        : undefined,
     });
 
     return noStoreJson({

@@ -18,6 +18,7 @@ export async function POST(
     const body = (await request.json().catch(() => ({}))) as {
       sessionToken?: string;
       answers?: Record<string, unknown>;
+      tabSwitchCount?: number;
     };
 
     const existing = await getAttemptById(attemptId);
@@ -35,6 +36,10 @@ export async function POST(
         userId: auth.user.id,
         sessionToken: body.sessionToken,
         answers: body.answers,
+        tabSwitchCount:
+          typeof body.tabSwitchCount === "number"
+            ? body.tabSwitchCount
+            : undefined,
       });
 
       return noStoreJson(
@@ -61,6 +66,10 @@ export async function POST(
       userId: auth.user.id,
       sessionToken: body.sessionToken,
       answers: body.answers,
+      tabSwitchCount:
+        typeof body.tabSwitchCount === "number"
+          ? body.tabSwitchCount
+          : undefined,
     });
 
     return noStoreJson({

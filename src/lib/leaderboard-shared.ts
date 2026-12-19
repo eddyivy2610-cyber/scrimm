@@ -25,6 +25,8 @@ export interface LeaderboardResponse {
   entries: LeaderboardRow[];
   totalRanked: number;
   currentUserEntry: LeaderboardRow | null;
+  isProvisional?: boolean;
+  provisionalNotice?: string | null;
 }
 
 /**

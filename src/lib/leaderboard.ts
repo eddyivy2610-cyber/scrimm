@@ -1,5 +1,6 @@
 import {
   listAllCompletedAttempts,
+  listRankedExamsWithWindows,
   type StoredExamAttempt,
 } from "@/lib/exam-store";
 import {
@@ -40,6 +41,8 @@ export interface ComputeLeaderboardInput {
   viewerUserId?: string | null;
   limit?: number;
   nowMs?: number;
+  isProvisional?: boolean;
+  provisionalNotice?: string | null;
 }
 
 /**
@@ -55,20 +58,49 @@ export function computeLeaderboard(
 ): LeaderboardResponse {
   const nowMs = input.nowMs ?? Date.now();
   const normalizedSubject =
-    input.category === "subject" && input.subject && input.subject !== "all"
-      ? input.subject
-      : null;
+    input.subject && input.subject !== "all" ? input.subject : null;
+
+  const getAttemptScoreForBoard = (
+    attempt: StoredExamAttempt
+  ): { score: number; maxScore: number; percentage: number } => {
+    if (normalizedSubject && input.category === "full_mock") {
+      const subEntry = attempt.subjectBreakdown.find(
+        (s) => s.subject === normalizedSubject
+      );
+      if (subEntry) {
+        const pct =
+          subEntry.total > 0
+            ? Math.round((subEntry.correct / subEntry.total) * 1000) / 10
+            : subEntry.scoreOutOf100;
+        return {
+          score: subEntry.scoreOutOf100,
+          maxScore: 100,
+          percentage: pct,
+        };
+      }
+    }
+    return {
+      score:
+        input.category === "full_mock"
+          ? attempt.score
+          : Math.round(attempt.percentage),
+      maxScore: input.category === "full_mock" ? attempt.maxScore : 100,
+      percentage: attempt.percentage,
+    };
+  };
 
   // 1. Filter to valid completed, ranking-eligible attempts in the exact category
   const eligible = input.attempts.filter((a) => {
     if (a.status !== "submitted" && a.status !== "auto_submitted") return false;
     if (!a.rankingEligible) return false;
     if (a.category !== input.category) return false;
-    if (
-      normalizedSubject &&
-      !a.subjects.includes(normalizedSubject)
-    ) {
-      return false;
+    if (normalizedSubject) {
+      const hasInBreakdown = a.subjectBreakdown.some(
+        (s) => s.subject === normalizedSubject
+      );
+      if (!a.subjects.includes(normalizedSubject) && !hasInBreakdown) {
+        return false;
+      }
     }
 
     const user = input.usersById.get(a.userId);
@@ -132,13 +164,14 @@ export function computeLeaderboard(
         );
         const pick = sorted[0];
         const subIso = pick.submittedAt ?? pick.deadlineAt;
+        const metric = getAttemptScoreForBoard(pick);
         aggregates.push({
           userId,
           displayName: user.displayName,
           initials: makeInitials(user.displayName),
-          score: input.category === "full_mock" ? pick.score : Math.round(pick.percentage),
-          maxScore: input.category === "full_mock" ? pick.maxScore : 100,
-          percentage: pick.percentage,
+          score: metric.score,
+          maxScore: metric.maxScore,
+          percentage: metric.percentage,
           timeTakenSeconds: pick.timeTakenSeconds,
           attemptsCount: new Set(
             userAttempts.map((x) => x.rankedExamId ?? x.id)
@@ -149,7 +182,9 @@ export function computeLeaderboard(
       } else {
         // Personal Best weekly: highest score, then shortest time, then earliest submission
         const best = [...userAttempts].sort((a, b) => {
-          if (b.score !== a.score) return b.score - a.score;
+          const ma = getAttemptScoreForBoard(a);
+          const mb = getAttemptScoreForBoard(b);
+          if (mb.score !== ma.score) return mb.score - ma.score;
           if (a.timeTakenSeconds !== b.timeTakenSeconds) {
             return a.timeTakenSeconds - b.timeTakenSeconds;
           }
@@ -159,13 +194,14 @@ export function computeLeaderboard(
           );
         })[0];
         const subIso = best.submittedAt ?? best.deadlineAt;
+        const metric = getAttemptScoreForBoard(best);
         aggregates.push({
           userId,
           displayName: user.displayName,
           initials: makeInitials(user.displayName),
-          score: input.category === "full_mock" ? best.score : Math.round(best.percentage),
-          maxScore: input.category === "full_mock" ? best.maxScore : 100,
-          percentage: best.percentage,
+          score: metric.score,
+          maxScore: metric.maxScore,
+          percentage: metric.percentage,
           timeTakenSeconds: best.timeTakenSeconds,
           attemptsCount: userAttempts.length,
           submittedAtMs: new Date(subIso).getTime(),
@@ -198,7 +234,10 @@ export function computeLeaderboard(
 
       const avgPct =
         Math.round(
-          (distinctList.reduce((sum, a) => sum + a.percentage, 0) /
+          (distinctList.reduce(
+            (sum, a) => sum + getAttemptScoreForBoard(a).percentage,
+            0
+          ) /
             distinctList.length) *
             10
         ) / 10;
@@ -275,6 +314,8 @@ export function computeLeaderboard(
     entries: topEntries,
     totalRanked: rankedRows.length,
     currentUserEntry,
+    isProvisional: Boolean(input.isProvisional),
+    provisionalNotice: input.provisionalNotice ?? null,
   };
 }
 
@@ -290,19 +331,47 @@ export async function queryLeaderboard(options: {
   viewerUserId?: string | null;
   limit?: number;
 }): Promise<LeaderboardResponse> {
-  const attempts = await listAllCompletedAttempts();
+  const board = options.board ?? "official";
+  const category = options.category ?? "full_mock";
+  const period = options.period ?? "weekly";
+
+  const [attempts, rankedExams] = await Promise.all([
+    listAllCompletedAttempts(),
+    board === "official" && period === "weekly"
+      ? listRankedExamsWithWindows()
+      : Promise.resolve([]),
+  ]);
   const userIds = attempts.map((a) => a.userId);
   const usersById = await findUsersByIds(userIds);
+
+  let isProvisional = false;
+  let provisionalNotice: string | null = null;
+  if (board === "official" && period === "weekly") {
+    const relevant = options.rankedExamId
+      ? rankedExams.filter((r) => r.exam.id === options.rankedExamId)
+      : rankedExams.filter(
+          (r) =>
+            r.exam.category === category &&
+            (r.exam.status === "open" || r.exam.status === "closed")
+        );
+    if (relevant.some((r) => r.exam.status === "open" || r.exam.status === "closed")) {
+      isProvisional = true;
+      provisionalNotice =
+        "Provisional rankings — scores are under review until the competition results are finalized.";
+    }
+  }
 
   return computeLeaderboard({
     attempts,
     usersById,
-    board: options.board ?? "official",
-    category: options.category ?? "full_mock",
-    period: options.period ?? "weekly",
+    board,
+    category,
+    period,
     subject: options.subject ?? null,
     rankedExamId: options.rankedExamId ?? null,
     viewerUserId: options.viewerUserId ?? null,
     limit: options.limit,
+    isProvisional,
+    provisionalNotice,
   });
 }

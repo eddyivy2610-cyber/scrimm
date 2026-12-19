@@ -4,6 +4,7 @@ import path from "node:path";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import {
   autosaveAttemptAnswers,
+  cancelExamAttempt,
   canReviewAttempt,
   createRankedExamWithWindows,
   ExamError,
@@ -11,7 +12,9 @@ import {
   getAttemptStateForUser,
   getHiddenRankedQuestionHashes,
   invalidateExamAttempt,
+  isQuestionLockedByRankedExam,
   listAllCompletedAttempts,
+  listUserAttempts,
   startMockExamAttempt,
   startRankedExamAttempt,
   submitExamAttempt,
@@ -734,6 +737,148 @@ describe("Phase 3: Ranked Examination Lifecycle, Attempt Handling, Security & Le
           reason: "   ",
         })
       ).rejects.toMatchObject({ code: "REASON_REQUIRED" });
+    });
+
+    it("enforces ranked-cannot-cancel, mock-cancel exclusion, telemetry flags, frozen question lock, and subject-based full mock leaderboards", async () => {
+      const nowMs = Date.parse("2026-12-20T08:15:00.000Z");
+
+      // 1. Mock exam can be cancelled and does not appear in user history
+      const mockStarted = await startMockExamAttempt({
+        userId: "u-mock-cancel",
+        field: null,
+        subjects: ["English"],
+        nowMs,
+      });
+      const cancelled = await cancelExamAttempt({
+        attemptId: mockStarted.attempt.id,
+        userId: "u-mock-cancel",
+        sessionToken: mockStarted.attempt.activeSessionToken,
+      });
+      expect(cancelled.attempt.status).toBe("cancelled");
+      expect(cancelled.attempt.rankingEligible).toBe(false);
+      const userHistory = await listUserAttempts("u-mock-cancel");
+      expect(userHistory.some((a) => a.id === mockStarted.attempt.id)).toBe(false);
+
+      // 2. Ranked exam cannot be cancelled, locks questions while open, and flags >= 3 tab switches
+      const hashes = await sampleMathHashes(4);
+      const { exam } = await createRankedExamWithWindows({
+        adminId: "admin-1",
+        title: "Live Competition Guardrails",
+        category: "subject",
+        subject: "Mathematics",
+        subjects: ["Mathematics"],
+        questionHashes: hashes,
+        durationMinutes: 30,
+        status: "open",
+        windows: [
+          {
+            sitting: "morning",
+            opensAt: "2026-12-20T08:00:00.000Z",
+            latestStartAt: "2026-12-20T09:00:00.000Z",
+            closesAt: "2026-12-20T10:00:00.000Z",
+            status: "open",
+          },
+        ],
+      });
+
+      const lockCheck = await isQuestionLockedByRankedExam(hashes[0]);
+      expect(lockCheck.locked).toBe(true);
+      expect(lockCheck.status).toBe("open");
+
+      const rankedStarted = await startRankedExamAttempt({
+        userId: "u-ranked-guard",
+        rankedExamId: exam.id,
+        sitting: "morning",
+        nowMs,
+      });
+
+      await expect(
+        cancelExamAttempt({
+          attemptId: rankedStarted.attempt.id,
+          userId: "u-ranked-guard",
+          sessionToken: rankedStarted.attempt.activeSessionToken,
+        })
+      ).rejects.toMatchObject({ code: "RANKED_CANNOT_CANCEL" });
+
+      await autosaveAttemptAnswers({
+        attemptId: rankedStarted.attempt.id,
+        userId: "u-ranked-guard",
+        sessionToken: rankedStarted.attempt.activeSessionToken,
+        answers: { [hashes[0]]: "A" },
+        tabSwitchCount: 4,
+        nowMs: nowMs + 60_000,
+      });
+
+      const submitted = await submitExamAttempt({
+        attemptId: rankedStarted.attempt.id,
+        userId: "u-ranked-guard",
+        sessionToken: rankedStarted.attempt.activeSessionToken,
+        tabSwitchCount: 4,
+        nowMs: nowMs + 120_000,
+      });
+      expect(submitted.attempt.tabSwitchCount).toBe(4);
+      expect(submitted.attempt.flaggedReason).toContain("Tab switches detected (4)");
+
+      // 3. Subject-based ranking on full_mock attempts + provisional flag
+      const usersById = new Map([
+        ["u-a", { id: "u-a", displayName: "Ada", leaderboardOptOut: false }],
+        ["u-b", { id: "u-b", displayName: "Bola", leaderboardOptOut: false }],
+      ]);
+      const fullMockAttempts: StoredExamAttempt[] = [
+        makeAttempt({
+          id: "fm-1",
+          userId: "u-a",
+          mode: "ranked",
+          category: "full_mock",
+          rankedExamId: "wk-open",
+          isOfficial: true,
+          subjects: ["English", "Mathematics", "Physics", "Chemistry"],
+          score: 300,
+          maxScore: 400,
+          percentage: 75,
+          subjectBreakdown: [
+            { subject: "English", correct: 30, total: 40, scoreOutOf100: 75 },
+            { subject: "Physics", correct: 36, total: 40, scoreOutOf100: 90 },
+          ],
+          submittedAt: "2026-12-20T09:10:00.000Z",
+        }),
+        makeAttempt({
+          id: "fm-2",
+          userId: "u-b",
+          mode: "ranked",
+          category: "full_mock",
+          rankedExamId: "wk-open",
+          isOfficial: true,
+          subjects: ["English", "Biology", "Physics", "Chemistry"],
+          score: 320,
+          maxScore: 400,
+          percentage: 80,
+          subjectBreakdown: [
+            { subject: "English", correct: 34, total: 40, scoreOutOf100: 85 },
+            { subject: "Physics", correct: 28, total: 40, scoreOutOf100: 70 },
+          ],
+          submittedAt: "2026-12-20T09:15:00.000Z",
+        }),
+      ];
+
+      const physicsBoard = computeLeaderboard({
+        attempts: fullMockAttempts,
+        usersById,
+        board: "official",
+        category: "full_mock",
+        period: "weekly",
+        subject: "Physics",
+        rankedExamId: "wk-open",
+        isProvisional: true,
+        provisionalNotice: "Provisional rankings",
+        nowMs,
+      });
+
+      expect(physicsBoard.isProvisional).toBe(true);
+      expect(physicsBoard.subject).toBe("Physics");
+      expect(physicsBoard.entries.map((e) => e.userId)).toEqual(["u-a", "u-b"]);
+      expect(physicsBoard.entries[0].score).toBe(90);
+      expect(physicsBoard.entries[0].maxScore).toBe(100);
     });
   });
 });

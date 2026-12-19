@@ -48,7 +48,7 @@ export function LeaderboardView({
       category,
       period,
     });
-    if (category === "subject" && subject !== "all") {
+    if (subject !== "all") {
       params.set("subject", subject);
     }
 
@@ -92,7 +92,7 @@ export function LeaderboardView({
     maxScore: number;
     percentage: number;
   }) => {
-    if (period === "all_time" || category === "subject") {
+    if (period === "all_time" || category === "subject" || subject !== "all") {
       return `${row.percentage}%`;
     }
     return `${row.score}/${row.maxScore}`;
@@ -189,21 +189,21 @@ export function LeaderboardView({
             </button>
           </div>
 
-          {category === "subject" && (
-            <select
-              aria-label="Filter by subject"
-              value={subject}
-              onChange={(e) => setSubject(e.target.value)}
-              className="bg-white border border-gray-200 rounded-full px-3.5 py-1.5 text-xs font-semibold text-gray-700 outline-none focus:border-[#2563eb] cursor-pointer"
-            >
-              <option value="all">All Subjects</option>
-              {availableSubjects.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
-          )}
+          <select
+            aria-label="Filter by subject"
+            value={subject}
+            onChange={(e) => setSubject(e.target.value)}
+            className="bg-white border border-gray-200 rounded-full px-3.5 py-1.5 text-xs font-semibold text-gray-700 outline-none focus:border-[#2563eb] cursor-pointer"
+          >
+            <option value="all">
+              {category === "full_mock" ? "Overall Aggregate (/400)" : "All Subjects"}
+            </option>
+            {availableSubjects.map((s) => (
+              <option key={s} value={s}>
+                {s} Ranking
+              </option>
+            ))}
+          </select>
         </div>
 
         <div className="inline-flex rounded-full bg-[#f3f4f6] p-1">
@@ -231,6 +231,19 @@ export function LeaderboardView({
           </button>
         </div>
       </div>
+
+      {/* Provisional Rankings Notice */}
+      {!loading && data?.isProvisional && (
+        <div className="rounded-2xl bg-amber-50 border border-amber-200/90 px-4 py-3 flex items-center gap-3 text-xs sm:text-sm text-amber-900">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-[11px] font-bold shrink-0">
+            Provisional
+          </span>
+          <span className="font-medium">
+            {data.provisionalNotice ||
+              "Provisional rankings — scores are under review until competition results are finalized."}
+          </span>
+        </div>
+      )}
 
       {/* Loading Skeleton */}
       {loading && <LeaderboardTableSkeleton />}

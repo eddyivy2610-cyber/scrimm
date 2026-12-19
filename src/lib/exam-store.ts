@@ -91,6 +91,8 @@ export interface StoredExamAttempt {
   subjectBreakdown: SubjectScoreBreakdown[];
   rankingEligible: boolean;
   invalidation: InvalidationMetadata | null;
+  tabSwitchCount?: number;
+  flaggedReason?: string | null;
   createdAt: string;
 }
 
@@ -292,6 +294,11 @@ function mapMongoAttempt(doc: Record<string, unknown>): StoredExamAttempt {
           reason: String(inv.reason ?? ""),
         }
       : null,
+    tabSwitchCount: Number(doc.tabSwitchCount ?? 0),
+    flaggedReason:
+      typeof doc.flaggedReason === "string" && doc.flaggedReason.trim()
+        ? doc.flaggedReason
+        : null,
     createdAt: toIso(doc.createdAt as Date),
   };
 }
@@ -663,6 +670,21 @@ async function finalizeAttemptInternal(
     subjects: attempt.subjects,
   });
 
+  const tabSwitches = Number(attempt.tabSwitchCount ?? 0);
+  const answeredCount = Object.keys(attempt.answers ?? {}).length;
+  const flagParts: string[] = [];
+  if (attempt.mode === "ranked") {
+    if (tabSwitches >= 3) {
+      flagParts.push(`Tab switches detected (${tabSwitches})`);
+    }
+    if (answeredCount >= 10 && timeTakenSeconds / answeredCount < 3) {
+      const avgSec = (timeTakenSeconds / answeredCount).toFixed(1);
+      flagParts.push(`Unusually fast pace (${avgSec}s/question)`);
+    }
+  }
+  const flaggedReason =
+    flagParts.length > 0 ? flagParts.join(" · ") : (attempt.flaggedReason ?? null);
+
   const submittedIso = new Date(effectiveEndMs).toISOString();
 
   if (isDbConfigured()) {
@@ -678,6 +700,8 @@ async function finalizeAttemptInternal(
           percentage: graded.percentage,
           timeTakenSeconds,
           subjectBreakdown: graded.subjectBreakdown,
+          tabSwitchCount: tabSwitches,
+          flaggedReason,
         },
       },
       { returnDocument: "after" }
@@ -706,6 +730,8 @@ async function finalizeAttemptInternal(
     percentage: graded.percentage,
     timeTakenSeconds,
     subjectBreakdown: graded.subjectBreakdown,
+    tabSwitchCount: tabSwitches,
+    flaggedReason,
   };
   writeDevStore(store);
   return store.attempts[idx];
@@ -895,6 +921,7 @@ export async function startRankedExamAttempt(input: {
   rankedExamId: string;
   sitting: SittingType;
   sessionToken?: string;
+  selectedSubjects?: string[];
   nowMs?: number;
 }): Promise<{
   attempt: StoredExamAttempt;
@@ -1068,12 +1095,69 @@ export async function startRankedExamAttempt(input: {
       );
     }
 
+    // Resolve subjects & question hashes (open-pool full mocks enforce English + 3 locked at start)
+    let attemptSubjects = exam.subjects;
+    let attemptQuestionHashes = exam.questionHashes;
+
+    if (exam.category === "full_mock" && exam.subjects.length > 4) {
+      const requested = Array.isArray(input.selectedSubjects)
+        ? [...new Set(input.selectedSubjects.map((s) => s.trim()).filter(Boolean))]
+        : [];
+
+      if (requested.length !== 4) {
+        throw new ExamError(
+          "Select exactly 4 subjects (Use of English + 3 other subjects) to start this ranked competition.",
+          400,
+          "INVALID_SUBJECT_COUNT"
+        );
+      }
+      if (!requested.includes("English")) {
+        throw new ExamError(
+          "English is compulsory for ranked Full Mock competitions.",
+          400,
+          "ENGLISH_REQUIRED"
+        );
+      }
+      const allowedSet = new Set(exam.subjects);
+      const invalid = requested.filter((s) => !allowedSet.has(s));
+      if (invalid.length > 0) {
+        throw new ExamError(
+          `Subject(s) not available in this competition: ${invalid.join(", ")}.`,
+          400,
+          "INVALID_SUBJECT_CHOICE"
+        );
+      }
+
+      const selectedSet = new Set(requested);
+      const poolQuestions = (await getQuestionsByHashes(
+        exam.questionHashes,
+        false
+      )) as ClientQuestion[];
+      const filteredHashes = poolQuestions
+        .filter((q) => selectedSet.has(q.subject))
+        .map((q) => q.sourceHash);
+
+      if (filteredHashes.length === 0) {
+        throw new ExamError(
+          "No questions available for the selected subjects.",
+          400,
+          "NO_QUESTIONS_FOR_SUBJECTS"
+        );
+      }
+
+      attemptSubjects = [
+        "English",
+        ...requested.filter((s) => s !== "English"),
+      ];
+      attemptQuestionHashes = filteredHashes;
+    }
+
     // Effective deadline is the earlier of (now + duration) and window.closesAt
     const effectiveDeadlineMs = Math.min(
       nowMs + exam.durationMinutes * 60 * 1000,
       closesMs
     );
-    const shuffledHashes = shuffleArray(exam.questionHashes);
+    const shuffledHashes = shuffleArray(attemptQuestionHashes);
     const sessionToken = crypto.randomBytes(20).toString("hex");
 
     let created: StoredExamAttempt;
@@ -1085,7 +1169,7 @@ export async function startRankedExamAttempt(input: {
           mode: "ranked",
           category: exam.category,
           field: null,
-          subjects: exam.subjects,
+          subjects: attemptSubjects,
           rankedExamId: exam.id,
           windowId: win.id,
           sitting: input.sitting,
@@ -1104,6 +1188,8 @@ export async function startRankedExamAttempt(input: {
           subjectBreakdown: [],
           rankingEligible: exam.rankingEligible,
           invalidation: null,
+          tabSwitchCount: 0,
+          flaggedReason: null,
         });
         created = mapMongoAttempt(doc.toObject() as unknown as Record<string, unknown>);
       } catch (err) {
@@ -1130,7 +1216,7 @@ export async function startRankedExamAttempt(input: {
         mode: "ranked",
         category: exam.category,
         field: null,
-        subjects: exam.subjects,
+        subjects: attemptSubjects,
         rankedExamId: exam.id,
         windowId: win.id,
         sitting: input.sitting,
@@ -1149,6 +1235,8 @@ export async function startRankedExamAttempt(input: {
         subjectBreakdown: [],
         rankingEligible: exam.rankingEligible,
         invalidation: null,
+        tabSwitchCount: 0,
+        flaggedReason: null,
         createdAt: new Date(nowMs).toISOString(),
       };
       store.attempts.push(created);
@@ -1233,6 +1321,7 @@ export async function autosaveAttemptAnswers(input: {
   userId: string;
   sessionToken: string;
   answers: Record<string, unknown>;
+  tabSwitchCount?: number;
   nowMs?: number;
 }): Promise<{
   attempt: StoredExamAttempt;
@@ -1262,6 +1351,13 @@ export async function autosaveAttemptAnswers(input: {
       ...attempt.answers,
       ...sanitizeAnswers(input.answers, allowedHashes),
     };
+    const nextTabSwitchCount =
+      typeof input.tabSwitchCount === "number" && Number.isFinite(input.tabSwitchCount)
+        ? Math.max(
+            Number(attempt.tabSwitchCount ?? 0),
+            Math.min(999, Math.max(0, Math.floor(input.tabSwitchCount)))
+          )
+        : Number(attempt.tabSwitchCount ?? 0);
 
     const deadlineMs = new Date(attempt.deadlineAt).getTime();
 
@@ -1269,13 +1365,14 @@ export async function autosaveAttemptAnswers(input: {
       await connectDB();
       await ExamAttempt.updateOne(
         { _id: attempt.id, status: "in_progress" },
-        { $set: { answers: mergedAnswers } }
+        { $set: { answers: mergedAnswers, tabSwitchCount: nextTabSwitchCount } }
       );
     } else {
       const store = readDevStore();
       const idx = store.attempts.findIndex((a) => a.id === attempt.id);
       if (idx >= 0) {
         store.attempts[idx].answers = mergedAnswers;
+        store.attempts[idx].tabSwitchCount = nextTabSwitchCount;
         writeDevStore(store);
       }
     }
@@ -1283,6 +1380,7 @@ export async function autosaveAttemptAnswers(input: {
     const updatedAttempt: StoredExamAttempt = {
       ...attempt,
       answers: mergedAnswers,
+      tabSwitchCount: nextTabSwitchCount,
     };
 
     if (nowMs >= deadlineMs) {
@@ -1311,6 +1409,7 @@ export async function submitExamAttempt(input: {
   userId: string;
   sessionToken?: string;
   answers?: Record<string, unknown>;
+  tabSwitchCount?: number;
   nowMs?: number;
 }): Promise<{
   attempt: StoredExamAttempt;
@@ -1355,24 +1454,32 @@ export async function submitExamAttempt(input: {
             ...sanitizeAnswers(input.answers, allowedHashes),
           }
         : attempt.answers;
+    const nextTabSwitchCount =
+      typeof input.tabSwitchCount === "number" && Number.isFinite(input.tabSwitchCount)
+        ? Math.max(
+            Number(attempt.tabSwitchCount ?? 0),
+            Math.min(999, Math.max(0, Math.floor(input.tabSwitchCount)))
+          )
+        : Number(attempt.tabSwitchCount ?? 0);
 
     if (isDbConfigured()) {
       await connectDB();
       await ExamAttempt.updateOne(
         { _id: attempt.id, status: "in_progress" },
-        { $set: { answers: mergedAnswers } }
+        { $set: { answers: mergedAnswers, tabSwitchCount: nextTabSwitchCount } }
       );
     } else {
       const store = readDevStore();
       const idx = store.attempts.findIndex((a) => a.id === attempt.id);
       if (idx >= 0) {
         store.attempts[idx].answers = mergedAnswers;
+        store.attempts[idx].tabSwitchCount = nextTabSwitchCount;
         writeDevStore(store);
       }
     }
 
     const finalized = await finalizeAttemptInternal(
-      { ...attempt, answers: mergedAnswers },
+      { ...attempt, answers: mergedAnswers, tabSwitchCount: nextTabSwitchCount },
       isExpired ? "auto_submitted" : "submitted",
       nowMs
     );
@@ -1397,6 +1504,14 @@ export async function cancelExamAttempt(input: {
     const attempt = await getAttemptById(input.attemptId);
     if (!attempt || attempt.userId !== input.userId) {
       throw new ExamError("Attempt not found.", 404, "ATTEMPT_NOT_FOUND");
+    }
+
+    if (attempt.mode === "ranked") {
+      throw new ExamError(
+        "Ranked examination attempts cannot be cancelled. Use Submit Exam to finish.",
+        403,
+        "RANKED_CANNOT_CANCEL"
+      );
     }
 
     if (attempt.status === "cancelled") {
@@ -1512,6 +1627,42 @@ export async function listUserAttempts(
     }
   }
   return resolved;
+}
+
+/**
+ * Checks whether a question belongs to a live, closed, or published ranked
+ * examination so admins cannot silently mutate frozen competition questions.
+ */
+export async function isQuestionLockedByRankedExam(sourceHash: string): Promise<{
+  locked: boolean;
+  status?: RankedExamStatus;
+  examTitle?: string;
+}> {
+  ensureDevFallbackAllowed();
+  const frozenStatuses: RankedExamStatus[] = ["open", "closed", "published"];
+
+  if (isDbConfigured()) {
+    await connectDB();
+    const doc = await RankedExam.findOne({
+      status: { $in: frozenStatuses },
+      questionHashes: sourceHash,
+    })
+      .select("status title")
+      .lean();
+    if (!doc) return { locked: false };
+    return {
+      locked: true,
+      status: doc.status as RankedExamStatus,
+      examTitle: String(doc.title ?? "Ranked Exam"),
+    };
+  }
+
+  const store = readDevStore();
+  const hit = store.rankedExams.find(
+    (e) => frozenStatuses.includes(e.status) && e.questionHashes.includes(sourceHash)
+  );
+  if (!hit) return { locked: false };
+  return { locked: true, status: hit.status, examTitle: hit.title };
 }
 
 export async function listAllCompletedAttempts(): Promise<StoredExamAttempt[]> {

@@ -195,10 +195,15 @@ export function Phase1Preview({
   );
   const submittedRef = useRef(false);
   const answersRef = useRef<Record<string, OptionKey>>(selectedByHash);
+  const tabSwitchCountRef = useRef(0);
 
   useEffect(() => {
     answersRef.current = selectedByHash;
   }, [selectedByHash]);
+
+  useEffect(() => {
+    tabSwitchCountRef.current = tabSwitchCount;
+  }, [tabSwitchCount]);
 
   const submitServerAttempt = async () => {
     if (!attemptId || submittedRef.current) return;
@@ -211,6 +216,7 @@ export function Phase1Preview({
         body: JSON.stringify({
           sessionToken,
           answers: answersRef.current,
+          tabSwitchCount: tabSwitchCountRef.current,
         }),
       });
       if (res.ok) {
@@ -347,6 +353,7 @@ export function Phase1Preview({
           body: JSON.stringify({
             sessionToken,
             answers: answersRef.current,
+            tabSwitchCount: tabSwitchCountRef.current,
           }),
         });
         if (res.ok) {
@@ -522,6 +529,7 @@ export function Phase1Preview({
           body: JSON.stringify({
             sessionToken,
             answers: { [question.sourceHash]: optKey },
+            tabSwitchCount: tabSwitchCountRef.current,
           }),
         });
         if (res.status === 409) {
@@ -1337,7 +1345,13 @@ export function Phase1Preview({
         >
           <div className="w-full max-w-md rounded-3xl bg-white border border-gray-200/90 shadow-2xl p-6 sm:p-7 space-y-4 animate-fade-up">
             <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-2xl bg-red-50 border border-red-200 text-red-600 flex items-center justify-center shrink-0">
+              <div
+                className={`w-11 h-11 rounded-2xl border flex items-center justify-center shrink-0 ${
+                  isRankedExam
+                    ? "bg-amber-50 border-amber-200 text-amber-600"
+                    : "bg-red-50 border-red-200 text-red-600"
+                }`}
+              >
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -1354,21 +1368,31 @@ export function Phase1Preview({
                 </svg>
               </div>
               <div className="min-w-0">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200 text-red-700 text-[11px] font-bold">
-                  Cancel Exam · Does Not Count
+                <span
+                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${
+                    isRankedExam
+                      ? "bg-amber-50 border-amber-200 text-amber-800"
+                      : "bg-red-50 border-red-200 text-red-700"
+                  }`}
+                >
+                  {isRankedExam
+                    ? "Live Competition · Ending Submits"
+                    : "Cancel Exam · Does Not Count"}
                 </span>
                 <h2
                   id="end-exam-warning-title"
                   className="mt-1.5 text-lg font-extrabold text-gray-900 tracking-tight"
                 >
-                  End and cancel this exam?
+                  {isRankedExam
+                    ? "End and submit this competition?"
+                    : "End and cancel this exam?"}
                 </h2>
               </div>
             </div>
 
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
               {isRankedExam
-                ? "Ending this ranked exam will cancel your session. Your answers will be discarded and will not be graded or counted on the leaderboard, and you cannot retake this ranked exam. Use Submit Exam if you want your score recorded."
+                ? "Ending a live ranked competition immediately submits your current answers and counts toward the official leaderboard. Ranked attempts cannot be cancelled or retaken."
                 : "Ending this exam will cancel your session. Your answers will be discarded and this attempt will not be graded or counted in your results. Use Submit Exam if you want your answers graded and saved."}
             </p>
 
@@ -1385,11 +1409,11 @@ export function Phase1Preview({
               </div>
             )}
 
-            <div className="flex flex-col gap-2 pt-1">
-              <div className="flex flex-col sm:flex-row gap-2">
+            {isRankedExam ? (
+              <div className="flex flex-col sm:flex-row gap-2 pt-1">
                 <button
                   type="button"
-                  disabled={cancelling || submitting}
+                  disabled={submitting}
                   onClick={() => setEndConfirmOpen(false)}
                   className="w-full sm:flex-1 px-4 py-2.5 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-xs sm:text-sm font-semibold text-gray-800 transition-colors cursor-pointer disabled:opacity-50"
                 >
@@ -1397,7 +1421,7 @@ export function Phase1Preview({
                 </button>
                 <button
                   type="button"
-                  disabled={cancelling || submitting}
+                  disabled={submitting}
                   onClick={() => {
                     setEndConfirmOpen(false);
                     if (attemptId) {
@@ -1408,18 +1432,46 @@ export function Phase1Preview({
                   }}
                   className="w-full sm:flex-1 px-4 py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
                 >
-                  Submit Instead
+                  {submitting ? "Submitting..." : "End & Submit Exam"}
                 </button>
               </div>
-              <button
-                type="button"
-                disabled={cancelling || submitting}
-                onClick={() => void cancelServerAttempt()}
-                className="w-full px-4 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
-              >
-                {cancelling ? "Cancelling Exam..." : "Yes, End & Cancel Exam"}
-              </button>
-            </div>
+            ) : (
+              <div className="flex flex-col gap-2 pt-1">
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <button
+                    type="button"
+                    disabled={cancelling || submitting}
+                    onClick={() => setEndConfirmOpen(false)}
+                    className="w-full sm:flex-1 px-4 py-2.5 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-xs sm:text-sm font-semibold text-gray-800 transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    Continue Exam
+                  </button>
+                  <button
+                    type="button"
+                    disabled={cancelling || submitting}
+                    onClick={() => {
+                      setEndConfirmOpen(false);
+                      if (attemptId) {
+                        void submitServerAttempt();
+                      } else {
+                        setSessionMode("review");
+                      }
+                    }}
+                    className="w-full sm:flex-1 px-4 py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    Submit Instead
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  disabled={cancelling || submitting}
+                  onClick={() => void cancelServerAttempt()}
+                  className="w-full px-4 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  {cancelling ? "Cancelling Exam..." : "Yes, End & Cancel Exam"}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}

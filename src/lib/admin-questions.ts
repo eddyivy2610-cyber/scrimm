@@ -4,7 +4,10 @@ import path from "node:path";
 import { readLocalImportedQuestions } from "@/lib/csv-importer";
 import { inspectDataDirectory } from "@/lib/data-importer";
 import { connectDB } from "@/lib/db";
-import { appendAuditLog } from "@/lib/exam-store";
+import {
+  appendAuditLog,
+  isQuestionLockedByRankedExam,
+} from "@/lib/exam-store";
 import { OPTION_KEYS, Question, type OptionKey } from "@/models/Question";
 
 export type QuestionDifficulty = "easy" | "medium" | "hard";
@@ -293,6 +296,25 @@ export async function updateQuestionForAdmin(input: {
     !OPTION_KEYS.includes(patch.correctOption)
   ) {
     throw new Error("correctOption must be A, B, C, or D.");
+  }
+
+  const lockState = await isQuestionLockedByRankedExam(input.sourceHash);
+  if (lockState.locked) {
+    if (lockState.status === "open") {
+      throw new Error(
+        `This question is frozen while "${lockState.examTitle}" is live.`
+      );
+    }
+    if (patch.isActive === false) {
+      throw new Error(
+        `Cannot archive a question attached to published competition "${lockState.examTitle}".`
+      );
+    }
+    if (!input.reason || input.reason.trim().length < 10) {
+      throw new Error(
+        `This question belongs to "${lockState.examTitle}". Provide an audit reason (at least 10 characters) to record a correction.`
+      );
+    }
   }
 
   if (isDbConfigured()) {

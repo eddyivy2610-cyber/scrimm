@@ -95,6 +95,7 @@ export async function enqueueRankedSubmission(input: {
   userId: string;
   sessionToken?: string;
   answers?: Record<string, unknown>;
+  tabSwitchCount?: number;
   nowMs?: number;
   autoDrain?: boolean;
 }): Promise<{
@@ -119,6 +120,7 @@ export async function enqueueRankedSubmission(input: {
       userId: input.userId,
       sessionToken: input.sessionToken,
       answers: input.answers,
+      tabSwitchCount: input.tabSwitchCount,
       nowMs,
     });
   }

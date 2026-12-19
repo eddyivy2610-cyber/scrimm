@@ -140,6 +140,15 @@ const ExamAttemptSchema = new Schema(
       type: InvalidationSchema,
       default: null,
     },
+    tabSwitchCount: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    flaggedReason: {
+      type: String,
+      default: null,
+    },
   },
   { timestamps: true }
 );

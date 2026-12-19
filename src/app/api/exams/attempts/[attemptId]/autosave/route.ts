@@ -17,6 +17,7 @@ export async function PATCH(
     const body = (await request.json()) as {
       sessionToken?: string;
       answers?: Record<string, unknown>;
+      tabSwitchCount?: number;
     };
 
     if (!body.sessionToken || typeof body.sessionToken !== "string") {
@@ -31,6 +32,10 @@ export async function PATCH(
       userId: auth.user.id,
       sessionToken: body.sessionToken,
       answers: body.answers ?? {},
+      tabSwitchCount:
+        typeof body.tabSwitchCount === "number"
+          ? body.tabSwitchCount
+          : undefined,
     });
 
     return noStoreJson({

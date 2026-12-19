@@ -19,7 +19,8 @@ export async function GET(request: Request) {
     statusParam === "in_progress" ||
     statusParam === "submitted" ||
     statusParam === "auto_submitted" ||
-    statusParam === "invalidated"
+    statusParam === "invalidated" ||
+    statusParam === "cancelled"
       ? statusParam
       : "all";
   const mode: "mock" | "ranked" | "all" =
