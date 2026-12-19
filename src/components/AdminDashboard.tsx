@@ -23,6 +23,7 @@ import type {
   AdminQuestionItem,
   QuestionDifficulty,
 } from "@/lib/admin-questions";
+import type { StoredSupportReport } from "@/lib/support-store";
 import type { PublicAdmin } from "@/lib/admin-store";
 import type { StoredQuestionFlag } from "@/lib/ai-explain";
 import type { CsvImportReport } from "@/lib/csv-importer";
@@ -140,6 +141,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
   const [questionsTotal, setQuestionsTotal] = useState(0);
   const [questionYears, setQuestionYears] = useState<number[]>([]);
   const [flags, setFlags] = useState<StoredQuestionFlag[]>([]);
+  const [supportReports, setSupportReports] = useState<StoredSupportReport[]>([]);
   const [attempts, setAttempts] = useState<AdminAttemptRow[]>([]);
   const [students, setStudents] = useState<AdminUserRow[]>([]);
   const [adminsList, setAdminsList] = useState<AdminUserRow[]>([]);
@@ -263,6 +265,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
           rExams,
           rQuestions,
           rFlags,
+          rReports,
           rAttempts,
           rStudents,
           rAdmins,
@@ -272,6 +275,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
           fetch("/api/admin/ranked-exams", { cache: "no-store" }),
           fetch(`/api/admin/questions?${qParams.toString()}`, { cache: "no-store" }),
           fetch("/api/admin/flags", { cache: "no-store" }),
+          fetch("/api/admin/reports", { cache: "no-store" }),
           fetch("/api/admin/attempts", { cache: "no-store" }),
           fetch(`/api/admin/users?${sParams.toString()}`, { cache: "no-store" }),
           fetch("/api/admin/users?role=admin", { cache: "no-store" }),
@@ -299,6 +303,10 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
         if (rFlags.ok) {
           const j = (await rFlags.json()) as { flags: StoredQuestionFlag[] };
           setFlags(j.flags ?? []);
+        }
+        if (rReports.ok) {
+          const j = (await rReports.json()) as { reports: StoredSupportReport[] };
+          setSupportReports(j.reports ?? []);
         }
         if (rAttempts.ok) {
           const j = (await rAttempts.json()) as { attempts: AdminAttemptRow[] };
@@ -498,7 +506,13 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
           badge: platform?.metrics.registeredStudents ?? students.length,
         },
         { id: "administrators", label: "Administrators", badge: adminsList.length },
-        { id: "user_reports", label: "User Reports", badge: openFlagsCount },
+        {
+          id: "user_reports",
+          label: "User Reports",
+          badge:
+            openFlagsCount +
+            supportReports.filter((r) => r.status === "open").length,
+        },
       ],
     },
     {
@@ -518,6 +532,29 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
     "Overview";
 
   // --- Handlers ---
+  const handleUpdateSupportReport = async (
+    report: StoredSupportReport,
+    status: "resolved" | "dismissed"
+  ) => {
+    setError(null);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/admin/reports", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: report.id, status }),
+      });
+      if (!res.ok) {
+        const j = (await res.json().catch(() => ({}))) as { error?: string };
+        setError(j.error ?? "Failed to update support report.");
+        return;
+      }
+      setNotice(`Student query "${report.subject}" marked as ${status}.`);
+      setReloadTick((t) => t + 1);
+    } catch {
+      setError("Network error while updating support report.");
+    }
+  };
 
   const handleCreateSubject = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -2525,59 +2562,141 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
 
         {/* 12. USER REPORTS & AI DISAGREEMENT FLAGS */}
         {activeModule === "user_reports" && (
-          <div className="bg-[#111827] border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-slate-800">
-            {flags.length === 0 ? (
-              <div className="p-6 text-xs text-slate-400">
-                No AI disagreement flags or user reports right now.
+          <div className="space-y-5">
+            {/* Student Queries & Complaints */}
+            <div className="bg-[#111827] border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xs">
+              <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-300">
+                  Student Queries &amp; Complaints ({supportReports.length})
+                </h3>
+                <span className="text-[11px] text-slate-400">
+                  {supportReports.filter((r) => r.status === "open").length} open
+                </span>
               </div>
-            ) : (
-              flags.map((flag) => (
-                <div key={flag.id} className="p-4 space-y-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-bold text-white">
-                        {flag.subject} {flag.year}
-                      </span>
-                      <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold">
-                        Stored: {flag.storedOption}
-                      </span>
-                      <span className="px-2 py-0.5 rounded-full bg-neutral-900 text-white font-bold">
-                        AI Suggested: {flag.aiSuggestedOption}
-                      </span>
-                      <span className="px-2 py-0.5 rounded-full bg-slate-800 text-[#60a5fa] text-[10px] font-bold uppercase">
-                        {flag.status}
-                      </span>
-                    </div>
-                    <span className="text-[11px] text-slate-500">
-                      {flag.aiModel}
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-400 bg-[#0f172a] rounded-xl p-3">
-                    {flag.aiExcerpt}
-                  </p>
-                  {flag.status === "open" && (
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        onClick={() => void handleResolveFlag(flag, "resolved", true)}
-                        className="px-3.5 py-1.5 rounded-lg bg-[#2563eb] text-white text-xs font-bold cursor-pointer"
-                      >
-                        Accept AI Answer ({flag.aiSuggestedOption})
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          void handleResolveFlag(flag, "dismissed", false)
-                        }
-                        className="px-3.5 py-1.5 rounded-lg border border-slate-700 text-xs font-semibold cursor-pointer"
-                      >
-                        Keep Stored Key ({flag.storedOption}) &amp; Dismiss
-                      </button>
-                    </div>
-                  )}
+              {supportReports.length === 0 ? (
+                <div className="p-6 text-xs text-slate-400">
+                  No student queries or complaints submitted yet.
                 </div>
-              ))
-            )}
+              ) : (
+                <div className="divide-y divide-slate-800">
+                  {supportReports.map((rep) => (
+                    <div key={rep.id} className="p-4 space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-bold text-white">
+                            {rep.subject}
+                          </span>
+                          <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[10px] font-semibold uppercase">
+                            {rep.category.replace(/_/g, " ")}
+                          </span>
+                          <span
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                              rep.status === "open"
+                                ? "bg-amber-950/80 text-amber-300 border border-amber-500/40"
+                                : rep.status === "resolved"
+                                  ? "bg-emerald-950/80 text-emerald-300 border border-emerald-500/40"
+                                  : "bg-slate-800 text-slate-400"
+                            }`}
+                          >
+                            {rep.status}
+                          </span>
+                        </div>
+                        <span className="text-[11px] text-slate-500">
+                          {rep.senderName} ({rep.senderEmail}) ·{" "}
+                          {formatLagosDateTime(rep.createdAt)}
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-300 bg-[#0f172a] rounded-xl p-3 whitespace-pre-wrap">
+                        {rep.message}
+                      </p>
+                      {rep.status === "open" && (
+                        <div className="flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              void handleUpdateSupportReport(rep, "resolved")
+                            }
+                            className="px-3.5 py-1.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold cursor-pointer"
+                          >
+                            Mark Resolved
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              void handleUpdateSupportReport(rep, "dismissed")
+                            }
+                            className="px-3.5 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-300 text-xs font-semibold cursor-pointer"
+                          >
+                            Dismiss
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* AI Disagreement Flags */}
+            <div className="bg-[#111827] border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-slate-800">
+              <div className="px-4 py-3 border-b border-slate-800">
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-300">
+                  AI Disagreement Flags ({flags.length})
+                </h3>
+              </div>
+              {flags.length === 0 ? (
+                <div className="p-6 text-xs text-slate-400">
+                  No AI disagreement flags right now.
+                </div>
+              ) : (
+                flags.map((flag) => (
+                  <div key={flag.id} className="p-4 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-bold text-white">
+                          {flag.subject} {flag.year}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold">
+                          Stored: {flag.storedOption}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full bg-neutral-900 text-white font-bold">
+                          AI Suggested: {flag.aiSuggestedOption}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full bg-slate-800 text-[#60a5fa] text-[10px] font-bold uppercase">
+                          {flag.status}
+                        </span>
+                      </div>
+                      <span className="text-[11px] text-slate-500">
+                        {flag.aiModel}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-400 bg-[#0f172a] rounded-xl p-3">
+                      {flag.aiExcerpt}
+                    </p>
+                    {flag.status === "open" && (
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          onClick={() => void handleResolveFlag(flag, "resolved", true)}
+                          className="px-3.5 py-1.5 rounded-lg bg-[#2563eb] text-white text-xs font-bold cursor-pointer"
+                        >
+                          Accept AI Answer ({flag.aiSuggestedOption})
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            void handleResolveFlag(flag, "dismissed", false)
+                          }
+                          className="px-3.5 py-1.5 rounded-lg border border-slate-700 text-xs font-semibold cursor-pointer"
+                        >
+                          Keep Stored Key ({flag.storedOption}) &amp; Dismiss
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ))
+              )}
+            </div>
           </div>
         )}
 
