@@ -41,7 +41,8 @@ type NavSection =
   | "questions"
   | "result_detail"
   | "bookmarks"
-  | "settings";
+  | "settings"
+  | "help";
 
 interface HomeDashboardProps {
   initialUser: PublicUser | null;
@@ -729,6 +730,26 @@ export function HomeDashboard({
         >
           <circle cx="12" cy="12" r="3" />
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.2.64.78 1.08 1.45 1.09H21a2 2 0 1 1 0 4h-.09c-.67.01-1.25.45-1.51 1.09Z" />
+        </svg>
+      ),
+    },
+    {
+      id: "help",
+      label: "Help",
+      icon: (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          className="w-4 h-4"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path
+            d="M9.4 9.3a2.7 2.7 0 0 1 5.2.9c0 1.7-2.6 2.1-2.6 3.8M12 17.5h.01"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       ),
     },
@@ -1497,6 +1518,108 @@ export function HomeDashboard({
                   onStartTest={openMockSetup}
                 />
               </div>
+            ) : section === "help" ? (
+              <section className="space-y-6 animate-fade-up">
+                <div className="bg-white border border-gray-200/80 rounded-3xl p-6 sm:p-8 shadow-2xs space-y-2">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#eff6ff] border border-[#bfdbfe] text-[#1d4ed8] text-xs font-bold">
+                    Help Center
+                  </span>
+                  <h1 className="text-2xl font-extrabold text-gray-900 tracking-tight">
+                    How Scrimm Educational Works
+                  </h1>
+                  <p className="text-sm text-gray-600 max-w-2xl leading-relaxed">
+                    Everything you need to know about taking CBT mock exams, entering live ranked competitions, and reviewing your performance.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="bg-white border border-gray-200/80 rounded-2xl p-5 space-y-2.5 shadow-2xs">
+                    <h2 className="text-sm font-extrabold text-gray-900">
+                      Timed Mock Exams
+                    </h2>
+                    <ul className="space-y-1.5 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                      <li>• Pick your subject combination and take a full timed CBT simulation.</li>
+                      <li>• <strong>Submit Exam</strong> grades and saves your score, with AI explanations and <strong>Topics to Revise</strong> mini-lessons.</li>
+                      <li>• <strong>End Exam</strong> cancels your mock session without counting or saving it.</li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-white border border-gray-200/80 rounded-2xl p-5 space-y-2.5 shadow-2xs">
+                    <h2 className="text-sm font-extrabold text-gray-900">
+                      Live Ranked Competitions
+                    </h2>
+                    <ul className="space-y-1.5 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                      <li>• Choose Morning or Evening sitting during the open window.</li>
+                      <li>• <strong>1 official attempt</strong> is consumed on start, and the timer runs on the server.</li>
+                      <li>• Ending a live competition <strong>submits</strong> your answers and counts toward Official &amp; Subject leaderboards.</li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-white border border-gray-200/80 rounded-2xl p-5 space-y-2.5 shadow-2xs">
+                    <h2 className="text-sm font-extrabold text-gray-900">
+                      CBT Keyboard Shortcuts
+                    </h2>
+                    <div className="grid grid-cols-2 gap-2 text-xs text-gray-700 pt-1">
+                      <div className="rounded-xl bg-gray-50 border border-gray-200/80 px-3 py-2 flex items-center justify-between">
+                        <span>Select option</span>
+                        <kbd className="font-bold text-[#1d4ed8]">A – D</kbd>
+                      </div>
+                      <div className="rounded-xl bg-gray-50 border border-gray-200/80 px-3 py-2 flex items-center justify-between">
+                        <span>Next question</span>
+                        <kbd className="font-bold text-[#1d4ed8]">N</kbd>
+                      </div>
+                      <div className="rounded-xl bg-gray-50 border border-gray-200/80 px-3 py-2 flex items-center justify-between">
+                        <span>Previous</span>
+                        <kbd className="font-bold text-[#1d4ed8]">P</kbd>
+                      </div>
+                      <div className="rounded-xl bg-gray-50 border border-gray-200/80 px-3 py-2 flex items-center justify-between">
+                        <span>Calculator</span>
+                        <span className="font-semibold text-gray-600">Top bar</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white border border-gray-200/80 rounded-2xl p-5 space-y-2.5 shadow-2xs">
+                    <h2 className="text-sm font-extrabold text-gray-900">
+                      Network Drops &amp; Privacy
+                    </h2>
+                    <ul className="space-y-1.5 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                      <li>• Answers autosave to the server and locally in your browser so refreshing won&apos;t lose your work.</li>
+                      <li>• Only your public <strong>display name</strong> appears on leaderboards — you can hide yourself anytime in <strong>Settings</strong>.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="bg-white border border-gray-200/80 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+                  <div className="flex flex-wrap items-center gap-3 text-xs font-semibold">
+                    <Link
+                      href="/about"
+                      className="px-3.5 py-2 rounded-full bg-[#eff6ff] hover:bg-[#dbeafe] text-[#1d4ed8] transition-colors"
+                    >
+                      About Scrimm Educational
+                    </Link>
+                    <Link
+                      href="/privacy"
+                      className="px-3.5 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors"
+                    >
+                      Privacy Policy
+                    </Link>
+                    <Link
+                      href="/terms"
+                      className="px-3.5 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors"
+                    >
+                      Terms of Service
+                    </Link>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSection("home")}
+                    className="px-4 py-2 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-800 cursor-pointer"
+                  >
+                    ← Back to Home
+                  </button>
+                </div>
+              </section>
             ) : section === "past_questions" ? (
               <section className="bg-white border border-gray-200/80 rounded-3xl p-8 sm:p-12 text-center space-y-4 shadow-2xs animate-fade-up">
                 <div className="mx-auto w-14 h-14 rounded-2xl bg-[#eff6ff] border border-[#bfdbfe] text-[#2563eb] flex items-center justify-center">
