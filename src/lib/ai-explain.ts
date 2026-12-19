@@ -106,47 +106,106 @@ export interface AiProviderConfig {
 }
 
 /**
- * Resolves server-side AI configuration from environment variables.
+ * Builds the ordered list of configured live AI providers for automatic failover:
+ * Custom (AI_API_KEY+AI_API_BASE_URL) -> Gemini -> Groq -> OpenRouter -> OpenAI.
+ * API keys are NEVER exposed to the browser.
+ */
+export function resolveAiProviderChain(): AiProviderConfig[] {
+  const chain: AiProviderConfig[] = [];
+  const envModel = process.env.AI_MODEL?.trim() || "";
+  const customKey = process.env.AI_API_KEY?.trim() || "";
+  const customBaseUrl = process.env.AI_API_BASE_URL?.trim() || "";
+  const geminiKey = process.env.GEMINI_API_KEY?.trim() || "";
+  const groqKey = process.env.GROQ_API_KEY?.trim() || "";
+  const openRouterKey = process.env.OPENROUTER_API_KEY?.trim() || "";
+  const openAiKey = process.env.OPENAI_API_KEY?.trim() || "";
+
+  if (customKey && customBaseUrl) {
+    chain.push({
+      apiKey: customKey,
+      model: envModel || "gpt-4o-mini",
+      provider: "openai",
+      baseUrl: customBaseUrl,
+    });
+  }
+
+  const resolvedGeminiKey =
+    geminiKey ||
+    (customKey && !customBaseUrl && envModel.toLowerCase().startsWith("gemini")
+      ? customKey
+      : "");
+  if (resolvedGeminiKey) {
+    const geminiModel =
+      process.env.GEMINI_MODEL?.trim() ||
+      (envModel.toLowerCase().startsWith("gemini")
+        ? envModel
+        : "gemini-2.5-flash");
+    chain.push({
+      apiKey: resolvedGeminiKey,
+      model: geminiModel,
+      provider: "gemini",
+      baseUrl: null,
+    });
+  }
+
+  if (groqKey) {
+    chain.push({
+      apiKey: groqKey,
+      model: process.env.GROQ_MODEL?.trim() || "llama-3.3-70b-versatile",
+      provider: "openai",
+      baseUrl: "https://api.groq.com/openai/v1",
+    });
+  }
+
+  if (openRouterKey) {
+    chain.push({
+      apiKey: openRouterKey,
+      model:
+        process.env.OPENROUTER_MODEL?.trim() ||
+        "meta-llama/llama-3.3-70b-instruct:free",
+      provider: "openai",
+      baseUrl: "https://openrouter.ai/api/v1",
+    });
+  }
+
+  const resolvedOpenAiKey =
+    openAiKey ||
+    (customKey && !customBaseUrl && !envModel.toLowerCase().startsWith("gemini")
+      ? customKey
+      : "");
+  if (resolvedOpenAiKey) {
+    const openAiModel =
+      process.env.OPENAI_MODEL?.trim() ||
+      (envModel && !envModel.toLowerCase().startsWith("gemini")
+        ? envModel
+        : "gpt-4o-mini");
+    chain.push({
+      apiKey: resolvedOpenAiKey,
+      model: openAiModel,
+      provider: "openai",
+      baseUrl: "https://api.openai.com/v1",
+    });
+  }
+
+  return chain;
+}
+
+/**
+ * Resolves the primary server-side AI configuration from environment variables.
  * API keys are NEVER exposed to the browser; model name is controlled via AI_MODEL.
  */
 export function resolveAiConfig(): AiProviderConfig {
-  const apiKey =
-    process.env.AI_API_KEY?.trim() ||
-    process.env.GEMINI_API_KEY?.trim() ||
-    process.env.OPENAI_API_KEY?.trim() ||
-    null;
+  const chain = resolveAiProviderChain();
+  if (chain.length > 0) {
+    return chain[0];
+  }
 
-  const customBaseUrl = process.env.AI_API_BASE_URL?.trim() || null;
   const envModel = process.env.AI_MODEL?.trim();
-
-  if (!apiKey) {
-    return {
-      apiKey: null,
-      model: envModel || "local-preview",
-      provider: "local-preview",
-      baseUrl: null,
-    };
-  }
-
-  const prefersGemini =
-    !customBaseUrl &&
-    (Boolean(envModel && envModel.toLowerCase().startsWith("gemini")) ||
-      (!envModel && Boolean(process.env.GEMINI_API_KEY?.trim()) && !process.env.OPENAI_API_KEY?.trim()));
-
-  if (prefersGemini) {
-    return {
-      apiKey,
-      model: envModel || "gemini-2.5-flash",
-      provider: "gemini",
-      baseUrl: null,
-    };
-  }
-
   return {
-    apiKey,
-    model: envModel || "gpt-4o-mini",
-    provider: "openai",
-    baseUrl: customBaseUrl || "https://api.openai.com/v1",
+    apiKey: null,
+    model: envModel || "local-preview",
+    provider: "local-preview",
+    baseUrl: null,
   };
 }
 
@@ -695,6 +754,43 @@ export type AiStreamGeneratorFn = (
   signal?: AbortSignal
 ) => AsyncGenerator<string>;
 
+async function* streamFromProviderChain(
+  providers: AiProviderConfig[],
+  system: string,
+  user: string,
+  signal?: AbortSignal
+): AsyncGenerator<string> {
+  let lastError: unknown = null;
+
+  for (const cfg of providers) {
+    let yieldedAny = false;
+    try {
+      const gen =
+        cfg.provider === "gemini"
+          ? streamGemini(cfg, system, user, signal)
+          : streamOpenAiCompatible(cfg, system, user, signal);
+      for await (const chunk of gen) {
+        yieldedAny = true;
+        yield chunk;
+      }
+      if (yieldedAny) return;
+    } catch (err) {
+      if (yieldedAny || signal?.aborted) {
+        throw err;
+      }
+      lastError = err;
+    }
+  }
+
+  throw lastError instanceof Error
+    ? lastError
+    : new AiExplainError(
+        "All configured AI providers failed to respond.",
+        502,
+        "AI_UPSTREAM_ERROR"
+      );
+}
+
 export async function* defaultProviderStream(
   question: ServerGradedQuestion,
   config: AiProviderConfig,
@@ -712,12 +808,26 @@ export async function* defaultProviderStream(
     return;
   }
 
+  const chain = resolveAiProviderChain();
+  const providers = chain.length > 0 ? chain : [config];
   const { system, user } = buildExplainPrompts(question);
-  if (config.provider === "gemini") {
-    yield* streamGemini(config, system, user, signal);
-    return;
+
+  try {
+    yield* streamFromProviderChain(providers, system, user, signal);
+  } catch (err) {
+    const storedExplanation = question.explanation?.trim();
+    if (storedExplanation && !signal?.aborted) {
+      const correctText = question.options[question.correctOption];
+      yield [
+        storedExplanation,
+        "",
+        `Verified Answer: Option ${question.correctOption} — ${correctText}.`,
+        `FINAL_OPTION: ${question.correctOption}`,
+      ].join("\n");
+      return;
+    }
+    throw err;
   }
-  yield* streamOpenAiCompatible(config, system, user, signal);
 }
 
 /**
@@ -1049,12 +1159,14 @@ export async function prepareTopicLessonStream(input: {
     async start(controller) {
       let emitted = 0;
       try {
-        const gen =
-          config.provider === "gemini"
-            ? streamGemini(config, system, user, input.signal)
-            : streamOpenAiCompatible(config, system, user, input.signal);
-
-        for await (const chunk of gen) {
+        const chain = resolveAiProviderChain();
+        const providers = chain.length > 0 ? chain : [config];
+        for await (const chunk of streamFromProviderChain(
+          providers,
+          system,
+          user,
+          input.signal
+        )) {
           emitted += chunk.length;
           controller.enqueue(encoder.encode(chunk));
         }
