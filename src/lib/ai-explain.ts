@@ -870,3 +870,206 @@ export async function prepareAiExplanationStream(input: {
     stream,
   };
 }
+
+function buildTopicLessonPrompts(input: {
+  subject: string;
+  topic: string;
+  missed: Array<{
+    question: ServerGradedQuestion;
+    selectedOption: OptionKey | null;
+  }>;
+}): { system: string; user: string } {
+  const system = [
+    "You are an expert exam tutor for Scrimm Educational.",
+    "Write a concise, encouraging, high-impact mini-lesson tailored specifically to the topic and mistakes a student just made on their CBT test.",
+    "Use clear section headings (Core Concept, Key Mistakes to Fix, Quick Exam Tips) and standard LaTeX math ($...$) for any formulas.",
+    "Keep it practical, easy to read on mobile, and under 300 words.",
+  ].join(" ");
+
+  const sample = input.missed.slice(0, 5);
+  const lines: string[] = [
+    `Subject: ${input.subject}`,
+    `Weak Topic: ${input.topic}`,
+    `Missed Questions (${input.missed.length} total; showing ${sample.length}):`,
+  ];
+
+  sample.forEach((item, idx) => {
+    const q = item.question;
+    const chosen = item.selectedOption
+      ? `${item.selectedOption} (${q.options[item.selectedOption]})`
+      : "Unanswered";
+    const correct = `${q.correctOption} (${q.options[q.correctOption]})`;
+    lines.push(
+      `\n${idx + 1}. ${q.prompt}\n   Student answered: ${chosen}\n   Correct answer: ${correct}`
+    );
+    if (q.explanation?.trim()) {
+      lines.push(`   Reference note: ${q.explanation.trim()}`);
+    }
+  });
+
+  return { system, user: lines.join("\n") };
+}
+
+function buildFallbackTopicLesson(input: {
+  subject: string;
+  topic: string;
+  missed: Array<{
+    question: ServerGradedQuestion;
+    selectedOption: OptionKey | null;
+  }>;
+}): string {
+  const sample = input.missed.slice(0, 5);
+  const blocks: string[] = [
+    `Topic Revision Guide: ${input.subject} — ${input.topic}`,
+    `You missed ${input.missed.length} ${input.missed.length === 1 ? "question" : "questions"} in this topic. Review the key takeaways below before your next timed mock:`,
+  ];
+
+  sample.forEach((item, idx) => {
+    const q = item.question;
+    const chosen = item.selectedOption
+      ? `Option ${item.selectedOption}`
+      : "Unanswered";
+    const correctText = q.options[q.correctOption];
+    const note = q.explanation?.trim()
+      ? q.explanation.trim()
+      : `Review the rule behind this question — the correct choice is Option ${q.correctOption} (${correctText}).`;
+    blocks.push(
+      `\n${idx + 1}. ${q.prompt}\n• Your answer: ${chosen} | Correct: Option ${q.correctOption} (${correctText})\n• Takeaway: ${note}`
+    );
+  });
+
+  blocks.push(
+    `\nNext step: Tap "Review Missed" to inspect these questions side-by-side and bookmark any tricky ones for quick revision.`
+  );
+
+  return blocks.join("\n");
+}
+
+/**
+ * Streams a tailored mini-lesson for a weak topic from a completed, review-allowed exam attempt.
+ * Strictly blocks active mocks and open ranked examinations so answer keys are never leaked.
+ */
+export async function prepareTopicLessonStream(input: {
+  userId: string;
+  attemptId: string;
+  subject: string;
+  topic: string;
+  signal?: AbortSignal;
+}): Promise<{
+  model: string;
+  missedCount: number;
+  stream: ReadableStream<Uint8Array>;
+}> {
+  const attempt = await getAttemptById(input.attemptId);
+  if (!attempt || attempt.userId !== input.userId) {
+    throw new AiExplainError(
+      "Attempt not found or you do not have access to it.",
+      404,
+      "ATTEMPT_NOT_FOUND"
+    );
+  }
+  if (attempt.status === "in_progress") {
+    throw new AiExplainError(
+      "Topic mini-lessons are disabled during an active examination.",
+      403,
+      "ACTIVE_ATTEMPT_BLOCKED"
+    );
+  }
+  const allowed = await canReviewAttempt(attempt);
+  if (!allowed) {
+    throw new AiExplainError(
+      "Topic mini-lessons remain locked until this ranked examination closes.",
+      403,
+      "RANKED_EXAM_OPEN"
+    );
+  }
+
+  const normalizedSubject = input.subject.trim().toLowerCase();
+  const normalizedTopic = (input.topic.trim() || "General").toLowerCase();
+
+  const questionsList = await getQuestionsByHashes(attempt.questionHashes);
+  const questionMap = new Map(questionsList.map((q) => [q.sourceHash, q]));
+  const missed: Array<{
+    question: ServerGradedQuestion;
+    selectedOption: OptionKey | null;
+  }> = [];
+
+  for (const hash of attempt.questionHashes) {
+    const q = questionMap.get(hash);
+    if (!q) continue;
+    if (q.subject.trim().toLowerCase() !== normalizedSubject) continue;
+    const qTopic = (q.topic?.trim() || "General").toLowerCase();
+    if (qTopic !== normalizedTopic) continue;
+    const selected = attempt.answers[hash] ?? null;
+    if (selected !== q.correctOption) {
+      missed.push({ question: q, selectedOption: selected });
+    }
+  }
+
+  if (missed.length === 0) {
+    throw new AiExplainError(
+      "No missed questions found for this topic in the selected attempt.",
+      400,
+      "NO_MISSED_QUESTIONS"
+    );
+  }
+
+  const config = resolveAiConfig();
+  const encoder = new TextEncoder();
+  const fallbackText = buildFallbackTopicLesson({
+    subject: input.subject.trim(),
+    topic: input.topic.trim() || "General",
+    missed,
+  });
+
+  if (config.provider === "local-preview") {
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(encoder.encode(fallbackText));
+        controller.close();
+      },
+    });
+    return {
+      model: "study-guide",
+      missedCount: missed.length,
+      stream,
+    };
+  }
+
+  const { system, user } = buildTopicLessonPrompts({
+    subject: input.subject.trim(),
+    topic: input.topic.trim() || "General",
+    missed,
+  });
+
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      let emitted = 0;
+      try {
+        const gen =
+          config.provider === "gemini"
+            ? streamGemini(config, system, user, input.signal)
+            : streamOpenAiCompatible(config, system, user, input.signal);
+
+        for await (const chunk of gen) {
+          emitted += chunk.length;
+          controller.enqueue(encoder.encode(chunk));
+        }
+        controller.close();
+      } catch (err) {
+        if (emitted === 0) {
+          controller.enqueue(encoder.encode(fallbackText));
+          controller.close();
+          return;
+        }
+        controller.error(err);
+      }
+    },
+  });
+
+  return {
+    model: config.model,
+    missedCount: missed.length,
+    stream,
+  };
+}

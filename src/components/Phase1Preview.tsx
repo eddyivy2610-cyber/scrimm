@@ -62,6 +62,7 @@ interface Phase1PreviewProps {
   questionsBySubject: Record<string, PreviewQuestion[]>;
   subjects: string[];
   initialSubject?: string;
+  initialQuestionIndex?: number;
   initialMode?: "test" | "practice" | "review";
   fieldLabel?: string;
   isAuthenticated?: boolean;
@@ -92,6 +93,7 @@ export function Phase1Preview({
   questionsBySubject,
   subjects,
   initialSubject,
+  initialQuestionIndex = 0,
   initialMode = "test",
   fieldLabel,
   isAuthenticated = false,
@@ -109,14 +111,19 @@ export function Phase1Preview({
   const [sessionMode, setSessionMode] = useState<"test" | "practice" | "review">(
     initialMode
   );
-  const [activeSubject, setActiveSubject] = useState<string>(
+  const initialResolvedSubject =
     initialSubject && subjects.includes(initialSubject)
       ? initialSubject
-      : (subjects[0] ?? "English")
+      : (subjects[0] ?? "English");
+  const [activeSubject, setActiveSubject] = useState<string>(
+    initialResolvedSubject
   );
   const [yearFilter, setYearFilter] = useState<number | "all">("all");
   const [indexBySubject, setIndexBySubject] = useState<Record<string, number>>(
-    {}
+    () =>
+      initialQuestionIndex > 0
+        ? { [initialResolvedSubject]: initialQuestionIndex }
+        : {}
   );
   const [selectedByHash, setSelectedByHash] = useState<
     Record<string, OptionKey>

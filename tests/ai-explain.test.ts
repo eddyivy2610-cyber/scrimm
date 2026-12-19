@@ -6,6 +6,7 @@ import {
   listQuestionFlags,
   parseAiSuggestedOption,
   prepareAiExplanationStream,
+  prepareTopicLessonStream,
   verifyExplainAccess,
 } from "@/lib/ai-explain";
 import {
@@ -230,5 +231,52 @@ describe("Phase 4: Live Streaming AI Explanations, Caching, Rate Limits & Disagr
     expect(r2.allowed).toBe(true);
     expect(r3.allowed).toBe(false);
     expect(r3.retryAfterSeconds).toBeGreaterThan(0);
+  });
+
+  it("blocks topic mini-lessons during active mocks and streams tailored revision after submission", async () => {
+    const started = await startMockExamAttempt({
+      userId: "student-lesson-1",
+      field: "science",
+      subjects: ["English", "Mathematics"],
+    });
+    const firstQ = started.questions[0];
+    const topic = firstQ.topic?.trim() || "General";
+
+    // Must block while attempt is still in progress
+    await expect(
+      prepareTopicLessonStream({
+        userId: "student-lesson-1",
+        attemptId: started.attempt.id,
+        subject: firstQ.subject,
+        topic,
+      })
+    ).rejects.toThrow(/active examination/i);
+
+    // Submit empty answers (all questions missed)
+    await submitExamAttempt({
+      attemptId: started.attempt.id,
+      userId: "student-lesson-1",
+      answers: {},
+      idempotencyKey: `lesson-submit-${Date.now()}`,
+    });
+
+    const prepared = await prepareTopicLessonStream({
+      userId: "student-lesson-1",
+      attemptId: started.attempt.id,
+      subject: firstQ.subject,
+      topic,
+    });
+
+    expect(prepared.missedCount).toBeGreaterThan(0);
+    const reader = prepared.stream.getReader();
+    const decoder = new TextDecoder();
+    let text = "";
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      text += decoder.decode(value, { stream: true });
+    }
+    expect(text).toContain(firstQ.subject);
+    expect(text).toContain(topic);
   });
 });

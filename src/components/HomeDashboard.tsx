@@ -7,6 +7,7 @@ import { ExamEndedModal } from "@/components/ExamEndedModal";
 import {
   ExamResultView,
   type GradedAttemptSummary,
+  type WeakTopicSummary,
 } from "@/components/ExamResultView";
 import {
   ExamSetupModal,
@@ -84,6 +85,7 @@ export function HomeDashboard({
   const [selectedSubject, setSelectedSubject] = useState<string>(
     subjects[0] ?? "English"
   );
+  const [selectedQuestionIndex, setSelectedQuestionIndex] = useState<number>(0);
   const [examSubjects, setExamSubjects] = useState<string[]>(subjects);
   const [examFieldLabel, setExamFieldLabel] = useState<string | undefined>(
     undefined
@@ -467,14 +469,79 @@ export function HomeDashboard({
     </div>
   );
 
+  const weakTopicsForSelectedResult = useMemo<WeakTopicSummary[]>(() => {
+    if (!selectedResult?.reviewAllowed || !activeExam?.reviewAnswersMap) {
+      return [];
+    }
+    const stats = new Map<
+      string,
+      {
+        subject: string;
+        topic: string;
+        correct: number;
+        total: number;
+        missed: number;
+        firstMissedIndex: number;
+      }
+    >();
+
+    for (const subj of activeExam.subjects) {
+      const list = activeExam.questionsBySubject[subj] ?? [];
+      list.forEach((q, idx) => {
+        const keyInfo = activeExam.reviewAnswersMap?.[q.sourceHash];
+        if (!keyInfo) return;
+        const topic = q.topic?.trim() || "General";
+        const mapKey = `${subj}::${topic.toLowerCase()}`;
+        const existing = stats.get(mapKey) ?? {
+          subject: subj,
+          topic,
+          correct: 0,
+          total: 0,
+          missed: 0,
+          firstMissedIndex: -1,
+        };
+        existing.total += 1;
+        const chosen = activeExam.savedAnswers[q.sourceHash];
+        if (chosen === keyInfo.correctOption) {
+          existing.correct += 1;
+        } else {
+          existing.missed += 1;
+          if (existing.firstMissedIndex === -1) {
+            existing.firstMissedIndex = idx;
+          }
+        }
+        stats.set(mapKey, existing);
+      });
+    }
+
+    return Array.from(stats.entries())
+      .filter(([, s]) => s.missed > 0)
+      .map(([key, s]) => ({
+        key,
+        ...s,
+        firstMissedIndex: Math.max(0, s.firstMissedIndex),
+      }))
+      .sort((a, b) => b.missed - a.missed || a.correct / a.total - b.correct / b.total);
+  }, [selectedResult, activeExam]);
+
   if (section === "result_detail" && selectedResult) {
     return (
       <ExamResultView
         result={selectedResult}
+        weakTopics={weakTopicsForSelectedResult}
         onReviewAnswers={() => {
           if (!activeExam) return;
           setExamSubjects(activeExam.subjects);
           setSelectedSubject(activeExam.subjects[0] ?? "English");
+          setSelectedQuestionIndex(0);
+          setTestMode("review");
+          setSection("questions");
+        }}
+        onReviewTopic={(subject, questionIndex) => {
+          if (!activeExam) return;
+          setExamSubjects(activeExam.subjects);
+          setSelectedSubject(subject);
+          setSelectedQuestionIndex(questionIndex);
           setTestMode("review");
           setSection("questions");
         }}
@@ -489,10 +556,11 @@ export function HomeDashboard({
     return (
       <>
         <Phase1Preview
-          key={`${activeExam?.attemptId ?? "practice"}-${testMode}`}
+          key={`${activeExam?.attemptId ?? "practice"}-${testMode}-${selectedSubject}-${selectedQuestionIndex}`}
           questionsBySubject={activeQs}
           subjects={activeSubjs}
           initialSubject={selectedSubject}
+          initialQuestionIndex={selectedQuestionIndex}
           initialMode={testMode}
           fieldLabel={examFieldLabel}
           isAuthenticated={Boolean(user)}
