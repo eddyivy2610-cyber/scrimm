@@ -987,7 +987,10 @@ export async function prepareTopicLessonStream(input: {
   const normalizedSubject = input.subject.trim().toLowerCase();
   const normalizedTopic = (input.topic.trim() || "General").toLowerCase();
 
-  const questionsList = await getQuestionsByHashes(attempt.questionHashes);
+  const questionsList = (await getQuestionsByHashes(
+    attempt.questionHashes,
+    true
+  )) as ServerGradedQuestion[];
   const questionMap = new Map(questionsList.map((q) => [q.sourceHash, q]));
   const missed: Array<{
     question: ServerGradedQuestion;

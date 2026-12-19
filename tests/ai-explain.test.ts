@@ -257,7 +257,6 @@ describe("Phase 4: Live Streaming AI Explanations, Caching, Rate Limits & Disagr
       attemptId: started.attempt.id,
       userId: "student-lesson-1",
       answers: {},
-      idempotencyKey: `lesson-submit-${Date.now()}`,
     });
 
     const prepared = await prepareTopicLessonStream({
