@@ -119,11 +119,67 @@ export async function POST(request: Request) {
       5,
       Math.min(180, Number(body.questionCount) || (category === "full_mock" ? 40 : 20))
     );
+
+    // Collect hashes already used in prior ranked exams so fresh questions are prioritized
+    const priorExams = await listRankedExamsWithWindows();
+    const recentlyUsed = new Set<string>();
+    for (const { exam } of priorExams) {
+      if (exam.status !== "cancelled") {
+        for (const h of exam.questionHashes) recentlyUsed.add(h);
+      }
+    }
+
+    const shuffle = <T,>(arr: T[]): T[] => {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    };
+
+    // Stratify across random years & prefer unused questions to avoid repeats and smooth difficulty
+    const pickMixedForSubject = (
+      pool: Array<{ sourceHash: string; year: number }>,
+      count: number
+    ): string[] => {
+      const fresh = pool.filter((q) => !recentlyUsed.has(q.sourceHash));
+      const reused = pool.filter((q) => recentlyUsed.has(q.sourceHash));
+
+      const takeRoundRobinByYear = (
+        items: Array<{ sourceHash: string; year: number }>,
+        limit: number
+      ): string[] => {
+        const byYear = new Map<number, string[]>();
+        for (const item of shuffle(items)) {
+          const list = byYear.get(item.year) ?? [];
+          list.push(item.sourceHash);
+          byYear.set(item.year, list);
+        }
+        const yearQueues = shuffle(Array.from(byYear.values()));
+        const out: string[] = [];
+        while (out.length < limit && yearQueues.some((q) => q.length > 0)) {
+          for (const queue of yearQueues) {
+            if (out.length >= limit) break;
+            const next = queue.shift();
+            if (next) out.push(next);
+          }
+        }
+        return out;
+      };
+
+      const selected = takeRoundRobinByYear(fresh, count);
+      if (selected.length < count && reused.length > 0) {
+        selected.push(...takeRoundRobinByYear(reused, count - selected.length));
+      }
+      return selected;
+    };
+
     const perSubj = Math.max(1, Math.ceil(desiredCount / subjects.length));
     const picked: string[] = [];
     for (const subj of subjects) {
       const res = await getPracticeQuestions({ subject: subj });
-      picked.push(...res.questions.slice(0, perSubj).map((q) => q.sourceHash));
+      picked.push(...pickMixedForSubject(res.questions, perSubj));
     }
     questionHashes = picked.slice(0, desiredCount);
   }
