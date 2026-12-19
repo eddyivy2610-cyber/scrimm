@@ -1265,6 +1265,7 @@ export async function getAttemptById(
 ): Promise<StoredExamAttempt | null> {
   ensureDevFallbackAllowed();
   if (isDbConfigured()) {
+    if (!/^[a-f\d]{24}$/i.test(attemptId)) return null;
     await connectDB();
     const doc = await ExamAttempt.findById(attemptId).lean();
     return doc ? mapMongoAttempt(doc as unknown as Record<string, unknown>) : null;

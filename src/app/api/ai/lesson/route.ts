@@ -87,6 +87,7 @@ export async function POST(request: Request) {
         { status: err.status }
       );
     }
+    console.error("[api/ai/lesson] unexpected error:", err);
     return noStoreJson(
       { error: "Unable to generate topic mini-lesson right now." },
       { status: 500 }

@@ -104,6 +104,7 @@ export async function POST(request: Request) {
         { status: err.status }
       );
     }
+    console.error("[api/ai/explain] unexpected error:", err);
     return noStoreJson(
       { error: "Unable to generate AI explanation right now." },
       { status: 500 }

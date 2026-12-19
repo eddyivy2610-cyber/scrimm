@@ -600,6 +600,36 @@ function buildExplainPrompts(question: ServerGradedQuestion): {
   return { system, user: parts.join("\n\n") };
 }
 
+async function readProviderErrorSnippet(res: Response): Promise<string> {
+  try {
+    const text = (await res.text()).trim();
+    if (!text) return "";
+    try {
+      const parsed = JSON.parse(text) as {
+        error?: { message?: string; status?: string; code?: string } | string;
+        message?: string;
+      };
+      if (typeof parsed.error === "string") return parsed.error.slice(0, 140);
+      if (parsed.error?.message) return parsed.error.message.slice(0, 140);
+      if (parsed.message) return parsed.message.slice(0, 140);
+    } catch {
+      // non-JSON body
+    }
+    return text.replace(/\s+/g, " ").slice(0, 140);
+  } catch {
+    return "";
+  }
+}
+
+function getProviderLabel(config: AiProviderConfig): string {
+  if (config.provider === "gemini") return `Gemini (${config.model})`;
+  const base = (config.baseUrl ?? "").toLowerCase();
+  if (base.includes("groq.com")) return `Groq (${config.model})`;
+  if (base.includes("openrouter.ai")) return `OpenRouter (${config.model})`;
+  if (base.includes("openai.com")) return `OpenAI (${config.model})`;
+  return `Custom AI (${config.model})`;
+}
+
 async function* streamOpenAiCompatible(
   config: AiProviderConfig,
   system: string,
@@ -626,8 +656,9 @@ async function* streamOpenAiCompatible(
   });
 
   if (!res.ok || !res.body) {
+    const detail = await readProviderErrorSnippet(res);
     throw new AiExplainError(
-      `AI provider returned HTTP ${res.status}.`,
+      `${getProviderLabel(config)} returned HTTP ${res.status}${detail ? `: ${detail}` : ""}.`,
       502,
       "AI_UPSTREAM_ERROR"
     );
@@ -684,8 +715,9 @@ async function* streamGemini(
   });
 
   if (!res.ok || !res.body) {
+    const detail = await readProviderErrorSnippet(res);
     throw new AiExplainError(
-      `Gemini AI provider returned HTTP ${res.status}.`,
+      `${getProviderLabel(config)} returned HTTP ${res.status}${detail ? `: ${detail}` : ""}.`,
       502,
       "AI_UPSTREAM_ERROR"
     );
@@ -760,7 +792,7 @@ async function* streamFromProviderChain(
   user: string,
   signal?: AbortSignal
 ): AsyncGenerator<string> {
-  let lastError: unknown = null;
+  const failures: string[] = [];
 
   for (const cfg of providers) {
     let yieldedAny = false;
@@ -774,21 +806,24 @@ async function* streamFromProviderChain(
         yield chunk;
       }
       if (yieldedAny) return;
+      failures.push(`${getProviderLabel(cfg)}: empty response`);
     } catch (err) {
       if (yieldedAny || signal?.aborted) {
         throw err;
       }
-      lastError = err;
+      const msg =
+        err instanceof Error ? err.message : `${getProviderLabel(cfg)} failed`;
+      failures.push(msg);
+      console.error("[ai-explain] provider failed, trying next:", msg);
     }
   }
 
-  throw lastError instanceof Error
-    ? lastError
-    : new AiExplainError(
-        "All configured AI providers failed to respond.",
-        502,
-        "AI_UPSTREAM_ERROR"
-      );
+  const summary =
+    failures.length > 0
+      ? `AI providers unavailable (${failures.join(" | ")}).`
+      : "All configured AI providers failed to respond.";
+
+  throw new AiExplainError(summary, 502, "AI_UPSTREAM_ERROR");
 }
 
 export async function* defaultProviderStream(
@@ -904,6 +939,37 @@ export async function prepareAiExplanationStream(input: {
   }
 
   const streamFn = input.providerStreamFn ?? defaultProviderStream;
+  const iterator = streamFn(input.question, config, input.signal);
+
+  // Prime the first chunk BEFORE returning HTTP 200 so upstream provider failures
+  // return a clean structured 502/503 JSON error instead of crashing a started stream into 500.
+  let firstChunk: IteratorResult<string>;
+  try {
+    firstChunk = await iterator.next();
+  } catch (err) {
+    const storedExplanation = input.question.explanation?.trim();
+    if (storedExplanation && !input.signal?.aborted) {
+      const correctText = input.question.options[input.question.correctOption];
+      const formatted = [
+        storedExplanation,
+        "",
+        `Verified Answer: Option ${input.question.correctOption} — ${correctText}.`,
+      ].join("\n");
+      const fallbackStream = new ReadableStream<Uint8Array>({
+        start(controller) {
+          controller.enqueue(encoder.encode(formatted));
+          controller.close();
+        },
+      });
+      return {
+        cacheHit: true,
+        model: "verified-solution",
+        disagreesWithStored: false,
+        stream: fallbackStream,
+      };
+    }
+    throw err;
+  }
 
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
@@ -911,14 +977,23 @@ export async function prepareAiExplanationStream(input: {
       let emittedLength = 0;
       const tailHoldback = 24; // Hold back tail briefly so `FINAL_OPTION: X` never flashes in UI
 
+      const pushChunk = (chunk: string) => {
+        fullRaw += chunk;
+        const safeEnd = Math.max(0, fullRaw.length - tailHoldback);
+        if (safeEnd > emittedLength) {
+          const slice = fullRaw.slice(emittedLength, safeEnd);
+          emittedLength = safeEnd;
+          controller.enqueue(encoder.encode(slice));
+        }
+      };
+
       try {
-        for await (const chunk of streamFn(input.question, config, input.signal)) {
-          fullRaw += chunk;
-          const safeEnd = Math.max(0, fullRaw.length - tailHoldback);
-          if (safeEnd > emittedLength) {
-            const slice = fullRaw.slice(emittedLength, safeEnd);
-            emittedLength = safeEnd;
-            controller.enqueue(encoder.encode(slice));
+        if (!firstChunk.done && firstChunk.value) {
+          pushChunk(firstChunk.value);
+        }
+        if (!firstChunk.done) {
+          for await (const chunk of iterator) {
+            pushChunk(chunk);
           }
         }
 
@@ -956,7 +1031,7 @@ export async function prepareAiExplanationStream(input: {
 
         controller.close();
       } catch (err) {
-        // If live AI provider fails mid-stream but we have a verified stored explanation, fall back gracefully
+        console.error("[ai-explain] stream error:", err);
         const storedExplanation = input.question.explanation?.trim();
         if (emittedLength === 0 && storedExplanation) {
           const correctText = input.question.options[input.question.correctOption];
