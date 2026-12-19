@@ -1,0 +1,1253 @@
+{
+  "subject": "English",
+  "passages": [
+    {
+      "_id": "2017-I",
+      "year": 2017,
+      "label": "PASSAGE I",
+      "type": "comprehension",
+      "text": "Anthropologists tell us that for a society to remain stable, the roles of men and women must be properly differentiated and well defined. In primitive societies, the men were assigned the roles of going out to hunt, fish and fight off the hostile tribe next door while the women did the housekeeping and minded the children. The men were believed to be superior to the women in physical strength and capability. There was no controversy in these societies as to what the roles of the sexes should be. Consequently, primitive societies enjoyed great stability. However, with the advancement of civilization, many of the special privileges traditionally enjoyed by men began to be eroded one after another. There is hardly any sphere of human endeavour in which women have not gained a firm foothold: there are women doctors, engineers, pilots, prime ministers, judges, bankers and so on. Today, the women's spheres of operation are no longer restricted to the home; she is successfully competing with her counterpart in every area of human activity. But has this development been an unqualified blessing to the society? To answer this question, let us examine some of the problems created in the process of achieving women's emancipation. First, a large number of women including the married ones and mothers now take up paid employment. The conditions attached to such employment make it extremely difficult if not impossible for them to take adequate care of their children at home. Since no one can serve two masters, the health and education of the children suffer tremendously.",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-II",
+      "year": 2017,
+      "label": "PASSAGE II",
+      "type": "cloze",
+      "text": "In truth, realistic planning efforts go with infrastructural ...6.... It makes the planning ...7.... When ...8... provisions are made, infrastructural ...9... should be embedded. Where these are glaringly ...10..., then national development and integration can be greatly ...11.... However, the case with most developing countries is to place other ...12... interests far above the development of infrastructure. A nation inclined to this erroneous position may continue to experience ...13.... This implies that infrastructural development should be made to take ...14... over other sectors. This is because of the immense importance of infrastructure to national ...15....",
+      "parseStatus": "ok"
+    }
+  ],
+  "questions": [
+    {
+      "_id": "2017-1",
+      "year": 2017,
+      "number": 1,
+      "passageId": "2017-I",
+      "novel": null,
+      "instruction": "Read the passage carefully and answer each question that follows.",
+      "stem": "Advantages usually enjoyed by men began to",
+      "targetSpan": null,
+      "options": {
+        "A": "weaken through gender sensitivity",
+        "B": "diminish through women emancipation",
+        "C": "dwindle with the advancement of civilization",
+        "D": "fade with wide self-realization"
+      },
+      "answer": "C",
+      "topic": "comprehension",
+      "subtopic": "reading_comp",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-2",
+      "year": 2017,
+      "number": 2,
+      "passageId": "2017-I",
+      "novel": null,
+      "instruction": "Read the passage carefully and answer each question that follows.",
+      "stem": "According to the passage, what two masters are women struggling to serve?",
+      "targetSpan": null,
+      "options": {
+        "A": "The health and education of their children",
+        "B": "The husband and the children",
+        "C": "The office and the husband",
+        "D": "The office and the home"
+      },
+      "answer": "D",
+      "topic": "comprehension",
+      "subtopic": "reading_comp",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-3",
+      "year": 2017,
+      "number": 3,
+      "passageId": "2017-I",
+      "novel": null,
+      "instruction": "Read the passage carefully and answer each question that follows.",
+      "stem": "According to the passage, ancient societies were secured because",
+      "targetSpan": null,
+      "options": {
+        "A": "men were assigned superior roles",
+        "B": "the tasks of women and men were outlined",
+        "C": "women accepted inferior roles",
+        "D": "the roles of women were commonly interpreted"
+      },
+      "answer": "B",
+      "topic": "comprehension",
+      "subtopic": "reading_comp",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-4",
+      "year": 2017,
+      "number": 4,
+      "passageId": "2017-I",
+      "novel": null,
+      "instruction": "Read the passage carefully and answer each question that follows.",
+      "stem": "From the passage, it can be inferred that women emancipation results in",
+      "targetSpan": null,
+      "options": {
+        "A": "women becoming covertly ambitious",
+        "B": "resentment of men by women",
+        "C": "crises at home",
+        "D": "men becoming nonchalant"
+      },
+      "answer": "C",
+      "topic": "comprehension",
+      "subtopic": "reading_comp",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-5",
+      "year": 2017,
+      "number": 5,
+      "passageId": "2017-I",
+      "novel": null,
+      "instruction": "Read the passage carefully and answer each question that follows.",
+      "stem": "The phrase \"suffer tremendously\", as used in the passage, means",
+      "targetSpan": "suffer tremendously",
+      "options": {
+        "A": "greatly disadvantaged",
+        "B": "to become worse",
+        "C": "badly unpleased",
+        "D": "badly affected"
+      },
+      "answer": "D",
+      "topic": "comprehension",
+      "subtopic": "reading_comp",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-6",
+      "year": 2017,
+      "number": 6,
+      "passageId": "2017-II",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 6 in Passage II",
+      "targetSpan": null,
+      "options": {
+        "A": "development",
+        "B": "projected",
+        "C": "arrangement",
+        "D": "tenet"
+      },
+      "answer": "A",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-7",
+      "year": 2017,
+      "number": 7,
+      "passageId": "2017-II",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 7 in Passage II",
+      "targetSpan": null,
+      "options": {
+        "A": "holistic",
+        "B": "a partial",
+        "C": "abnormal",
+        "D": "curative"
+      },
+      "answer": "A",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-8",
+      "year": 2017,
+      "number": 8,
+      "passageId": "2017-II",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 8 in Passage II",
+      "targetSpan": null,
+      "options": {
+        "A": "planning",
+        "B": "budgetary",
+        "C": "projected",
+        "D": "national"
+      },
+      "answer": "B",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-9",
+      "year": 2017,
+      "number": 9,
+      "passageId": "2017-II",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 9 in Passage II",
+      "targetSpan": null,
+      "options": {
+        "A": "estimates",
+        "B": "prompt",
+        "C": "prompt",
+        "D": "processes"
+      },
+      "answer": "A",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "partial"
+    },
+    {
+      "_id": "2017-10",
+      "year": 2017,
+      "number": 10,
+      "passageId": "2017-II",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 10 in Passage II",
+      "targetSpan": null,
+      "options": {
+        "A": "shortened",
+        "B": "cleared",
+        "C": "omitted",
+        "D": "altered"
+      },
+      "answer": "C",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-11",
+      "year": 2017,
+      "number": 11,
+      "passageId": "2017-II",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 11 in Passage II",
+      "targetSpan": null,
+      "options": {
+        "A": "impaired",
+        "B": "degraded",
+        "C": "reduced",
+        "D": "denied"
+      },
+      "answer": "A",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-12",
+      "year": 2017,
+      "number": 12,
+      "passageId": "2017-II",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 12 in Passage II",
+      "targetSpan": null,
+      "options": {
+        "A": "sectional",
+        "B": "sectorial",
+        "C": "selectional",
+        "D": "palliative"
+      },
+      "answer": "A",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-13",
+      "year": 2017,
+      "number": 13,
+      "passageId": "2017-II",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 13 in Passage II",
+      "targetSpan": null,
+      "options": {
+        "A": "economic stagnation",
+        "B": "recession",
+        "C": "social decay",
+        "D": "management"
+      },
+      "answer": "A",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-14",
+      "year": 2017,
+      "number": 14,
+      "passageId": "2017-II",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 14 in Passage II",
+      "targetSpan": null,
+      "options": {
+        "A": "antecedent",
+        "B": "precedence",
+        "C": "control",
+        "D": "advantage"
+      },
+      "answer": "B",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-15",
+      "year": 2017,
+      "number": 15,
+      "passageId": "2017-II",
+      "novel": null,
+      "instruction": "Choose the most appropriate option for each gap.",
+      "stem": "Gap 15 in Passage II",
+      "targetSpan": null,
+      "options": {
+        "A": "awareness",
+        "B": "orientation",
+        "C": "policy",
+        "D": "growth"
+      },
+      "answer": "D",
+      "topic": "cloze",
+      "subtopic": "gap_fill",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-16",
+      "year": 2017,
+      "number": 16,
+      "passageId": null,
+      "novel": {
+        "title": "In Dependence",
+        "author": "Sarah Ladipo Manyika"
+      },
+      "instruction": "This question is based on S. L. Manyika's In Dependence.",
+      "stem": "The college food was described as dreadful by",
+      "targetSpan": null,
+      "options": {
+        "A": "Jane",
+        "B": "Charlie",
+        "C": "Mahul",
+        "D": "Vanessa"
+      },
+      "answer": "D",
+      "topic": "novel",
+      "subtopic": "literature_set_text",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-17",
+      "year": 2017,
+      "number": 17,
+      "passageId": null,
+      "novel": {
+        "title": "In Dependence",
+        "author": "Sarah Ladipo Manyika"
+      },
+      "instruction": "This question is based on S. L. Manyika's In Dependence.",
+      "stem": "According to the novel, Vanessa fell sick after the party at Charlie's place because",
+      "targetSpan": null,
+      "options": {
+        "A": "she drank too much and skipped meals",
+        "B": "of the continuous ringing of Oxford bells",
+        "C": "her room was not warm enough",
+        "D": "the food in the college was terrible"
+      },
+      "answer": "A",
+      "topic": "novel",
+      "subtopic": "literature_set_text",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-18",
+      "year": 2017,
+      "number": 18,
+      "passageId": null,
+      "novel": {
+        "title": "In Dependence",
+        "author": "Sarah Ladipo Manyika"
+      },
+      "instruction": "This question is based on S. L. Manyika's In Dependence.",
+      "stem": "In the novel, it was stated that Vanessa's father was in the",
+      "targetSpan": null,
+      "options": {
+        "A": "Northern Protectorate",
+        "B": "colonial service",
+        "C": "House of Commons",
+        "D": "House of Lords"
+      },
+      "answer": "B",
+      "topic": "novel",
+      "subtopic": "literature_set_text",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-19",
+      "year": 2017,
+      "number": 19,
+      "passageId": null,
+      "novel": {
+        "title": "In Dependence",
+        "author": "Sarah Ladipo Manyika"
+      },
+      "instruction": "This question is based on S. L. Manyika's In Dependence.",
+      "stem": "From the novel, the Nigerian film shown created mixed reactions in",
+      "targetSpan": null,
+      "options": {
+        "A": "Simon",
+        "B": "Ike",
+        "C": "Francis",
+        "D": "Margery"
+      },
+      "answer": "B",
+      "topic": "novel",
+      "subtopic": "literature_set_text",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-20",
+      "year": 2017,
+      "number": 20,
+      "passageId": null,
+      "novel": {
+        "title": "In Dependence",
+        "author": "Sarah Ladipo Manyika"
+      },
+      "instruction": "This question is based on S. L. Manyika's In Dependence.",
+      "stem": "The mention of Negritude, in the novel, is an example of",
+      "targetSpan": null,
+      "options": {
+        "A": "African contribution to democracy",
+        "B": "African tribal custom",
+        "C": "African contribution to western civilization",
+        "D": "African adoption of western culture"
+      },
+      "answer": "C",
+      "topic": "novel",
+      "subtopic": "literature_set_text",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-21",
+      "year": 2017,
+      "number": 21,
+      "passageId": null,
+      "novel": {
+        "title": "In Dependence",
+        "author": "Sarah Ladipo Manyika"
+      },
+      "instruction": "This question is based on S. L. Manyika's In Dependence.",
+      "stem": "Who among the following emphasized the importance of cross-cultural breeding?",
+      "targetSpan": null,
+      "options": {
+        "A": "Senghor",
+        "B": "Cesaire",
+        "C": "Charlie",
+        "D": "Simon"
+      },
+      "answer": "A",
+      "topic": "novel",
+      "subtopic": "literature_set_text",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-22",
+      "year": 2017,
+      "number": 22,
+      "passageId": null,
+      "novel": {
+        "title": "In Dependence",
+        "author": "Sarah Ladipo Manyika"
+      },
+      "instruction": "This question is based on S. L. Manyika's In Dependence.",
+      "stem": "Mr. Richardson's daughter bothered about Lumumba and wanted to go to",
+      "targetSpan": null,
+      "options": {
+        "A": "Gabon",
+        "B": "Congo",
+        "C": "Togo",
+        "D": "Guinea"
+      },
+      "answer": "B",
+      "topic": "novel",
+      "subtopic": "literature_set_text",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-23",
+      "year": 2017,
+      "number": 23,
+      "passageId": null,
+      "novel": {
+        "title": "In Dependence",
+        "author": "Sarah Ladipo Manyika"
+      },
+      "instruction": "This question is based on S. L. Manyika's In Dependence.",
+      "stem": "The first time Tayo met Vanessa was at",
+      "targetSpan": null,
+      "options": {
+        "A": "the film presentation",
+        "B": "hall for tutorials",
+        "C": "Charlie's place",
+        "D": "Oxford University"
+      },
+      "answer": "A",
+      "topic": "novel",
+      "subtopic": "literature_set_text",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-24",
+      "year": 2017,
+      "number": 24,
+      "passageId": null,
+      "novel": {
+        "title": "In Dependence",
+        "author": "Sarah Ladipo Manyika"
+      },
+      "instruction": "This question is based on S. L. Manyika's In Dependence.",
+      "stem": "The article published in the students' paper criticized women for",
+      "targetSpan": null,
+      "options": {
+        "A": "playing music always",
+        "B": "overdressing",
+        "C": "distracting the men",
+        "D": "partying"
+      },
+      "answer": "D",
+      "topic": "novel",
+      "subtopic": "literature_set_text",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-25",
+      "year": 2017,
+      "number": 25,
+      "passageId": null,
+      "novel": {
+        "title": "In Dependence",
+        "author": "Sarah Ladipo Manyika"
+      },
+      "instruction": "This question is based on S. L. Manyika's In Dependence.",
+      "stem": "In the novel, Francis pointed out to Ike that Nigerians",
+      "targetSpan": null,
+      "options": {
+        "A": "were inexperienced in Western democracy",
+        "B": "had taken control of their own affairs",
+        "C": "should know their history better",
+        "D": "should speak with one voice"
+      },
+      "answer": "D",
+      "topic": "novel",
+      "subtopic": "literature_set_text",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-26",
+      "year": 2017,
+      "number": 26,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Select the option that best explains the information conveyed in the sentence.",
+      "stem": "The governor didn't mind my mentioning his name.",
+      "targetSpan": null,
+      "options": {
+        "A": "He was not angry when I mentioned his name",
+        "B": "He was angry when I mentioned his name",
+        "C": "He told me not to mention his name",
+        "D": "He forgot to mention his name to me"
+      },
+      "answer": "A",
+      "topic": "lexis",
+      "subtopic": "sentence_interpretation",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-27",
+      "year": 2017,
+      "number": 27,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Select the option that best explains the information conveyed in the sentence.",
+      "stem": "The leader said he was not unaware of the plight of the people.",
+      "targetSpan": null,
+      "options": {
+        "A": "He knew of their plight",
+        "B": "He was not informed of their plight",
+        "C": "He could not understand their plight",
+        "D": "He felt their plight"
+      },
+      "answer": "A",
+      "topic": "lexis",
+      "subtopic": "sentence_interpretation",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-28",
+      "year": 2017,
+      "number": 28,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Select the option that best explains the information conveyed in the sentence.",
+      "stem": "But for the expense, I'd buy a bigger car.",
+      "targetSpan": null,
+      "options": {
+        "A": "I want to buy a bigger car because it is more expensive",
+        "B": "I will not buy a bigger car because it is too expensive",
+        "C": "I would buy a bigger car if I had more money",
+        "D": "I would like to buy a bigger car if it was not so expensive"
+      },
+      "answer": "B",
+      "topic": "lexis",
+      "subtopic": "sentence_interpretation",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-29",
+      "year": 2017,
+      "number": 29,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Select the option that best explains the information conveyed in the sentence.",
+      "stem": "No sooner had he got into the pool than the telephone rang.",
+      "targetSpan": null,
+      "options": {
+        "A": "He didn't get into the pool because the telephone rang",
+        "B": "The telephone rang just after he got into the pool",
+        "C": "The telephone rang as he was getting into the pool",
+        "D": "The telephone rang before he got into the pool"
+      },
+      "answer": "B",
+      "topic": "lexis",
+      "subtopic": "sentence_interpretation",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-30",
+      "year": 2017,
+      "number": 30,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Select the option that best explains the information conveyed in the sentence.",
+      "stem": "My father said I might just as well stay at home for another year.",
+      "targetSpan": null,
+      "options": {
+        "A": "I should stay at home because I had no other choice",
+        "B": "I might stay at home and do well",
+        "C": "Staying at home was probably the best thing for me",
+        "D": "I ought to stay at home in order to do well"
+      },
+      "answer": "C",
+      "topic": "lexis",
+      "subtopic": "sentence_interpretation",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-31",
+      "year": 2017,
+      "number": 31,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option opposite in meaning to the word or phrase in italics.",
+      "stem": "The King's security men were relegated to the east.",
+      "targetSpan": "relegated to",
+      "options": {
+        "A": "discharged from",
+        "B": "known in",
+        "C": "accepted in",
+        "D": "hated by"
+      },
+      "answer": "C",
+      "topic": "lexis",
+      "subtopic": "antonyms",
+      "parseStatus": "partial"
+    },
+    {
+      "_id": "2017-32",
+      "year": 2017,
+      "number": 32,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option opposite in meaning to the word or phrase in italics.",
+      "stem": "The minister averred his commitment.",
+      "targetSpan": "averred",
+      "options": {
+        "A": "denied",
+        "B": "pledged",
+        "C": "undertook",
+        "D": "accented"
+      },
+      "answer": "A",
+      "topic": "lexis",
+      "subtopic": "antonyms",
+      "parseStatus": "partial"
+    },
+    {
+      "_id": "2017-33",
+      "year": 2017,
+      "number": 33,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option opposite in meaning to the word or phrase in italics.",
+      "stem": "The company was on the brink of a financial abyss.",
+      "targetSpan": "abyss",
+      "options": {
+        "A": "difficulty",
+        "B": "scandal",
+        "C": "services",
+        "D": "stability"
+      },
+      "answer": "D",
+      "topic": "lexis",
+      "subtopic": "antonyms",
+      "parseStatus": "partial"
+    },
+    {
+      "_id": "2017-34",
+      "year": 2017,
+      "number": 34,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option opposite in meaning to the word or phrase in italics.",
+      "stem": "Nosa is indisposed.",
+      "targetSpan": "indisposed",
+      "options": {
+        "A": "anxious",
+        "B": "fragile",
+        "C": "healthy",
+        "D": "cautious"
+      },
+      "answer": "C",
+      "topic": "lexis",
+      "subtopic": "antonyms",
+      "parseStatus": "partial"
+    },
+    {
+      "_id": "2017-35",
+      "year": 2017,
+      "number": 35,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option opposite in meaning to the word or phrase in italics.",
+      "stem": "A conscientious student should not receive a reward.",
+      "targetSpan": "conscientious",
+      "options": {
+        "A": "An irresponsible",
+        "B": "A persistent",
+        "C": "A busy",
+        "D": "An active"
+      },
+      "answer": "A",
+      "topic": "lexis",
+      "subtopic": "antonyms",
+      "parseStatus": "partial"
+    },
+    {
+      "_id": "2017-36",
+      "year": 2017,
+      "number": 36,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option nearest in meaning to the word or phrase in italics.",
+      "stem": "The poem appealed to my sixth sense.",
+      "targetSpan": "sixth sense",
+      "options": {
+        "A": "brain",
+        "B": "mind",
+        "C": "instinct",
+        "D": "intelligence"
+      },
+      "answer": "C",
+      "topic": "lexis",
+      "subtopic": "synonyms",
+      "parseStatus": "partial"
+    },
+    {
+      "_id": "2017-37",
+      "year": 2017,
+      "number": 37,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option nearest in meaning to the word or phrase in italics.",
+      "stem": "Sophie anticipated the celebration of her tenth birthday.",
+      "targetSpan": "anticipated",
+      "options": {
+        "A": "suggested",
+        "B": "hoped for",
+        "C": "imagined",
+        "D": "waited for"
+      },
+      "answer": "D",
+      "topic": "lexis",
+      "subtopic": "synonyms",
+      "parseStatus": "partial"
+    },
+    {
+      "_id": "2017-38",
+      "year": 2017,
+      "number": 38,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option nearest in meaning to the word or phrase in italics.",
+      "stem": "Mr. Bola is an irascible young man.",
+      "targetSpan": "irascible",
+      "options": {
+        "A": "a weak",
+        "B": "a crabbed",
+        "C": "a hilarious",
+        "D": "a rude"
+      },
+      "answer": "B",
+      "topic": "lexis",
+      "subtopic": "synonyms",
+      "parseStatus": "partial"
+    },
+    {
+      "_id": "2017-39",
+      "year": 2017,
+      "number": 39,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option nearest in meaning to the word or phrase in italics.",
+      "stem": "She became neurotic as a result of her performance.",
+      "targetSpan": "neurotic",
+      "options": {
+        "A": "balanced",
+        "B": "disturbed",
+        "C": "rational",
+        "D": "excited"
+      },
+      "answer": "B",
+      "topic": "lexis",
+      "subtopic": "synonyms",
+      "parseStatus": "partial"
+    },
+    {
+      "_id": "2017-40",
+      "year": 2017,
+      "number": 40,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option nearest in meaning to the word or phrase in italics.",
+      "stem": "Malam Aliyu lived in lack.",
+      "targetSpan": "lack",
+      "options": {
+        "A": "surplus",
+        "B": "penury",
+        "C": "plenitude",
+        "D": "opulence"
+      },
+      "answer": "B",
+      "topic": "lexis",
+      "subtopic": "synonyms",
+      "parseStatus": "partial"
+    },
+    {
+      "_id": "2017-41",
+      "year": 2017,
+      "number": 41,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that best completes the gap(s).",
+      "stem": "You have to _____ how to make the whole week a memorable one.",
+      "targetSpan": null,
+      "options": {
+        "A": "think up",
+        "B": "think on",
+        "C": "think about",
+        "D": "think at"
+      },
+      "answer": "C",
+      "topic": "structure",
+      "subtopic": "grammar",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-42",
+      "year": 2017,
+      "number": 42,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that best completes the gap(s).",
+      "stem": "Last week I _____ your friend in the salon.",
+      "targetSpan": null,
+      "options": {
+        "A": "came into",
+        "B": "came by",
+        "C": "came across",
+        "D": "came over"
+      },
+      "answer": "C",
+      "topic": "structure",
+      "subtopic": "grammar",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-43",
+      "year": 2017,
+      "number": 43,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that best completes the gap(s).",
+      "stem": "We might wait a little longer, but he would not _____ soon.",
+      "targetSpan": null,
+      "options": {
+        "A": "turn out",
+        "B": "turn up",
+        "C": "turn in",
+        "D": "turn over"
+      },
+      "answer": "B",
+      "topic": "structure",
+      "subtopic": "grammar",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-44",
+      "year": 2017,
+      "number": 44,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that best completes the gap(s).",
+      "stem": "His _____ are tied, so he could not do anything to help her.",
+      "targetSpan": null,
+      "options": {
+        "A": "shoulders",
+        "B": "arms",
+        "C": "hands",
+        "D": "legs"
+      },
+      "answer": "C",
+      "topic": "structure",
+      "subtopic": "grammar",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-45",
+      "year": 2017,
+      "number": 45,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that best completes the gap(s).",
+      "stem": "If you want to be part of the conference, you have to _____ a form online.",
+      "targetSpan": null,
+      "options": {
+        "A": "fill up",
+        "B": "fill out",
+        "C": "fill on",
+        "D": "fill over"
+      },
+      "answer": "B",
+      "topic": "structure",
+      "subtopic": "grammar",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-46",
+      "year": 2017,
+      "number": 46,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that best completes the gap(s).",
+      "stem": "The flight _____ has been postponed.",
+      "targetSpan": null,
+      "options": {
+        "A": "schedule",
+        "B": "timetable",
+        "C": "menu",
+        "D": "manifest"
+      },
+      "answer": "A",
+      "topic": "structure",
+      "subtopic": "grammar",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-47",
+      "year": 2017,
+      "number": 47,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that best completes the gap(s).",
+      "stem": "My wife should not worry about this trial, I will always _____ her.",
+      "targetSpan": null,
+      "options": {
+        "A": "stand for",
+        "B": "stand by",
+        "C": "stand on",
+        "D": "stand over"
+      },
+      "answer": "B",
+      "topic": "structure",
+      "subtopic": "grammar",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-48",
+      "year": 2017,
+      "number": 48,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that best completes the gap(s).",
+      "stem": "I can tell from the way he talks that he _____ his mentor.",
+      "targetSpan": null,
+      "options": {
+        "A": "takes after",
+        "B": "takes up",
+        "C": "takes from",
+        "D": "takes back"
+      },
+      "answer": "A",
+      "topic": "structure",
+      "subtopic": "grammar",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-49",
+      "year": 2017,
+      "number": 49,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that best completes the gap(s).",
+      "stem": "We have time to _____ before the gallery opens.",
+      "targetSpan": null,
+      "options": {
+        "A": "make",
+        "B": "waste",
+        "C": "conserve",
+        "D": "keep"
+      },
+      "answer": "B",
+      "topic": "structure",
+      "subtopic": "grammar",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-50",
+      "year": 2017,
+      "number": 50,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that best completes the gap(s).",
+      "stem": "The time has now come _____ policy change in Nigeria.",
+      "targetSpan": null,
+      "options": {
+        "A": "to",
+        "B": "for",
+        "C": "by",
+        "D": "at"
+      },
+      "answer": "B",
+      "topic": "structure",
+      "subtopic": "grammar",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-51",
+      "year": 2017,
+      "number": 51,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that has the same vowel sound as the one represented by the letter(s) underlined.",
+      "stem": "tolerated",
+      "targetSpan": "a",
+      "options": {
+        "A": "stale",
+        "B": "kneel",
+        "C": "met",
+        "D": "mat"
+      },
+      "answer": "A",
+      "topic": "oral",
+      "subtopic": "vowel_sound",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-52",
+      "year": 2017,
+      "number": 52,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that has the same vowel sound as the one represented by the letter(s) underlined.",
+      "stem": "gearbox",
+      "targetSpan": "ear",
+      "options": {
+        "A": "bare",
+        "B": "feature",
+        "C": "beer",
+        "D": "teacher"
+      },
+      "answer": "C",
+      "topic": "oral",
+      "subtopic": "vowel_sound",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-53",
+      "year": 2017,
+      "number": 53,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that has the same consonant sound as the one represented by the letter(s) underlined.",
+      "stem": "confusion",
+      "targetSpan": "s",
+      "options": {
+        "A": "measure",
+        "B": "mission",
+        "C": "correction",
+        "D": "caution"
+      },
+      "answer": "A",
+      "topic": "oral",
+      "subtopic": "consonant_sound",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-54",
+      "year": 2017,
+      "number": 54,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that has the same consonant sound as the one represented by the letter(s) underlined.",
+      "stem": "tertiary",
+      "targetSpan": "ti",
+      "options": {
+        "A": "shame",
+        "B": "question",
+        "C": "catch",
+        "D": "chair"
+      },
+      "answer": "A",
+      "topic": "oral",
+      "subtopic": "consonant_sound",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-55",
+      "year": 2017,
+      "number": 55,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that rhymes with the given word.",
+      "stem": "poster",
+      "targetSpan": null,
+      "options": {
+        "A": "jotter",
+        "B": "counter",
+        "C": "heater",
+        "D": "mortar"
+      },
+      "answer": "D",
+      "topic": "oral",
+      "subtopic": "rhyme",
+      "parseStatus": "partial"
+    },
+    {
+      "_id": "2017-56",
+      "year": 2017,
+      "number": 56,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the option that rhymes with the given word.",
+      "stem": "cowed",
+      "targetSpan": null,
+      "options": {
+        "A": "low",
+        "B": "flow",
+        "C": "loud",
+        "D": "cooed"
+      },
+      "answer": "C",
+      "topic": "oral",
+      "subtopic": "rhyme",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-57",
+      "year": 2017,
+      "number": 57,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the appropriate stress pattern from the options. The stressed syllables are written in capital letters.",
+      "stem": "distribution",
+      "targetSpan": null,
+      "options": {
+        "A": "distriBUtion",
+        "B": "DIStribution",
+        "C": "disTRIbution",
+        "D": "distribuTION"
+      },
+      "answer": "A",
+      "topic": "oral",
+      "subtopic": "word_stress",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-58",
+      "year": 2017,
+      "number": 58,
+      "passageId": null,
+      "novel": null,
+      "instruction": "Choose the appropriate stress pattern from the options. The stressed syllables are written in capital letters.",
+      "stem": "irrevocable",
+      "targetSpan": null,
+      "options": {
+        "A": "irreVOcable",
+        "B": "irREvocable",
+        "C": "iRREvocable",
+        "D": "irrevocaBLE"
+      },
+      "answer": "B",
+      "topic": "oral",
+      "subtopic": "word_stress",
+      "parseStatus": "partial"
+    },
+    {
+      "_id": "2017-59",
+      "year": 2017,
+      "number": 59,
+      "passageId": null,
+      "novel": null,
+      "instruction": "The word in capital letters has the emphatic stress. Choose the option to which the given sentence relates.",
+      "stem": "My house is ACROSS the road.",
+      "targetSpan": "ACROSS",
+      "options": {
+        "A": "Is her house across the road?",
+        "B": "Is my room across the road?",
+        "C": "Is my house on the road?",
+        "D": "Is my house across the street?"
+      },
+      "answer": "C",
+      "topic": "oral",
+      "subtopic": "emphatic_stress",
+      "parseStatus": "ok"
+    },
+    {
+      "_id": "2017-60",
+      "year": 2017,
+      "number": 60,
+      "passageId": null,
+      "novel": null,
+      "instruction": "The word in capital letters has the emphatic stress. Choose the option to which the given sentence relates.",
+      "stem": "The shop closes AT 4pm.",
+      "targetSpan": "AT",
+      "options": {
+        "A": "Does the shop close by 4pm?",
+        "B": "Does the shop open at 4pm?",
+        "C": "Does the stall close at 4pm?",
+        "D": "Does a shop close at 4pm?"
+      },
+      "answer": "A",
+      "topic": "oral",
+      "subtopic": "emphatic_stress",
+      "parseStatus": "ok"
+    }
+  ]
+}
