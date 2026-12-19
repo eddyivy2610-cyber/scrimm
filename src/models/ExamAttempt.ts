@@ -7,6 +7,7 @@ export const ATTEMPT_STATUSES = [
   "submitted",
   "auto_submitted",
   "invalidated",
+  "cancelled",
 ] as const;
 export type AttemptStatus = (typeof ATTEMPT_STATUSES)[number];
 

@@ -58,14 +58,16 @@ export function ExamEndedModal({
               ? "Submitting Exam..."
               : isAutoSubmitted
                 ? "Time Expired · Auto-Submitted"
-                : "Exam Ended"}
+                : "Exam Submitted"}
           </span>
 
           <h2
             id="exam-ended-title"
             className="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight"
           >
-            Your exam has ended
+            {isAutoSubmitted
+              ? "Your exam has ended"
+              : "Your exam has been submitted"}
           </h2>
 
           <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">

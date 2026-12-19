@@ -150,6 +150,9 @@ export function Phase1Preview({
     "idle" | "saving" | "saved" | "offline"
   >("idle");
   const [submitting, setSubmitting] = useState(false);
+  const [endConfirmOpen, setEndConfirmOpen] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
+  const [cancelError, setCancelError] = useState<string | null>(null);
   const [sessionConflict, setSessionConflict] = useState<string | null>(null);
   const [proctorBlur, setProctorBlur] = useState(false);
   const [tabSwitchCount, setTabSwitchCount] = useState(0);
@@ -251,6 +254,63 @@ export function Phase1Preview({
       setSubmitting(false);
     }
   };
+
+  const cancelServerAttempt = async () => {
+    if (cancelling || submitting) return;
+    if (!attemptId) {
+      setEndConfirmOpen(false);
+      onBackHome?.();
+      return;
+    }
+
+    submittedRef.current = true;
+    setCancelling(true);
+    setCancelError(null);
+    try {
+      const res = await fetch(`/api/exams/attempts/${attemptId}/cancel`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionToken }),
+      });
+      if (!res.ok) {
+        const errData = (await res.json().catch(() => ({}))) as {
+          error?: string;
+        };
+        submittedRef.current = false;
+        setCancelError(
+          errData.error || "Could not cancel the exam. Please try again."
+        );
+        return;
+      }
+
+      try {
+        window.localStorage.removeItem(`scrimm_attempt_${attemptId}`);
+      } catch {
+        // Ignore storage cleanup errors
+      }
+      setEndConfirmOpen(false);
+      onBackHome?.();
+    } catch {
+      submittedRef.current = false;
+      setCancelError("Network error while cancelling exam. Please try again.");
+    } finally {
+      setCancelling(false);
+    }
+  };
+
+  const totalQuestionCount = useMemo(
+    () =>
+      subjects.reduce(
+        (sum, subj) => sum + (questionsBySubject[subj]?.length ?? 0),
+        0
+      ),
+    [subjects, questionsBySubject]
+  );
+
+  const totalAnsweredCount = useMemo(
+    () => Object.keys(selectedByHash).length,
+    [selectedByHash]
+  );
 
   useEffect(() => {
     if (sessionMode !== "test") return;
@@ -514,6 +574,7 @@ export function Phase1Preview({
     const onKeyDown = (e: KeyboardEvent) => {
       if (
         calculatorOpen ||
+        endConfirmOpen ||
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLTextAreaElement ||
         e.target instanceof HTMLSelectElement
@@ -883,15 +944,29 @@ export function Phase1Preview({
               {onBackHome && (
                 <button
                   type="button"
-                  onClick={onBackHome}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs sm:text-sm font-semibold text-gray-800 shadow-2xs cursor-pointer"
+                  disabled={submitting || cancelling}
+                  onClick={() => {
+                    if (sessionMode === "test") {
+                      setCancelError(null);
+                      setEndConfirmOpen(true);
+                    } else {
+                      onBackHome();
+                    }
+                  }}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold shadow-2xs cursor-pointer transition-colors disabled:opacity-50 ${
+                    sessionMode === "test"
+                      ? "border-red-200 bg-white hover:bg-red-50 text-red-700"
+                      : "border-gray-200 bg-white hover:bg-gray-50 text-gray-800"
+                  }`}
                 >
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
-                    className="w-4 h-4 text-gray-600"
+                    className={`w-4 h-4 ${
+                      sessionMode === "test" ? "text-red-600" : "text-gray-600"
+                    }`}
                   >
                     <path
                       d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"
@@ -899,7 +974,13 @@ export function Phase1Preview({
                       strokeLinejoin="round"
                     />
                   </svg>
-                  <span>{sessionMode === "review" ? "Exit Review" : "End Test"}</span>
+                  <span>
+                    {sessionMode === "review"
+                      ? "Exit Review"
+                      : sessionMode === "practice"
+                        ? "Exit Practice"
+                        : "End Exam"}
+                  </span>
                 </button>
               )}
             </div>
@@ -1246,6 +1327,102 @@ export function Phase1Preview({
         open={calculatorOpen}
         onClose={() => setCalculatorOpen(false)}
       />
+
+      {endConfirmOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-md p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="end-exam-warning-title"
+        >
+          <div className="w-full max-w-md rounded-3xl bg-white border border-gray-200/90 shadow-2xl p-6 sm:p-7 space-y-4 animate-fade-up">
+            <div className="flex items-start gap-3.5">
+              <div className="w-11 h-11 rounded-2xl bg-red-50 border border-red-200 text-red-600 flex items-center justify-center shrink-0">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  className="w-6 h-6"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+              <div className="min-w-0">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200 text-red-700 text-[11px] font-bold">
+                  Cancel Exam · Does Not Count
+                </span>
+                <h2
+                  id="end-exam-warning-title"
+                  className="mt-1.5 text-lg font-extrabold text-gray-900 tracking-tight"
+                >
+                  End and cancel this exam?
+                </h2>
+              </div>
+            </div>
+
+            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+              {isRankedExam
+                ? "Ending this ranked exam will cancel your session. Your answers will be discarded and will not be graded or counted on the leaderboard, and you cannot retake this ranked exam. Use Submit Exam if you want your score recorded."
+                : "Ending this exam will cancel your session. Your answers will be discarded and this attempt will not be graded or counted in your results. Use Submit Exam if you want your answers graded and saved."}
+            </p>
+
+            <div className="rounded-xl bg-gray-50 border border-gray-200/80 px-3.5 py-2.5 flex items-center justify-between text-xs font-semibold text-gray-700">
+              <span>Progress so far</span>
+              <span className="tabular-nums text-gray-900">
+                {totalAnsweredCount} of {totalQuestionCount} answered
+              </span>
+            </div>
+
+            {cancelError && (
+              <div className="rounded-xl bg-red-50 border border-red-200 px-3.5 py-2 text-xs font-semibold text-red-700">
+                {cancelError}
+              </div>
+            )}
+
+            <div className="flex flex-col gap-2 pt-1">
+              <div className="flex flex-col sm:flex-row gap-2">
+                <button
+                  type="button"
+                  disabled={cancelling || submitting}
+                  onClick={() => setEndConfirmOpen(false)}
+                  className="w-full sm:flex-1 px-4 py-2.5 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-xs sm:text-sm font-semibold text-gray-800 transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  Continue Exam
+                </button>
+                <button
+                  type="button"
+                  disabled={cancelling || submitting}
+                  onClick={() => {
+                    setEndConfirmOpen(false);
+                    if (attemptId) {
+                      void submitServerAttempt();
+                    } else {
+                      setSessionMode("review");
+                    }
+                  }}
+                  className="w-full sm:flex-1 px-4 py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  Submit Instead
+                </button>
+              </div>
+              <button
+                type="button"
+                disabled={cancelling || submitting}
+                onClick={() => void cancelServerAttempt()}
+                className="w-full px-4 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+              >
+                {cancelling ? "Cancelling Exam..." : "Yes, End & Cancel Exam"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

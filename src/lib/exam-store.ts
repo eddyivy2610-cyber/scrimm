@@ -641,7 +641,8 @@ async function finalizeAttemptInternal(
   if (
     attempt.status === "submitted" ||
     attempt.status === "auto_submitted" ||
-    attempt.status === "invalidated"
+    attempt.status === "invalidated" ||
+    attempt.status === "cancelled"
   ) {
     return attempt;
   }
@@ -983,6 +984,14 @@ export async function startRankedExamAttempt(input: {
           `You are already locked to the ${existingOfficial.sitting} sitting for this examination.`,
           409,
           "SITTING_LOCKED"
+        );
+      }
+
+      if (existingOfficial.status === "cancelled") {
+        throw new ExamError(
+          "You ended and cancelled your official attempt for this ranked examination and cannot retake it.",
+          403,
+          "ATTEMPT_CANCELLED"
         );
       }
 
@@ -1375,6 +1384,95 @@ export async function submitExamAttempt(input: {
   });
 }
 
+/**
+ * Cancels an in-progress exam attempt so it is discarded and does not count
+ * toward scores, history, or leaderboards.
+ */
+export async function cancelExamAttempt(input: {
+  attemptId: string;
+  userId: string;
+  sessionToken?: string;
+}): Promise<{ attempt: StoredExamAttempt }> {
+  return withLock(`attempt:${input.attemptId}`, async () => {
+    const attempt = await getAttemptById(input.attemptId);
+    if (!attempt || attempt.userId !== input.userId) {
+      throw new ExamError("Attempt not found.", 404, "ATTEMPT_NOT_FOUND");
+    }
+
+    if (attempt.status === "cancelled") {
+      return { attempt };
+    }
+
+    if (attempt.status !== "in_progress") {
+      throw new ExamError(
+        "Only an in-progress examination can be cancelled.",
+        409,
+        "ATTEMPT_ALREADY_FINALIZED"
+      );
+    }
+
+    if (
+      input.sessionToken &&
+      attempt.activeSessionToken !== input.sessionToken
+    ) {
+      throw new ExamError(
+        "Session conflict: cannot cancel from an inactive tab.",
+        409,
+        "SESSION_CONFLICT"
+      );
+    }
+
+    if (isDbConfigured()) {
+      await connectDB();
+      const updated = await ExamAttempt.findOneAndUpdate(
+        { _id: attempt.id, status: "in_progress" },
+        {
+          $set: {
+            status: "cancelled",
+            rankingEligible: false,
+            submittedAt: null,
+            score: 0,
+            percentage: 0,
+            subjectBreakdown: [],
+          },
+        },
+        { returnDocument: "after" }
+      ).lean();
+
+      if (updated) {
+        return {
+          attempt: mapMongoAttempt(updated as unknown as Record<string, unknown>),
+        };
+      }
+      const existing = await ExamAttempt.findById(attempt.id).lean();
+      if (!existing) throw new ExamError("Attempt not found.", 404);
+      return {
+        attempt: mapMongoAttempt(existing as unknown as Record<string, unknown>),
+      };
+    }
+
+    const store = readDevStore();
+    const idx = store.attempts.findIndex((a) => a.id === attempt.id);
+    if (idx < 0) {
+      throw new ExamError("Attempt not found.", 404, "ATTEMPT_NOT_FOUND");
+    }
+    if (store.attempts[idx].status !== "in_progress") {
+      return { attempt: store.attempts[idx] };
+    }
+    store.attempts[idx] = {
+      ...store.attempts[idx],
+      status: "cancelled",
+      rankingEligible: false,
+      submittedAt: null,
+      score: 0,
+      percentage: 0,
+      subjectBreakdown: [],
+    };
+    writeDevStore(store);
+    return { attempt: store.attempts[idx] };
+  });
+}
+
 export async function listUserAttempts(
   userId: string
 ): Promise<StoredExamAttempt[]> {
@@ -1384,7 +1482,10 @@ export async function listUserAttempts(
   let attempts: StoredExamAttempt[];
   if (isDbConfigured()) {
     await connectDB();
-    const docs = await ExamAttempt.find({ userId })
+    const docs = await ExamAttempt.find({
+      userId,
+      status: { $ne: "cancelled" },
+    })
       .sort({ createdAt: -1 })
       .limit(50)
       .lean();
@@ -1394,7 +1495,7 @@ export async function listUserAttempts(
   } else {
     const store = readDevStore();
     attempts = store.attempts
-      .filter((a) => a.userId === userId)
+      .filter((a) => a.userId === userId && a.status !== "cancelled")
       .sort(
         (a, b) =>
           new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
