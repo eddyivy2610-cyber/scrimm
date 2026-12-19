@@ -1,0 +1,926 @@
+{
+  "subject": "Mathematics",
+  "year": 2018,
+  "questions": [
+    {
+      "_id": "2018-1",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 1,
+      "topic": "Number & Numeration",
+      "difficulty": "medium",
+      "stem": "Find $x$ and $y$ respectively in the base-$5$ subtraction: $4243_5 - 13x4_5 = y344_5$.",
+      "options": {
+        "A": "$2, 4$",
+        "B": "$3, 2$",
+        "C": "$4, 2$",
+        "D": "$4, 3$"
+      },
+      "answer": "C",
+      "explanation": "In base $5$, subtracting the units gives $(3+5)-4=4$ (borrowing $1$). In the $5$s column, $(3+5)-x=4 \\Rightarrow x=4$ (borrowing $1$). In the $25$s column, $(1+5)-3=3$ (borrowing $1$), leaving $3-1=2=y$ in the $125$s column, so $x=4, y=2$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Base 5 was omitted from the 2018 PDF reprint (restored from the identical 2017 Q10)."
+    },
+    {
+      "_id": "2018-2",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 2,
+      "topic": "Number & Numeration",
+      "difficulty": "easy",
+      "stem": "Express the product of $0.00043$ and $2000$ in standard form.",
+      "options": {
+        "A": "$8.6 \\times 10$",
+        "B": "$8.6 \\times 10^{-3}$",
+        "C": "$8.6 \\times 10^{-2}$",
+        "D": "$8.6 \\times 10^{-1}$"
+      },
+      "answer": "D",
+      "explanation": "$0.00043 \\times 2000 = (4.3 \\times 10^{-4}) \\times (2 \\times 10^3) = 8.6 \\times 10^{-1}$.",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF stem omitted 'and 2000' ('Express the product of 0.00043 in Standard form'); restored from 2014 Q4."
+    },
+    {
+      "_id": "2018-3",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 3,
+      "topic": "Number & Numeration",
+      "difficulty": "medium",
+      "stem": "Simplify $\\frac{2\\sqrt{2} - \\sqrt{3}}{\\sqrt{2} + \\sqrt{3}}$.",
+      "options": {
+        "A": "$5\\sqrt{6} + 1$",
+        "B": "$3\\sqrt{6} - 7$",
+        "C": "$3\\sqrt{6} + 7$",
+        "D": "$3\\sqrt{6} - 1$"
+      },
+      "answer": "B",
+      "explanation": "Multiply numerator and denominator by $\\sqrt{2} - \\sqrt{3}$: $\\frac{(2\\sqrt{2} - \\sqrt{3})(\\sqrt{2} - \\sqrt{3})}{2 - 3} = \\frac{4 - 3\\sqrt{6} + 3}{-1} = 3\\sqrt{6} - 7$.",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF misprinted the numerator as $2\\sqrt{5} - \\sqrt{3}$ instead of $2\\sqrt{2} - \\sqrt{3}$."
+    },
+    {
+      "_id": "2018-4",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 4,
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "stem": "If $gt^2 - u - w = 0$, make $g$ the subject of the formula.",
+      "options": {
+        "A": "$\\frac{u - w}{t}$",
+        "B": "$\\frac{u + w}{t^2}$",
+        "C": "$\\frac{u - w}{t^2}$",
+        "D": "$\\frac{u + w}{t}$"
+      },
+      "answer": "B",
+      "explanation": "Add $u + w$ to both sides to get $gt^2 = u + w$, then divide by $t^2$: $g = \\frac{u + w}{t^2}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR printed '$gt^2 - 4 - w = 0$' instead of '$gt^2 - u - w = 0$'."
+    },
+    {
+      "_id": "2018-5",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 5,
+      "topic": "Algebra",
+      "difficulty": "medium",
+      "stem": "Find the value of $u$ if $y - 1$ is a factor of $y^3 + 4y^2 + uy - 6$.",
+      "options": {
+        "A": "$0$",
+        "B": "$-6$",
+        "C": "$-4$",
+        "D": "$1$"
+      },
+      "answer": "D",
+      "explanation": "By the Factor Theorem, $f(1) = 0$: $(1)^3 + 4(1)^2 + u(1) - 6 = 0 \\Rightarrow 5 + u - 6 = 0 \\Rightarrow u = 1$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR misprinted '$y^3 + 4y^2 + uy - 6$' as '$y^2 + 4y^2 + 4y - 6$'."
+    },
+    {
+      "_id": "2018-6",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 6,
+      "topic": "Matrices & Determinants",
+      "difficulty": "medium",
+      "stem": "Find $y$ if $\\begin{pmatrix} 5 & -6 \\\\ 2 & -7 \\end{pmatrix}\\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} 7 \\\\ -11 \\end{pmatrix}$.",
+      "options": {
+        "A": "$2$",
+        "B": "$8$",
+        "C": "$5$",
+        "D": "$3$"
+      },
+      "answer": "D",
+      "explanation": "From $5x - 6y = 7$ and $2x - 7y = -11$, multiplying the first by $2$ and the second by $5$ gives $10x - 12y = 14$ and $10x - 35y = -55$. Subtracting gives $23y = 69 \\Rightarrow y = 3$.",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF misprinted $-11$ as $-1$ and PDF key says C ($5$), solved answer is D ($3$)."
+    },
+    {
+      "_id": "2018-7",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 7,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "medium",
+      "stem": "In the figure below, $KL \\parallel NM$ and $LN$ bisects $\\angle KNM$. If $\\angle KLN = 54^\\circ$ and $\\angle MKN = 35^\\circ$, calculate the size of $\\angle KMN$.",
+      "options": {
+        "A": "$108^\\circ$",
+        "B": "$91^\\circ$",
+        "C": "$84^\\circ$",
+        "D": "$37^\\circ$"
+      },
+      "answer": "D",
+      "explanation": "Since $KL \\parallel NM$, alternate angles give $\\angle LNM = 54^\\circ$, so $\\angle KNM = 2(54^\\circ) = 108^\\circ$. In $\\triangle KMN$, $\\angle KMN = 180^\\circ - (108^\\circ + 35^\\circ) = 37^\\circ$.",
+      "imageUrl": "/images/mathematics/2018/2018-7.png",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-8",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 8,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "medium",
+      "stem": "If the angle of a sector of a circle with radius $10.5\\,\\text{cm}$ is $100^\\circ$, find the perimeter of the sector.",
+      "options": {
+        "A": "$2.5\\,\\text{m}$",
+        "B": "$3.0\\,\\text{m}$",
+        "C": "$7.5\\,\\text{m}$",
+        "D": "$5.0\\,\\text{m}$"
+      },
+      "answer": "A",
+      "explanation": "Perimeter $= 2r + \\frac{\\theta}{360^\\circ}(2\\pi r) = 21 + \\frac{100}{360} \\times 2 \\times \\frac{22}{7} \\times 10.5 \\approx 39.33\\,\\text{cm}$ (or $43\\,\\text{cm}$ if $\\theta = 120^\\circ$). None of the printed options in metres matches.",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "Defective PDF question: options are in metres from a different question and the PDF answer key is blank."
+    },
+    {
+      "_id": "2018-9",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 9,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "easy",
+      "stem": "In the figure above, what is the equation of the line that passes the $y$-axis at $(0, 5)$ and passes the $x$-axis at $(5, 0)$?",
+      "options": {
+        "A": "$y = -x - 5$",
+        "B": "$-y = x + 5$",
+        "C": "$y = -x + 5$",
+        "D": "$y = x - 5$"
+      },
+      "answer": "C",
+      "explanation": "The gradient is $m = \\frac{0 - 5}{5 - 0} = -1$ and the $y$-intercept is $c = 5$, giving $y = -x + 5$.",
+      "imageUrl": "/images/mathematics/2018/2018-9.png",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-10",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 10,
+      "topic": "Commercial Maths",
+      "difficulty": "easy",
+      "stem": "A construction company is owned by two partners $x$ and $y$, and it is agreed that their profit will be divided in the ratio $4:5$. At the end of the year, $y$ received N5,000 more than $x$. What is the total profit of the company per year?",
+      "options": {
+        "A": "N20,000",
+        "B": "N25,000",
+        "C": "N50,000",
+        "D": "N45,000"
+      },
+      "answer": "D",
+      "explanation": "The difference in ratio parts is $5 - 4 = 1$ part, which equals N5,000. The total profit is $4 + 5 = 9$ parts $= 9 \\times \\text{N}5,000 = \\text{N}45,000$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-11",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 11,
+      "topic": "Algebra",
+      "difficulty": "medium",
+      "stem": "If $x = 1$ is a root of the equation $x^3 - 2x^2 - 5x + 6 = 0$, find the other roots.",
+      "options": {
+        "A": "$-3$ and $2$",
+        "B": "$-2$ and $2$",
+        "C": "$3$ and $-2$",
+        "D": "$1$ and $3$"
+      },
+      "answer": "C",
+      "explanation": "Dividing $x^3 - 2x^2 - 5x + 6$ by $(x - 1)$ gives $x^2 - x - 6 = (x - 3)(x + 2)$. Setting to zero gives the other roots $x = 3$ and $x = -2$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-12",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 12,
+      "topic": "Algebra",
+      "difficulty": "hard",
+      "stem": "If $x + 2$ and $x - 1$ are factors of the expression $lx^3 + 2kx^2 + 24$, find the values of $l$ and $k$.",
+      "options": {
+        "A": "$l = -6, k = -2$",
+        "B": "$l = -2, k = 1$",
+        "C": "$l = -2, k = -1$",
+        "D": "$l = 0, k = -1$"
+      },
+      "answer": "B",
+      "explanation": "Substituting $x = 1$ gives $l + 2k + 24 = 0$ and $x = -2$ gives $-8l + 8k + 24 = 0$, which yields $l = -6, k = -9$ (none of the options match; the PDF expression is missing a linear term).",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "Defective PDF question: solving $lx^3 + 2kx^2 + 24$ yields $l = -6, k = -9$, which is not in the options; PDF key says B."
+    },
+    {
+      "_id": "2018-13",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 13,
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "stem": "Simplify $\\frac{x - 7}{x^2 - 9} \\times \\frac{x^2 - 3x}{x^2 - 49}$.",
+      "options": {
+        "A": "$\\frac{x}{(x - 3)(x + 7)}$",
+        "B": "$\\frac{(x + 3)(x + 7)}{x}$",
+        "C": "$\\frac{x}{(x - 3)(x - 7)}$",
+        "D": "$\\frac{x}{(x + 3)(x + 7)}$"
+      },
+      "answer": "D",
+      "explanation": "Factor each polynomial: $\\frac{x - 7}{(x - 3)(x + 3)} \\times \\frac{x(x - 3)}{(x - 7)(x + 7)}$. Cancelling $(x - 7)$ and $(x - 3)$ leaves $\\frac{x}{(x + 3)(x + 7)}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-14",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 14,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "hard",
+      "stem": "$PQRS$ is a desk of dimension $2\\,\\text{m} \\times 0.8\\,\\text{m}$ which is inclined at $30^\\circ$ to the horizontal. Find the angle $\\theta$ in the diagram above.",
+      "options": {
+        "A": "$25^\\circ 35'$",
+        "B": "$30^\\circ$",
+        "C": "$15^\\circ 36'$",
+        "D": "$10^\\circ$"
+      },
+      "answer": "D",
+      "explanation": "The vertical height of $R$ above the horizontal plane is $0.8\\sin 30^\\circ = 0.4\\,\\text{m}$ and the diagonal $PR = \\sqrt{2^2 + 0.8^2} \\approx 2.154\\,\\text{m}$. Thus $\\sin\\theta = \\frac{0.4}{2.154} \\approx 0.1857 \\Rightarrow \\theta \\approx 10.7^\\circ$ (closest option $10^\\circ$).",
+      "imageUrl": "/images/mathematics/2018/2018-14.png",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Stem in PDF was truncated before asking for $\\theta$; restored from standard JAMB question."
+    },
+    {
+      "_id": "2018-15",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 15,
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "stem": "Find the missing value in the table for $y = x^3 - x + 3$: $x = -2, -1, 0, 1, 2, 3$; $y = \\text{?}, 3, 3, 3, 9, 27$.",
+      "options": {
+        "A": "$-5$",
+        "B": "$3$",
+        "C": "$-9$",
+        "D": "$13$"
+      },
+      "answer": "A",
+      "explanation": "Substituting $x = -2$ into $y = x^3 - x + 3$ gives $(-2)^3 - (-2) + 3 = -8 + 2 + 3 = -3$, which is not listed among the options.",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "Defective PDF options: $y(-2) = -3$, which is not among the options; PDF key says A ($-5$)."
+    },
+    {
+      "_id": "2018-16",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 16,
+      "topic": "Number & Numeration",
+      "difficulty": "easy",
+      "stem": "Correct each of $59.81798$ and $0.0746829$ to three significant figures and multiply them, giving your answer to three significant figures.",
+      "options": {
+        "A": "$4.46$",
+        "B": "$4.48$",
+        "C": "$4.47$",
+        "D": "$4.49$"
+      },
+      "answer": "C",
+      "explanation": "To $3$ s.f., $59.81798 \\approx 59.8$ and $0.0746829 \\approx 0.0747$. Their product is $59.8 \\times 0.0747 = 4.46706 \\approx 4.47$ to $3$ s.f.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-17",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 17,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "easy",
+      "stem": "One interior angle of a convex hexagon is $170^\\circ$ and each of the remaining angles is equal to $x^\\circ$. Find $x$.",
+      "options": {
+        "A": "$120^\\circ$",
+        "B": "$110^\\circ$",
+        "C": "$105^\\circ$",
+        "D": "$102^\\circ$"
+      },
+      "answer": "B",
+      "explanation": "The sum of interior angles of a hexagon is $(6 - 2) \\times 180^\\circ = 720^\\circ$. Thus $170^\\circ + 5x = 720^\\circ \\Rightarrow 5x = 550^\\circ \\Rightarrow x = 110^\\circ$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-18",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 18,
+      "topic": "Algebra",
+      "difficulty": "medium",
+      "stem": "If $f(x) = \\frac{1}{x - 1} + \\frac{x - 1}{x^2 - 1}$, find $f(1 - x)$.",
+      "options": {
+        "A": "$\\frac{1}{x} + \\frac{1}{x - 2}$",
+        "B": "$x + \\frac{1}{2x - 1}$",
+        "C": "$\\frac{-1}{x} + \\frac{1}{x - 2}$",
+        "D": "$\\frac{-1}{x} + \\frac{1}{x - 1}$"
+      },
+      "answer": "C",
+      "explanation": "Simplifying gives $f(x) = \\frac{1}{x - 1} + \\frac{1}{x + 1}$. Thus $f(1 - x) = \\frac{1}{-x} + \\frac{1}{2 - x} = \\frac{-1}{x} - \\frac{1}{x - 2}$; option C has a sign error ($+$ instead of $-$).",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "Exact answer is $-\\frac{1}{x} - \\frac{1}{x - 2}$; PDF key says C which has a sign typo."
+    },
+    {
+      "_id": "2018-19",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 19,
+      "topic": "Number & Numeration",
+      "difficulty": "easy",
+      "stem": "Convert $241_5$ to base $8$.",
+      "options": {
+        "A": "$71_8$",
+        "B": "$107_8$",
+        "C": "$176_8$",
+        "D": "$241_8$"
+      },
+      "answer": "B",
+      "explanation": "First convert to base $10$: $241_5 = 2(25) + 4(5) + 1 = 71_{10}$. Converting $71$ to base $8$: $71 = 1(64) + 0(8) + 7 = 107_8$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-20",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 20,
+      "topic": "Commercial Maths",
+      "difficulty": "medium",
+      "stem": "A train moves from $P$ to $Q$ at an average speed of $40\\,\\text{km/hr}$ and immediately returns from $Q$ to $P$ at an average speed of $45\\,\\text{km/hr}$. Find the average speed for the entire journey.",
+      "options": {
+        "A": "$55\\,\\text{km/hr}$",
+        "B": "$50\\,\\text{km/hr}$",
+        "C": "$67.50\\,\\text{km/hr}$",
+        "D": "$75\\,\\text{km/hr}$"
+      },
+      "answer": "D",
+      "explanation": "For equal distances, average speed is the harmonic mean $\\frac{2v_1 v_2}{v_1 + v_2} = \\frac{2(40)(45)}{40 + 45} = \\frac{3600}{85} \\approx 42.35\\,\\text{km/hr}$, which does not match any printed option.",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "Defective PDF question: harmonic mean of 40 and 45 is 42.35 km/hr (not in options); PDF key says D (75 km/hr)."
+    },
+    {
+      "_id": "2018-21",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 21,
+      "topic": "Commercial Maths",
+      "difficulty": "medium",
+      "stem": "By selling $20$ oranges for N1.35, a trader makes a profit of $8\\%$. What is his percentage gain or loss if he sells the same $20$ oranges for N1.10?",
+      "options": {
+        "A": "$8\\%$",
+        "B": "$10\\%$",
+        "C": "$12\\%$",
+        "D": "$15\\%$"
+      },
+      "answer": "C",
+      "explanation": "The cost price is $\\frac{1.35}{1.08} = \\text{N}1.25$. Selling for N1.10 gives a loss of N0.15, which is $\\frac{0.15}{1.25} \\times 100\\% = 12\\%$.",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF stem misprinted '8%' as 'N82', and PDF key says B (10%); solved answer is C (12% loss)."
+    },
+    {
+      "_id": "2018-22",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 22,
+      "topic": "Number & Numeration",
+      "difficulty": "medium",
+      "stem": "Simplify without using tables: $\\frac{2\\sqrt{14} \\times 3\\sqrt{21}}{7\\sqrt{24} \\times 2\\sqrt{98}}$.",
+      "options": {
+        "A": "$\\frac{3\\sqrt{14}}{4}$",
+        "B": "$\\frac{3\\sqrt{2}}{4}$",
+        "C": "$\\frac{3\\sqrt{14}}{28}$",
+        "D": "$\\frac{3\\sqrt{2}}{28}$"
+      },
+      "answer": "D",
+      "explanation": "$\\frac{6\\sqrt{294}}{14\\sqrt{2352}} = \\frac{3}{7}\\sqrt{\\frac{294}{2352}} = \\frac{3}{7}\\sqrt{\\frac{1}{8}} = \\frac{3}{7 \\cdot 2\\sqrt{2}} = \\frac{3\\sqrt{2}}{28}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says C ($\\frac{3\\sqrt{14}}{28}$), solved answer is D ($\\frac{3\\sqrt{2}}{28}$)."
+    },
+    {
+      "_id": "2018-23",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 23,
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "stem": "Make $y$ the subject of the formula $Z = x^2 + \\frac{1}{y^3}$.",
+      "options": {
+        "A": "$y = \\frac{1}{(Z - x^2)^3}$",
+        "B": "$y = \\frac{1}{(Z + x^2)^3}$",
+        "C": "$y = \\frac{1}{(Z - x^2)^{\\frac{1}{3}}}$",
+        "D": "$y = \\frac{1}{\\sqrt[3]{Z} - \\sqrt[3]{x^2}}$"
+      },
+      "answer": "C",
+      "explanation": "Subtract $x^2$: $\\frac{1}{y^3} = Z - x^2 \\Rightarrow y^3 = \\frac{1}{Z - x^2} \\Rightarrow y = \\frac{1}{(Z - x^2)^{\\frac{1}{3}}}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-24",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 24,
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "stem": "A cubic function $f(x)$ is specified by the graph shown above. Find the values of the independent variable $x$ for which $f(x) = 0$.",
+      "options": {
+        "A": "$-1, 0, 1$",
+        "B": "$-1 \\le x \\le 1$",
+        "C": "$x < -1$",
+        "D": "$x > 1$"
+      },
+      "answer": "A",
+      "explanation": "The curve crosses the $x$-axis at $x = -1, 0,$ and $1$, so the roots of $f(x) = 0$ are $-1, 0, 1$.",
+      "imageUrl": "/images/mathematics/2018/2018-24.png",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-25",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 25,
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "stem": "Find the eleventh term of the progression $4, 8, 16, \\dots$",
+      "options": {
+        "A": "$2^{13}$",
+        "B": "$2^{12}$",
+        "C": "$2^{11}$",
+        "D": "$2^{16}$"
+      },
+      "answer": "B",
+      "explanation": "This is a G.P. with $a = 4 = 2^2$ and $r = 2$. Thus $T_{11} = ar^{10} = 2^2 \\cdot 2^{10} = 2^{12}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-26",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 26,
+      "topic": "Statistics & Probability",
+      "difficulty": "easy",
+      "stem": "The histogram above represents the weight of students who travelled out of their schools for an examination. How many people made the trip?",
+      "options": {
+        "A": "$78$",
+        "B": "$58$",
+        "C": "$29$",
+        "D": "$69$"
+      },
+      "answer": "C",
+      "explanation": "The total number of people equals the sum of the frequencies of all bars in the histogram (the histogram image is missing from the PDF).",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "needs_diagram; histogram image is missing from the PDF."
+    },
+    {
+      "_id": "2018-27",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 27,
+      "topic": "Statistics & Probability",
+      "difficulty": "easy",
+      "stem": "In how many ways can $6$ subjects be selected from $10$ subjects for an examination?",
+      "options": {
+        "A": "$218$",
+        "B": "$216$",
+        "C": "$215$",
+        "D": "$210$"
+      },
+      "answer": "D",
+      "explanation": "The number of combinations is $\\binom{10}{6} = \\frac{10!}{6!4!} = \\frac{10 \\times 9 \\times 8 \\times 7}{4 \\times 3 \\times 2 \\times 1} = 210$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-28",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 28,
+      "topic": "Calculus",
+      "difficulty": "medium",
+      "stem": "Find the value of $x$ for which the function $f(x) = 2x^3 - x^2 - 4x + 4$ has a maximum value.",
+      "options": {
+        "A": "$\\frac{2}{3}$",
+        "B": "$1$",
+        "C": "$-\\frac{2}{3}$",
+        "D": "$-1$"
+      },
+      "answer": "C",
+      "explanation": "Setting $f'(x) = 6x^2 - 2x - 4 = 0 \\Rightarrow (3x + 2)(x - 1) = 0$ gives $x = -\\frac{2}{3}$ or $x = 1$. Since $f''\\left(-\\frac{2}{3}\\right) = 12\\left(-\\frac{2}{3}\\right) - 2 = -10 < 0$, the maximum occurs at $x = -\\frac{2}{3}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF printed $2x^2$ for $2x^3$ and PDF key says B ($1$, which is the minimum); solved answer is C ($-\\frac{2}{3}$)."
+    },
+    {
+      "_id": "2018-29",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 29,
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "stem": "Make $L$ the subject of the formula if $d = \\sqrt{\\frac{42w}{5L}}$.",
+      "options": {
+        "A": "$\\sqrt{\\frac{42w}{5d}}$",
+        "B": "$\\sqrt{\\frac{42w}{5d^2}}$",
+        "C": "$\\sqrt{\\frac{42}{5d^2}}$",
+        "D": "$\\frac{1}{2}\\sqrt{\\frac{42w}{5}}$"
+      },
+      "answer": "B",
+      "explanation": "Squaring both sides gives $d^2 = \\frac{42w}{5L} \\Rightarrow L = \\frac{42w}{5d^2}$. All printed options erroneously include a square root sign.",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "Defective PDF options: correct answer is $\\frac{42w}{5d^2}$ without a square root; PDF key says B."
+    },
+    {
+      "_id": "2018-30",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 30,
+      "topic": "Commercial Maths",
+      "difficulty": "easy",
+      "stem": "Calculate the simple interest on N1,500 for $8$ years at $5\\%$ per annum.",
+      "options": {
+        "A": "N5,000",
+        "B": "N600",
+        "C": "N500",
+        "D": "N150"
+      },
+      "answer": "B",
+      "explanation": "$I = \\frac{PRT}{100} = \\frac{1500 \\times 5 \\times 8}{100} = \\text{N}600$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-31",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 31,
+      "topic": "Algebra",
+      "difficulty": "medium",
+      "stem": "Solve the quadratic inequality $x^2 - 5x + 6 \\ge 0$.",
+      "options": {
+        "A": "$x \\le 2, x \\le 7$",
+        "B": "$x \\le 3, x \\ge 2$",
+        "C": "$x \\le -2, x \\ge -3$",
+        "D": "$x \\le -3, x \\ge 2$"
+      },
+      "answer": "B",
+      "explanation": "Factoring gives $(x - 2)(x - 3) \\ge 0$, whose true solution is $x \\le 2$ or $x \\ge 3$. None of the printed options is correct (option B reverses the inequalities).",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "Defective PDF options: true solution is $x \\le 2$ or $x \\ge 3$; PDF key says B ($x \\le 3, x \\ge 2$)."
+    },
+    {
+      "_id": "2018-32",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 32,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "easy",
+      "stem": "In the diagram above, $PQ \\parallel RS$. The size of the angle marked $x$ is",
+      "options": {
+        "A": "$100^\\circ$",
+        "B": "$80^\\circ$",
+        "C": "$50^\\circ$",
+        "D": "$30^\\circ$"
+      },
+      "answer": "B",
+      "explanation": "Requires the geometric diagram with labels $P, Q, R, S,$ and $x$ properly marked.",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "needs_diagram; diagram in PDF is missing labels P, Q, R, S, and x."
+    },
+    {
+      "_id": "2018-33",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 33,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "easy",
+      "stem": "Find the gradient of a line which is perpendicular to the line with equation $3x + 2y + 1 = 0$.",
+      "options": {
+        "A": "$\\frac{3}{2}$",
+        "B": "$-\\frac{2}{3}$",
+        "C": "$-\\frac{2}{5}$",
+        "D": "$-\\frac{3}{2}$"
+      },
+      "answer": "B",
+      "explanation": "Rewriting gives $y = -\\frac{3}{2}x - \\frac{1}{2}$, so $m_1 = -\\frac{3}{2}$. The perpendicular gradient is $m_2 = -\\frac{1}{m_1} = \\frac{2}{3}$, which is missing from the options (option B has $-\\frac{2}{3}$).",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "Defective PDF options: perpendicular gradient is $+\\frac{2}{3}$, not listed; PDF key says B ($-\\frac{2}{3}$)."
+    },
+    {
+      "_id": "2018-34",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 34,
+      "topic": "Calculus",
+      "difficulty": "easy",
+      "stem": "Evaluate $\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\cos x\\,dx$.",
+      "options": {
+        "A": "$0$",
+        "B": "$1$",
+        "C": "$2$",
+        "D": "$3$"
+      },
+      "answer": "C",
+      "explanation": "$\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\cos x\\,dx = [\\sin x]_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} = \\sin\\left(\\frac{\\pi}{2}\\right) - \\sin\\left(-\\frac{\\pi}{2}\\right) = 1 - (-1) = 2$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says A ($0$), solved answer is C ($2$)."
+    },
+    {
+      "_id": "2018-35",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 35,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "easy",
+      "stem": "If the lines $3y = 4x - 1$ and $qy = x + 3$ are parallel to each other, the value of $q$ is",
+      "options": {
+        "A": "$-\\frac{4}{3}$",
+        "B": "$-\\frac{5}{4}$",
+        "C": "$\\frac{4}{5}$",
+        "D": "$\\frac{3}{4}$"
+      },
+      "answer": "D",
+      "explanation": "Parallel lines have equal gradients: $m_1 = \\frac{4}{3}$ and $m_2 = \\frac{1}{q}$. Setting $\\frac{1}{q} = \\frac{4}{3}$ gives $q = \\frac{3}{4}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-36",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 36,
+      "topic": "Geometry & Trigonometry",
+      "difficulty": "medium",
+      "stem": "The volume of a hemispherical bowl is $718\\frac{2}{3}\\,\\text{cm}^3$. Find its radius. (Take $\\pi = \\frac{22}{7}$)",
+      "options": {
+        "A": "$4.0\\,\\text{cm}$",
+        "B": "$5.6\\,\\text{cm}$",
+        "C": "$7.0\\,\\text{cm}$",
+        "D": "$3.6\\,\\text{cm}$"
+      },
+      "answer": "C",
+      "explanation": "Using $V = \\frac{2}{3}\\pi r^3$: $\\frac{2}{3} \\times \\frac{22}{7} r^3 = \\frac{2156}{3} \\Rightarrow \\frac{44}{7}r^3 = 2156 \\Rightarrow r^3 = 343 \\Rightarrow r = 7.0\\,\\text{cm}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-37",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 37,
+      "topic": "Number & Numeration",
+      "difficulty": "easy",
+      "stem": "If $x = 124_5$, find $x$.",
+      "options": {
+        "A": "$124$",
+        "B": "$121$",
+        "C": "$181$",
+        "D": "$180$"
+      },
+      "answer": "C",
+      "explanation": "Converting $124_5$ to base $10$ gives $1(25) + 2(5) + 4 = 39$, which is not among the options (the PDF stem is garbled).",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "Defective PDF stem: $124_5 = 39_{10}$, not in options; PDF key says C (181)."
+    },
+    {
+      "_id": "2018-38",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 38,
+      "topic": "Commercial Maths",
+      "difficulty": "easy",
+      "stem": "A baking recipe calls for $2.5\\,\\text{kg}$ of sugar and $4.5\\,\\text{kg}$ of flour. With this recipe some cakes were baked using $24.5\\,\\text{kg}$ of a mixture of sugar and flour. How much sugar was used?",
+      "options": {
+        "A": "$12.25\\,\\text{kg}$",
+        "B": "$6.75\\,\\text{kg}$",
+        "C": "$8.75\\,\\text{kg}$",
+        "D": "$15.75\\,\\text{kg}$"
+      },
+      "answer": "C",
+      "explanation": "Total parts $= 2.5 + 4.5 = 7.0\\,\\text{kg}$. Sugar used $= \\frac{2.5}{7.0} \\times 24.5 = 8.75\\,\\text{kg}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-39",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 39,
+      "topic": "Commercial Maths",
+      "difficulty": "medium",
+      "stem": "Two cars $x$ and $y$ start at the same point and travel towards a point $P$ which is $150\\,\\text{km}$ away. If the average speed of $y$ is $60\\,\\text{km/hr}$ and $x$ arrives at $P$ $25\\,\\text{minutes}$ earlier than $y$, what is the average speed of $x$?",
+      "options": {
+        "A": "$51\\frac{3}{9}\\,\\text{km/hr}$",
+        "B": "$72\\,\\text{km/hr}$",
+        "C": "$66\\,\\text{km/hr}$",
+        "D": "$37\\frac{1}{2}\\,\\text{km/hr}$"
+      },
+      "answer": "B",
+      "explanation": "Time for $y$ is $\\frac{150}{60} = 2.5\\,\\text{hr} = 150\\,\\text{min}$. Time for $x$ is $150 - 25 = 125\\,\\text{min} = \\frac{25}{12}\\,\\text{hr}$. Hence speed of $x = \\frac{150}{25/12} = 72\\,\\text{km/hr}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-40",
+      "subject": "Mathematics",
+      "year": 2018,
+      "number": 40,
+      "topic": "Algebra",
+      "difficulty": "medium",
+      "stem": "The first term of an Arithmetic Progression is $3$ and the fifth term is $9$. Find the number of terms in the progression if the sum of the terms is $81$.",
+      "options": {
+        "A": "$12$",
+        "B": "$27$",
+        "C": "$9$",
+        "D": ""
+      },
+      "answer": "C",
+      "explanation": "From $a = 3$ and $a + 4d = 9$, we get $d = 1.5$. Using $S_n = \\frac{n}{2}[6 + 1.5(n - 1)] = 81$ gives $n^2 + 3n - 108 = 0 \\Rightarrow (n + 12)(n - 9) = 0 \\Rightarrow n = 9$.",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Option D is missing in the PDF; OCR also misprinted '9' as 'q' and 'sum' as '5cm'."
+    }
+  ]
+}
