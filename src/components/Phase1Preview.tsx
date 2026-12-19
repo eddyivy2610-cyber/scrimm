@@ -617,7 +617,7 @@ export function Phase1Preview({
     : false;
 
   return (
-    <div className="h-dvh overflow-hidden bg-[#f5f6f8] text-gray-900 flex flex-col lg:flex-row">
+    <div className="min-h-dvh lg:h-dvh lg:overflow-hidden bg-[#f5f6f8] text-gray-900 flex flex-col lg:flex-row">
       {/* Desktop Left Question Navigator Sidebar */}
       <aside className="hidden lg:block w-60 xl:w-64 h-full border-r border-gray-200/80 bg-white shrink-0">
         {renderNavigatorSidebar()}
@@ -637,9 +637,9 @@ export function Phase1Preview({
       )}
 
       {/* Main Test Column */}
-      <div className="flex-1 min-h-0 flex flex-col min-w-0 overflow-hidden">
+      <div className="flex-1 lg:min-h-0 flex flex-col min-w-0 lg:overflow-hidden">
         {/* Top Header with subtle blue curved accent */}
-        <header className="relative overflow-hidden bg-white border-b border-gray-200/80 px-4 sm:px-6 py-2.5 shrink-0">
+        <header className="sticky top-0 z-20 lg:static relative overflow-hidden bg-white border-b border-gray-200/80 px-4 sm:px-6 py-2.5 shrink-0">
           {/* Decorative top-right blue wave matching reference */}
           <svg
             viewBox="0 0 360 90"
@@ -861,11 +861,11 @@ export function Phase1Preview({
         </header>
 
         {/* Main Question Body */}
-        <main className="flex-1 min-h-0 px-4 sm:px-6 py-3 sm:py-4 overflow-hidden flex flex-col">
-          <div className="max-w-5xl w-full mx-auto flex-1 min-h-0 flex flex-col gap-3">
+        <main className="flex-1 lg:min-h-0 px-4 sm:px-6 pt-3 pb-2 sm:py-4 lg:overflow-hidden flex flex-col">
+          <div className="max-w-5xl w-full mx-auto flex-1 lg:min-h-0 flex flex-col gap-3">
             {currentQuestion ? (
               <>
-                <section className="flex-1 min-h-0 bg-white border border-gray-200/80 rounded-2xl p-4 sm:p-6 shadow-2xs flex flex-col justify-between gap-3 overflow-y-auto">
+                <section className="flex-1 lg:min-h-0 bg-white border border-gray-200/80 rounded-2xl p-4 sm:p-6 shadow-2xs flex flex-col gap-4 lg:overflow-y-auto overscroll-contain">
                   <div className="space-y-3">
                     {/* Card Top Row: Question X of Y badge + Bookmark */}
                     <div className="flex items-center justify-between gap-3">
@@ -1058,8 +1058,8 @@ export function Phase1Preview({
                   )}
                 </section>
 
-                {/* Bottom Action Bar matching reference */}
-                <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
+                {/* Bottom Action Bar — sticky on mobile so Next/Previous stay reachable while scrolling */}
+                <div className="sticky bottom-0 z-20 lg:static bg-[#f5f6f8]/95 backdrop-blur-xs lg:bg-transparent lg:backdrop-blur-none -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 py-2.5 lg:py-0 border-t border-gray-200/70 lg:border-0 flex flex-wrap items-center justify-between gap-2 shrink-0">
                   <button
                     type="button"
                     disabled={currentIndex === 0}

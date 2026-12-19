@@ -36,10 +36,22 @@ export function AiExplanationDrop({
   const [openKey, setOpenKey] = useState<string | null>(null);
   const [streamState, setStreamState] = useState<StreamState | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
   const isOpen = openKey === questionKey;
   const activeState =
     streamState && streamState.questionKey === questionKey ? streamState : null;
+
+  useEffect(() => {
+    if (isOpen) {
+      window.requestAnimationFrame(() => {
+        containerRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+        });
+      });
+    }
+  }, [isOpen, activeState?.text, activeState?.error]);
 
   useEffect(() => {
     return () => {
@@ -171,7 +183,10 @@ export function AiExplanationDrop({
   };
 
   return (
-    <div className="rounded-xl border border-gray-200/90 bg-white shadow-2xs overflow-hidden">
+    <div
+      ref={containerRef}
+      className="rounded-xl border border-gray-200/90 bg-white shadow-2xs overflow-hidden shrink-0"
+    >
       <button
         type="button"
         onClick={toggleOpen}

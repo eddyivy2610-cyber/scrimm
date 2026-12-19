@@ -757,6 +757,42 @@ export async function prepareAiExplanationStream(input: {
     };
   }
 
+  // Fail fast BEFORE returning a 200 stream when no live AI key is configured in production.
+  // If the question already carries a verified worked solution, serve it cleanly.
+  if (
+    !input.providerStreamFn &&
+    config.provider === "local-preview" &&
+    process.env.NODE_ENV === "production"
+  ) {
+    const storedExplanation = input.question.explanation?.trim();
+    if (storedExplanation) {
+      const correctText = input.question.options[input.question.correctOption];
+      const formatted = [
+        storedExplanation,
+        "",
+        `Verified Answer: Option ${input.question.correctOption} — ${correctText}.`,
+      ].join("\n");
+      const stream = new ReadableStream<Uint8Array>({
+        start(controller) {
+          controller.enqueue(encoder.encode(formatted));
+          controller.close();
+        },
+      });
+      return {
+        cacheHit: true,
+        model: "verified-solution",
+        disagreesWithStored: false,
+        stream,
+      };
+    }
+
+    throw new AiExplainError(
+      "Live AI explanations are not configured on this server yet (missing GEMINI_API_KEY or OPENAI_API_KEY).",
+      503,
+      "AI_NOT_CONFIGURED"
+    );
+  }
+
   const streamFn = input.providerStreamFn ?? defaultProviderStream;
 
   const stream = new ReadableStream<Uint8Array>({
@@ -810,6 +846,18 @@ export async function prepareAiExplanationStream(input: {
 
         controller.close();
       } catch (err) {
+        // If live AI provider fails mid-stream but we have a verified stored explanation, fall back gracefully
+        const storedExplanation = input.question.explanation?.trim();
+        if (emittedLength === 0 && storedExplanation) {
+          const correctText = input.question.options[input.question.correctOption];
+          controller.enqueue(
+            encoder.encode(
+              `${storedExplanation}\n\nVerified Answer: Option ${input.question.correctOption} — ${correctText}.`
+            )
+          );
+          controller.close();
+          return;
+        }
         controller.error(err);
       }
     },
