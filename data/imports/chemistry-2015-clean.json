@@ -1,0 +1,1639 @@
+{
+  "subject": "Chemistry",
+  "year": 2015,
+  "questions": [
+    {
+      "_id": "2015-1",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 1,
+      "topic": "Separation Techniques",
+      "difficulty": "easy",
+      "stem": "The filter in a cigarette reduces the nicotine content by",
+      "options": {
+        "A": "burning",
+        "B": "absorption",
+        "C": "evaporation",
+        "D": "absorption"
+      },
+      "answer": "B",
+      "explanation": "Cigarette filters trap nicotine and tar particles by adsorption/absorption as smoke passes through the porous filter material, not by burning.",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "Duplicate options B and D ('absorption') in PDF; PDF key says A (burning), which is incorrect."
+    },
+    {
+      "_id": "2015-2",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 2,
+      "topic": "Separation Techniques",
+      "difficulty": "easy",
+      "stem": "Which of these requires crystallization most?",
+      "options": {
+        "A": "Drug making",
+        "B": "Cement making",
+        "C": "Paint making",
+        "D": "Perfume making"
+      },
+      "answer": "A",
+      "explanation": "Crystallization is essential in pharmaceutical (drug) manufacturing to obtain pure, solid active ingredients free from impurities.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-3",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 3,
+      "topic": "Metals & Non-Metals",
+      "difficulty": "easy",
+      "stem": "Iron is often galvanized in order to",
+      "options": {
+        "A": "make it more malleable",
+        "B": "remove the impurities in it",
+        "C": "protect it against corrosion",
+        "D": "render it passive"
+      },
+      "answer": "C",
+      "explanation": "Galvanizing coats iron with a layer of zinc, which protects the iron from rusting (corrosion) both as a barrier and by sacrificial protection.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-4",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 4,
+      "topic": "Industrial Chemistry",
+      "difficulty": "medium",
+      "stem": "In the industrial production of $\\text{H}_2$ (from water gas), $\\text{CO}_2$ is removed by",
+      "options": {
+        "A": "washing under pressure",
+        "B": "drying over phosphorus (V) oxide",
+        "C": "passing the mixture into limewater",
+        "D": "using ammoniacal copper (I) chloride"
+      },
+      "answer": "A",
+      "explanation": "In the Bosch process for industrial hydrogen production, carbon (IV) oxide ($\\text{CO}_2$) is removed by dissolving it in water under pressure (washing under pressure).",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Original PDF stem is truncated ('In the industrial production of H2 is removed by (solution)'); restored missing context."
+    },
+    {
+      "_id": "2015-5",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 5,
+      "topic": "Environmental Chemistry",
+      "difficulty": "easy",
+      "stem": "The gas that is most useful in protecting humans against solar radiation is",
+      "options": {
+        "A": "chlorine",
+        "B": "ozone",
+        "C": "carbon (IV) oxide",
+        "D": "hydrogen sulphide"
+      },
+      "answer": "B",
+      "explanation": "Stratospheric ozone ($\\text{O}_3$) absorbs harmful ultraviolet (UV) solar radiation, shielding living organisms on Earth.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR printed 'solar marathon' for 'solar radiation'."
+    },
+    {
+      "_id": "2015-6",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 6,
+      "topic": "Organic Chemistry",
+      "difficulty": "easy",
+      "stem": "Vulcanization involves the removal of",
+      "options": {
+        "A": "a monomer",
+        "B": "the single bond",
+        "C": "the double bond",
+        "D": "a polymer"
+      },
+      "answer": "C",
+      "explanation": "Vulcanization heats natural rubber with sulphur, which breaks the $\\text{C}=\\text{C}$ double bonds to form cross-links between polymer chains.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-7",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 7,
+      "topic": "Electrochemistry",
+      "difficulty": "easy",
+      "stem": "The acid used in the electrolysis of water is dilute",
+      "options": {
+        "A": "$\\text{HNO}_3$",
+        "B": "$\\text{CH}_3\\text{COOH}$",
+        "C": "$\\text{H}_2\\text{SO}_4$",
+        "D": "$\\text{HCl}$"
+      },
+      "answer": "C",
+      "explanation": "Dilute $\\text{H}_2\\text{SO}_4$ increases the conductivity of water without its $\\text{SO}_4^{2-}$ ions being discharged at the anode.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-8",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 8,
+      "topic": "Separation Techniques",
+      "difficulty": "easy",
+      "stem": "A small quantity of solid ammonium chloride ($\\text{NH}_4\\text{Cl}$) is heated gently in a test tube; the solid gradually disappears producing two gases. Later, a white cloudy deposit is observed on the cooler part of the test tube. The ammonium chloride is said to have undergone",
+      "options": {
+        "A": "distillation",
+        "B": "sublimation",
+        "C": "precipitation",
+        "D": "evaporation"
+      },
+      "answer": "B",
+      "explanation": "Ammonium chloride changes directly from solid to gas on heating (thermal dissociation into $\\text{NH}_3$ and $\\text{HCl}$) and recombines as a solid on cooling—a classic example of sublimation.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-9",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 9,
+      "topic": "Acids, Bases & Salts",
+      "difficulty": "easy",
+      "stem": "When a salt loses its water of crystallization to the atmosphere on exposure, the process is said to be",
+      "options": {
+        "A": "efflorescence",
+        "B": "deliquescence",
+        "C": "effervescence",
+        "D": "fluorescence"
+      },
+      "answer": "A",
+      "explanation": "Efflorescence is the spontaneous loss of water of crystallization by a hydrated salt when exposed to the atmosphere.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-10",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 10,
+      "topic": "Atomic Structure",
+      "difficulty": "easy",
+      "stem": "The atomicity of ozone is",
+      "options": {
+        "A": "$1$",
+        "B": "$2$",
+        "C": "$3$",
+        "D": "$4$"
+      },
+      "answer": "C",
+      "explanation": "Ozone has the molecular formula $\\text{O}_3$, meaning each molecule contains $3$ oxygen atoms, so its atomicity is $3$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-11",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 11,
+      "topic": "Periodic Table",
+      "difficulty": "easy",
+      "stem": "Which of the noble gases has the greatest ionization energy?",
+      "options": {
+        "A": "$\\text{He}$",
+        "B": "$\\text{Xe}$",
+        "C": "$\\text{Ar}$",
+        "D": "$\\text{Kr}$"
+      },
+      "answer": "A",
+      "explanation": "Ionization energy decreases down a group as atomic radius and shielding increase. Helium ($\\text{He}$) is at the top of Group 0 and has the highest first ionization energy of all elements.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-12",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 12,
+      "topic": "Chemical Bonding",
+      "difficulty": "easy",
+      "stem": "The weakest attractive force that can be observed between two molecules is",
+      "options": {
+        "A": "ionic",
+        "B": "covalent",
+        "C": "co-ordinate covalent",
+        "D": "van der Waals"
+      },
+      "answer": "D",
+      "explanation": "Van der Waals forces are weak intermolecular attractions between molecules, much weaker than ionic, covalent, or dative bonds.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-13",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 13,
+      "topic": "Metals & Non-Metals",
+      "difficulty": "easy",
+      "stem": "An element used in the production of matches is",
+      "options": {
+        "A": "nitrogen",
+        "B": "aluminium",
+        "C": "copper",
+        "D": "sulphur"
+      },
+      "answer": "D",
+      "explanation": "Sulphur (along with phosphorus compounds) is used in match heads because it ignites easily and sustains combustion.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-14",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 14,
+      "topic": "Atomic Structure",
+      "difficulty": "easy",
+      "stem": "Cathode rays cause an object placed behind a perforated anode to cast a shadow on the screen. This observation shows that the rays",
+      "options": {
+        "A": "are positively charged",
+        "B": "are negatively charged",
+        "C": "have mass",
+        "D": "travel in straight lines"
+      },
+      "answer": "D",
+      "explanation": "Casting a sharp shadow of an opaque object placed in their path demonstrates that cathode rays travel in straight lines.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-15",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 15,
+      "topic": "Electrochemistry",
+      "difficulty": "easy",
+      "stem": "Flow of current in electrolytes is due to the movement of",
+      "options": {
+        "A": "electrons",
+        "B": "holes and electrons",
+        "C": "ions",
+        "D": "charges"
+      },
+      "answer": "C",
+      "explanation": "Electrolytes conduct electricity in molten or aqueous state through the migration of mobile cations and anions (ions).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-16",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 16,
+      "topic": "Organic Chemistry",
+      "difficulty": "easy",
+      "stem": "A suitable reagent for distinguishing between ethanoic acid and ethanol is",
+      "options": {
+        "A": "bromine water",
+        "B": "Fehling's solution",
+        "C": "sodium hydrogen trioxocarbonate (IV)",
+        "D": "ammoniacal silver trioxonitrate (V)"
+      },
+      "answer": "C",
+      "explanation": "Ethanoic acid reacts with $\\text{NaHCO}_3$ to produce brisk effervescence of $\\text{CO}_2$ gas, whereas ethanol does not react.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-17",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 17,
+      "topic": "Atomic Structure",
+      "difficulty": "medium",
+      "stem": "In the discovery of the proton, the instrument used is",
+      "options": {
+        "A": "cathode ray tube",
+        "B": "glass tube and discharge tube",
+        "C": "discharge tube with terminal cathode",
+        "D": "discharge tube with central cathode"
+      },
+      "answer": "D",
+      "explanation": "Goldstein discovered positive rays (protons) using a discharge tube fitted with a perforated central cathode.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR printed 'protein' for 'proton'."
+    },
+    {
+      "_id": "2015-18",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 18,
+      "topic": "Atomic Structure",
+      "difficulty": "easy",
+      "stem": "The above orbital diagram shows the electronic configuration of",
+      "options": {
+        "A": "chlorine",
+        "B": "nitrogen",
+        "C": "calcium",
+        "D": "neon"
+      },
+      "answer": "B",
+      "explanation": "The orbital diagram shows $1s^2 2s^2 2p^3$, a total of $7$ electrons, which corresponds to nitrogen ($Z = 7$).",
+      "imageUrl": "/images/chemistry/2015/2015-18.png",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-19",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 19,
+      "topic": "Metals & Non-Metals",
+      "difficulty": "easy",
+      "stem": "Which of the following metals burns with a brick-red flame?",
+      "options": {
+        "A": "$\\text{Pb}$",
+        "B": "$\\text{Ca}$",
+        "C": "$\\text{Na}$",
+        "D": "$\\text{Mg}$"
+      },
+      "answer": "B",
+      "explanation": "In a flame test, calcium ($\\text{Ca}$) produces a characteristic brick-red flame, while sodium gives golden-yellow.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-20",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 20,
+      "topic": "Organic Chemistry",
+      "difficulty": "easy",
+      "stem": "In the production of soap, concentrated sodium chloride solution is added to",
+      "options": {
+        "A": "increase the solubility of soap",
+        "B": "decrease the solubility of the soap",
+        "C": "saponify the soap",
+        "D": "emulsify the soap"
+      },
+      "answer": "B",
+      "explanation": "Adding concentrated $\\text{NaCl}$ solution ('salting out') decreases the solubility of soap in water via the common-ion effect, causing it to precipitate out.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-21",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 21,
+      "topic": "Organic Chemistry",
+      "difficulty": "easy",
+      "stem": "A liquid that will dissolve fat is",
+      "options": {
+        "A": "hydrochloric acid",
+        "B": "calcium hydroxide",
+        "C": "kerosene",
+        "D": "water"
+      },
+      "answer": "C",
+      "explanation": "Fats are non-polar organic compounds and therefore dissolve in non-polar organic solvents such as kerosene ('like dissolves like').",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-22",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 22,
+      "topic": "Acids, Bases & Salts",
+      "difficulty": "easy",
+      "stem": "Tartaric acid is used industrially to",
+      "options": {
+        "A": "make baking powder",
+        "B": "make fruit juice",
+        "C": "remove rust",
+        "D": "dry substances"
+      },
+      "answer": "A",
+      "explanation": "Tartaric acid (or cream of tartar) is mixed with $\\text{NaHCO}_3$ in baking powder to release $\\text{CO}_2$ gas when moistened.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-23",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 23,
+      "topic": "Gas Laws",
+      "difficulty": "easy",
+      "stem": "$P_1 V_1 = P_2 V_2$ supports",
+      "options": {
+        "A": "Charles's law",
+        "B": "Boyle's law",
+        "C": "Graham's law",
+        "D": "Avogadro's law"
+      },
+      "answer": "B",
+      "explanation": "Boyle's law states that for a fixed mass of gas at constant temperature, pressure is inversely proportional to volume ($PV = \\text{constant}$, or $P_1 V_1 = P_2 V_2$).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-24",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 24,
+      "topic": "Gas Laws",
+      "difficulty": "medium",
+      "stem": "A fixed mass of gas has a volume of $92\\,\\text{cm}^3$ at $3^\\circ\\text{C}$. What will be its volume at $18^\\circ\\text{C}$ if the pressure remains constant?",
+      "options": {
+        "A": "$15.3\\,\\text{cm}^3$",
+        "B": "$87.3\\,\\text{cm}^3$",
+        "C": "$2.0\\,\\text{cm}^3$",
+        "D": "$97.0\\,\\text{cm}^3$"
+      },
+      "answer": "D",
+      "explanation": "Using Charles's law $\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$ with $T_1 = 3 + 273 = 276\\,\\text{K}$ and $T_2 = 18 + 273 = 291\\,\\text{K}$: $V_2 = \\frac{92 \\times 291}{276} = 97.0\\,\\text{cm}^3$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-25",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 25,
+      "topic": "Electrochemistry",
+      "difficulty": "medium",
+      "stem": "Which of the following ions requires the largest quantity of electricity for discharge at an electrode?",
+      "options": {
+        "A": "$2.0\\,\\text{mole of } Q^{3+}$",
+        "B": "$2.5\\,\\text{mole of } R^{2+}$",
+        "C": "$3.0\\,\\text{mole of } T^-$",
+        "D": "$4.0\\,\\text{mole of } Y^-$"
+      },
+      "answer": "A",
+      "explanation": "Quantity of electricity in Faradays is $n \\times \\text{charge}$: $Q^{3+}$ requires $2.0 \\times 3 = 6.0\\,\\text{F}$, $R^{2+}$ requires $2.5 \\times 2 = 5.0\\,\\text{F}$, $T^-$ requires $3.0\\,\\text{F}$, and $Y^-$ requires $4.0\\,\\text{F}$. Thus $2.0\\,\\text{mol of } Q^{3+}$ requires the largest quantity.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR omitted the word 'largest' from the stem."
+    },
+    {
+      "_id": "2015-26",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 26,
+      "topic": "Metals & Non-Metals",
+      "difficulty": "medium",
+      "stem": "Hydrogen can be displaced from a hot alkaline solution by",
+      "options": {
+        "A": "$\\text{Fe}$",
+        "B": "$\\text{Cu}$",
+        "C": "$\\text{Ca}$",
+        "D": "$\\text{Sn}$"
+      },
+      "answer": "D",
+      "explanation": "Amphoteric metals such as $\\text{Zn}$, $\\text{Al}$, and $\\text{Sn}$ react with hot concentrated alkalis to liberate hydrogen gas; $\\text{Fe}$ and $\\text{Cu}$ do not.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says A (Fe), solved answer is D (Sn). Iron does not react with hot alkaline solutions to displace hydrogen."
+    },
+    {
+      "_id": "2015-27",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 27,
+      "topic": "Organic Chemistry",
+      "difficulty": "easy",
+      "stem": "Which of the following types of alkanols undergo oxidation to produce alkanoic acids? I. Primary alkanols II. Secondary alkanols III. Tertiary alkanols",
+      "options": {
+        "A": "I, II and III",
+        "B": "I and II only",
+        "C": "III only",
+        "D": "I only"
+      },
+      "answer": "D",
+      "explanation": "Primary alkanols oxidize to alkanals and then to alkanoic acids; secondary alkanols oxidize to alkanones, and tertiary alkanols resist oxidation.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-28",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 28,
+      "topic": "Atomic Structure",
+      "difficulty": "easy",
+      "stem": "Rare gases are stable because they",
+      "options": {
+        "A": "are monoatomic",
+        "B": "form ions easily",
+        "C": "have duplet or octet electronic configuration in the outermost shells of their atoms",
+        "D": "are volatile gases"
+      },
+      "answer": "C",
+      "explanation": "Noble (rare) gases have completely filled valence shells (duplet for $\\text{He}$, octet for others), making them chemically inert and stable.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR printed 'suitable' for 'stable'."
+    },
+    {
+      "_id": "2015-29",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 29,
+      "topic": "Environmental Chemistry",
+      "difficulty": "easy",
+      "stem": "A major source of oxides of nitrogen is from the burning of",
+      "options": {
+        "A": "coal",
+        "B": "wood",
+        "C": "fuel",
+        "D": "chlorofluorocarbons"
+      },
+      "answer": "A",
+      "explanation": "High-temperature combustion of coal and fossil fuels oxidizes atmospheric nitrogen and nitrogen-containing compounds to form oxides of nitrogen ($\\text{NO}_x$).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR printed 'oxide of oxygen' for 'oxides of nitrogen'."
+    },
+    {
+      "_id": "2015-30",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 30,
+      "topic": "Nuclear Chemistry",
+      "difficulty": "easy",
+      "stem": "Which of the actinides is commonly used as a nuclear fuel?",
+      "options": {
+        "A": "uranium",
+        "B": "palladium",
+        "C": "actinium",
+        "D": "thorium"
+      },
+      "answer": "A",
+      "explanation": "Uranium (specifically $^{235}\\text{U}$) is the most widely used fissile nuclear fuel in nuclear reactors.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR printed 'activities' for 'actinides'."
+    },
+    {
+      "_id": "2015-31",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 31,
+      "topic": "Organic Chemistry",
+      "difficulty": "medium",
+      "stem": "The leachate of a certain ash is used in local soap making because it contains",
+      "options": {
+        "A": "sodium chloride and potassium hydroxide",
+        "B": "sodium hydroxide",
+        "C": "potassium hydroxide",
+        "D": "soluble carbonates and hydrogen carbonates"
+      },
+      "answer": "D",
+      "explanation": "Wood or cocoa-pod ash leachate (potash) is rich in soluble potassium carbonate ($\\text{K}_2\\text{CO}_3$) and hydrogen carbonates, which provide the alkali needed for saponification.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says B (sodium hydroxide), solved answer is D (soluble carbonates and hydrogen carbonates)."
+    },
+    {
+      "_id": "2015-32",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 32,
+      "topic": "Atomic Structure",
+      "difficulty": "easy",
+      "stem": "All these are electromagnetic waves except",
+      "options": {
+        "A": "white light",
+        "B": "photon",
+        "C": "X-ray",
+        "D": "infrared"
+      },
+      "answer": "B",
+      "explanation": "White light, X-rays, and infrared are regions of the electromagnetic spectrum, whereas a photon is a quantum (packet) of electromagnetic energy.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-33",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 33,
+      "topic": "Redox Reactions",
+      "difficulty": "medium",
+      "stem": "In the reaction $\\text{Cu}_2\\text{S}_{(s)} + \\text{O}_{2(g)} \\rightarrow 2\\text{Cu}_{(s)} + \\text{SO}_{2(g)}$, what is the change in oxidation number of copper?",
+      "options": {
+        "A": "$+1$ to $0$",
+        "B": "$0$ to $+2$",
+        "C": "$+2$ to $+1$",
+        "D": "$0$ to $+1$"
+      },
+      "answer": "A",
+      "explanation": "In $\\text{Cu}_2\\text{S}$, sulphur is $-2$ so each $\\text{Cu}$ is $+1$. In elemental $\\text{Cu}_{(s)}$, the oxidation number is $0$. Thus copper changes from $+1$ to $0$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-34",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 34,
+      "topic": "Organic Chemistry",
+      "difficulty": "easy",
+      "stem": "The number of isomers formed by $\\text{C}_6\\text{H}_{14}$ is",
+      "options": {
+        "A": "$4$",
+        "B": "$5$",
+        "C": "$2$",
+        "D": "$3$"
+      },
+      "answer": "B",
+      "explanation": "Hexane ($\\text{C}_6\\text{H}_{14}$) has $5$ structural isomers: $n$-hexane, 2-methylpentane, 3-methylpentane, 2,2-dimethylbutane, and 2,3-dimethylbutane.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-35",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 35,
+      "topic": "Atomic Structure",
+      "difficulty": "easy",
+      "stem": "These are basic particles from which matter can be made except",
+      "options": {
+        "A": "salt",
+        "B": "atom",
+        "C": "ion",
+        "D": "molecule"
+      },
+      "answer": "A",
+      "explanation": "Atoms, ions, and molecules are the fundamental constituent particles of matter; salt is a class of chemical compounds.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-36",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 36,
+      "topic": "Thermodynamics & Kinetics",
+      "difficulty": "easy",
+      "stem": "The energy value of petrol can be determined by a",
+      "options": {
+        "A": "bomb calorimeter",
+        "B": "catalytic cracker",
+        "C": "fractionating column",
+        "D": "thermometer"
+      },
+      "answer": "A",
+      "explanation": "A bomb calorimeter measures the heat of combustion (calorific/energy value) of fuels such as petrol.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says C (fractionating column), solved answer is A (bomb calorimeter)."
+    },
+    {
+      "_id": "2015-37",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 37,
+      "topic": "Stoichiometry",
+      "difficulty": "medium",
+      "stem": "What volume of $0.5\\,\\text{mol}\\,\\text{dm}^{-3}$ $\\text{H}_2\\text{SO}_4$ will exactly neutralize $20\\,\\text{cm}^3$ of $0.1\\,\\text{mol}\\,\\text{dm}^{-3}$ $\\text{NaOH}$ solution?",
+      "options": {
+        "A": "$2.0\\,\\text{cm}^3$",
+        "B": "$5.0\\,\\text{cm}^3$",
+        "C": "$6.8\\,\\text{cm}^3$",
+        "D": "$8.3\\,\\text{cm}^3$"
+      },
+      "answer": "A",
+      "explanation": "From $\\text{H}_2\\text{SO}_4 + 2\\text{NaOH} \\rightarrow \\text{Na}_2\\text{SO}_4 + 2\\text{H}_2\\text{O}$, $\\frac{C_a V_a}{C_b V_b} = \\frac{1}{2} \\Rightarrow \\frac{0.5 V_a}{0.1 \\times 20} = \\frac{1}{2} \\Rightarrow V_a = 2.0\\,\\text{cm}^3$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-38",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 38,
+      "topic": "Stoichiometry",
+      "difficulty": "medium",
+      "stem": "A compound contains $40.0\\%$ carbon, $6.7\\%$ hydrogen and $53.3\\%$ oxygen. If the molar mass of the compound is $180$, find the molecular formula. ($\\text{H} = 1, \\text{C} = 12, \\text{O} = 16$)",
+      "options": {
+        "A": "$\\text{CH}_2\\text{O}$",
+        "B": "$\\text{C}_3\\text{H}_6\\text{O}_3$",
+        "C": "$\\text{C}_6\\text{H}_{12}\\text{O}_6$",
+        "D": "$\\text{C}_6\\text{H}_{12}\\text{O}_3$"
+      },
+      "answer": "C",
+      "explanation": "Mole ratio $\\text{C}:\\text{H}:\\text{O} = \\frac{40}{12}:\\frac{6.7}{1}:\\frac{53.3}{16} \\approx 3.33:6.7:3.33 = 1:2:1$, giving empirical formula $\\text{CH}_2\\text{O}$ (mass $30$). Since $n = \\frac{180}{30} = 6$, the molecular formula is $\\text{C}_6\\text{H}_{12}\\text{O}_6$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-39",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 39,
+      "topic": "Redox Reactions",
+      "difficulty": "easy",
+      "stem": "The oxidation state of $\\text{Cr}$ in $\\text{K}_2\\text{Cr}_2\\text{O}_7$ is",
+      "options": {
+        "A": "$+7$",
+        "B": "$+6$",
+        "C": "$+5$",
+        "D": "$+4$"
+      },
+      "answer": "B",
+      "explanation": "In $\\text{K}_2\\text{Cr}_2\\text{O}_7$, $2(+1) + 2x + 7(-2) = 0 \\Rightarrow 2x - 12 = 0 \\Rightarrow x = +6$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR printed 'or in K2CrO7' for 'Cr in K2Cr2O7'."
+    },
+    {
+      "_id": "2015-40",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 40,
+      "topic": "Periodic Table",
+      "difficulty": "easy",
+      "stem": "The elements that belong to the third period of the periodic table are",
+      "options": {
+        "A": "$\\text{Li, Be, Al and P}$",
+        "B": "$\\text{Na, P, O and Cl}$",
+        "C": "$\\text{B, C, N and O}$",
+        "D": "$\\text{Na, Mg, S and Ar}$"
+      },
+      "answer": "D",
+      "explanation": "Period 3 of the periodic table runs from sodium ($Z=11$) to argon ($Z=18$), which includes $\\text{Na, Mg, S,}$ and $\\text{Ar}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-41",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 41,
+      "topic": "Thermodynamics & Kinetics",
+      "difficulty": "easy",
+      "stem": "When sugar is dissolved in tea, the reaction is accompanied by",
+      "options": {
+        "A": "positive entropy change",
+        "B": "negative entropy change",
+        "C": "no entropy change",
+        "D": "a minimum entropy change"
+      },
+      "answer": "A",
+      "explanation": "Dissolving solid sugar into a liquid disperses its ordered crystal lattice into randomly moving molecules in solution, increasing disorder ($\\Delta S > 0$).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says C (no entropy change), solved answer is A (positive entropy change)."
+    },
+    {
+      "_id": "2015-42",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 42,
+      "topic": "Thermodynamics & Kinetics",
+      "difficulty": "easy",
+      "stem": "$\\text{NH}_{3(g)} + \\text{HCl}_{(g)} \\rightarrow \\text{NH}_4\\text{Cl}_{(s)}$. The entropy change in the system above is",
+      "options": {
+        "A": "positive",
+        "B": "zero",
+        "C": "negative",
+        "D": "intermediate"
+      },
+      "answer": "C",
+      "explanation": "Two gases combine to form a single ordered solid, greatly decreasing randomness, so the entropy change is negative ($\\Delta S < 0$).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-43",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 43,
+      "topic": "Organic Chemistry",
+      "difficulty": "easy",
+      "stem": "Detergents are manufactured with straight hydrocarbon chains to make them",
+      "options": {
+        "A": "soluble",
+        "B": "biodegradable",
+        "C": "cheaper",
+        "D": "foamy"
+      },
+      "answer": "B",
+      "explanation": "Straight-chain alkylbenzenesulphonate detergents are easily broken down by bacteria in sewage, making them biodegradable.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR printed 'strength' for 'straight'."
+    },
+    {
+      "_id": "2015-44",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 44,
+      "topic": "Environmental Chemistry",
+      "difficulty": "easy",
+      "stem": "Which of the following results in the fall of acid rain?",
+      "options": {
+        "A": "oxides of lead",
+        "B": "particulate matter",
+        "C": "oxides of carbon",
+        "D": "gaseous hydrocarbons"
+      },
+      "answer": "C",
+      "explanation": "Among the given options, acidic oxides such as $\\text{CO}_2$ (an oxide of carbon) dissolve in rainwater to form carbonic acid ($\\text{H}_2\\text{CO}_3$).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-45",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 45,
+      "topic": "Acids, Bases & Salts",
+      "difficulty": "easy",
+      "stem": "The furring of kettles is caused by the presence in the water of",
+      "options": {
+        "A": "calcium tetraoxosulphate (VI)",
+        "B": "calcium hydrogentrioxocarbonate (IV)",
+        "C": "calcium hydroxide",
+        "D": "calcium trioxocarbonate (IV)"
+      },
+      "answer": "B",
+      "explanation": "When temporary hard water containing $\\text{Ca(HCO}_3)_2$ is boiled, it decomposes to deposit insoluble $\\text{CaCO}_3$ scale (fur) inside kettles.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR printed 'fuming' for 'furring'."
+    },
+    {
+      "_id": "2015-46",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 46,
+      "topic": "Separation Techniques",
+      "difficulty": "easy",
+      "stem": "A difference between chemical and physical change is that in a chemical change",
+      "options": {
+        "A": "oxygen is consumed",
+        "B": "heat is supplied",
+        "C": "a reversible process occurs",
+        "D": "a new substance is formed"
+      },
+      "answer": "D",
+      "explanation": "A chemical change always results in the formation of one or more new substances with different chemical properties.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-47",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 47,
+      "topic": "Gas Laws",
+      "difficulty": "easy",
+      "stem": "According to the kinetic theory, an increase in temperature causes the kinetic energy of particles to",
+      "options": {
+        "A": "decrease",
+        "B": "increase",
+        "C": "remain constant",
+        "D": "be zero"
+      },
+      "answer": "B",
+      "explanation": "Average kinetic energy of gas particles is directly proportional to absolute temperature ($KE \\propto T$), so increasing temperature increases kinetic energy.",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF OCR printed 'absence in temperature' (corrupted from 'increase in temperature'); PDF key says D, solved answer is B."
+    },
+    {
+      "_id": "2015-48",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 48,
+      "topic": "Chemical Equilibrium",
+      "difficulty": "medium",
+      "stem": "$\\text{PCl}_{5(g)} \\rightleftharpoons \\text{PCl}_{3(g)} + \\text{Cl}_{2(g)}$. In the reaction above, a decrease in pressure will",
+      "options": {
+        "A": "decelerate the reaction",
+        "B": "increase the yield of $\\text{PCl}_3$",
+        "C": "increase the yield of $\\text{PCl}_5$",
+        "D": "accelerate the reaction"
+      },
+      "answer": "B",
+      "explanation": "By Le Chatelier's principle, decreasing pressure shifts the equilibrium toward the side with more moles of gas ($1\\,\\text{mol} \\rightarrow 2\\,\\text{mol}$), increasing the yield of $\\text{PCl}_3$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-49",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 49,
+      "topic": "Acids, Bases & Salts",
+      "difficulty": "easy",
+      "stem": "Which of the following gives a precipitate when treated with $\\text{NaOH}$ solution?",
+      "options": {
+        "A": "$\\text{AlCl}_3$",
+        "B": "$\\text{NH}_4\\text{Cl}$",
+        "C": "$\\text{Na}_2\\text{CO}_3$",
+        "D": "$\\text{CH}_3\\text{COONa}$"
+      },
+      "answer": "A",
+      "explanation": "$\\text{AlCl}_3$ reacts with $\\text{NaOH}$ to form a white gelatinous precipitate of $\\text{Al(OH)}_3$ (soluble in excess $\\text{NaOH}$).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-50",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 50,
+      "topic": "Atomic Structure",
+      "difficulty": "easy",
+      "stem": "The electronic configuration of an element $_{13}X$ in the subsidiary energy levels is",
+      "options": {
+        "A": "$1s^2 2s^2 2p^6 3s^2 3p^1$",
+        "B": "$1s^2 2s^2 2p^4 3p^1 3s^1$",
+        "C": "$1s^2 2s^2 2p^6 3s^2 3p^3$",
+        "D": "$1s^1 2s^2 2p^6 3s^2 3p^4$"
+      },
+      "answer": "A",
+      "explanation": "With atomic number $13$, the electrons fill orbitals in order: $1s^2 2s^2 2p^6 3s^2 3p^1$ ($2 + 2 + 6 + 2 + 1 = 13$).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-51",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 51,
+      "topic": "Metals & Non-Metals",
+      "difficulty": "easy",
+      "stem": "Alloys are best prepared by",
+      "options": {
+        "A": "electroplating",
+        "B": "arc-welding",
+        "C": "reducing a mixture of their metallic oxides",
+        "D": "cooling a molten mixture of the metals"
+      },
+      "answer": "D",
+      "explanation": "Alloys are typically prepared by melting the constituent metals together to form a homogeneous molten mixture and then cooling it to solidify.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR printed 'cooking a molten of the metals' for 'cooling a molten mixture of the metals'."
+    },
+    {
+      "_id": "2015-52",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 52,
+      "topic": "Separation Techniques",
+      "difficulty": "easy",
+      "stem": "In countries where the temperature falls below $273\\,\\text{K}$, salt is always sprinkled on the icy roads in order to",
+      "options": {
+        "A": "lower the melting point of ice",
+        "B": "increase the density of the ice",
+        "C": "make the ice impure",
+        "D": "raise the melting point of the ice"
+      },
+      "answer": "A",
+      "explanation": "Adding an impurity such as salt lowers the freezing/melting point of ice (freezing-point depression), causing the ice to melt below $0^\\circ\\text{C}$.",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR heavily garbled options A and D ('increase the making point office', 'rinse the making point of the ice'); restored standard wording."
+    },
+    {
+      "_id": "2015-53",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 53,
+      "topic": "Stoichiometry",
+      "difficulty": "medium",
+      "stem": "What is the volume of oxygen required to burn $45\\,\\text{cm}^3$ of methane at S.T.P.?",
+      "options": {
+        "A": "$135.0\\,\\text{cm}^3$",
+        "B": "$150.0\\,\\text{cm}^3$",
+        "C": "$45.0\\,\\text{cm}^3$",
+        "D": "$90.0\\,\\text{cm}^3$"
+      },
+      "answer": "D",
+      "explanation": "From $\\text{CH}_{4(g)} + 2\\text{O}_{2(g)} \\rightarrow \\text{CO}_{2(g)} + 2\\text{H}_2\\text{O}_{(l)}$, $1$ volume of $\\text{CH}_4$ requires $2$ volumes of $\\text{O}_2$, so $45\\,\\text{cm}^3$ requires $2 \\times 45 = 90.0\\,\\text{cm}^3$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR printed 'energy' for 'oxygen' and 'mixture' for 'methane'; restored from the PDF's worked solution."
+    },
+    {
+      "_id": "2015-54",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 54,
+      "topic": "Industrial Chemistry",
+      "difficulty": "easy",
+      "stem": "The substance that is used in the steel industry for the removal of carbon, sulphur and phosphorus impurities from pig iron is",
+      "options": {
+        "A": "oxygen",
+        "B": "chlorine",
+        "C": "nitrogen",
+        "D": "hydrogen"
+      },
+      "answer": "A",
+      "explanation": "In the basic oxygen process, pure oxygen is blown through molten pig iron to oxidize carbon, sulphur, and phosphorus impurities into gases or slag.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-55",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 55,
+      "topic": "Organic Chemistry",
+      "difficulty": "easy",
+      "stem": "If glucose is heated with concentrated tetraoxosulphate (VI) acid, it will be dehydrated to",
+      "options": {
+        "A": "carbon",
+        "B": "carbon (IV) oxide",
+        "C": "ethane",
+        "D": "ethanol"
+      },
+      "answer": "A",
+      "explanation": "Concentrated $\\text{H}_2\\text{SO}_4$ is a strong dehydrating agent that removes water from glucose ($\\text{C}_6\\text{H}_{12}\\text{O}_6 \\rightarrow 6\\text{C} + 6\\text{H}_2\\text{O}$), leaving black carbon.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-56",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 56,
+      "topic": "Atomic Structure",
+      "difficulty": "easy",
+      "stem": "Rare gases are stable because they",
+      "options": {
+        "A": "are monoatomic",
+        "B": "form ions easily",
+        "C": "have duplet or octet electronic configuration in the outermost shells of their atoms",
+        "D": "are volatile gases"
+      },
+      "answer": "C",
+      "explanation": "Noble gases possess completely filled valence shells (duplet or octet), giving them high chemical stability.",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Duplicate of Q28 in the PDF."
+    },
+    {
+      "_id": "2015-57",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 57,
+      "topic": "Organic Chemistry",
+      "difficulty": "easy",
+      "stem": "Which of the following compounds can be represented by the molecular formula $\\text{C}_2\\text{H}_6\\text{O}$?",
+      "options": {
+        "A": "propanal",
+        "B": "ethanol",
+        "C": "methanoic acid",
+        "D": "glucose"
+      },
+      "answer": "B",
+      "explanation": "Ethanol ($\\text{CH}_3\\text{CH}_2\\text{OH}$) has the molecular formula $\\text{C}_2\\text{H}_6\\text{O}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-58",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 58,
+      "topic": "Thermodynamics & Kinetics",
+      "difficulty": "easy",
+      "stem": "Two equal bulbs, one containing ammonia and the other one containing another gas, are opened mouth-to-mouth to each other at room temperature. The entropy in the mixture of gases is likely to",
+      "options": {
+        "A": "remain unchanged",
+        "B": "increase",
+        "C": "decrease",
+        "D": "change"
+      },
+      "answer": "B",
+      "explanation": "When two gases diffuse and mix spontaneously into a larger combined volume, the disorder of the system increases, so entropy increases.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says A (remain unchanged), solved answer is B (increase)."
+    },
+    {
+      "_id": "2015-59",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 59,
+      "topic": "Acids, Bases & Salts",
+      "difficulty": "medium",
+      "stem": "What is the $\\text{pH}$ of a $0.001\\,\\text{mol}\\,\\text{dm}^{-3}$ solution of sodium hydroxide?",
+      "options": {
+        "A": "$14$",
+        "B": "$13$",
+        "C": "$12$",
+        "D": "$11$"
+      },
+      "answer": "D",
+      "explanation": "For $0.001\\,\\text{M}$ $\\text{NaOH}$, $[\\text{OH}^-] = 10^{-3}\\,\\text{M}$, so $\\text{pOH} = -\\log(10^{-3}) = 3$. Therefore, $\\text{pH} = 14 - 3 = 11$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-60",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 60,
+      "topic": "Gas Laws",
+      "difficulty": "easy",
+      "stem": "According to the kinetic theory, an increase in temperature causes the kinetic energy of particles to",
+      "options": {
+        "A": "decrease",
+        "B": "increase",
+        "C": "remain constant",
+        "D": "be zero"
+      },
+      "answer": "B",
+      "explanation": "Kinetic energy of particles is directly proportional to absolute temperature, so an increase in temperature increases their kinetic energy.",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "Duplicate of Q47 with corrupted stem ('absence in temperature'); PDF key says C, solved answer is B."
+    },
+    {
+      "_id": "2015-61",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 61,
+      "topic": "Chemical Equilibrium",
+      "difficulty": "medium",
+      "stem": "$\\text{N}_2\\text{O}_{4(g)} \\rightleftharpoons 2\\text{NO}_{2(g)}$. In the endothermic reaction above, more product formation will be favoured by",
+      "options": {
+        "A": "a constant volume",
+        "B": "an increase in pressure",
+        "C": "a decrease in pressure",
+        "D": "a decrease in volume"
+      },
+      "answer": "C",
+      "explanation": "Since $1\\,\\text{mol}$ of $\\text{N}_2\\text{O}_4$ produces $2\\,\\text{mol}$ of $\\text{NO}_2$, a decrease in pressure shifts the equilibrium to the right, favouring more product.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-62",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 62,
+      "topic": "Metals & Non-Metals",
+      "difficulty": "easy",
+      "stem": "Chlorine gas turns damp starch-iodide paper",
+      "options": {
+        "A": "pink",
+        "B": "colourless",
+        "C": "red",
+        "D": "dark blue"
+      },
+      "answer": "D",
+      "explanation": "Chlorine displaces iodine from iodide ions ($\\text{Cl}_2 + 2\\text{I}^- \\rightarrow 2\\text{Cl}^- + \\text{I}_2$), and the liberated iodine reacts with starch to give a dark blue (blue-black) colour.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-63",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 63,
+      "topic": "Atomic Structure",
+      "difficulty": "easy",
+      "stem": "Chlorine consisting of two isotopes of mass numbers $35$ and $37$ in the ratio $3:1$ has an atomic mass of $35.5$. Calculate the relative abundance of the isotope of mass number $37$.",
+      "options": {
+        "A": "$20$",
+        "B": "$25$",
+        "C": "$60$",
+        "D": "$75$"
+      },
+      "answer": "B",
+      "explanation": "In a $3:1$ ratio, the fraction of $^{37}\\text{Cl}$ is $\\frac{1}{3 + 1} = \\frac{1}{4} = 25\\%$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-64",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 64,
+      "topic": "Organic Chemistry",
+      "difficulty": "easy",
+      "stem": "The principal constituent of natural gas is",
+      "options": {
+        "A": "methane",
+        "B": "ethane",
+        "C": "propane",
+        "D": "butane"
+      },
+      "answer": "A",
+      "explanation": "Natural gas consists primarily of methane ($\\text{CH}_4$), typically over $80\\%$ by volume.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-65",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 65,
+      "topic": "Organic Chemistry",
+      "difficulty": "medium",
+      "stem": "One mole of a hydrocarbon contains $36\\,\\text{g}$ of carbon and its vapour density is $20$. The structure of the hydrocarbon is",
+      "options": {
+        "A": "$\\text{CH}_3\\text{C}\\equiv\\text{CH}$",
+        "B": "$\\text{CH}_3\\text{CH}=\\text{CH}_2$",
+        "C": "$\\text{CH}_3\\text{CH}_2\\text{C}\\equiv\\text{CH}$",
+        "D": "$\\text{CH}_3\\text{CH}_2\\text{CH}_3$"
+      },
+      "answer": "A",
+      "explanation": "Molar mass $= 2 \\times \\text{VD} = 2 \\times 20 = 40\\,\\text{g}\\,\\text{mol}^{-1}$. Moles of $\\text{C} = \\frac{36}{12} = 3$ and moles of $\\text{H} = 40 - 36 = 4$, giving $\\text{C}_3\\text{H}_4$, which is propyne ($\\text{CH}_3\\text{C}\\equiv\\text{CH}$).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-66",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 66,
+      "topic": "Electrochemistry",
+      "difficulty": "medium",
+      "stem": "In the electrolysis of $\\text{CuSO}_{4(aq)}$ using platinum electrodes, the reaction at the anode is",
+      "options": {
+        "A": "$4\\text{H}^+ + 4e^- \\rightarrow 2\\text{H}_2$",
+        "B": "$4\\text{OH}^- - 4e^- \\rightarrow 2\\text{H}_2\\text{O} + \\text{O}_2$",
+        "C": "$2\\text{OH}^- - 2e^- \\rightarrow 2\\text{OH}$",
+        "D": "$2\\text{OH}^- + 2\\text{OH} \\rightarrow 2\\text{H}_2\\text{O} + \\text{O}_2$"
+      },
+      "answer": "B",
+      "explanation": "With inert platinum electrodes, $\\text{OH}^-$ ions are preferentially discharged over $\\text{SO}_4^{2-}$ at the anode: $4\\text{OH}^- - 4e^- \\rightarrow 2\\text{H}_2\\text{O} + \\text{O}_2$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-67",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 67,
+      "topic": "Periodic Table",
+      "difficulty": "easy",
+      "stem": "$s$-block elements of the periodic table are made up of",
+      "options": {
+        "A": "groups 1, 2, 3",
+        "B": "groups 1 and 2",
+        "C": "group 3",
+        "D": "groups 3 to 7"
+      },
+      "answer": "B",
+      "explanation": "The $s$-block consists of Group 1 (alkali metals) and Group 2 (alkaline earth metals), whose valence electrons occupy the $s$-orbital.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR printed '5 block' for 's-block'."
+    },
+    {
+      "_id": "2015-68",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 68,
+      "topic": "Redox Reactions",
+      "difficulty": "easy",
+      "stem": "The oxidation state of oxygen in tetraoxosulphate (VI) acid is",
+      "options": {
+        "A": "$-4$",
+        "B": "$-2$",
+        "C": "$+4$",
+        "D": "$-8$"
+      },
+      "answer": "B",
+      "explanation": "In $\\text{H}_2\\text{SO}_4$, oxygen has its standard oxidation state of $-2$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-69",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 69,
+      "topic": "Electrochemistry",
+      "difficulty": "easy",
+      "stem": "In the electrolysis of brine, the anode is",
+      "options": {
+        "A": "platinum",
+        "B": "copper",
+        "C": "zinc",
+        "D": "carbon"
+      },
+      "answer": "D",
+      "explanation": "In the industrial electrolysis of brine (e.g., Kellner-Solvay cell), carbon (graphite) is used as the anode because it resists attack by chlorine gas.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-70",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 70,
+      "topic": "Stoichiometry",
+      "difficulty": "easy",
+      "stem": "Calculate the relative molecular mass of limestone, $\\text{CaCO}_3$. ($\\text{Ca} = 40, \\text{C} = 12, \\text{O} = 16$)",
+      "options": {
+        "A": "$56$",
+        "B": "$100$",
+        "C": "$76$",
+        "D": "$90$"
+      },
+      "answer": "B",
+      "explanation": "$\\text{RMM}(\\text{CaCO}_3) = 40 + 12 + 3(16) = 40 + 12 + 48 = 100$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2015-71",
+      "subject": "Chemistry",
+      "year": 2015,
+      "number": 71,
+      "topic": "Industrial Chemistry",
+      "difficulty": "easy",
+      "stem": "When steam is passed over red-hot carbon, the substances produced are",
+      "options": {
+        "A": "hydrogen and trioxocarbonate (IV) acid",
+        "B": "hydrogen, oxygen and carbon (IV) oxide",
+        "C": "hydrogen and carbon (II) oxide",
+        "D": "hydrogen and carbon (IV) oxide"
+      },
+      "answer": "C",
+      "explanation": "Passing steam over red-hot coke produces water gas: $\\text{C}_{(s)} + \\text{H}_2\\text{O}_{(g)} \\rightarrow \\text{CO}_{(g)} + \\text{H}_{2(g)}$, i.e., carbon (II) oxide and hydrogen.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    }
+  ]
+}
