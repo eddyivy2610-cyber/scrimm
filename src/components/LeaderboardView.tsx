@@ -28,7 +28,7 @@ export function LeaderboardView({
   availableSubjects = ["English", "Mathematics", "Physics", "Chemistry", "Biology"],
   onStartTest,
 }: LeaderboardViewProps) {
-  const [board, setBoard] = useState<LeaderboardBoard>("official");
+  const board: LeaderboardBoard = "official";
   const [category, setCategory] = useState<ExamCategory>("full_mock");
   const [period, setPeriod] = useState<LeaderboardPeriod>("weekly");
   const [subject, setSubject] = useState<string>("all");
@@ -106,49 +106,15 @@ export function LeaderboardView({
           <div className="space-y-3 max-w-xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-[#bfdbfe] text-[11px] font-bold text-[#1d4ed8]">
               <span className="w-2 h-2 rounded-full bg-[#2563eb]" />
-              {board === "official" ? "Official Ranked Standings" : "Personal Best Records"}
+              Official Live Competition Standings
             </div>
             <div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
                 Leaderboard
               </h1>
               <p className="text-xs sm:text-sm text-gray-600 mt-1">
-                {board === "official"
-                  ? "Official rankings from first started ranked examination attempts."
-                  : "Personal Best rankings from highest eligible timed test scores."}
+                Rankings are calculated exclusively from submitted Live Ranked Competition entries. Mock exam scores stay private as your Personal Best.
               </p>
-            </div>
-
-            {/* Sliding Official / Personal Best Selector */}
-            <div className="relative inline-grid grid-cols-2 rounded-full bg-white border border-gray-200 p-1 shadow-2xs w-64">
-              <span
-                aria-hidden="true"
-                className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-[#2563eb] shadow-2xs transition-transform duration-300 ease-out ${
-                  board === "personal_best" ? "translate-x-full" : "translate-x-0"
-                }`}
-              />
-              <button
-                type="button"
-                onClick={() => setBoard("official")}
-                className={`relative z-10 py-1.5 rounded-full text-xs font-bold transition-colors duration-200 cursor-pointer ${
-                  board === "official"
-                    ? "text-white"
-                    : "text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                Official
-              </button>
-              <button
-                type="button"
-                onClick={() => setBoard("personal_best")}
-                className={`relative z-10 py-1.5 rounded-full text-xs font-bold transition-colors duration-200 cursor-pointer ${
-                  board === "personal_best"
-                    ? "text-white"
-                    : "text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                Personal Best
-              </button>
             </div>
           </div>
 

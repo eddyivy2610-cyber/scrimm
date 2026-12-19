@@ -22,7 +22,7 @@ async function DashboardLoader() {
   const [bank, leaderboard, rawAttempts] = await Promise.all([
     getPracticeQuestions({ excludeHashes: hiddenHashes }),
     queryLeaderboard({
-      board: "personal_best",
+      board: "official",
       category: "full_mock",
       period: "weekly",
       viewerUserId: initialUser?.id ?? null,

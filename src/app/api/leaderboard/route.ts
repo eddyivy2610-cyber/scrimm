@@ -52,6 +52,16 @@ export async function GET(request: Request) {
       limit: user ? 50 : 5,
     });
 
+    // Public leaderboards only display Official live ranked exam entries;
+    // Personal Best is strictly private to the signed-in candidate.
+    if (board === "personal_best") {
+      return noStoreJson({
+        ...data,
+        entries: data.currentUserEntry ? [data.currentUserEntry] : [],
+        totalRanked: data.currentUserEntry ? 1 : 0,
+      });
+    }
+
     return noStoreJson(data);
   } catch {
     return noStoreJson(
