@@ -25,6 +25,7 @@ export interface PublicUser {
   fullName: string;
   email: string;
   displayName: string;
+  avatarUrl?: string | null;
   role: UserRole;
   adminRole?: AdminRole | null;
   accountStatus?: AccountStatus;
@@ -110,6 +111,7 @@ function sanitizeDevUser(u: StoredDevUser): PublicUser {
     fullName: u.fullName,
     email: u.email,
     displayName: u.displayName,
+    avatarUrl: u.avatarUrl ?? null,
     role: u.role,
     adminRole: u.adminRole ?? (u.role === "admin" ? "super_admin" : null),
     accountStatus: u.accountStatus ?? "active",
@@ -129,6 +131,7 @@ function sanitizeMongoUser(doc: {
   fullName: string;
   email: string;
   displayName: string;
+  avatarUrl?: string | null;
   role: string;
   adminRole?: string | null;
   accountStatus?: string | null;
@@ -147,6 +150,7 @@ function sanitizeMongoUser(doc: {
     fullName: doc.fullName,
     email: doc.email,
     displayName: doc.displayName,
+    avatarUrl: doc.avatarUrl ?? null,
     role,
     adminRole:
       (doc.adminRole as AdminRole | null) ??
@@ -482,6 +486,7 @@ export async function updateUserProfile(
   userId: string,
   updates: {
     displayName?: string;
+    avatarUrl?: string | null;
     phone?: string;
     field?: StudyField | null;
     subjectCombination?: string[];

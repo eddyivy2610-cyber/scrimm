@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import type { PublicUser, StudyField } from "@/lib/user-store";
 
 interface ProfileFormProps {
@@ -26,6 +26,11 @@ export function ProfileForm({
   submitLabel = "Save Profile",
 }: ProfileFormProps) {
   const [displayName, setDisplayName] = useState(user.displayName);
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(
+    user.avatarUrl ?? null
+  );
+  const [avatarUploading, setAvatarUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [phone, setPhone] = useState(user.phone ?? "");
   const [field, setField] = useState<StudyField | "">(user.field ?? "");
   const [extras, setExtras] = useState<string[]>(() =>
@@ -54,6 +59,80 @@ export function ProfileForm({
       if (prev.length >= MAX_SUBJECTS - 1) return prev;
       return [...prev, subj];
     });
+  };
+
+  const initials = useMemo(() => {
+    const parts = (displayName || user.fullName || "U")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+    if (parts.length === 0) return "U";
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+  }, [displayName, user.fullName]);
+
+  const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+
+    setError(null);
+    setSavedNotice(null);
+
+    if (file.size > 3 * 1024 * 1024) {
+      setError("Avatar image must be smaller than 3 MB.");
+      return;
+    }
+
+    setAvatarUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      const res = await fetch("/api/profile/avatar", {
+        method: "POST",
+        body: formData,
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        user?: PublicUser;
+        avatarUrl?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.user) {
+        setError(data.error ?? "Unable to upload avatar image.");
+        return;
+      }
+      setAvatarUrl(data.avatarUrl ?? data.user.avatarUrl ?? null);
+      setSavedNotice("Profile photo updated.");
+      onSaved?.(data.user);
+    } catch {
+      setError("Network error while uploading avatar.");
+    } finally {
+      setAvatarUploading(false);
+    }
+  };
+
+  const handleRemoveAvatar = async () => {
+    setError(null);
+    setSavedNotice(null);
+    setAvatarUploading(true);
+    try {
+      const res = await fetch("/api/profile/avatar", { method: "DELETE" });
+      const data = (await res.json().catch(() => ({}))) as {
+        user?: PublicUser;
+        error?: string;
+      };
+      if (!res.ok || !data.user) {
+        setError(data.error ?? "Unable to remove avatar.");
+        return;
+      }
+      setAvatarUrl(null);
+      setSavedNotice("Profile photo removed.");
+      onSaved?.(data.user);
+    } catch {
+      setError("Network error while removing avatar.");
+    } finally {
+      setAvatarUploading(false);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -121,6 +200,60 @@ export function ProfileForm({
           {savedNotice}
         </div>
       )}
+
+      {/* Profile Avatar Upload */}
+      <div className="flex flex-wrap items-center gap-4 p-4 rounded-2xl bg-gray-50/90 border border-gray-200/80">
+        <div className="w-16 h-16 rounded-full bg-[#1e3a8a] text-white text-lg font-extrabold flex items-center justify-center overflow-hidden shrink-0 ring-2 ring-white shadow-xs">
+          {avatarUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={avatarUrl}
+              alt={`${displayName || user.fullName} avatar`}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <span>{initials}</span>
+          )}
+        </div>
+
+        <div className="flex-1 min-w-[180px] space-y-1">
+          <div className="text-xs font-bold text-gray-900">Profile Photo</div>
+          <p className="text-[11px] text-gray-500">
+            JPG, PNG, WebP, or GIF up to 3 MB. Saved securely to Cloudinary.
+          </p>
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              onChange={handleAvatarChange}
+              className="hidden"
+            />
+            <button
+              type="button"
+              disabled={avatarUploading}
+              onClick={() => fileInputRef.current?.click()}
+              className="px-3.5 py-1.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-50 text-white text-xs font-bold transition-colors cursor-pointer"
+            >
+              {avatarUploading
+                ? "Uploading..."
+                : avatarUrl
+                  ? "Change Photo"
+                  : "Upload Photo"}
+            </button>
+            {avatarUrl && (
+              <button
+                type="button"
+                disabled={avatarUploading}
+                onClick={() => void handleRemoveAvatar()}
+                className="px-3 py-1.5 rounded-full border border-gray-200 bg-white hover:bg-red-50 hover:border-red-200 hover:text-red-700 text-xs font-semibold text-gray-600 transition-colors cursor-pointer disabled:opacity-50"
+              >
+                Remove
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <label className="block space-y-1.5">

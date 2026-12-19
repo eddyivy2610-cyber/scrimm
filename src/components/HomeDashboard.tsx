@@ -949,8 +949,17 @@ export function HomeDashboard({
                     onClick={() => setProfileMenuOpen((v) => !v)}
                     className="flex items-center gap-2 cursor-pointer rounded-full pl-1 pr-2 py-1 hover:bg-gray-100 transition-colors"
                   >
-                    <div className="w-9 h-9 rounded-full bg-[#1e3a8a] text-white text-xs font-bold flex items-center justify-center">
-                      {getUserInitials(user.displayName || user.fullName)}
+                    <div className="w-9 h-9 rounded-full bg-[#1e3a8a] text-white text-xs font-bold flex items-center justify-center overflow-hidden shrink-0">
+                      {user.avatarUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={user.avatarUrl}
+                          alt={user.displayName}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        getUserInitials(user.displayName || user.fullName)
+                      )}
                     </div>
                     <span className="text-xs font-semibold text-gray-800 hidden sm:inline">
                       {user.displayName}

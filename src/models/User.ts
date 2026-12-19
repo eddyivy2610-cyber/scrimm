@@ -25,6 +25,11 @@ const UserSchema = new Schema(
       required: true,
       trim: true,
     },
+    avatarUrl: {
+      type: String,
+      default: null,
+      trim: true,
+    },
     role: {
       type: String,
       enum: ["candidate", "admin"],
