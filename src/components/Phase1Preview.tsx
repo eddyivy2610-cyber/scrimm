@@ -64,6 +64,8 @@ interface Phase1PreviewProps {
   initialSubject?: string;
   initialQuestionIndex?: number;
   initialMode?: "test" | "practice" | "review";
+  isRankedExam?: boolean;
+  candidateLabel?: string;
   fieldLabel?: string;
   isAuthenticated?: boolean;
   initialBookmarkedKeys?: string[];
@@ -95,6 +97,8 @@ export function Phase1Preview({
   initialSubject,
   initialQuestionIndex = 0,
   initialMode = "test",
+  isRankedExam = false,
+  candidateLabel,
   fieldLabel,
   isAuthenticated = false,
   initialBookmarkedKeys,
@@ -147,6 +151,15 @@ export function Phase1Preview({
   >("idle");
   const [submitting, setSubmitting] = useState(false);
   const [sessionConflict, setSessionConflict] = useState<string | null>(null);
+  const [proctorBlur, setProctorBlur] = useState(false);
+  const [tabSwitchCount, setTabSwitchCount] = useState(0);
+  const [proctorNotice, setProctorNotice] = useState<string | null>(null);
+  const isRankedLive = sessionMode === "test" && isRankedExam;
+  const watermarkText = useMemo(() => {
+    const label = candidateLabel?.trim() || "Scrimm Candidate";
+    const shortId = attemptId ? attemptId.slice(-6).toUpperCase() : "RANKED";
+    return `${label} · #${shortId}`;
+  }, [candidateLabel, attemptId]);
   const [feedbackByHash, setFeedbackByHash] = useState<
     Record<string, PracticeFeedback>
   >({});
@@ -290,6 +303,81 @@ export function Phase1Preview({
     window.addEventListener("online", onOnline);
     return () => window.removeEventListener("online", onOnline);
   }, [attemptId, sessionToken, sessionMode, onExamSubmitted]);
+
+  // Anti-cheat deterrents strictly for live Ranked / Leaderboard exams (never for regular mocks or review)
+  useEffect(() => {
+    if (!isRankedLive) return;
+
+    const triggerNotice = (msg: string) => {
+      setProctorNotice(msg);
+      window.setTimeout(() => {
+        setProctorNotice((curr) => (curr === msg ? null : curr));
+      }, 4500);
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        setProctorBlur(true);
+        setTabSwitchCount((c) => {
+          const next = c + 1;
+          triggerNotice(
+            `Tab switch detected (${next}). Leaving the exam screen during a ranked exam is logged.`
+          );
+          return next;
+        });
+      } else {
+        setProctorBlur(false);
+      }
+    };
+
+    const handleWindowBlur = () => {
+      setProctorBlur(true);
+    };
+
+    const handleWindowFocus = () => {
+      setProctorBlur(false);
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const key = e.key.toLowerCase();
+      const mod = e.ctrlKey || e.metaKey;
+      const isBlockedShortcut =
+        e.key === "PrintScreen" ||
+        e.key === "F12" ||
+        (mod && (key === "c" || key === "p" || key === "s" || key === "u")) ||
+        (mod && e.shiftKey && (key === "i" || key === "j" || key === "s"));
+
+      if (isBlockedShortcut) {
+        e.preventDefault();
+        triggerNotice(
+          "Copying, printing, and screen-capture shortcuts are disabled during live ranked exams."
+        );
+      }
+    };
+
+    const blockEvent = (e: Event) => {
+      e.preventDefault();
+      triggerNotice("Copying is disabled during live ranked exams.");
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("blur", handleWindowBlur);
+    window.addEventListener("focus", handleWindowFocus);
+    window.addEventListener("keydown", handleKeyDown, true);
+    document.addEventListener("copy", blockEvent);
+    document.addEventListener("cut", blockEvent);
+    document.addEventListener("contextmenu", blockEvent);
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("blur", handleWindowBlur);
+      window.removeEventListener("focus", handleWindowFocus);
+      window.removeEventListener("keydown", handleKeyDown, true);
+      document.removeEventListener("copy", blockEvent);
+      document.removeEventListener("cut", blockEvent);
+      document.removeEventListener("contextmenu", blockEvent);
+    };
+  }, [isRankedLive]);
 
   const isLowTime = isLowTimeRemaining(secondsLeft);
   const formattedTime = formatTimeRemaining(secondsLeft);
@@ -872,7 +960,38 @@ export function Phase1Preview({
           <div className="max-w-5xl w-full mx-auto flex-1 lg:min-h-0 flex flex-col gap-3">
             {currentQuestion ? (
               <>
-                <section className="flex-1 lg:min-h-0 bg-white border border-gray-200/80 rounded-2xl p-4 sm:p-6 shadow-2xs flex flex-col gap-4 lg:overflow-y-auto overscroll-contain">
+                {isRankedLive && (proctorNotice || tabSwitchCount > 0) && (
+                  <div className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs font-semibold text-amber-900 flex items-center justify-between gap-2 shrink-0">
+                    <span>
+                      {proctorNotice ??
+                        `Ranked Exam Protection Active · Tab switches recorded: ${tabSwitchCount}`}
+                    </span>
+                    <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold shrink-0">
+                      Protected
+                    </span>
+                  </div>
+                )}
+
+                <section
+                  className={`relative flex-1 lg:min-h-0 bg-white border border-gray-200/80 rounded-2xl p-4 sm:p-6 shadow-2xs flex flex-col gap-4 lg:overflow-y-auto overscroll-contain transition-[filter] duration-150 ${
+                    isRankedLive ? "select-none" : ""
+                  } ${isRankedLive && proctorBlur ? "blur-md" : ""}`}
+                >
+                  {isRankedLive && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl z-0 flex flex-wrap items-center justify-around gap-10 opacity-[0.045] -rotate-12"
+                    >
+                      {Array.from({ length: 6 }).map((_, idx) => (
+                        <span
+                          key={idx}
+                          className="text-sm sm:text-base font-extrabold tracking-wider text-gray-900 whitespace-nowrap"
+                        >
+                          {watermarkText}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                   <div className="space-y-3">
                     {/* Card Top Row: Question X of Y badge + Bookmark */}
                     <div className="flex items-center justify-between gap-3">

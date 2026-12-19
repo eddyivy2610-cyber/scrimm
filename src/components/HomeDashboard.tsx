@@ -48,6 +48,7 @@ interface HomeDashboardProps {
 
 interface ActiveServerExam {
   attemptId: string;
+  mode?: "mock" | "ranked";
   sessionToken?: string;
   deadlineAt?: string;
   subjects: string[];
@@ -236,6 +237,7 @@ export function HomeDashboard({
       const orderedSubjs = data.subjects ?? selection.subjects;
       setActiveExam({
         attemptId: data.attemptId,
+        mode: "mock",
         sessionToken: data.sessionToken,
         deadlineAt: data.deadlineAt,
         subjects: orderedSubjs,
@@ -311,6 +313,7 @@ export function HomeDashboard({
         setExamEndedLoading(false);
         setActiveExam({
           attemptId: data.attempt.id,
+          mode: data.attempt.mode,
           sessionToken: data.attempt.sessionToken,
           deadlineAt: data.attempt.deadlineAt,
           subjects: orderedSubjs,
@@ -344,6 +347,7 @@ export function HomeDashboard({
       setSelectedResult(summary);
       setActiveExam({
         attemptId: data.attempt.id,
+        mode: data.attempt.mode,
         subjects: orderedSubjs,
         questionsBySubject: grouped,
         savedAnswers: data.attempt.answers ?? {},
@@ -562,6 +566,8 @@ export function HomeDashboard({
           initialSubject={selectedSubject}
           initialQuestionIndex={selectedQuestionIndex}
           initialMode={testMode}
+          isRankedExam={activeExam?.mode === "ranked"}
+          candidateLabel={user?.displayName || user?.fullName}
           fieldLabel={examFieldLabel}
           isAuthenticated={Boolean(user)}
           initialBookmarkedKeys={user ? bookmarks : []}
