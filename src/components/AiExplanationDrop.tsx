@@ -176,10 +176,8 @@ export function AiExplanationDrop({
       setOpenKey(null);
       return;
     }
+    // Expand only — never auto-fetch AI in the background; wait for explicit button click
     setOpenKey(questionKey);
-    if (isAuthenticated && !activeState?.text && !activeState?.streaming) {
-      void fetchExplanation();
-    }
   };
 
   return (
@@ -222,7 +220,7 @@ export function AiExplanationDrop({
           </div>
           <p className="text-xs text-gray-500 truncate">
             {isAuthenticated
-              ? "Tap to stream a step-by-step explanation for this question..."
+              ? "Open to view worked solution or request an AI step-by-step breakdown..."
               : "Sign in to view step-by-step AI explanations..."}
           </p>
         </div>
@@ -285,10 +283,35 @@ export function AiExplanationDrop({
                 />
               )}
             </div>
-          ) : (
+          ) : activeState?.streaming ? (
             <div className="flex items-center gap-2 text-xs text-[#2563eb] font-medium">
               <span className="w-2 h-2 rounded-full bg-[#2563eb] animate-ping" />
               Generating step-by-step explanation...
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {explanationText && (
+                <div className="space-y-1 text-gray-700">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+                    Worked Solution
+                  </div>
+                  <MathText text={explanationText} />
+                </div>
+              )}
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <span className="text-xs text-gray-600">
+                  {explanationText
+                    ? "Need a deeper step-by-step walkthrough?"
+                    : "Click below to generate a step-by-step Math explanation."}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void fetchExplanation()}
+                  className="px-3.5 py-1.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-semibold cursor-pointer shrink-0"
+                >
+                  Explain with AI
+                </button>
+              </div>
             </div>
           )}
         </div>

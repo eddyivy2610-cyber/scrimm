@@ -1254,23 +1254,47 @@ export function Phase1Preview({
                       </div>
                     )}
 
-                  {/* AI Explanation dropdown — strictly Review or post-answer Practice feedback, never in live mock/test */}
+                  {/* AI Explanation dropdown — Mathematics only, strictly on explicit action in Review or post-answer Practice */}
                   {(sessionMode === "review" ||
                     (sessionMode === "practice" &&
-                      Boolean(feedbackByHash[currentQuestion.sourceHash]))) && (
-                    <AiExplanationDrop
-                      questionKey={currentQuestion.sourceHash}
-                      context={sessionMode === "review" ? "review" : "practice"}
-                      attemptId={attemptId}
-                      isAuthenticated={isAuthenticated}
-                      explanationText={
-                        feedbackByHash[currentQuestion.sourceHash]?.explanation ||
+                      Boolean(feedbackByHash[currentQuestion.sourceHash]))) &&
+                    (() => {
+                      const storedExplanation =
+                        feedbackByHash[currentQuestion.sourceHash]
+                          ?.explanation ||
                         reviewAnswersMap?.[currentQuestion.sourceHash]
                           ?.explanation ||
-                        undefined
+                        undefined;
+                      const isMathSubject = currentQuestion.subject
+                        .trim()
+                        .toLowerCase()
+                        .includes("math");
+
+                      if (isMathSubject) {
+                        return (
+                          <AiExplanationDrop
+                            questionKey={currentQuestion.sourceHash}
+                            context={
+                              sessionMode === "review" ? "review" : "practice"
+                            }
+                            attemptId={attemptId}
+                            isAuthenticated={isAuthenticated}
+                            explanationText={storedExplanation}
+                          />
+                        );
                       }
-                    />
-                  )}
+
+                      if (!storedExplanation) return null;
+
+                      return (
+                        <div className="rounded-xl border border-gray-200/90 bg-[#f8fbff] px-4 py-3 text-xs sm:text-sm text-gray-700 leading-relaxed space-y-1 shrink-0">
+                          <div className="text-[11px] font-bold uppercase tracking-wide text-[#2563eb]">
+                            Explanation
+                          </div>
+                          <MathText text={storedExplanation} />
+                        </div>
+                      );
+                    })()}
                 </section>
 
                 {/* Bottom Action Bar — sticky on mobile so Next/Previous stay reachable while scrolling */}

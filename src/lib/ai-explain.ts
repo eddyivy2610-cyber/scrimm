@@ -228,9 +228,14 @@ export function parseAiSuggestedOption(rawText: string): {
   return { cleanText, suggestedOption };
 }
 
+export function isAiExplainSupportedSubject(subject: string): boolean {
+  return subject.trim().toLowerCase().includes("math");
+}
+
 /**
  * Enforces that AI explanations are NEVER available during active mocks,
- * active/open ranked exams, or for questions reserved in upcoming ranked exams.
+ * active/open ranked exams, for questions reserved in upcoming ranked exams,
+ * or for non-Mathematics subjects.
  */
 export async function verifyExplainAccess(input: {
   userId: string;
@@ -292,6 +297,14 @@ export async function verifyExplainAccess(input: {
 
   if (questions.length === 0) {
     throw new AiExplainError("Question not found.", 404, "QUESTION_NOT_FOUND");
+  }
+
+  if (!isAiExplainSupportedSubject(questions[0].subject)) {
+    throw new AiExplainError(
+      "AI explanations are currently available for Mathematics questions only.",
+      403,
+      "AI_SUBJECT_UNSUPPORTED"
+    );
   }
 
   return questions[0];

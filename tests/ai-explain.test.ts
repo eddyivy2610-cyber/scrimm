@@ -87,7 +87,13 @@ describe("Phase 4: Live Streaming AI Explanations, Caching, Rate Limits & Disagr
       subjects: ["English", "Mathematics"],
       nowMs,
     });
-    const mockHash = mock.questions[0].sourceHash;
+    const mockMathQ = mock.questions.find((q) =>
+      q.subject.toLowerCase().includes("math")
+    )!;
+    const mockEnglishQ = mock.questions.find(
+      (q) => !q.subject.toLowerCase().includes("math")
+    )!;
+    const mockHash = mockMathQ.sourceHash;
 
     await expect(
       verifyExplainAccess({
@@ -110,6 +116,16 @@ describe("Phase 4: Live Streaming AI Explanations, Caching, Rate Limits & Disagr
       attemptId: mock.attempt.id,
     });
     expect(unlockedMockQ.sourceHash).toBe(mockHash);
+
+    // Non-Mathematics questions are blocked from AI explanations
+    await expect(
+      verifyExplainAccess({
+        userId: "u-1",
+        sourceHash: mockEnglishQ.sourceHash,
+        context: "review",
+        attemptId: mock.attempt.id,
+      })
+    ).rejects.toMatchObject({ status: 403, code: "AI_SUBJECT_UNSUPPORTED" });
 
     // 3. Blocked for open ranked exam questions (both in practice and even after student submits, until exam closes)
     const { exam } = await createRankedExamWithWindows({
