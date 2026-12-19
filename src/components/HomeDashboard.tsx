@@ -95,6 +95,16 @@ export function HomeDashboard({
     subjects[0] ?? "English"
   );
   const [selectedQuestionIndex, setSelectedQuestionIndex] = useState<number>(0);
+  const [heroSlide, setHeroSlide] = useState<0 | 1>(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+
+  useEffect(() => {
+    if (section !== "home" || heroPaused) return;
+    const id = window.setInterval(() => {
+      setHeroSlide((prev) => (prev === 0 ? 1 : 0));
+    }, 7000);
+    return () => window.clearInterval(id);
+  }, [section, heroPaused]);
   const [examSubjects, setExamSubjects] = useState<string[]>(subjects);
   const [examFieldLabel, setExamFieldLabel] = useState<string | undefined>(
     undefined
@@ -1049,111 +1059,234 @@ export function HomeDashboard({
                   </section>
                 )}
 
-                {/* Hero Banner */}
+                {/* Hero Banner Carousel (Practice + Live Competitions) */}
                 <section
-                  className="relative overflow-hidden rounded-2xl px-6 sm:px-10 py-7 sm:py-8 shadow-xs border border-[#bfdbfe]/80"
+                  onMouseEnter={() => setHeroPaused(true)}
+                  onMouseLeave={() => setHeroPaused(false)}
+                  className="relative overflow-hidden rounded-2xl shadow-xs border border-[#bfdbfe]/80 transition-all duration-500"
                   style={{
                     background:
-                      "linear-gradient(115deg, #f0f7ff 0%, #dbeafe 58%, #bfdbfe 100%)",
+                      heroSlide === 0
+                        ? "linear-gradient(115deg, #f0f7ff 0%, #dbeafe 58%, #bfdbfe 100%)"
+                        : "linear-gradient(115deg, #eef2ff 0%, #dbeafe 55%, #c7d2fe 100%)",
                   }}
                 >
-                  <div className="relative z-10 max-w-lg space-y-3">
-                    <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900">
-                      {user
-                        ? `Hello ${getFirstName(user.fullName, user.displayName)}, ready for your next challenge?`
-                        : "Welcome to Scrimm Educational"}
-                    </h1>
-                    <p className="text-sm sm:text-base text-gray-700">
-                      Let&apos;s get you ready for your next exam.
-                    </p>
-                    <div className="pt-1">
-                      <button
-                        type="button"
-                        onClick={openMockSetup}
-                        className="inline-flex items-center gap-2 bg-[#2563eb] hover:bg-[#1d4ed8] transition-colors text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-full shadow-xs cursor-pointer"
-                      >
-                        <span>Start a Practice Test</span>
-                        <span aria-hidden="true">›</span>
-                      </button>
-                    </div>
-                  </div>
+                  <div className="relative px-6 sm:px-10 py-7 sm:py-8 min-h-[196px] flex items-center">
+                    {heroSlide === 0 ? (
+                      <>
+                        <div
+                          key="hero-slide-practice"
+                          className="relative z-10 max-w-lg space-y-3 animate-fade-up"
+                        >
+                          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900">
+                            {user
+                              ? `Hello ${getFirstName(user.fullName, user.displayName)}, ready for your next challenge?`
+                              : "Welcome to Scrimm Educational"}
+                          </h1>
+                          <p className="text-sm sm:text-base text-gray-700">
+                            Let&apos;s get you ready for your next exam.
+                          </p>
+                          <div className="pt-1">
+                            <button
+                              type="button"
+                              onClick={openMockSetup}
+                              className="inline-flex items-center gap-2 bg-[#2563eb] hover:bg-[#1d4ed8] transition-colors text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-full shadow-xs cursor-pointer"
+                            >
+                              <span>Start a Practice Test</span>
+                              <span aria-hidden="true">›</span>
+                            </button>
+                          </div>
+                        </div>
 
-                  {/* Checklist & Pencil Illustration */}
-                  <div className="hidden md:block absolute right-8 lg:right-14 top-1/2 -translate-y-1/2 pointer-events-none">
-                    <svg
-                      viewBox="0 0 240 165"
-                      className="w-56 h-36"
-                      aria-hidden="true"
-                    >
-                      {/* Spark lines */}
-                      <path
-                        d="M28 56 L12 44 M24 72 L6 72 M32 88 L16 100"
-                        stroke="#3b82f6"
-                        strokeWidth="4.5"
-                        strokeLinecap="round"
-                      />
-                      {/* Checklist Card */}
-                      <g transform="rotate(8 135 82)">
-                        <rect
-                          x="68"
-                          y="14"
-                          width="124"
-                          height="140"
-                          rx="12"
-                          fill="#ffffff"
-                          opacity="0.96"
-                        />
-                        {[36, 70, 104].map((y, idx) => (
-                          <g key={y}>
-                            <rect
-                              x="84"
-                              y={y}
-                              width="20"
-                              height="20"
-                              rx="4"
-                              fill="#dbeafe"
+                        {/* Checklist & Pencil Illustration */}
+                        <div className="hidden md:block absolute right-8 lg:right-14 top-1/2 -translate-y-1/2 pointer-events-none">
+                          <svg
+                            viewBox="0 0 240 165"
+                            className="w-56 h-36"
+                            aria-hidden="true"
+                          >
+                            {/* Spark lines */}
+                            <path
+                              d="M28 56 L12 44 M24 72 L6 72 M32 88 L16 100"
+                              stroke="#3b82f6"
+                              strokeWidth="4.5"
+                              strokeLinecap="round"
+                            />
+                            {/* Checklist Card */}
+                            <g transform="rotate(8 135 82)">
+                              <rect
+                                x="68"
+                                y="14"
+                                width="124"
+                                height="140"
+                                rx="12"
+                                fill="#ffffff"
+                                opacity="0.96"
+                              />
+                              {[36, 70, 104].map((y, idx) => (
+                                <g key={y}>
+                                  <rect
+                                    x="84"
+                                    y={y}
+                                    width="20"
+                                    height="20"
+                                    rx="4"
+                                    fill="#dbeafe"
+                                  />
+                                  <path
+                                    d={`M89 ${y + 10} l4 4 l7 -8`}
+                                    fill="none"
+                                    stroke="#1d4ed8"
+                                    strokeWidth="2.8"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                  />
+                                  <rect
+                                    x="114"
+                                    y={y + 6}
+                                    width={idx === 1 ? 58 : 64}
+                                    height="7"
+                                    rx="3.5"
+                                    fill="#e5e7eb"
+                                  />
+                                </g>
+                              ))}
+                            </g>
+                            {/* Pencil */}
+                            <g transform="rotate(-44 190 95)">
+                              <rect
+                                x="145"
+                                y="84"
+                                width="74"
+                                height="15"
+                                rx="3"
+                                fill="#2563eb"
+                              />
+                              <rect
+                                x="212"
+                                y="84"
+                                width="14"
+                                height="15"
+                                rx="2"
+                                fill="#1e293b"
+                              />
+                              <polygon points="145,84 130,91.5 145,99" fill="#bfdbfe" />
+                              <polygon points="135,89 130,91.5 135,94" fill="#1e293b" />
+                            </g>
+                          </svg>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div
+                          key="hero-slide-live"
+                          className="relative z-10 max-w-lg space-y-3 animate-fade-up"
+                        >
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#bfdbfe] text-[#1d4ed8] text-[11px] font-extrabold tracking-wide uppercase">
+                            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                            Live Competitions
+                          </span>
+                          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900">
+                            Challenge other candidates for the best scores
+                          </h1>
+                          <p className="text-sm sm:text-base text-gray-700">
+                            Join timed live sittings, compete across overall &amp; subject leaderboards, and see how you rank.
+                          </p>
+                          <div className="pt-1">
+                            <button
+                              type="button"
+                              onClick={() => setSection("leaderboard")}
+                              className="inline-flex items-center gap-2 bg-[#1d4ed8] hover:bg-[#1e40af] transition-colors text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-full shadow-xs cursor-pointer"
+                            >
+                              <span>Explore Live Competitions</span>
+                              <span aria-hidden="true">›</span>
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* Trophy & Podium Illustration */}
+                        <div className="hidden md:block absolute right-8 lg:right-14 top-1/2 -translate-y-1/2 pointer-events-none">
+                          <svg
+                            viewBox="0 0 240 165"
+                            className="w-56 h-36"
+                            aria-hidden="true"
+                          >
+                            {/* Spark accents */}
+                            <path
+                              d="M36 46 L22 36 M32 68 L14 68 M206 42 L220 32"
+                              stroke="#4f46e5"
+                              strokeWidth="4"
+                              strokeLinecap="round"
+                              opacity="0.7"
+                            />
+                            {/* Podium steps */}
+                            <rect x="44" y="106" width="44" height="44" rx="8" fill="#ffffff" opacity="0.9" />
+                            <rect x="96" y="88" width="48" height="62" rx="8" fill="#ffffff" />
+                            <rect x="152" y="114" width="44" height="36" rx="8" fill="#ffffff" opacity="0.85" />
+                            <text x="66" y="133" textAnchor="middle" fill="#64748b" fontSize="14" fontWeight="800">2</text>
+                            <text x="120" y="122" textAnchor="middle" fill="#1d4ed8" fontSize="16" fontWeight="900">1</text>
+                            <text x="174" y="137" textAnchor="middle" fill="#64748b" fontSize="14" fontWeight="800">3</text>
+                            {/* Trophy */}
+                            <path
+                              d="M100 32 h40 v20 a20 20 0 0 1 -40 0 Z"
+                              fill="#2563eb"
                             />
                             <path
-                              d={`M89 ${y + 10} l4 4 l7 -8`}
+                              d="M100 38 h-10 v8 a10 10 0 0 0 10 10 M140 38 h10 v8 a10 10 0 0 1 -10 10"
                               fill="none"
                               stroke="#1d4ed8"
-                              strokeWidth="2.8"
+                              strokeWidth="4"
                               strokeLinecap="round"
-                              strokeLinejoin="round"
                             />
-                            <rect
-                              x="114"
-                              y={y + 6}
-                              width={idx === 1 ? 58 : 64}
-                              height="7"
-                              rx="3.5"
-                              fill="#e5e7eb"
-                            />
-                          </g>
-                        ))}
-                      </g>
-                      {/* Pencil */}
-                      <g transform="rotate(-44 190 95)">
-                        <rect
-                          x="145"
-                          y="84"
-                          width="74"
-                          height="15"
-                          rx="3"
-                          fill="#2563eb"
+                            <rect x="116" y="70" width="8" height="12" rx="2" fill="#1d4ed8" />
+                            <rect x="104" y="80" width="32" height="7" rx="3.5" fill="#1e293b" />
+                          </svg>
+                        </div>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Carousel Controls */}
+                  <div className="relative z-10 px-6 sm:px-10 pb-3.5 flex items-center justify-between">
+                    <div className="flex items-center gap-1.5" role="tablist" aria-label="Featured banners">
+                      {[
+                        { idx: 0 as const, label: "Practice Mock Exam" },
+                        { idx: 1 as const, label: "Live Competitions" },
+                      ].map((dot) => (
+                        <button
+                          key={dot.idx}
+                          type="button"
+                          role="tab"
+                          aria-selected={heroSlide === dot.idx}
+                          aria-label={dot.label}
+                          onClick={() => setHeroSlide(dot.idx)}
+                          className={`h-2 rounded-full transition-all cursor-pointer ${
+                            heroSlide === dot.idx
+                              ? "w-7 bg-[#2563eb]"
+                              : "w-2 bg-[#2563eb]/30 hover:bg-[#2563eb]/55"
+                          }`}
                         />
-                        <rect
-                          x="212"
-                          y="84"
-                          width="14"
-                          height="15"
-                          rx="2"
-                          fill="#1e293b"
-                        />
-                        <polygon points="145,84 130,91.5 145,99" fill="#bfdbfe" />
-                        <polygon points="135,89 130,91.5 135,94" fill="#1e293b" />
-                      </g>
-                    </svg>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        aria-label="Previous banner"
+                        onClick={() => setHeroSlide((prev) => (prev === 0 ? 1 : 0))}
+                        className="w-7 h-7 rounded-full bg-white/80 hover:bg-white border border-[#bfdbfe] text-[#1d4ed8] flex items-center justify-center text-xs font-bold shadow-2xs cursor-pointer transition-colors"
+                      >
+                        ‹
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Next banner"
+                        onClick={() => setHeroSlide((prev) => (prev === 0 ? 1 : 0))}
+                        className="w-7 h-7 rounded-full bg-white/80 hover:bg-white border border-[#bfdbfe] text-[#1d4ed8] flex items-center justify-center text-xs font-bold shadow-2xs cursor-pointer transition-colors"
+                      >
+                        ›
+                      </button>
+                    </div>
                   </div>
                 </section>
 
