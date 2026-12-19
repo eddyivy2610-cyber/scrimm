@@ -1,0 +1,926 @@
+{
+  "subject": "Biology",
+  "year": 2018,
+  "questions": [
+    {
+      "_id": "2018-1",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 1,
+      "topic": "Classification & Diversity",
+      "difficulty": "easy",
+      "stem": "A group of closely related organisms capable of interbreeding to produce fertile offspring are known as members of a",
+      "options": {
+        "A": "kingdom",
+        "B": "class",
+        "C": "family",
+        "D": "species"
+      },
+      "answer": "D",
+      "explanation": "A species is the basic unit of biological classification consisting of closely related organisms that can interbreed naturally to produce fertile offspring.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-2",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 2,
+      "topic": "Nutrition",
+      "difficulty": "easy",
+      "stem": "A beaker of pond water containing a few specimens of Euglena was placed in a dark room for two weeks. At the end of this period, the specimens of Euglena were still alive because they were",
+      "options": {
+        "A": "able to carry out holozoic nutrition",
+        "B": "able to carry out photosynthesis using carbon dioxide in the pond water",
+        "C": "better adapted to life in darkness than to life in light",
+        "D": "not overcrowded"
+      },
+      "answer": "A",
+      "explanation": "Euglena is mixotrophic: in the presence of light it photosynthesizes, and in the absence of light it switches to heterotrophic (holozoic/saprophytic) nutrition to survive.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-3",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 3,
+      "topic": "Cell Biology",
+      "difficulty": "easy",
+      "stem": "The cytoplasm of the cell is considered a very important component because it",
+      "options": {
+        "A": "regulates the amount of energy in the cell",
+        "B": "suspends all cell organelles",
+        "C": "is the outermost part of the cell",
+        "D": "is solely responsible for cell division"
+      },
+      "answer": "B",
+      "explanation": "The cytoplasm is the jelly-like matrix that fills the cell, suspends the organelles, and serves as the site for many metabolic reactions.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-4",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 4,
+      "topic": "Cell Biology",
+      "difficulty": "easy",
+      "stem": "Use the diagram above to answer this question. After an hour, the level of water in the thistle funnel will",
+      "options": {
+        "A": "rise",
+        "B": "fall",
+        "C": "remain the same",
+        "D": "double"
+      },
+      "answer": "A",
+      "explanation": "Water molecules move by osmosis from the distilled water (higher water potential) through the selectively permeable membrane into the sugar solution (lower water potential), causing the level in the thistle funnel to rise.",
+      "imageUrl": "/images/biology/2018/2018-q4-6.png",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-5",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 5,
+      "topic": "Cell Biology",
+      "difficulty": "easy",
+      "stem": "Use the diagram above to answer this question. The experiment is used to demonstrate the process of",
+      "options": {
+        "A": "transportation",
+        "B": "water culture",
+        "C": "diffusion",
+        "D": "osmosis"
+      },
+      "answer": "D",
+      "explanation": "The thistle funnel setup with a selectively permeable membrane separating distilled water from a sugar solution is the classic demonstration of osmosis.",
+      "imageUrl": "/images/biology/2018/2018-q4-6.png",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-6",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 6,
+      "topic": "Cell Biology",
+      "difficulty": "medium",
+      "stem": "Use the diagram above to answer this question. In a plant cell, the role of the membrane is played by the",
+      "options": {
+        "A": "nucleolus",
+        "B": "cell wall",
+        "C": "cytoplasm",
+        "D": "mitochondrion"
+      },
+      "answer": "C",
+      "explanation": "The cell wall is freely permeable, whereas the living cytoplasmic membrane (cytoplasm/plasma membrane) acts as the selectively permeable barrier in plant cells.",
+      "imageUrl": "/images/biology/2018/2018-q4-6.png",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says B (cell wall), but the cell wall is freely permeable—the cytoplasm/plasma membrane plays the selectively permeable role."
+    },
+    {
+      "_id": "2018-7",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 7,
+      "topic": "Cell Biology",
+      "difficulty": "easy",
+      "stem": "Red blood cells were found to have burst open after being placed in distilled water for an hour. This phenomenon is known as",
+      "options": {
+        "A": "plasmolysis",
+        "B": "diffusion",
+        "C": "haemolysis",
+        "D": "wilting"
+      },
+      "answer": "C",
+      "explanation": "In a hypotonic medium (distilled water), water enters red blood cells by osmosis until they swell and burst—a process called haemolysis.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-8",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 8,
+      "topic": "Coordination & Control",
+      "difficulty": "easy",
+      "stem": "The curvature movement of plants in response to the stimulus of water is called",
+      "options": {
+        "A": "hydrotropism",
+        "B": "geotropism",
+        "C": "phototropism",
+        "D": "thigmotropism"
+      },
+      "answer": "A",
+      "explanation": "Hydrotropism is the directional growth (curvature) movement of plant parts, especially roots, in response to water.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-9",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 9,
+      "topic": "Respiration",
+      "difficulty": "medium",
+      "stem": "The overall reaction in glycolysis can be summarised as",
+      "options": {
+        "A": "$\\text{C}_6\\text{H}_{12}\\text{O}_6 \\rightarrow 2\\text{C}_3\\text{H}_4\\text{O}_3 + 4\\text{H} + \\text{ATP}$",
+        "B": "$\\text{C}_6\\text{H}_{12}\\text{O}_6 \\rightarrow 2\\text{C}_3\\text{H}_4\\text{O}_3 + 4\\text{H} + 2\\text{ATP}$",
+        "C": "$\\text{C}_6\\text{H}_{12}\\text{O}_6 \\rightarrow 2\\text{C}_3\\text{H}_4\\text{O}_3 + 4\\text{H} + \\text{ADP}$",
+        "D": "$\\text{C}_6\\text{H}_{12}\\text{O}_6 \\rightarrow 2\\text{C}_3\\text{H}_4\\text{O}_3 + 4\\text{H} + 2\\text{ADP}$"
+      },
+      "answer": "B",
+      "explanation": "Glycolysis breaks down one molecule of glucose ($\\text{C}_6\\text{H}_{12}\\text{O}_6$) into two molecules of pyruvic acid ($2\\text{C}_3\\text{H}_4\\text{O}_3$), releasing $4\\text{H}$ and a net gain of $2\\text{ATP}$.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Chemical formulas in options were garbled by PDF OCR and restored."
+    },
+    {
+      "_id": "2018-10",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 10,
+      "topic": "Support & Movement",
+      "difficulty": "easy",
+      "stem": "The longest bone in the body is the",
+      "options": {
+        "A": "humerus",
+        "B": "femur",
+        "C": "scapula",
+        "D": "tibia"
+      },
+      "answer": "B",
+      "explanation": "The femur (thigh bone) is the longest and strongest bone in the human body.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-11",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 11,
+      "topic": "Support & Movement",
+      "difficulty": "easy",
+      "stem": "Which of the following structures is not a skeletal material?",
+      "options": {
+        "A": "Chitin",
+        "B": "Cartilage",
+        "C": "Bone",
+        "D": "Muscle"
+      },
+      "answer": "D",
+      "explanation": "Chitin, cartilage, and bone are skeletal materials that provide structural support, whereas muscle is contractile tissue responsible for movement.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-12",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 12,
+      "topic": "Transport System",
+      "difficulty": "easy",
+      "stem": "The reason why the flow of blood through the capillaries is very slow is",
+      "options": {
+        "A": "because the walls of capillaries are very thin",
+        "B": "to avoid high blood pressure",
+        "C": "to ensure that the individual does not get dizzy",
+        "D": "to allow adequate time for exchange of materials"
+      },
+      "answer": "D",
+      "explanation": "Slow blood flow through capillaries maximizes the time available for diffusion and exchange of oxygen, nutrients, and wastes between blood and surrounding tissues.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-13",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 13,
+      "topic": "Excretion",
+      "difficulty": "easy",
+      "stem": "Which of the following groups of organisms has kidney as their excretory organ?",
+      "options": {
+        "A": "Fishes, amphibians, birds, man",
+        "B": "Fishes, amphibians, annelids, insects",
+        "C": "Fishes, reptiles, birds, tapeworms",
+        "D": "Fishes, protozoans, amphibians, man"
+      },
+      "answer": "A",
+      "explanation": "All vertebrates (fishes, amphibians, reptiles, birds, and mammals such as man) use kidneys for excretion; annelids use nephridia, insects use Malpighian tubules, tapeworms use flame cells, and protozoans use contractile vacuoles.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-14",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 14,
+      "topic": "Transport System",
+      "difficulty": "easy",
+      "stem": "Which of the following features is not a characteristic of arteries? Arteries",
+      "options": {
+        "A": "possess valves at intervals throughout their length",
+        "B": "have thick muscular and elastic walls",
+        "C": "carry blood away from the heart",
+        "D": "transport oxygenated blood with the exception of the pulmonary artery"
+      },
+      "answer": "A",
+      "explanation": "Veins—not arteries—possess valves at intervals along their length to prevent the backflow of low-pressure blood.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-15",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 15,
+      "topic": "Homeostasis",
+      "difficulty": "medium",
+      "stem": "The graph above shows the results of a laboratory investigation which measured the body temperatures of a lizard and a bird under changing artificial conditions. Which of the statements below is valid?",
+      "options": {
+        "A": "The bird's blood was always warmer than that of the lizard.",
+        "B": "The body temperature of the bird varied less than that of the lizard during changes in environmental temperature.",
+        "C": "The body temperature of the bird remained constant despite changes in environmental temperature.",
+        "D": "The body temperature of the lizard was always close to that of the environmental temperature."
+      },
+      "answer": "B",
+      "explanation": "On the graph, the bird's body temperature rises slightly from about $95^\\circ\\text{F}$ to $105^\\circ\\text{F}$ while the lizard's changes sharply from about $62^\\circ\\text{F}$ to $110^\\circ\\text{F}$, so the bird's temperature varied much less than the lizard's.",
+      "imageUrl": "/images/biology/2018/2018-q15-16.png",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says C, solved answer is B because the bird's dashed line slopes slightly upward rather than staying strictly constant."
+    },
+    {
+      "_id": "2018-16",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 16,
+      "topic": "Homeostasis",
+      "difficulty": "easy",
+      "stem": "The graph above shows the results of a laboratory investigation which measured the body temperatures of a lizard and a bird under changing artificial conditions. What physiological term can be used to describe the regulation of the body temperature of the lizard?",
+      "options": {
+        "A": "Homeostasis",
+        "B": "Homeothermy",
+        "C": "Poikilothermy",
+        "D": "Osmoregulation"
+      },
+      "answer": "C",
+      "explanation": "A lizard is poikilothermic (cold-blooded), meaning its internal body temperature fluctuates with the temperature of its surrounding environment.",
+      "imageUrl": "/images/biology/2018/2018-q15-16.png",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-17",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 17,
+      "topic": "Homeostasis",
+      "difficulty": "easy",
+      "stem": "The reason why hospitals use saline solutions as drip instead of water is",
+      "options": {
+        "A": "because salt is a preservative",
+        "B": "to prevent contamination of the body",
+        "C": "to maintain the composition of body fluids",
+        "D": "to increase the number of blood cells"
+      },
+      "answer": "C",
+      "explanation": "Normal saline ($0.9\\%\\,\\text{NaCl}$) is isotonic with blood plasma, so it maintains osmotic balance and body fluid composition without causing red blood cells to burst (haemolysis).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says A (because salt is a preservative), solved answer is C (to maintain the composition of body fluids)."
+    },
+    {
+      "_id": "2018-18",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 18,
+      "topic": "Coordination & Control",
+      "difficulty": "easy",
+      "stem": "The part of the ear which contains nerve cells sensitive to sound vibrations is the",
+      "options": {
+        "A": "cochlea",
+        "B": "ampulla",
+        "C": "tympanum",
+        "D": "malleus"
+      },
+      "answer": "A",
+      "explanation": "The cochlea in the inner ear houses the organ of Corti, whose sensory hair cells convert sound vibrations into nerve impulses.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-19",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 19,
+      "topic": "Coordination & Control",
+      "difficulty": "easy",
+      "stem": "Spectacles with convex lenses correct long-sightedness by",
+      "options": {
+        "A": "converging the light rays before they enter the eye",
+        "B": "diverging the light rays before they enter the eye",
+        "C": "reducing light intensity before it enters the eye",
+        "D": "increasing light intensity before it enters the eye"
+      },
+      "answer": "A",
+      "explanation": "In long-sightedness (hypermetropia), images focus behind the retina. A convex lens converges incoming light rays slightly before they enter the eye so they focus cleanly on the retina.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-20",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 20,
+      "topic": "Reproduction",
+      "difficulty": "easy",
+      "stem": "A seed of a flowering plant can best be described as",
+      "options": {
+        "A": "radicle and plumule",
+        "B": "the developed ovule",
+        "C": "the embryo and endosperm",
+        "D": "developed ovary"
+      },
+      "answer": "B",
+      "explanation": "After fertilization in flowering plants, the ovule develops into the seed while the ovary develops into the fruit.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-21",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 21,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "stem": "Which of the following processes removes carbon from the atmosphere?",
+      "options": {
+        "A": "Putrefaction",
+        "B": "Photosynthesis",
+        "C": "Volcanic eruption",
+        "D": "Burning fuels"
+      },
+      "answer": "B",
+      "explanation": "Photosynthesis absorbs atmospheric $\\text{CO}_2$ to synthesize organic compounds, whereas putrefaction, volcanic eruptions, and burning fuels release $\\text{CO}_2$ into the atmosphere.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-22",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 22,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "stem": "Which of the following cycles involves the process of precipitation and transpiration?",
+      "options": {
+        "A": "Water cycle",
+        "B": "Carbon cycle",
+        "C": "Nitrogen cycle",
+        "D": "Oxygen cycle"
+      },
+      "answer": "A",
+      "explanation": "Precipitation (rainfall) and transpiration (loss of water vapour from plants) are key processes of the water (hydrological) cycle.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-23",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 23,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "stem": "What is the critical limiting factor for plants below the photic zone in an aquatic ecosystem?",
+      "options": {
+        "A": "Availability of nutrients",
+        "B": "Availability of water",
+        "C": "Intensity of light",
+        "D": "Carbon dioxide concentration"
+      },
+      "answer": "C",
+      "explanation": "Below the photic zone, sunlight cannot penetrate sufficiently to support photosynthesis, making light intensity the critical limiting factor.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-24",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 24,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "stem": "Which of the following instruments is used to estimate the number of plants in a habitat?",
+      "options": {
+        "A": "Pooter",
+        "B": "Pitfall trap",
+        "C": "Quadrat",
+        "D": "Sweep net"
+      },
+      "answer": "C",
+      "explanation": "A quadrat is a square frame tossed randomly in a habitat to sample and estimate the population density and distribution of plants or slow-moving organisms.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-25",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 25,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "stem": "Which of the following statements is true about sandy soil? It",
+      "options": {
+        "A": "has limited air space",
+        "B": "is light and easy to dig",
+        "C": "drains slowly",
+        "D": "is heavy and poorly aerated"
+      },
+      "answer": "B",
+      "explanation": "Sandy soil has large particles with wide air spaces, making it well-aerated, fast-draining, light, and easy to cultivate.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-26",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 26,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "stem": "Which of the following organisms is a primary consumer?",
+      "options": {
+        "A": "Dog",
+        "B": "Sheep",
+        "C": "Grass",
+        "D": "Fungus"
+      },
+      "answer": "B",
+      "explanation": "A primary consumer is a herbivore that feeds directly on producers (green plants). A sheep feeds on grass, making it a primary consumer.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF answer key is blank for Q26; solved answer is B."
+    },
+    {
+      "_id": "2018-27",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 27,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "stem": "In the food chain $P \\rightarrow Q \\rightarrow R \\rightarrow S \\rightarrow T$, the organism designated $P$ is normally sustained by energy from",
+      "options": {
+        "A": "sunlight",
+        "B": "carbohydrates",
+        "C": "green plants",
+        "D": "mineral salts"
+      },
+      "answer": "A",
+      "explanation": "$P$ is the producer at the base of the food chain, which captures energy from sunlight via photosynthesis.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-28",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 28,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "stem": "In the food chain $P \\rightarrow Q \\rightarrow R \\rightarrow S \\rightarrow T$, which of the following statements best describes the organism designated $R$? It",
+      "options": {
+        "A": "feeds on $S$",
+        "B": "is a primary consumer",
+        "C": "is a producer as well as a consumer",
+        "D": "is a secondary consumer"
+      },
+      "answer": "D",
+      "explanation": "$P$ is the producer, $Q$ is the primary consumer, and $R$ feeds on $Q$, making $R$ a secondary consumer.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-29",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 29,
+      "topic": "Genetics & Evolution",
+      "difficulty": "easy",
+      "stem": "Which of the following diseases is not hereditary?",
+      "options": {
+        "A": "Albinism",
+        "B": "Scabies",
+        "C": "Haemophilia",
+        "D": "Colour blindness"
+      },
+      "answer": "B",
+      "explanation": "Scabies is a contagious skin infestation caused by a mite (Sarcoptes scabiei), whereas albinism, haemophilia, and colour blindness are genetic disorders.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-30",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 30,
+      "topic": "Reproduction",
+      "difficulty": "medium",
+      "stem": "The immediate product of meiosis in flowering plants is the",
+      "options": {
+        "A": "sporophyte",
+        "B": "gametophyte",
+        "C": "zygote",
+        "D": "pollen grains"
+      },
+      "answer": "D",
+      "explanation": "In the anthers of flowering plants, meiosis of microspore mother cells produces haploid microspores which develop directly into pollen grains.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-31",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 31,
+      "topic": "Cell Biology",
+      "difficulty": "easy",
+      "stem": "DNA in eukaryotic cells is contained in the",
+      "options": {
+        "A": "central vacuole",
+        "B": "nucleus",
+        "C": "lysosome",
+        "D": "golgi body"
+      },
+      "answer": "B",
+      "explanation": "In eukaryotic cells, the vast majority of genetic material (DNA) is housed within the membrane-bound nucleus.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-32",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 32,
+      "topic": "Genetics & Evolution",
+      "difficulty": "medium",
+      "stem": "A man who is heterozygous for the disease haemophilia marries a woman who is double recessive for haemophilia. What percentage of their offspring would have the disease?",
+      "options": {
+        "A": "$0\\%$",
+        "B": "$25\\%$",
+        "C": "$50\\%$",
+        "D": "$75\\%$"
+      },
+      "answer": "C",
+      "explanation": "Treating the cross as $Hh \\times hh$ (as phrased in the question), the offspring genotypes are $50\\%\\,Hh$ and $50\\%\\,hh$, so $50\\%$ would express the recessive disease.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-33",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 33,
+      "topic": "Cell Biology",
+      "difficulty": "medium",
+      "stem": "Cytokinesis of mitosis is a process that ensures that",
+      "options": {
+        "A": "each daughter cell gets the necessary organelles",
+        "B": "there is distribution of a complete set of genes into each daughter cell",
+        "C": "daughter cells inherit new genetic combinations",
+        "D": "worn out organelles are excluded from daughter cells"
+      },
+      "answer": "A",
+      "explanation": "Cytokinesis is the division of the cytoplasm following nuclear division (karyokinesis), ensuring that each daughter cell receives cytoplasmic contents and necessary organelles.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says B, solved answer is A (karyokinesis distributes the genes; cytokinesis divides the cytoplasm and organelles)."
+    },
+    {
+      "_id": "2018-34",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 34,
+      "topic": "Adaptation & Behaviour",
+      "difficulty": "easy",
+      "stem": "An animal which is active during the day is known as a",
+      "options": {
+        "A": "nocturnal animal",
+        "B": "diurnal animal",
+        "C": "terrestrial animal",
+        "D": "homoatomic animal"
+      },
+      "answer": "B",
+      "explanation": "Diurnal animals are active during the daytime and rest at night, whereas nocturnal animals are active at night.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-35",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 35,
+      "topic": "Genetics & Evolution",
+      "difficulty": "medium",
+      "stem": "Evidence of evolution includes the following except",
+      "options": {
+        "A": "fossil records",
+        "B": "comparative anatomy",
+        "C": "mutation of genes",
+        "D": "geographical distribution of organisms"
+      },
+      "answer": "C",
+      "explanation": "Fossil records, comparative anatomy, and geographical distribution (biogeography) are classical lines of evidence for evolution, whereas gene mutation is a mechanism that generates genetic variation.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says D, solved answer is C."
+    },
+    {
+      "_id": "2018-36",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 36,
+      "topic": "Reproduction",
+      "difficulty": "easy",
+      "stem": "Use the diagram above to answer this question. The diagram shows that the organisms are",
+      "options": {
+        "A": "hermaphrodite",
+        "B": "viviparous",
+        "C": "oviparous",
+        "D": "ovoviviparous"
+      },
+      "answer": "C",
+      "explanation": "The diagram shows amphibians laying eggs externally into water, which is characteristic of oviparous organisms.",
+      "imageUrl": "/images/biology/2018/2018-q36-37.png",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-37",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 37,
+      "topic": "Reproduction",
+      "difficulty": "easy",
+      "stem": "Use the diagram above to answer this question. The breeding posture illustrated in the diagram is known as",
+      "options": {
+        "A": "mating",
+        "B": "amplexus",
+        "C": "courtship display",
+        "D": "reproductive swimming"
+      },
+      "answer": "B",
+      "explanation": "The clasping posture in which a male frog/toad grips the female from behind to stimulate egg laying and external fertilization is called amplexus.",
+      "imageUrl": "/images/biology/2018/2018-q36-37.png",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says A (mating), solved answer is B (amplexus)."
+    },
+    {
+      "_id": "2018-38",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 38,
+      "topic": "Genetics & Evolution",
+      "difficulty": "easy",
+      "stem": "An accurate identification of a rapist can be carried out by conducting a",
+      "options": {
+        "A": "RNA analysis",
+        "B": "DNA analysis",
+        "C": "blood group test",
+        "D": "behavioural traits test"
+      },
+      "answer": "B",
+      "explanation": "DNA fingerprinting (DNA analysis) uniquely identifies an individual (except identical twins) with extremely high accuracy.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-39",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 39,
+      "topic": "Microorganisms & Health",
+      "difficulty": "easy",
+      "stem": "A boy who is fond of swimming in a pond finds himself passing urine with traces of blood. He is likely to have contracted",
+      "options": {
+        "A": "schistosomiasis",
+        "B": "onchocerciasis",
+        "C": "poliomyelitis",
+        "D": "salmonellosis"
+      },
+      "answer": "A",
+      "explanation": "Urinary schistosomiasis (bilharzia), caused by Schistosoma haematobium acquired from wading or swimming in snail-infested freshwater ponds, is characterized by blood in the urine (haematuria).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-40",
+      "subject": "Biology",
+      "year": 2018,
+      "number": 40,
+      "topic": "Genetics & Evolution",
+      "difficulty": "easy",
+      "stem": "The flippers of a whale and the fins of a fish are examples of",
+      "options": {
+        "A": "divergent evolution",
+        "B": "coevolution",
+        "C": "continuous variation",
+        "D": "convergent evolution"
+      },
+      "answer": "D",
+      "explanation": "Whales (mammals) and fish are distantly related but independently evolved similar streamlined swimming appendages (analogous structures) to adapt to aquatic life—a classic example of convergent evolution.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says A (divergent evolution), solved answer is D (convergent evolution)."
+    }
+  ]
+}
