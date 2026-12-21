@@ -1022,7 +1022,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
           : "bg-[#f8fafc] text-slate-900"
       }`}
     >
-      {/* Top Global Bar — OpenRouter-inspired Console Header */}
+      {/* Simplified Top Bar — Clean Brand, Search, Theme Switch & Sign Out */}
       <header
         className={`sticky top-0 z-30 h-14 px-4 sm:px-6 border-b flex items-center justify-between gap-3 backdrop-blur-md ${
           isDark
@@ -1032,29 +1032,23 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
       >
         <div className="flex items-center gap-2.5 min-w-0">
           <Link href="/devmod" className="inline-flex items-center gap-2 shrink-0">
-            <span className="w-6 h-6 rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 text-white text-[11px] font-bold flex items-center justify-center admin-keep-white">
-              {(admin.fullName || "A").charAt(0).toUpperCase()}
-            </span>
-            <span className="text-xs sm:text-sm font-semibold truncate">
-              {admin.fullName.split(" ")[0]}
+            <ScrimmLogoMark size="sm" />
+            <span className="text-sm sm:text-base font-extrabold tracking-tight">
+              scrimm
+              <span className="text-[#2563eb] dark:text-[#60a5fa] text-xs font-bold uppercase ml-1">
+                admin
+              </span>
             </span>
           </Link>
-          <span className="text-zinc-500 text-xs">/</span>
-          <div className="inline-flex items-center gap-1.5 min-w-0">
-            <ScrimmLogoMark size="sm" />
-            <span className="text-xs sm:text-sm font-bold tracking-tight truncate">
-              Scrimm Admin
-            </span>
-            <span
-              className={`hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold ${
-                isDark
-                  ? "bg-white/[0.06] text-zinc-300"
-                  : "bg-slate-100 text-slate-700"
-              }`}
-            >
-              {ADMIN_ROLE_LABELS[admin.adminRole ?? "super_admin"]}
-            </span>
-          </div>
+          <span
+            className={`hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+              isDark
+                ? "bg-blue-500/15 text-[#60a5fa]"
+                : "bg-blue-50 text-[#2563eb]"
+            }`}
+          >
+            {ADMIN_ROLE_LABELS[admin.adminRole ?? "super_admin"]}
+          </span>
         </div>
 
         {/* Quick Search Bar */}
@@ -1093,76 +1087,11 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
               placeholder="Search questions..."
               className="!bg-transparent !border-0 outline-none flex-1 min-w-0 text-xs placeholder:text-zinc-500"
             />
-            <span
-              className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${
-                isDark
-                  ? "bg-white/[0.06] text-zinc-400"
-                  : "bg-slate-200/80 text-slate-500"
-              }`}
-            >
-              ↵
-            </span>
           </div>
         </form>
 
-        {/* Right Utility Actions + Theme Switch */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <div className="hidden xl:flex items-center gap-4 text-xs font-medium mr-1">
-            <button
-              type="button"
-              onClick={() => setActiveModule("questions")}
-              className={`cursor-pointer transition-colors ${
-                activeModule === "questions"
-                  ? isDark
-                    ? "text-white font-semibold"
-                    : "text-slate-900 font-semibold"
-                  : "text-zinc-400 hover:text-zinc-200"
-              }`}
-            >
-              Questions
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveModule("ranked_exams")}
-              className={`cursor-pointer transition-colors ${
-                activeModule === "ranked_exams"
-                  ? isDark
-                    ? "text-white font-semibold"
-                    : "text-slate-900 font-semibold"
-                  : "text-zinc-400 hover:text-zinc-200"
-              }`}
-            >
-              Rankings
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveModule("user_reports")}
-              className={`cursor-pointer transition-colors ${
-                activeModule === "user_reports"
-                  ? isDark
-                    ? "text-white font-semibold"
-                    : "text-slate-900 font-semibold"
-                  : "text-zinc-400 hover:text-zinc-200"
-              }`}
-            >
-              Reports
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveModule("audit_logs")}
-              className={`cursor-pointer transition-colors ${
-                activeModule === "audit_logs"
-                  ? isDark
-                    ? "text-white font-semibold"
-                    : "text-slate-900 font-semibold"
-                  : "text-zinc-400 hover:text-zinc-200"
-              }`}
-            >
-              Logs
-            </button>
-          </div>
-
-          {/* Theme Switch Toggle */}
+        {/* Right Controls: Theme Switch + Sign out */}
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={toggleAdminTheme}
@@ -1181,7 +1110,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"
-                  className="w-3.5 h-3.5 text-[#b8f120]"
+                  className="w-3.5 h-3.5 text-[#60a5fa]"
                   aria-hidden="true"
                 >
                   <circle cx="12" cy="12" r="4" />
@@ -1196,7 +1125,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"
-                  className="w-3.5 h-3.5 text-slate-700"
+                  className="w-3.5 h-3.5 text-[#2563eb]"
                   aria-hidden="true"
                 >
                   <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
@@ -1322,8 +1251,8 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                               className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                                 active
                                   ? isDark
-                                    ? "bg-[#b8f120]/12 text-[#b8f120] font-semibold"
-                                    : "bg-lime-100 text-lime-950 font-semibold"
+                                    ? "bg-[#2563eb]/15 text-[#60a5fa] font-semibold"
+                                    : "bg-blue-50 text-[#2563eb] font-semibold"
                                   : isDark
                                     ? "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100"
                                     : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
@@ -1335,8 +1264,8 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                                   className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
                                     active
                                       ? isDark
-                                        ? "bg-[#b8f120]/20 text-[#b8f120]"
-                                        : "bg-lime-200 text-lime-950"
+                                        ? "bg-[#2563eb]/25 text-[#93c5fd]"
+                                        : "bg-blue-100 text-[#1d4ed8]"
                                       : isDark
                                         ? "bg-white/[0.06] text-zinc-300"
                                         : "bg-slate-100 text-slate-600"
@@ -1372,77 +1301,26 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
 
         {/* Main Control Room Area */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
-                  {currentModuleLabel}
-                </h1>
-                <p className="text-xs sm:text-sm text-zinc-400 mt-0.5">
-                  Scrimm Educational Central Control Room — Content, Exam Operations &amp; Platform Administration.
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <span
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium ${
-                    isDark
-                      ? "bg-[#0d1016] border-white/[0.08] text-zinc-300"
-                      : "bg-white border-slate-200 text-slate-600"
-                  }`}
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#b8f120]" />
-                  GMT+1 (WAT)
-                </span>
-                <button
-                  type="button"
-                  onClick={refresh}
-                  className={`px-3.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer transition-colors ${
-                    isDark
-                      ? "border-white/[0.1] bg-[#0d1016] hover:bg-white/[0.05] text-zinc-100"
-                      : "border-slate-200 bg-white hover:bg-slate-50 text-slate-800"
-                  }`}
-                >
-                  Refresh
-                </button>
-              </div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
+                {currentModuleLabel}
+              </h1>
+              <p className="text-xs sm:text-sm text-zinc-400 mt-0.5">
+                Scrimm Educational Control Room
+              </p>
             </div>
-
-            {/* Horizontal Underline Tab Strip */}
-            <div
-              className={`flex items-center gap-5 border-b overflow-x-auto ${
-                isDark ? "border-white/[0.08]" : "border-slate-200"
+            <button
+              type="button"
+              onClick={refresh}
+              className={`px-3.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer transition-colors ${
+                isDark
+                  ? "border-white/[0.1] bg-[#0d1016] hover:bg-white/[0.05] text-zinc-100"
+                  : "border-slate-200 bg-white hover:bg-slate-50 text-slate-800"
               }`}
             >
-              {(
-                [
-                  { id: "overview", label: "Overview" },
-                  { id: "questions", label: "Question Bank" },
-                  { id: "ranked_exams", label: "Ranked Exams" },
-                  { id: "attempt_monitoring", label: "Live Monitoring" },
-                  { id: "audit_logs", label: "Audit Logs" },
-                ] as Array<{ id: AdminModule; label: string }>
-              ).map((tab) => {
-                const isTabActive = activeModule === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveModule(tab.id)}
-                    className={`pb-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
-                      isTabActive
-                        ? isDark
-                          ? "border-[#b8f120] text-[#b8f120] font-semibold"
-                          : "border-lime-600 text-lime-900 font-semibold"
-                        : isDark
-                          ? "border-transparent text-zinc-400 hover:text-zinc-200"
-                          : "border-transparent text-slate-500 hover:text-slate-900"
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
+              Refresh
+            </button>
           </div>
 
           {notice && (
@@ -1467,8 +1345,8 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                     : "bg-white border-slate-200 shadow-2xs"
                 }`}
               >
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-blue-500/10 text-[#60a5fa] border border-blue-500/20">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6] animate-pulse" />
                   <span>
                     {activeSessionsCount}{" "}
                     {activeSessionsCount === 1 ? "candidate" : "candidates"}{" "}
@@ -1487,7 +1365,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                   <button
                     type="button"
                     onClick={() => setActiveModule("ranked_exams")}
-                    className="px-4 py-2 rounded-lg bg-[#b8f120] hover:bg-[#c8f742] text-[#090b0f] text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer admin-keep-white"
                   >
                     Create Ranked Exam
                   </button>
@@ -1573,18 +1451,11 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                     <div className="text-xs font-medium text-zinc-400 truncate">
                       {stat.label}
                     </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xl sm:text-2xl font-bold tabular-nums tracking-tight">
-                        {stat.value}
-                      </span>
-                      <span
-                        className={`h-px flex-1 max-w-[44px] ${
-                          isDark ? "bg-white/15" : "bg-slate-200"
-                        }`}
-                      />
+                    <div className="text-xl sm:text-2xl font-bold tabular-nums tracking-tight">
+                      {stat.value}
                     </div>
                     <div className="text-[11px] text-zinc-500">
-                      — {stat.caption}
+                      {stat.caption}
                     </div>
                   </button>
                 ))}
@@ -1646,7 +1517,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                       <button
                         type="button"
                         onClick={() => setActiveModule("ai_config")}
-                        className="font-semibold text-[#b8f120] hover:underline cursor-pointer shrink-0"
+                        className="font-semibold text-[#60a5fa] hover:underline cursor-pointer shrink-0"
                       >
                         Configure →
                       </button>
@@ -1689,7 +1560,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                           <span className="truncate">
                             <strong
                               className={
-                                isDark ? "text-[#b8f120]" : "text-lime-700"
+                                isDark ? "text-[#60a5fa]" : "text-[#2563eb]"
                               }
                             >
                               {log.action}
@@ -1823,7 +1694,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                             setImportMode("json");
                             setCsvModalOpen(true);
                           }}
-                          className="px-3.5 py-1.5 rounded-lg bg-[#b8f120] hover:bg-[#c8f742] text-[#090b0f] text-xs font-bold cursor-pointer"
+                          className="px-3.5 py-1.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold cursor-pointer admin-keep-white"
                         >
                           + Import Year (JSON/CSV)
                         </button>
@@ -1856,8 +1727,8 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                       <div
                         className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 ${
                           isDark
-                            ? "bg-emerald-500/15 text-[#b8f120]"
-                            : "bg-emerald-50 text-emerald-600"
+                            ? "bg-blue-500/15 text-[#60a5fa]"
+                            : "bg-blue-50 text-[#2563eb]"
                         }`}
                       >
                         {renderSubjectIcon(selectedSubject.name)}
@@ -1949,8 +1820,8 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                               <span
                                 className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
                                   isDark
-                                    ? "bg-[#b8f120]/12 text-[#b8f120]"
-                                    : "bg-emerald-50 text-emerald-700"
+                                    ? "bg-blue-500/15 text-[#60a5fa]"
+                                    : "bg-blue-50 text-[#2563eb]"
                                 }`}
                               >
                                 {bucket.total} Qs
@@ -1975,7 +1846,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                                 setQYear(String(bucket.year));
                                 setActiveModule("questions");
                               }}
-                              className="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer transition-colors inline-flex items-center justify-center gap-1.5 admin-keep-white"
+                              className="w-full py-2 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold cursor-pointer transition-colors inline-flex items-center justify-center gap-1.5 admin-keep-white"
                             >
                               <span>Open {bucket.year} Questions</span>
                               <span aria-hidden="true">→</span>
@@ -2052,7 +1923,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                       <button
                         type="button"
                         onClick={() => setAddSubjectOpen((v) => !v)}
-                        className="px-3 py-1.5 rounded-lg bg-[#b8f120] hover:bg-[#c8f742] text-[#090b0f] text-xs font-bold cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold cursor-pointer admin-keep-white"
                       >
                         {addSubjectOpen ? "Close" : "+ Add Subject"}
                       </button>
@@ -2120,7 +1991,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                       </select>
                       <button
                         type="submit"
-                        className="rounded-lg bg-[#b8f120] hover:bg-[#c8f742] text-[#090b0f] text-xs font-bold px-4 py-2 cursor-pointer"
+                        className="rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold px-4 py-2 cursor-pointer admin-keep-white"
                       >
                         Create Subject
                       </button>
@@ -2152,8 +2023,8 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                         <div
                           className={`w-11 h-11 rounded-full flex items-center justify-center ${
                             isDark
-                              ? "bg-emerald-500/12 text-emerald-400"
-                              : "bg-emerald-50 text-emerald-600"
+                              ? "bg-blue-500/12 text-[#60a5fa]"
+                              : "bg-blue-50 text-[#2563eb]"
                           }`}
                         >
                           {renderSubjectIcon(s.name)}
@@ -2173,7 +2044,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                         <button
                           type="button"
                           onClick={() => setSelectedSubjectId(s.id)}
-                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer transition-colors admin-keep-white"
+                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-semibold cursor-pointer transition-colors admin-keep-white"
                         >
                           <span>View details</span>
                           <svg
@@ -2208,8 +2079,8 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                       onClick={() => setSubjectsPage((p) => Math.max(1, p - 1))}
                       className={`px-3 py-1.5 rounded-lg border text-xs font-semibold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed ${
                         isDark
-                          ? "border-white/[0.1] text-emerald-400 hover:bg-white/[0.05]"
-                          : "border-slate-200 text-emerald-700 hover:bg-slate-50"
+                          ? "border-white/[0.1] text-[#60a5fa] hover:bg-white/[0.05]"
+                          : "border-slate-200 text-[#2563eb] hover:bg-slate-50"
                       }`}
                     >
                       ← Previous
@@ -2225,8 +2096,8 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                             className={`w-7 h-7 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
                               pageNum === safePage
                                 ? isDark
-                                  ? "bg-emerald-500/20 text-emerald-300"
-                                  : "bg-emerald-50 text-emerald-700"
+                                  ? "bg-blue-500/20 text-[#93c5fd]"
+                                  : "bg-blue-50 text-[#2563eb]"
                                 : "text-zinc-400 hover:text-zinc-200"
                             }`}
                           >
@@ -2244,8 +2115,8 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
                       }
                       className={`px-3 py-1.5 rounded-lg border text-xs font-semibold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed ${
                         isDark
-                          ? "border-white/[0.1] text-emerald-400 hover:bg-white/[0.05]"
-                          : "border-slate-200 text-emerald-700 hover:bg-slate-50"
+                          ? "border-white/[0.1] text-[#60a5fa] hover:bg-white/[0.05]"
+                          : "border-slate-200 text-[#2563eb] hover:bg-slate-50"
                       }`}
                     >
                       Next →
