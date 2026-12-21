@@ -1,307 +1,315 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import {
-  STUDY_MATERIAL_FOLDERS,
-  type StudyMaterialFolder,
-} from "@/lib/study-materials";
+import { STUDY_MATERIAL_FOLDERS } from "@/lib/study-materials";
 
 interface MaterialsHubViewProps {
   onBackHome: () => void;
 }
 
+type ViewMode = "grid" | "list";
+type SortMode = "newest" | "name";
+
+function PdfFileGlyph({ size = "lg" }: { size?: "sm" | "lg" }) {
+  const dims = size === "lg" ? "w-10 h-12" : "w-7 h-8";
+  return (
+    <svg
+      viewBox="0 0 40 48"
+      fill="none"
+      className={`${dims} shrink-0 drop-shadow-[0_2px_4px_rgba(239,68,68,0.18)]`}
+      aria-hidden="true"
+    >
+      <path
+        d="M4 6a4 4 0 0 1 4-4h18l10 10v30a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V6Z"
+        fill="#ef4444"
+      />
+      <path d="M26 2v8a2 2 0 0 0 2 2h8L26 2Z" fill="#fca5a5" />
+      <text
+        x="20"
+        y="33"
+        textAnchor="middle"
+        fill="#ffffff"
+        fontSize="10"
+        fontWeight="800"
+        fontFamily="ui-sans-serif, system-ui, sans-serif"
+        letterSpacing="0.5"
+      >
+        PDF
+      </text>
+    </svg>
+  );
+}
+
 export default function MaterialsHubView({
   onBackHome,
 }: MaterialsHubViewProps) {
-  const [selectedFolderId, setSelectedFolderId] = useState<string | null>(
-    STUDY_MATERIAL_FOLDERS[0]?.id ?? null,
-  );
-  const [search, setSearch] = useState("");
+  const [viewMode, setViewMode] = useState<ViewMode>("grid");
+  const [sortMode, setSortMode] = useState<SortMode>("newest");
+  const [activeFolderId, setActiveFolderId] = useState<string>("all");
 
-  const totalMaterials = useMemo(
+  const allItems = useMemo(
     () =>
-      STUDY_MATERIAL_FOLDERS.reduce((sum, folder) => sum + folder.items.length, 0),
+      STUDY_MATERIAL_FOLDERS.flatMap((folder) =>
+        folder.items.map((item) => ({
+          ...item,
+          folderId: folder.id,
+          folderName: folder.shortName,
+        })),
+      ),
     [],
   );
 
-  const selectedFolder: StudyMaterialFolder | null = useMemo(
-    () =>
-      STUDY_MATERIAL_FOLDERS.find((f) => f.id === selectedFolderId) ?? null,
-    [selectedFolderId],
-  );
+  const visibleItems = useMemo(() => {
+    const filtered =
+      activeFolderId === "all"
+        ? allItems
+        : allItems.filter((item) => item.folderId === activeFolderId);
 
-  const filteredItems = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    const pool = selectedFolder
-      ? selectedFolder.items.map((item) => ({
-          ...item,
-          folderName: selectedFolder.shortName,
-        }))
-      : STUDY_MATERIAL_FOLDERS.flatMap((folder) =>
-          folder.items.map((item) => ({
-            ...item,
-            folderName: folder.shortName,
-          })),
-        );
-
-    if (!q) return pool;
-    return pool.filter(
-      (item) =>
-        item.title.toLowerCase().includes(q) ||
-        item.subtitle.toLowerCase().includes(q) ||
-        item.description.toLowerCase().includes(q) ||
-        item.tags.some((t) => t.toLowerCase().includes(q)),
-    );
-  }, [search, selectedFolder]);
+    const sorted = [...filtered];
+    if (sortMode === "name") {
+      sorted.sort((a, b) => a.title.localeCompare(b.title));
+    }
+    return sorted;
+  }, [allItems, activeFolderId, sortMode]);
 
   return (
-    <div className="space-y-6 animate-fade-up">
-      {/* Header Banner */}
-      <section className="bg-white border border-gray-200/80 rounded-3xl p-6 sm:p-8 shadow-2xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#eff6ff] border border-[#bfdbfe] text-[#2563eb] text-[11px] font-bold uppercase tracking-wide">
-                Study Library
-              </span>
-              <span className="text-xs font-medium text-gray-500">
-                {STUDY_MATERIAL_FOLDERS.length}{" "}
-                {STUDY_MATERIAL_FOLDERS.length === 1 ? "folder" : "folders"} ·{" "}
-                {totalMaterials} {totalMaterials === 1 ? "PDF" : "PDFs"}
-              </span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
-              Study Materials
-            </h1>
-            <p className="text-sm text-gray-600 max-w-xl leading-relaxed">
-              Browse downloadable PDF study guides, extended summaries, and
-              revision notes organised by subject folder.
-            </p>
-          </div>
+    <div className="space-y-4 animate-fade-up">
+      {/* Minimal Top Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 px-0.5">
+        <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onBackHome}
-            className="self-start sm:self-center px-4 py-2 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-xs sm:text-sm font-semibold text-gray-800 cursor-pointer shrink-0"
+            className="text-xs font-semibold text-gray-500 hover:text-gray-900 cursor-pointer"
           >
-            ← Back to Home
+            ← Home
           </button>
-        </div>
+          <span className="text-gray-300">|</span>
+          <span className="text-xs font-medium text-gray-500">
+            {visibleItems.length}{" "}
+            {visibleItems.length === 1 ? "result" : "results"}
+          </span>
 
-        {/* Search input */}
-        <div className="mt-5 relative max-w-md">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-          >
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" strokeLinecap="round" />
-          </svg>
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search summaries, authors, or topics..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/60 focus:bg-white focus:border-[#2563eb] focus:outline-none text-sm text-gray-900 placeholder:text-gray-400 transition-colors"
-          />
-        </div>
-      </section>
-
-      {/* Subject Folders */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wider">
-            Folders
-          </h2>
-          {selectedFolder && (
+          {/* Folder Filter Pills */}
+          <div className="hidden sm:flex items-center gap-1 ml-1">
             <button
               type="button"
-              onClick={() => setSelectedFolderId(null)}
-              className="text-xs font-semibold text-[#2563eb] hover:underline cursor-pointer"
+              onClick={() => setActiveFolderId("all")}
+              className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                activeFolderId === "all"
+                  ? "bg-gray-900 text-white"
+                  : "text-gray-600 hover:bg-gray-100"
+              }`}
             >
-              Show all materials
+              All
             </button>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {STUDY_MATERIAL_FOLDERS.map((folder) => {
-            const isActive = selectedFolderId === folder.id;
-            return (
+            {STUDY_MATERIAL_FOLDERS.map((folder) => (
               <button
                 key={folder.id}
                 type="button"
-                onClick={() => setSelectedFolderId(folder.id)}
-                className={`text-left rounded-2xl border p-5 transition-all cursor-pointer ${
-                  isActive
-                    ? "bg-[#eff6ff] border-[#2563eb] shadow-xs"
-                    : "bg-white border-gray-200/80 hover:border-[#93c5fd] hover:bg-gray-50/50"
+                onClick={() => setActiveFolderId(folder.id)}
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  activeFolderId === folder.id
+                    ? "bg-gray-900 text-white"
+                    : "text-gray-600 hover:bg-gray-100"
                 }`}
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                      isActive
-                        ? "bg-[#2563eb] text-white"
-                        : "bg-[#eff6ff] text-[#2563eb]"
-                    }`}
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.9"
-                      className="w-5 h-5"
-                    >
-                      <path
-                        d="M3.5 6.5A2 2 0 0 1 5.5 4.5h4.2l1.8 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11Z"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
-                  <span
-                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                      isActive
-                        ? "bg-white text-[#2563eb]"
-                        : "bg-gray-100 text-gray-700"
-                    }`}
-                  >
-                    {folder.items.length}{" "}
-                    {folder.items.length === 1 ? "file" : "files"}
-                  </span>
-                </div>
-                <h3 className="mt-3.5 text-base font-bold text-gray-900">
-                  {folder.shortName}
-                </h3>
-                <p className="mt-1 text-xs text-gray-600 line-clamp-2 leading-relaxed">
-                  {folder.description}
-                </p>
+                {folder.shortName}
               </button>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Folder Contents */}
-      <section className="bg-white border border-gray-200/80 rounded-3xl p-6 sm:p-8 shadow-2xs space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-gray-100">
-          <div className="flex items-center gap-2 text-sm font-bold text-gray-900">
-            <span className="text-gray-400">Materials</span>
-            <span className="text-gray-300">/</span>
-            <span className="text-[#2563eb]">
-              {selectedFolder ? selectedFolder.name : "All Folders"}
-            </span>
+            ))}
           </div>
-          <span className="text-xs font-medium text-gray-500">
-            {filteredItems.length}{" "}
-            {filteredItems.length === 1 ? "document" : "documents"}
-          </span>
         </div>
 
-        {filteredItems.length === 0 ? (
-          <div className="py-10 text-center space-y-2">
-            <p className="text-sm font-semibold text-gray-700">
-              No materials match &ldquo;{search}&rdquo;
-            </p>
+        {/* Right Controls: Sort + Grid/List Toggle */}
+        <div className="flex items-center gap-2.5">
+          <label className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-600">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="w-3.5 h-3.5 text-gray-500"
+            >
+              <path d="M4 7h16M7 12h10M10 17h4" strokeLinecap="round" />
+            </svg>
+            <span className="hidden sm:inline text-gray-500">Sort:</span>
+            <select
+              value={sortMode}
+              onChange={(e) => setSortMode(e.target.value as SortMode)}
+              className="bg-transparent text-xs font-semibold text-gray-900 focus:outline-none cursor-pointer pr-1"
+            >
+              <option value="newest">Newest</option>
+              <option value="name">Name (A–Z)</option>
+            </select>
+          </label>
+
+          {/* Grid / List Toggle */}
+          <div
+            className="inline-flex items-center rounded-lg border border-gray-200 bg-white p-0.5"
+            role="group"
+            aria-label="View mode"
+          >
             <button
               type="button"
-              onClick={() => setSearch("")}
-              className="text-xs font-semibold text-[#2563eb] hover:underline cursor-pointer"
+              onClick={() => setViewMode("grid")}
+              title="Grid view"
+              aria-pressed={viewMode === "grid"}
+              className={`p-1.5 rounded-md transition-colors cursor-pointer ${
+                viewMode === "grid"
+                  ? "bg-gray-100 text-gray-900"
+                  : "text-gray-400 hover:text-gray-700"
+              }`}
             >
-              Clear search
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                className="w-3.5 h-3.5"
+              >
+                <rect x="4" y="4" width="6.5" height="6.5" rx="1.2" />
+                <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" />
+                <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" />
+                <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("list")}
+              title="List view"
+              aria-pressed={viewMode === "list"}
+              className={`p-1.5 rounded-md transition-colors cursor-pointer ${
+                viewMode === "list"
+                  ? "bg-gray-100 text-gray-900"
+                  : "text-gray-400 hover:text-gray-700"
+              }`}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                className="w-3.5 h-3.5"
+              >
+                <path
+                  d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"
+                  strokeLinecap="round"
+                />
+              </svg>
             </button>
           </div>
-        ) : (
-          <div className="grid grid-cols-1 gap-4">
-            {filteredItems.map((item) => (
-              <article
-                key={item.id}
-                className="rounded-2xl border border-gray-200/80 bg-gray-50/40 hover:bg-white hover:border-[#bfdbfe] p-5 transition-all flex flex-col md:flex-row md:items-center justify-between gap-5"
-              >
-                <div className="flex items-start gap-4 min-w-0">
-                  <div className="w-12 h-12 rounded-2xl bg-red-50 border border-red-100 text-red-600 flex flex-col items-center justify-center shrink-0">
-                    <span className="text-[10px] font-extrabold tracking-wider">
-                      PDF
-                    </span>
-                  </div>
-                  <div className="min-w-0 space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wide text-[#2563eb] bg-[#eff6ff] px-2 py-0.5 rounded-md">
-                        {item.category}
-                      </span>
-                      <span className="text-xs text-gray-500 font-medium">
-                        {item.pages} pages · {item.fileSize}
-                      </span>
-                    </div>
-                    <h3 className="text-base sm:text-lg font-extrabold text-gray-900 leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs font-semibold text-gray-500">
-                      {item.subtitle}
-                    </p>
-                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-2xl">
-                      {item.description}
-                    </p>
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {item.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2.5 py-0.5 rounded-full bg-white border border-gray-200 text-[11px] font-semibold text-gray-600"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+        </div>
+      </div>
 
-                <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+      {/* Grid View */}
+      {viewMode === "grid" ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {visibleItems.map((item) => (
+            <article
+              key={item.id}
+              className="group bg-white border border-gray-200/80 rounded-2xl overflow-hidden hover:border-gray-300 hover:shadow-sm transition-all flex flex-col"
+            >
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-40 bg-[#f7f8fa] group-hover:bg-[#f2f4f7] transition-colors flex items-center justify-center border-b border-gray-100"
+                title={`Open ${item.title}`}
+              >
+                <PdfFileGlyph size="lg" />
+              </a>
+
+              <div className="p-3.5 flex items-center justify-between gap-3">
+                <div className="min-w-0">
                   <a
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs sm:text-sm font-semibold text-gray-800 transition-colors"
+                    className="block text-sm font-semibold text-gray-900 truncate hover:text-[#2563eb] transition-colors"
+                    title={item.title}
                   >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      className="w-4 h-4"
-                    >
-                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
-                      <circle cx="12" cy="12" r="3" />
-                    </svg>
-                    Read PDF
+                    {item.title}
                   </a>
-                  <a
-                    href={item.href}
-                    download={item.fileName}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.1"
-                      className="w-4 h-4"
-                    >
-                      <path
-                        d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    Download PDF
-                  </a>
+                  <p className="mt-0.5 text-xs text-gray-400 truncate">
+                    {item.folderName} · {item.pages} pages · {item.fileSize}
+                  </p>
                 </div>
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
+
+                <a
+                  href={item.href}
+                  download={item.fileName}
+                  title="Download PDF"
+                  aria-label={`Download ${item.title}`}
+                  className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white hover:bg-[#eff6ff] hover:border-[#bfdbfe] hover:text-[#2563eb] text-xs font-semibold text-gray-700 transition-colors"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.1"
+                    className="w-3.5 h-3.5"
+                  >
+                    <path
+                      d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <span className="hidden xl:inline">Download</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        /* List View */
+        <div className="bg-white border border-gray-200/80 rounded-2xl divide-y divide-gray-100 overflow-hidden">
+          {visibleItems.map((item) => (
+            <div
+              key={item.id}
+              className="px-4 py-3.5 flex items-center justify-between gap-4 hover:bg-gray-50/70 transition-colors"
+            >
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3.5 min-w-0 flex-1"
+              >
+                <PdfFileGlyph size="sm" />
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-gray-900 truncate hover:text-[#2563eb] transition-colors">
+                    {item.title}
+                  </p>
+                  <p className="text-xs text-gray-400 truncate">
+                    {item.folderName} · {item.pages} pages · {item.fileSize}
+                  </p>
+                </div>
+              </a>
+
+              <a
+                href={item.href}
+                download={item.fileName}
+                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 bg-white hover:bg-[#eff6ff] hover:border-[#bfdbfe] hover:text-[#2563eb] text-xs font-semibold text-gray-700 transition-colors"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  className="w-3.5 h-3.5"
+                >
+                  <path
+                    d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                Download
+              </a>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
