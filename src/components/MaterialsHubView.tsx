@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { STUDY_MATERIAL_FOLDERS } from "@/lib/study-materials";
+import { STUDY_MATERIALS } from "@/lib/study-materials";
 
 interface MaterialsHubViewProps {
   onBackHome: () => void;
@@ -45,32 +45,24 @@ export default function MaterialsHubView({
 }: MaterialsHubViewProps) {
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [sortMode, setSortMode] = useState<SortMode>("newest");
-  const [activeFolderId, setActiveFolderId] = useState<string>("all");
-
-  const allItems = useMemo(
-    () =>
-      STUDY_MATERIAL_FOLDERS.flatMap((folder) =>
-        folder.items.map((item) => ({
-          ...item,
-          folderId: folder.id,
-          folderName: folder.shortName,
-        })),
-      ),
-    [],
-  );
+  const [search, setSearch] = useState("");
 
   const visibleItems = useMemo(() => {
-    const filtered =
-      activeFolderId === "all"
-        ? allItems
-        : allItems.filter((item) => item.folderId === activeFolderId);
+    const q = search.trim().toLowerCase();
+    const filtered = q
+      ? STUDY_MATERIALS.filter(
+          (item) =>
+            item.title.toLowerCase().includes(q) ||
+            item.subject.toLowerCase().includes(q),
+        )
+      : STUDY_MATERIALS;
 
     const sorted = [...filtered];
     if (sortMode === "name") {
       sorted.sort((a, b) => a.title.localeCompare(b.title));
     }
     return sorted;
-  }, [allItems, activeFolderId, sortMode]);
+  }, [search, sortMode]);
 
   return (
     <div className="space-y-4 animate-fade-up">
@@ -89,39 +81,30 @@ export default function MaterialsHubView({
             {visibleItems.length}{" "}
             {visibleItems.length === 1 ? "result" : "results"}
           </span>
-
-          {/* Folder Filter Pills */}
-          <div className="hidden sm:flex items-center gap-1 ml-1">
-            <button
-              type="button"
-              onClick={() => setActiveFolderId("all")}
-              className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                activeFolderId === "all"
-                  ? "bg-gray-900 text-white"
-                  : "text-gray-600 hover:bg-gray-100"
-              }`}
-            >
-              All
-            </button>
-            {STUDY_MATERIAL_FOLDERS.map((folder) => (
-              <button
-                key={folder.id}
-                type="button"
-                onClick={() => setActiveFolderId(folder.id)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                  activeFolderId === folder.id
-                    ? "bg-gray-900 text-white"
-                    : "text-gray-600 hover:bg-gray-100"
-                }`}
-              >
-                {folder.shortName}
-              </button>
-            ))}
-          </div>
         </div>
 
-        {/* Right Controls: Sort + Grid/List Toggle */}
-        <div className="flex items-center gap-2.5">
+        {/* Right Controls: Search + Sort + Grid/List Toggle */}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="relative">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" strokeLinecap="round" />
+            </svg>
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Find material..."
+              className="w-40 sm:w-52 pl-8 pr-3 py-1.5 rounded-lg border border-gray-200 bg-white focus:border-[#2563eb] focus:outline-none text-xs text-gray-900 placeholder:text-gray-400"
+            />
+          </div>
+
           <label className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-600">
             <svg
               viewBox="0 0 24 24"
@@ -201,8 +184,21 @@ export default function MaterialsHubView({
         </div>
       </div>
 
-      {/* Grid View */}
-      {viewMode === "grid" ? (
+      {visibleItems.length === 0 ? (
+        <div className="bg-white border border-gray-200/80 rounded-2xl py-12 text-center space-y-2">
+          <p className="text-sm font-semibold text-gray-700">
+            No materials match &ldquo;{search}&rdquo;
+          </p>
+          <button
+            type="button"
+            onClick={() => setSearch("")}
+            className="text-xs font-semibold text-[#2563eb] hover:underline cursor-pointer"
+          >
+            Clear search
+          </button>
+        </div>
+      ) : viewMode === "grid" ? (
+        /* Grid View */
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {visibleItems.map((item) => (
             <article
@@ -231,7 +227,7 @@ export default function MaterialsHubView({
                     {item.title}
                   </a>
                   <p className="mt-0.5 text-xs text-gray-400 truncate">
-                    {item.folderName} · {item.pages} pages · {item.fileSize}
+                    {item.subject} · {item.pages} pages · {item.fileSize}
                   </p>
                 </div>
 
@@ -281,7 +277,7 @@ export default function MaterialsHubView({
                     {item.title}
                   </p>
                   <p className="text-xs text-gray-400 truncate">
-                    {item.folderName} · {item.pages} pages · {item.fileSize}
+                    {item.subject} · {item.pages} pages · {item.fileSize}
                   </p>
                 </div>
               </a>
