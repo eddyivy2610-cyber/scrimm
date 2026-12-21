@@ -160,7 +160,6 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
     }
     window.dispatchEvent(new Event("scrimm-admin-theme"));
   };
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
@@ -510,47 +509,44 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
   }, [attempts, attemptFilter]);
 
   const navGroups: Array<{
-    heading: string | null;
+    heading: string;
     items: Array<{ id: AdminModule; label: string; badge?: number }>;
   }> = [
     {
-      heading: null,
-      items: [{ id: "overview", label: "Overview" }],
-    },
-    {
-      heading: "ACADEMIC MANAGEMENT",
+      heading: "Workspace",
       items: [
+        { id: "overview", label: "Overview" },
         { id: "subjects", label: "Subjects", badge: activeSubjects.length },
-        { id: "questions", label: "Question Bank", badge: questionsTotal },
-        { id: "practice_exams", label: "Practice Examinations" },
-        { id: "full_mock", label: "Full Mock Examinations" },
+        { id: "questions", label: "Questions", badge: questionsTotal },
+        { id: "practice_exams", label: "Practice" },
+        { id: "full_mock", label: "Full Mock" },
       ],
     },
     {
-      heading: "COMPETITIONS",
+      heading: "Competitions",
       items: [
-        { id: "ranked_exams", label: "Ranked Examinations", badge: rankedExams.length },
-        { id: "schedule", label: "Examination Schedule" },
-        { id: "leaderboards", label: "Leaderboard Management" },
+        { id: "ranked_exams", label: "Ranked", badge: rankedExams.length },
+        { id: "schedule", label: "Schedule" },
+        { id: "leaderboards", label: "Rankings" },
         {
           id: "attempt_monitoring",
-          label: "Attempt Monitoring",
+          label: "Monitoring",
           badge: activeSessionsCount,
         },
       ],
     },
     {
-      heading: "USER MANAGEMENT",
+      heading: "Users",
       items: [
         {
           id: "students",
-          label: "Students",
+          label: "Users",
           badge: platform?.metrics.registeredStudents ?? students.length,
         },
-        { id: "administrators", label: "Administrators", badge: adminsList.length },
+        { id: "administrators", label: "Admins", badge: adminsList.length },
         {
           id: "user_reports",
-          label: "User Reports",
+          label: "Reports",
           badge:
             openFlagsCount +
             supportReports.filter((r) => r.status === "open").length,
@@ -558,16 +554,134 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
       ],
     },
     {
-      heading: "PLATFORM",
+      heading: "Platform",
       items: [
-        { id: "analytics", label: "Analytics & Reports" },
-        { id: "announcements", label: "Announcements" },
-        { id: "ai_config", label: "AI Configuration" },
+        { id: "analytics", label: "Analytics" },
+        { id: "announcements", label: "Notices" },
+        { id: "ai_config", label: "AI Tutor" },
         { id: "settings", label: "Settings" },
-        { id: "audit_logs", label: "Audit Logs", badge: auditLogs.length },
+        { id: "audit_logs", label: "Logs", badge: auditLogs.length },
       ],
     },
   ];
+
+  const renderNavIcon = (id: AdminModule) => {
+    const cls = "w-4 h-4 shrink-0";
+    switch (id) {
+      case "overview":
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+            <path d="M4 20V10M10 20V4M16 20v-7M22 20v-4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        );
+      case "subjects":
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" strokeLinecap="round" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" strokeLinejoin="round" />
+          </svg>
+        );
+      case "questions":
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" strokeLinejoin="round" />
+            <path d="M14 2v6h6M8 13h8M8 17h5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        );
+      case "practice_exams":
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="2" />
+            <path d="m9 12 2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        );
+      case "full_mock":
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+            <rect x="9" y="3" width="6" height="4" rx="1" />
+          </svg>
+        );
+      case "ranked_exams":
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        );
+      case "schedule":
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" strokeLinecap="round" />
+          </svg>
+        );
+      case "leaderboards":
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+            <circle cx="12" cy="8" r="5" />
+            <path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        );
+      case "attempt_monitoring":
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        );
+      case "students":
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" strokeLinecap="round" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" strokeLinecap="round" />
+          </svg>
+        );
+      case "administrators":
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" strokeLinejoin="round" />
+          </svg>
+        );
+      case "user_reports":
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        );
+      case "analytics":
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+            <path d="m22 7-8.5 8.5-5-5L2 17M16 7h6v6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        );
+      case "announcements":
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        );
+      case "ai_config":
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" strokeLinejoin="round" />
+          </svg>
+        );
+      case "settings":
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z" />
+          </svg>
+        );
+      case "audit_logs":
+      default:
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h10" strokeLinecap="round" />
+          </svg>
+        );
+    }
+  };
 
   const currentModuleLabel =
     navGroups.flatMap((g) => g.items).find((i) => i.id === activeModule)?.label ??
@@ -1154,15 +1268,15 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
       </header>
 
       <div className="flex-1 flex flex-col lg:flex-row">
-        {/* Slim OpenRouter-style Left Sidebar */}
+        {/* Slim Icon-Led Left Sidebar */}
         <aside
-          className={`w-full lg:w-60 border-b lg:border-b-0 lg:border-r p-3 sm:p-4 flex flex-col justify-between gap-4 shrink-0 lg:sticky lg:top-14 lg:h-[calc(100dvh-3.5rem)] lg:overflow-y-auto ${
+          className={`w-full lg:w-56 border-b lg:border-b-0 lg:border-r p-3 flex flex-col justify-between gap-4 shrink-0 lg:sticky lg:top-14 lg:h-[calc(100dvh-3.5rem)] lg:overflow-y-auto ${
             isDark
               ? "bg-[#090b0f] border-white/[0.08]"
               : "bg-white border-slate-200"
           }`}
         >
-          <div className="space-y-4">
+          <div className="space-y-3">
             <Link
               href="/"
               className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
@@ -1175,113 +1289,59 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
               <span>Student App</span>
             </Link>
 
-            <nav className="space-y-2">
-              {navGroups.map((group, gi) => {
-                const groupKey = group.heading ?? `top-${gi}`;
-                const hasActiveChild = group.items.some(
-                  (i) => i.id === activeModule
-                );
-                const isExpanded =
-                  !group.heading ||
-                  (openGroups[groupKey] ?? hasActiveChild);
-
-                return (
-                  <div key={groupKey} className="space-y-0.5">
-                    {group.heading ? (
-                      <button
-                        type="button"
-                        aria-expanded={isExpanded}
-                        onClick={() =>
-                          setOpenGroups((prev) => ({
-                            ...prev,
-                            [groupKey]: !(prev[groupKey] ?? hasActiveChild),
-                          }))
-                        }
-                        className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold tracking-wide transition-colors cursor-pointer ${
-                          isDark
-                            ? "text-zinc-500 hover:text-zinc-200"
-                            : "text-slate-400 hover:text-slate-700"
-                        }`}
-                      >
-                        <span>{group.heading}</span>
-                        <svg
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.2"
-                          className={`w-3 h-3 shrink-0 transition-transform ${
-                            isExpanded ? "rotate-180" : ""
+            <nav className="space-y-4">
+              {navGroups.map((group) => (
+                <div key={group.heading} className="space-y-0.5">
+                  <div
+                    className={`px-2.5 pb-1 text-[11px] font-semibold ${
+                      isDark ? "text-zinc-500" : "text-slate-400"
+                    }`}
+                  >
+                    {group.heading}
+                  </div>
+                  <div className="flex lg:flex-col gap-0.5 overflow-x-auto pb-1 lg:pb-0">
+                    {group.items.map((item) => {
+                      const active = activeModule === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setActiveModule(item.id)}
+                          className={`flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                            active
+                              ? isDark
+                                ? "bg-[#2563eb]/15 text-[#60a5fa] font-semibold"
+                                : "bg-blue-50 text-[#2563eb] font-semibold"
+                              : isDark
+                                ? "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100"
+                                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                           }`}
-                          aria-hidden="true"
                         >
-                          <path
-                            d="m6 9 6 6 6-6"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      </button>
-                    ) : (
-                      <div
-                        className={`px-2.5 pt-1 pb-1 text-[11px] font-semibold ${
-                          isDark ? "text-zinc-500" : "text-slate-400"
-                        }`}
-                      >
-                        Workspace
-                      </div>
-                    )}
-
-                    {isExpanded && (
-                      <div className="flex lg:flex-col gap-0.5 overflow-x-auto pb-1 lg:pb-0">
-                        {group.items.map((item) => {
-                          const active = activeModule === item.id;
-                          return (
-                            <button
-                              key={item.id}
-                              type="button"
-                              onClick={() => {
-                                setActiveModule(item.id);
-                                if (group.heading) {
-                                  setOpenGroups((prev) => ({
-                                    ...prev,
-                                    [groupKey]: true,
-                                  }));
-                                }
-                              }}
-                              className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                          <span className="inline-flex items-center gap-2.5 min-w-0">
+                            {renderNavIcon(item.id)}
+                            <span className="truncate">{item.label}</span>
+                          </span>
+                          {item.badge !== undefined && item.badge > 0 && (
+                            <span
+                              className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
                                 active
                                   ? isDark
-                                    ? "bg-[#2563eb]/15 text-[#60a5fa] font-semibold"
-                                    : "bg-blue-50 text-[#2563eb] font-semibold"
+                                    ? "bg-[#2563eb]/25 text-[#93c5fd]"
+                                    : "bg-blue-100 text-[#1d4ed8]"
                                   : isDark
-                                    ? "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100"
-                                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                    ? "bg-white/[0.06] text-zinc-400"
+                                    : "bg-slate-100 text-slate-600"
                               }`}
                             >
-                              <span>{item.label}</span>
-                              {item.badge !== undefined && item.badge > 0 && (
-                                <span
-                                  className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
-                                    active
-                                      ? isDark
-                                        ? "bg-[#2563eb]/25 text-[#93c5fd]"
-                                        : "bg-blue-100 text-[#1d4ed8]"
-                                      : isDark
-                                        ? "bg-white/[0.06] text-zinc-300"
-                                        : "bg-slate-100 text-slate-600"
-                                  }`}
-                                >
-                                  {item.badge}
-                                </span>
-                              )}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
+                              {item.badge}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
                   </div>
-                );
-              })}
+                </div>
+              ))}
             </nav>
           </div>
 
