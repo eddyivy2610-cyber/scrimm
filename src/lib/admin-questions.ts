@@ -87,6 +87,13 @@ function writeDevOverrides(data: Record<string, DevQuestionOverride>): void {
   );
 }
 
+export interface SubjectYearBucket {
+  year: number;
+  total: number;
+  active: number;
+  flagged: number;
+}
+
 export async function listQuestionsForAdmin(filters?: {
   subject?: string;
   year?: number | "all";
@@ -98,6 +105,7 @@ export async function listQuestionsForAdmin(filters?: {
   total: number;
   subjects: string[];
   years: number[];
+  subjectYearBreakdown: Record<string, SubjectYearBucket[]>;
 }> {
   const max = filters?.limit ?? 80;
   const searchLower = filters?.search?.trim().toLowerCase() ?? "";
@@ -121,7 +129,7 @@ export async function listQuestionsForAdmin(filters?: {
       ];
     }
 
-    const [docs, total, subjects, years] = await Promise.all([
+    const [docs, total, subjects, years, groupedRows] = await Promise.all([
       Question.find(query)
         .select("+correctOption +explanation")
         .sort({ subject: 1, year: -1, createdAt: 1 })
@@ -130,7 +138,35 @@ export async function listQuestionsForAdmin(filters?: {
       Question.countDocuments(query),
       Question.distinct("subject"),
       Question.distinct("year"),
+      Question.aggregate<{
+        _id: { subject: string; year: number };
+        total: number;
+        active: number;
+        flagged: number;
+      }>([
+        {
+          $group: {
+            _id: { subject: "$subject", year: "$year" },
+            total: { $sum: 1 },
+            active: { $sum: { $cond: ["$isActive", 1, 0] } },
+            flagged: { $sum: { $cond: ["$aiFlagged", 1, 0] } },
+          },
+        },
+        { $sort: { "_id.subject": 1, "_id.year": -1 } },
+      ]),
     ]);
+
+    const subjectYearBreakdown: Record<string, SubjectYearBucket[]> = {};
+    for (const row of groupedRows) {
+      const subj = row._id.subject;
+      if (!subjectYearBreakdown[subj]) subjectYearBreakdown[subj] = [];
+      subjectYearBreakdown[subj].push({
+        year: row._id.year,
+        total: row.total,
+        active: row.active,
+        flagged: row.flagged,
+      });
+    }
 
     return {
       questions: docs.map((d) => ({
@@ -158,6 +194,7 @@ export async function listQuestionsForAdmin(filters?: {
       total,
       subjects: (subjects as string[]).sort(),
       years: (years as number[]).sort((a, b) => b - a),
+      subjectYearBreakdown,
     };
   }
 
@@ -266,11 +303,31 @@ export async function listQuestionsForAdmin(filters?: {
     return true;
   });
 
+  const subjectYearBreakdown: Record<string, SubjectYearBucket[]> = {};
+  const bucketMap = new Map<string, SubjectYearBucket>();
+  for (const q of all) {
+    const key = `${q.subject}::${q.year}`;
+    let b = bucketMap.get(key);
+    if (!b) {
+      b = { year: q.year, total: 0, active: 0, flagged: 0 };
+      bucketMap.set(key, b);
+      if (!subjectYearBreakdown[q.subject]) subjectYearBreakdown[q.subject] = [];
+      subjectYearBreakdown[q.subject].push(b);
+    }
+    b.total += 1;
+    if (q.isActive) b.active += 1;
+    if (q.aiFlagged) b.flagged += 1;
+  }
+  for (const list of Object.values(subjectYearBreakdown)) {
+    list.sort((a, b) => b.year - a.year);
+  }
+
   return {
     questions: filtered.slice(0, max),
     total: filtered.length,
     subjects,
     years,
+    subjectYearBreakdown,
   };
 }
 

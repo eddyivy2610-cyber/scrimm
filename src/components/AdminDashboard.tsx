@@ -22,6 +22,7 @@ import type {
 import type {
   AdminQuestionItem,
   QuestionDifficulty,
+  SubjectYearBucket,
 } from "@/lib/admin-questions";
 import type { StoredSupportReport } from "@/lib/support-store";
 import type { PublicAdmin } from "@/lib/admin-store";
@@ -171,6 +172,14 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
   const [questions, setQuestions] = useState<AdminQuestionItem[]>([]);
   const [questionsTotal, setQuestionsTotal] = useState(0);
   const [questionYears, setQuestionYears] = useState<number[]>([]);
+  const [subjectYearBreakdown, setSubjectYearBreakdown] = useState<
+    Record<string, SubjectYearBucket[]>
+  >({});
+  const [subjectSearch, setSubjectSearch] = useState("");
+  const [subjectsPerPage, setSubjectsPerPage] = useState(12);
+  const [subjectsPage, setSubjectsPage] = useState(1);
+  const [selectedSubjectId, setSelectedSubjectId] = useState<string | null>(null);
+  const [addSubjectOpen, setAddSubjectOpen] = useState(false);
   const [flags, setFlags] = useState<StoredQuestionFlag[]>([]);
   const [supportReports, setSupportReports] = useState<StoredSupportReport[]>([]);
   const [attempts, setAttempts] = useState<AdminAttemptRow[]>([]);
@@ -326,10 +335,12 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
             questions: AdminQuestionItem[];
             total: number;
             years?: number[];
+            subjectYearBreakdown?: Record<string, SubjectYearBucket[]>;
           };
           setQuestions(j.questions ?? []);
           setQuestionsTotal(j.total ?? 0);
           setQuestionYears(j.years ?? []);
+          setSubjectYearBreakdown(j.subjectYearBreakdown ?? {});
         }
         if (rFlags.ok) {
           const j = (await rFlags.json()) as { flags: StoredQuestionFlag[] };
@@ -1697,108 +1708,553 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
             </div>
           )}
 
-        {/* 2. SUBJECTS */}
-        {activeModule === "subjects" && (
-          <div className="space-y-5">
-            {can("manage_subjects") && (
-              <form
-                onSubmit={handleCreateSubject}
-                className="bg-[#111827] border border-slate-700/80 rounded-2xl p-5 space-y-3 shadow-2xs"
-              >
-                <h2 className="text-sm font-extrabold text-white">
-                  Add New Subject
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                  <input
-                    type="text"
-                    required
-                    value={newSubjName}
-                    onChange={(e) => setNewSubjName(e.target.value)}
-                    placeholder="Subject name (e.g. Economics)"
-                    className="rounded-xl border border-slate-700 px-3 py-2 text-xs"
-                  />
-                  <input
-                    type="text"
-                    value={newSubjCode}
-                    onChange={(e) => setNewSubjCode(e.target.value)}
-                    placeholder="Code (e.g. ECO)"
-                    className="rounded-xl border border-slate-700 px-3 py-2 text-xs"
-                  />
-                  <select
-                    value={newSubjField}
-                    onChange={(e) =>
-                      setNewSubjField(e.target.value as StoredSubject["field"])
-                    }
-                    className="rounded-xl border border-slate-700 px-3 py-2 text-xs"
-                  >
-                    <option value="all">All Fields</option>
-                    <option value="science">Science</option>
-                    <option value="arts">Arts</option>
-                    <option value="commercial">Commercial</option>
-                  </select>
-                  <button
-                    type="submit"
-                    className="rounded-xl bg-[#2563eb] hover:bg-[#3b82f6] text-white text-xs font-bold px-4 py-2 cursor-pointer"
-                  >
-                    Create Subject
-                  </button>
-                </div>
-                <input
-                  type="text"
-                  value={newSubjDesc}
-                  onChange={(e) => setNewSubjDesc(e.target.value)}
-                  placeholder="Short syllabus description (optional)"
-                  className="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs"
-                />
-              </form>
-            )}
+        {/* 2. SUBJECTS — Card Grid by Subject -> Years Drilldown */}
+        {activeModule === "subjects" &&
+          (() => {
+            const allSubjects = platform?.subjects ?? [];
+            const selectedSubject = selectedSubjectId
+              ? allSubjects.find((s) => s.id === selectedSubjectId) ?? null
+              : null;
 
-            <div className="bg-[#111827] border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xs divide-y divide-slate-800">
-              {(platform?.subjects ?? []).map((s) => (
-                <div
-                  key={s.id}
-                  className="p-4 flex flex-wrap items-center justify-between gap-3"
-                >
-                  <div className="space-y-0.5">
-                    <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-md bg-slate-800 text-[#60a5fa] text-[10px] font-extrabold">
-                        {s.code}
-                      </span>
-                      <span className="font-bold text-sm text-white">
-                        {s.name}
-                      </span>
-                      <span className="text-[11px] text-slate-400 capitalize">
-                        ({s.field})
-                      </span>
-                      {s.isCompulsory && (
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">
-                          Compulsory
-                        </span>
-                      )}
-                      {s.isArchived && (
-                        <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[10px] font-bold">
-                          Archived
-                        </span>
-                      )}
-                    </div>
-                    {s.description && (
-                      <p className="text-xs text-slate-400">{s.description}</p>
-                    )}
-                  </div>
-                  {can("manage_subjects") && !s.isCompulsory && (
+            const getSubjectBuckets = (subjectName: string): SubjectYearBucket[] => {
+              const direct = subjectYearBreakdown[subjectName];
+              if (direct) return direct;
+              const lower = subjectName.trim().toLowerCase();
+              for (const [k, v] of Object.entries(subjectYearBreakdown)) {
+                if (k.trim().toLowerCase() === lower) return v;
+              }
+              return [];
+            };
+
+            const renderSubjectIcon = (name: string) => {
+              const n = name.toLowerCase();
+              const cls = "w-5 h-5";
+              if (n.includes("math")) {
+                return (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+                    <path d="M4 7h6M7 4v6M14 7h6M14 17h6M4 17l5-5m0 5-5-5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                );
+              }
+              if (n.includes("chem")) {
+                return (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+                    <path d="M9 3h6M10 3v5.5L5.5 17a3 3 0 0 0 2.6 4.5h7.8a3 3 0 0 0 2.6-4.5L14 8.5V3" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M7.5 14.5h9" strokeLinecap="round" />
+                  </svg>
+                );
+              }
+              if (n.includes("physic")) {
+                return (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+                    <circle cx="12" cy="12" r="2" />
+                    <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)" />
+                    <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-30 12 12)" />
+                  </svg>
+                );
+              }
+              if (n.includes("bio") || n.includes("agric")) {
+                return (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                );
+              }
+              if (n.includes("english") || n.includes("lit") || n.includes("french")) {
+                return (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                );
+              }
+              if (n.includes("econ") || n.includes("comm") || n.includes("account")) {
+                return (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+                    <path d="M21.21 15.89A10 10 0 1 1 8 2.83" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M22 12A10 10 0 0 0 12 2v10z" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                );
+              }
+              if (n.includes("gov") || n.includes("hist")) {
+                return (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+                    <path d="M12 3v18M5 8h14M3 14l2-6 2 6a2.5 2.5 0 0 1-4 0Zm14 0 2-6 2 6a2.5 2.5 0 0 1-4 0ZM8 21h8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                );
+              }
+              return (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={cls} aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="14" rx="2" />
+                  <path d="M8 21h8M12 18v3" strokeLinecap="round" />
+                </svg>
+              );
+            };
+
+            if (selectedSubject) {
+              const buckets = getSubjectBuckets(selectedSubject.name);
+              const totalSubjQuestions = buckets.reduce((acc, b) => acc + b.total, 0);
+
+              return (
+                <div className="space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <button
                       type="button"
-                      onClick={() => void handleToggleSubjectArchive(s)}
-                      className="px-3 py-1.5 rounded-lg border border-slate-700 text-xs font-semibold hover:bg-slate-800 cursor-pointer"
+                      onClick={() => setSelectedSubjectId(null)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer transition-colors ${
+                        isDark
+                          ? "border-white/[0.1] bg-[#0d1016] hover:bg-white/[0.06] text-zinc-200"
+                          : "border-slate-200 bg-white hover:bg-slate-50 text-slate-700"
+                      }`}
                     >
-                      {s.isArchived ? "Restore" : "Archive"}
+                      <span aria-hidden="true">←</span>
+                      <span>Back to Subjects</span>
                     </button>
-                  )}
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      {can("manage_questions") && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setQSubject(selectedSubject.name);
+                            setQYear("all");
+                            setActiveModule("questions");
+                            setImportMode("json");
+                            setCsvModalOpen(true);
+                          }}
+                          className="px-3.5 py-1.5 rounded-lg bg-[#b8f120] hover:bg-[#c8f742] text-[#090b0f] text-xs font-bold cursor-pointer"
+                        >
+                          + Import Year (JSON/CSV)
+                        </button>
+                      )}
+                      {can("manage_subjects") && !selectedSubject.isCompulsory && (
+                        <button
+                          type="button"
+                          onClick={() => void handleToggleSubjectArchive(selectedSubject)}
+                          className={`px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${
+                            isDark
+                              ? "border-white/[0.1] bg-[#0d1016] hover:bg-white/[0.06] text-zinc-200"
+                              : "border-slate-200 bg-white hover:bg-slate-50 text-slate-700"
+                          }`}
+                        >
+                          {selectedSubject.isArchived ? "Restore Subject" : "Archive Subject"}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Subject Summary Header */}
+                  <div
+                    className={`rounded-xl border p-5 flex flex-wrap items-center justify-between gap-4 ${
+                      isDark
+                        ? "bg-[#0d1016] border-white/[0.08]"
+                        : "bg-white border-slate-200 shadow-2xs"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <div
+                        className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 ${
+                          isDark
+                            ? "bg-emerald-500/15 text-[#b8f120]"
+                            : "bg-emerald-50 text-emerald-600"
+                        }`}
+                      >
+                        {renderSubjectIcon(selectedSubject.name)}
+                      </div>
+                      <div className="space-y-0.5">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h2 className="text-base sm:text-lg font-bold">
+                            {selectedSubject.name}
+                          </h2>
+                          <span
+                            className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                              isDark
+                                ? "bg-white/[0.06] text-zinc-300"
+                                : "bg-slate-100 text-slate-700"
+                            }`}
+                          >
+                            {selectedSubject.code}
+                          </span>
+                          <span className="text-xs text-zinc-400 capitalize">
+                            · {selectedSubject.field}
+                          </span>
+                        </div>
+                        <p className="text-xs text-zinc-400">
+                          {buckets.length}{" "}
+                          {buckets.length === 1 ? "exam year" : "exam years"} ·{" "}
+                          {totalSubjQuestions.toLocaleString()} total questions
+                        </p>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQSubject(selectedSubject.name);
+                        setQYear("all");
+                        setActiveModule("questions");
+                      }}
+                      className={`px-3.5 py-2 rounded-lg border text-xs font-semibold cursor-pointer ${
+                        isDark
+                          ? "border-white/[0.1] bg-[#141923] hover:bg-white/[0.08] text-zinc-100"
+                          : "border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800"
+                      }`}
+                    >
+                      View All {selectedSubject.name} Questions →
+                    </button>
+                  </div>
+
+                  {/* Organized Years Inside This Subject */}
+                  <div className="space-y-3">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                      Exam Years ({buckets.length})
+                    </h3>
+
+                    {buckets.length === 0 ? (
+                      <div
+                        className={`rounded-xl border p-8 text-center space-y-3 ${
+                          isDark
+                            ? "bg-[#0d1016] border-white/[0.08]"
+                            : "bg-white border-slate-200"
+                        }`}
+                      >
+                        <p className="text-sm font-semibold">
+                          No question years uploaded for {selectedSubject.name} yet.
+                        </p>
+                        <p className="text-xs text-zinc-400">
+                          Import a JSON or CSV question set to organize {selectedSubject.name} by year.
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {buckets.map((bucket) => (
+                          <div
+                            key={bucket.year}
+                            className={`rounded-xl border p-5 flex flex-col justify-between gap-4 transition-colors ${
+                              isDark
+                                ? "bg-[#0d1016] border-white/[0.08] hover:border-white/20"
+                                : "bg-white border-slate-200 hover:border-slate-300 shadow-2xs"
+                            }`}
+                          >
+                            <div className="flex items-start justify-between gap-3">
+                              <div>
+                                <div className="text-xl font-bold tabular-nums tracking-tight">
+                                  {bucket.year}
+                                </div>
+                                <div className="text-xs text-zinc-400 mt-0.5">
+                                  {selectedSubject.name} Past Questions
+                                </div>
+                              </div>
+                              <span
+                                className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                                  isDark
+                                    ? "bg-[#b8f120]/12 text-[#b8f120]"
+                                    : "bg-emerald-50 text-emerald-700"
+                                }`}
+                              >
+                                {bucket.total} Qs
+                              </span>
+                            </div>
+
+                            <div className="flex items-center justify-between gap-2 text-[11px] text-zinc-400">
+                              <span>{bucket.active} active</span>
+                              {bucket.flagged > 0 ? (
+                                <span className="text-amber-400 font-semibold">
+                                  {bucket.flagged} flagged
+                                </span>
+                              ) : (
+                                <span>0 flagged</span>
+                              )}
+                            </div>
+
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setQSubject(selectedSubject.name);
+                                setQYear(String(bucket.year));
+                                setActiveModule("questions");
+                              }}
+                              className="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer transition-colors inline-flex items-center justify-center gap-1.5 admin-keep-white"
+                            >
+                              <span>Open {bucket.year} Questions</span>
+                              <span aria-hidden="true">→</span>
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
-              ))}
-            </div>
-          </div>
-        )}
+              );
+            }
+
+            const queryLower = subjectSearch.trim().toLowerCase();
+            const filteredSubjects = allSubjects
+              .filter(
+                (s) =>
+                  !queryLower ||
+                  s.name.toLowerCase().includes(queryLower) ||
+                  s.code.toLowerCase().includes(queryLower)
+              )
+              .sort((a, b) => a.name.localeCompare(b.name));
+
+            const totalPages = Math.max(
+              1,
+              Math.ceil(filteredSubjects.length / subjectsPerPage)
+            );
+            const safePage = Math.min(subjectsPage, totalPages);
+            const pagedSubjects = filteredSubjects.slice(
+              (safePage - 1) * subjectsPerPage,
+              safePage * subjectsPerPage
+            );
+
+            return (
+              <div className="space-y-5">
+                {/* Search Subjects Bar */}
+                <div
+                  className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border ${
+                    isDark
+                      ? "bg-[#0d1016] border-white/[0.08]"
+                      : "bg-white border-slate-200 shadow-2xs"
+                  }`}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className="w-4 h-4 text-zinc-400 shrink-0"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.5-3.5" strokeLinecap="round" />
+                  </svg>
+                  <input
+                    type="text"
+                    value={subjectSearch}
+                    onChange={(e) => {
+                      setSubjectSearch(e.target.value);
+                      setSubjectsPage(1);
+                    }}
+                    placeholder="Search Subjects"
+                    className="!bg-transparent !border-0 outline-none flex-1 text-xs sm:text-sm"
+                  />
+                </div>
+
+                {/* Controls Row: Heading + Show Entries + Add Subject */}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <h2 className="text-sm sm:text-base font-bold">
+                      Subjects ({filteredSubjects.length})
+                    </h2>
+                    {can("manage_subjects") && (
+                      <button
+                        type="button"
+                        onClick={() => setAddSubjectOpen((v) => !v)}
+                        className="px-3 py-1.5 rounded-lg bg-[#b8f120] hover:bg-[#c8f742] text-[#090b0f] text-xs font-bold cursor-pointer"
+                      >
+                        {addSubjectOpen ? "Close" : "+ Add Subject"}
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2 text-xs text-zinc-400">
+                    <span>Show</span>
+                    <select
+                      value={subjectsPerPage}
+                      onChange={(e) => {
+                        setSubjectsPerPage(Number(e.target.value));
+                        setSubjectsPage(1);
+                      }}
+                      className="rounded-lg border px-2 py-1 text-xs"
+                    >
+                      <option value={8}>8</option>
+                      <option value={12}>12</option>
+                      <option value={24}>24</option>
+                    </select>
+                    <span>entries</span>
+                  </div>
+                </div>
+
+                {/* Collapsible Add New Subject Form */}
+                {can("manage_subjects") && addSubjectOpen && (
+                  <form
+                    onSubmit={handleCreateSubject}
+                    className={`rounded-xl border p-5 space-y-3 ${
+                      isDark
+                        ? "bg-[#0d1016] border-white/[0.08]"
+                        : "bg-white border-slate-200 shadow-2xs"
+                    }`}
+                  >
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                      Add New Subject
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                      <input
+                        type="text"
+                        required
+                        value={newSubjName}
+                        onChange={(e) => setNewSubjName(e.target.value)}
+                        placeholder="Subject name (e.g. Economics)"
+                        className="rounded-lg border px-3 py-2 text-xs"
+                      />
+                      <input
+                        type="text"
+                        value={newSubjCode}
+                        onChange={(e) => setNewSubjCode(e.target.value)}
+                        placeholder="Code (e.g. ECO)"
+                        className="rounded-lg border px-3 py-2 text-xs"
+                      />
+                      <select
+                        value={newSubjField}
+                        onChange={(e) =>
+                          setNewSubjField(e.target.value as StoredSubject["field"])
+                        }
+                        className="rounded-lg border px-3 py-2 text-xs"
+                      >
+                        <option value="all">All Fields</option>
+                        <option value="science">Science</option>
+                        <option value="arts">Arts</option>
+                        <option value="commercial">Commercial</option>
+                      </select>
+                      <button
+                        type="submit"
+                        className="rounded-lg bg-[#b8f120] hover:bg-[#c8f742] text-[#090b0f] text-xs font-bold px-4 py-2 cursor-pointer"
+                      >
+                        Create Subject
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      value={newSubjDesc}
+                      onChange={(e) => setNewSubjDesc(e.target.value)}
+                      placeholder="Short syllabus description (optional)"
+                      className="w-full rounded-lg border px-3 py-2 text-xs"
+                    />
+                  </form>
+                )}
+
+                {/* 4-Column Subject Cards Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {pagedSubjects.map((s) => {
+                    const buckets = getSubjectBuckets(s.name);
+                    const totalQ = buckets.reduce((acc, b) => acc + b.total, 0);
+                    return (
+                      <div
+                        key={s.id}
+                        className={`rounded-xl border p-5 flex flex-col items-center text-center gap-3.5 transition-all ${
+                          isDark
+                            ? "bg-[#0d1016] border-white/[0.08] hover:border-white/20"
+                            : "bg-white border-slate-200 hover:border-slate-300 shadow-2xs"
+                        } ${s.isArchived ? "opacity-60" : ""}`}
+                      >
+                        <div
+                          className={`w-11 h-11 rounded-full flex items-center justify-center ${
+                            isDark
+                              ? "bg-emerald-500/12 text-emerald-400"
+                              : "bg-emerald-50 text-emerald-600"
+                          }`}
+                        >
+                          {renderSubjectIcon(s.name)}
+                        </div>
+
+                        <div className="space-y-1 min-w-0 w-full">
+                          <div className="text-sm font-bold truncate">
+                            {s.name}
+                          </div>
+                          <div className="text-[11px] text-zinc-400">
+                            {buckets.length}{" "}
+                            {buckets.length === 1 ? "year" : "years"} ·{" "}
+                            {totalQ.toLocaleString()} Qs
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => setSelectedSubjectId(s.id)}
+                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer transition-colors admin-keep-white"
+                        >
+                          <span>View details</span>
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            className="w-3.5 h-3.5"
+                            aria-hidden="true"
+                          >
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                            <circle cx="12" cy="12" r="3" />
+                          </svg>
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Pagination Bar */}
+                {totalPages > 1 && (
+                  <div
+                    className={`rounded-xl border px-4 py-3 flex items-center justify-between gap-2 ${
+                      isDark
+                        ? "bg-[#0d1016] border-white/[0.08]"
+                        : "bg-white border-slate-200"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      disabled={safePage <= 1}
+                      onClick={() => setSubjectsPage((p) => Math.max(1, p - 1))}
+                      className={`px-3 py-1.5 rounded-lg border text-xs font-semibold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed ${
+                        isDark
+                          ? "border-white/[0.1] text-emerald-400 hover:bg-white/[0.05]"
+                          : "border-slate-200 text-emerald-700 hover:bg-slate-50"
+                      }`}
+                    >
+                      ← Previous
+                    </button>
+
+                    <div className="flex items-center gap-1">
+                      {Array.from({ length: totalPages }, (_, idx) => idx + 1).map(
+                        (pageNum) => (
+                          <button
+                            key={pageNum}
+                            type="button"
+                            onClick={() => setSubjectsPage(pageNum)}
+                            className={`w-7 h-7 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
+                              pageNum === safePage
+                                ? isDark
+                                  ? "bg-emerald-500/20 text-emerald-300"
+                                  : "bg-emerald-50 text-emerald-700"
+                                : "text-zinc-400 hover:text-zinc-200"
+                            }`}
+                          >
+                            {pageNum}
+                          </button>
+                        )
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={safePage >= totalPages}
+                      onClick={() =>
+                        setSubjectsPage((p) => Math.min(totalPages, p + 1))
+                      }
+                      className={`px-3 py-1.5 rounded-lg border text-xs font-semibold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed ${
+                        isDark
+                          ? "border-white/[0.1] text-emerald-400 hover:bg-white/[0.05]"
+                          : "border-slate-200 text-emerald-700 hover:bg-slate-50"
+                      }`}
+                    >
+                      Next →
+                    </button>
+                  </div>
+                )}
+              </div>
+            );
+          })()}
 
         {/* 3. QUESTION BANK */}
         {activeModule === "questions" && (
