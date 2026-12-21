@@ -53,7 +53,14 @@ export function AiExplanationDrop({
   const [openKey, setOpenKey] = useState<string | null>(null);
   const [streamState, setStreamState] = useState<StreamState | null>(null);
   const [followUpState, setFollowUpState] = useState<FollowUpState | null>(null);
-  const [followUpInput, setFollowUpInput] = useState("");
+  const [followUpDraft, setFollowUpDraft] = useState<{
+    key: string;
+    value: string;
+  }>({ key: questionKey, value: "" });
+  const followUpInput =
+    followUpDraft.key === questionKey ? followUpDraft.value : "";
+  const setFollowUpInput = (value: string) =>
+    setFollowUpDraft({ key: questionKey, value });
   const abortRef = useRef<AbortController | null>(null);
   const followUpAbortRef = useRef<AbortController | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -83,7 +90,6 @@ export function AiExplanationDrop({
   }, [isOpen, activeState?.text, activeState?.error, activeFollowUp?.messages.length]);
 
   useEffect(() => {
-    setFollowUpInput("");
     return () => {
       abortRef.current?.abort();
       followUpAbortRef.current?.abort();

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { LeaderboardView } from "@/components/LeaderboardView";
 import { MathText } from "@/components/MathText";
 import { QuestionImageCanvas } from "@/components/QuestionImageCanvas";
@@ -127,7 +127,38 @@ function formatLagosDateTime(iso: string): string {
 
 export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
   const router = useRouter();
+  const adminTheme = useSyncExternalStore<"dark" | "light">(
+    (onStoreChange) => {
+      window.addEventListener("storage", onStoreChange);
+      window.addEventListener("scrimm-admin-theme", onStoreChange);
+      return () => {
+        window.removeEventListener("storage", onStoreChange);
+        window.removeEventListener("scrimm-admin-theme", onStoreChange);
+      };
+    },
+    () => {
+      try {
+        return window.localStorage.getItem("scrimm_admin_theme") === "light"
+          ? "light"
+          : "dark";
+      } catch {
+        return "dark";
+      }
+    },
+    () => "dark"
+  );
+  const [quickSearch, setQuickSearch] = useState("");
   const [activeModule, setActiveModule] = useState<AdminModule>("overview");
+
+  const toggleAdminTheme = () => {
+    const next = adminTheme === "dark" ? "light" : "dark";
+    try {
+      window.localStorage.setItem("scrimm_admin_theme", next);
+    } catch {
+      // ignore storage errors
+    }
+    window.dispatchEvent(new Event("scrimm-admin-theme"));
+  };
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -969,137 +1000,201 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
     refresh();
   };
 
+  const isDark = adminTheme === "dark";
+
   return (
-    <div className="min-h-dvh bg-[#0b0f19] text-slate-100 flex flex-col lg:flex-row [&_input]:bg-[#0b0f19] [&_input]:text-slate-100 [&_input]:border-slate-700 [&_select]:bg-[#0b0f19] [&_select]:text-slate-100 [&_select]:border-slate-700 [&_textarea]:bg-[#0b0f19] [&_textarea]:text-slate-100 [&_textarea]:border-slate-700">
-      {/* Grouped Control Room Sidebar — Dark Theme */}
-      <aside className="w-full lg:w-68 bg-[#111827] border-b lg:border-b-0 lg:border-r border-slate-800 p-4 flex flex-col justify-between gap-4 shrink-0 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto">
-        <div className="space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-            <Link href="/devmod" className="inline-flex items-center gap-2">
-              <ScrimmLogoMark size="sm" />
-              <span className="inline-flex items-baseline gap-0.5">
-                <span className="text-xl font-extrabold tracking-tight text-white">
-                  scrimm
-                </span>
-                <sub className="text-xs font-extrabold text-[#60a5fa] ml-0.5 uppercase tracking-wider">
-                  admin
-                </sub>
-              </span>
-            </Link>
-            <Link
-              href="/"
-              className="text-xs font-semibold text-slate-400 hover:text-white hover:underline"
+    <div
+      data-admin-theme={adminTheme}
+      className={`admin-console font-sans min-h-dvh flex flex-col transition-colors duration-200 ${
+        isDark
+          ? "bg-[#090b0f] text-zinc-100 [&_input]:bg-[#090b0f] [&_input]:text-zinc-100 [&_input]:border-white/10 [&_select]:bg-[#090b0f] [&_select]:text-zinc-100 [&_select]:border-white/10 [&_textarea]:bg-[#090b0f] [&_textarea]:text-zinc-100 [&_textarea]:border-white/10"
+          : "bg-[#f8fafc] text-slate-900"
+      }`}
+    >
+      {/* Top Global Bar — OpenRouter-inspired Console Header */}
+      <header
+        className={`sticky top-0 z-30 h-14 px-4 sm:px-6 border-b flex items-center justify-between gap-3 backdrop-blur-md ${
+          isDark
+            ? "bg-[#090b0f]/95 border-white/[0.08]"
+            : "bg-white/95 border-slate-200"
+        }`}
+      >
+        <div className="flex items-center gap-2.5 min-w-0">
+          <Link href="/devmod" className="inline-flex items-center gap-2 shrink-0">
+            <span className="w-6 h-6 rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 text-white text-[11px] font-bold flex items-center justify-center admin-keep-white">
+              {(admin.fullName || "A").charAt(0).toUpperCase()}
+            </span>
+            <span className="text-xs sm:text-sm font-semibold truncate">
+              {admin.fullName.split(" ")[0]}
+            </span>
+          </Link>
+          <span className="text-zinc-500 text-xs">/</span>
+          <div className="inline-flex items-center gap-1.5 min-w-0">
+            <ScrimmLogoMark size="sm" />
+            <span className="text-xs sm:text-sm font-bold tracking-tight truncate">
+              Scrimm Admin
+            </span>
+            <span
+              className={`hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                isDark
+                  ? "bg-white/[0.06] text-zinc-300"
+                  : "bg-slate-100 text-slate-700"
+              }`}
             >
-              Student App →
-            </Link>
+              {ADMIN_ROLE_LABELS[admin.adminRole ?? "super_admin"]}
+            </span>
           </div>
-
-          <nav className="space-y-1.5">
-            {navGroups.map((group, gi) => {
-              const groupKey = group.heading ?? `top-${gi}`;
-              const hasActiveChild = group.items.some(
-                (i) => i.id === activeModule
-              );
-              const isExpanded =
-                !group.heading ||
-                (openGroups[groupKey] ?? hasActiveChild);
-
-              return (
-                <div key={groupKey} className="space-y-1">
-                  {group.heading && (
-                    <button
-                      type="button"
-                      aria-expanded={isExpanded}
-                      onClick={() =>
-                        setOpenGroups((prev) => ({
-                          ...prev,
-                          [groupKey]: !(prev[groupKey] ?? hasActiveChild),
-                        }))
-                      }
-                      className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-slate-400 hover:bg-slate-800/80 hover:text-white transition-colors cursor-pointer"
-                    >
-                      <span>{group.heading}</span>
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.4"
-                        className={`w-3.5 h-3.5 shrink-0 transition-transform ${
-                          isExpanded ? "rotate-180" : ""
-                        }`}
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="m6 9 6 6 6-6"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </button>
-                  )}
-
-                  {isExpanded && (
-                    <div
-                      className={`flex lg:flex-col gap-0.5 overflow-x-auto pb-1 lg:pb-0 ${
-                        group.heading ? "lg:pl-2" : ""
-                      }`}
-                    >
-                      {group.items.map((item) => {
-                        const active = activeModule === item.id;
-                        return (
-                          <button
-                            key={item.id}
-                            type="button"
-                            onClick={() => {
-                              setActiveModule(item.id);
-                              if (group.heading) {
-                                setOpenGroups((prev) => ({
-                                  ...prev,
-                                  [groupKey]: true,
-                                }));
-                              }
-                            }}
-                            className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                              active
-                                ? "bg-[#2563eb] text-white"
-                                : "text-slate-300 hover:bg-slate-800 hover:text-white"
-                            }`}
-                          >
-                            <span>{item.label}</span>
-                            {item.badge !== undefined && item.badge > 0 && (
-                              <span
-                                className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
-                                  active
-                                    ? "bg-[#111827]/20 text-white"
-                                    : "bg-slate-800 text-slate-300"
-                                }`}
-                              >
-                                {item.badge}
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </nav>
         </div>
 
-        <div className="hidden lg:block rounded-xl bg-[#0b0f19] border border-slate-800 p-3 text-xs space-y-2">
-          <div className="space-y-0.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-bold text-white truncate">
-                {admin.fullName}
-              </span>
-              <span className="px-2 py-0.5 rounded-full bg-[#2563eb] text-white text-[10px] font-bold shrink-0">
-                {ADMIN_ROLE_LABELS[admin.adminRole ?? "super_admin"]}
-              </span>
-            </div>
-            <div className="text-[11px] text-slate-400 truncate">{admin.email}</div>
+        {/* Quick Search Bar */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (quickSearch.trim()) {
+              setQSearch(quickSearch.trim());
+              setActiveModule("questions");
+            }
+          }}
+          className="hidden md:flex items-center flex-1 max-w-sm mx-2"
+        >
+          <div
+            className={`w-full flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs ${
+              isDark
+                ? "bg-[#0f131a] border-white/[0.08] text-zinc-400"
+                : "bg-slate-50 border-slate-200 text-slate-500"
+            }`}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="w-3.5 h-3.5 shrink-0"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" strokeLinecap="round" />
+            </svg>
+            <input
+              type="text"
+              value={quickSearch}
+              onChange={(e) => setQuickSearch(e.target.value)}
+              placeholder="Search questions..."
+              className="!bg-transparent !border-0 outline-none flex-1 min-w-0 text-xs placeholder:text-zinc-500"
+            />
+            <span
+              className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${
+                isDark
+                  ? "bg-white/[0.06] text-zinc-400"
+                  : "bg-slate-200/80 text-slate-500"
+              }`}
+            >
+              ↵
+            </span>
           </div>
+        </form>
+
+        {/* Right Utility Actions + Theme Switch */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="hidden xl:flex items-center gap-4 text-xs font-medium mr-1">
+            <button
+              type="button"
+              onClick={() => setActiveModule("questions")}
+              className={`cursor-pointer transition-colors ${
+                activeModule === "questions"
+                  ? isDark
+                    ? "text-white font-semibold"
+                    : "text-slate-900 font-semibold"
+                  : "text-zinc-400 hover:text-zinc-200"
+              }`}
+            >
+              Questions
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveModule("ranked_exams")}
+              className={`cursor-pointer transition-colors ${
+                activeModule === "ranked_exams"
+                  ? isDark
+                    ? "text-white font-semibold"
+                    : "text-slate-900 font-semibold"
+                  : "text-zinc-400 hover:text-zinc-200"
+              }`}
+            >
+              Rankings
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveModule("user_reports")}
+              className={`cursor-pointer transition-colors ${
+                activeModule === "user_reports"
+                  ? isDark
+                    ? "text-white font-semibold"
+                    : "text-slate-900 font-semibold"
+                  : "text-zinc-400 hover:text-zinc-200"
+              }`}
+            >
+              Reports
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveModule("audit_logs")}
+              className={`cursor-pointer transition-colors ${
+                activeModule === "audit_logs"
+                  ? isDark
+                    ? "text-white font-semibold"
+                    : "text-slate-900 font-semibold"
+                  : "text-zinc-400 hover:text-zinc-200"
+              }`}
+            >
+              Logs
+            </button>
+          </div>
+
+          {/* Theme Switch Toggle */}
+          <button
+            type="button"
+            onClick={toggleAdminTheme}
+            aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+            title={`Switch to ${isDark ? "light" : "dark"} mode`}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
+              isDark
+                ? "bg-[#0f131a] border-white/[0.1] text-zinc-200 hover:bg-white/[0.06]"
+                : "bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200/70"
+            }`}
+          >
+            {isDark ? (
+              <>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  className="w-3.5 h-3.5 text-[#b8f120]"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                </svg>
+                <span className="hidden sm:inline">Light</span>
+              </>
+            ) : (
+              <>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  className="w-3.5 h-3.5 text-slate-700"
+                  aria-hidden="true"
+                >
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+                <span className="hidden sm:inline">Dark</span>
+              </>
+            )}
+          </button>
+
           <button
             type="button"
             onClick={async () => {
@@ -1107,242 +1202,500 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
               router.push("/devmod/login");
               router.refresh();
             }}
-            className="w-full py-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-[11px] font-bold text-slate-200 transition-colors cursor-pointer"
+            className={`px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
+              isDark
+                ? "border-white/[0.1] bg-[#0f131a] hover:bg-white/[0.06] text-zinc-200"
+                : "border-slate-200 bg-white hover:bg-slate-50 text-slate-700"
+            }`}
           >
             Sign out
           </button>
         </div>
-      </aside>
+      </header>
 
-      {/* Main Control Room Area */}
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
-        <header className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-              {currentModuleLabel}
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Scrimm Educational Central Control Room — Content, Exam Operations &amp; Platform Administration.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={refresh}
-            className="px-4 py-2 rounded-xl border border-slate-700 bg-[#111827] hover:bg-slate-800 text-xs font-bold text-slate-100 cursor-pointer"
-          >
-            Refresh
-          </button>
-        </header>
+      <div className="flex-1 flex flex-col lg:flex-row">
+        {/* Slim OpenRouter-style Left Sidebar */}
+        <aside
+          className={`w-full lg:w-60 border-b lg:border-b-0 lg:border-r p-3 sm:p-4 flex flex-col justify-between gap-4 shrink-0 lg:sticky lg:top-14 lg:h-[calc(100dvh-3.5rem)] lg:overflow-y-auto ${
+            isDark
+              ? "bg-[#090b0f] border-white/[0.08]"
+              : "bg-white border-slate-200"
+          }`}
+        >
+          <div className="space-y-4">
+            <Link
+              href="/"
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                isDark
+                  ? "text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]"
+                  : "text-slate-500 hover:text-slate-900 hover:bg-slate-100"
+              }`}
+            >
+              <span aria-hidden="true">←</span>
+              <span>Student App</span>
+            </Link>
 
-        {notice && (
-          <div className="rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 px-4 py-3 text-xs sm:text-sm font-medium">
-            {notice}
-          </div>
-        )}
-        {error && (
-          <div className="rounded-xl bg-red-950/60 border border-red-500/40 px-4 py-3 text-xs sm:text-sm text-red-200 font-semibold">
-            {error}
-          </div>
-        )}
+            <nav className="space-y-2">
+              {navGroups.map((group, gi) => {
+                const groupKey = group.heading ?? `top-${gi}`;
+                const hasActiveChild = group.items.some(
+                  (i) => i.id === activeModule
+                );
+                const isExpanded =
+                  !group.heading ||
+                  (openGroups[groupKey] ?? hasActiveChild);
 
-        {/* 1. OVERVIEW — Metrics Overview Hero + Admin Shortcuts */}
-        {activeModule === "overview" && (
-          <div className="space-y-6">
-            {/* Metrics Overview Banner (replaces hero banner) */}
-            <section className="rounded-2xl bg-gradient-to-br from-[#111827] via-[#151e32] to-[#0f172a] border border-slate-800 text-white p-6 sm:p-7 space-y-5 shadow-lg">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <div className="text-[11px] font-bold uppercase tracking-widest text-[#60a5fa]">
-                    System Overview
+                return (
+                  <div key={groupKey} className="space-y-0.5">
+                    {group.heading ? (
+                      <button
+                        type="button"
+                        aria-expanded={isExpanded}
+                        onClick={() =>
+                          setOpenGroups((prev) => ({
+                            ...prev,
+                            [groupKey]: !(prev[groupKey] ?? hasActiveChild),
+                          }))
+                        }
+                        className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold tracking-wide transition-colors cursor-pointer ${
+                          isDark
+                            ? "text-zinc-500 hover:text-zinc-200"
+                            : "text-slate-400 hover:text-slate-700"
+                        }`}
+                      >
+                        <span>{group.heading}</span>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                          className={`w-3 h-3 shrink-0 transition-transform ${
+                            isExpanded ? "rotate-180" : ""
+                          }`}
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="m6 9 6 6 6-6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </button>
+                    ) : (
+                      <div
+                        className={`px-2.5 pt-1 pb-1 text-[11px] font-semibold ${
+                          isDark ? "text-zinc-500" : "text-slate-400"
+                        }`}
+                      >
+                        Workspace
+                      </div>
+                    )}
+
+                    {isExpanded && (
+                      <div className="flex lg:flex-col gap-0.5 overflow-x-auto pb-1 lg:pb-0">
+                        {group.items.map((item) => {
+                          const active = activeModule === item.id;
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => {
+                                setActiveModule(item.id);
+                                if (group.heading) {
+                                  setOpenGroups((prev) => ({
+                                    ...prev,
+                                    [groupKey]: true,
+                                  }));
+                                }
+                              }}
+                              className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                                active
+                                  ? isDark
+                                    ? "bg-[#b8f120]/12 text-[#b8f120] font-semibold"
+                                    : "bg-lime-100 text-lime-950 font-semibold"
+                                  : isDark
+                                    ? "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100"
+                                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                              }`}
+                            >
+                              <span>{item.label}</span>
+                              {item.badge !== undefined && item.badge > 0 && (
+                                <span
+                                  className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
+                                    active
+                                      ? isDark
+                                        ? "bg-[#b8f120]/20 text-[#b8f120]"
+                                        : "bg-lime-200 text-lime-950"
+                                      : isDark
+                                        ? "bg-white/[0.06] text-zinc-300"
+                                        : "bg-slate-100 text-slate-600"
+                                  }`}
+                                >
+                                  {item.badge}
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
-                  <h2 className="text-lg sm:text-xl font-extrabold text-white mt-0.5">
-                    Platform Metrics &amp; Live Activity
-                  </h2>
-                </div>
+                );
+              })}
+            </nav>
+          </div>
+
+          <div
+            className={`hidden lg:block rounded-xl border p-3 text-xs space-y-1.5 ${
+              isDark
+                ? "bg-[#0d1016] border-white/[0.08]"
+                : "bg-slate-50 border-slate-200"
+            }`}
+          >
+            <div className="font-semibold truncate">{admin.fullName}</div>
+            <div className="text-[11px] text-zinc-500 truncate">
+              {admin.email}
+            </div>
+          </div>
+        </aside>
+
+        {/* Main Control Room Area */}
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
+                  {currentModuleLabel}
+                </h1>
+                <p className="text-xs sm:text-sm text-zinc-400 mt-0.5">
+                  Scrimm Educational Central Control Room — Content, Exam Operations &amp; Platform Administration.
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <span
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium ${
+                    isDark
+                      ? "bg-[#0d1016] border-white/[0.08] text-zinc-300"
+                      : "bg-white border-slate-200 text-slate-600"
+                  }`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#b8f120]" />
+                  GMT+1 (WAT)
+                </span>
                 <button
                   type="button"
-                  onClick={() => setActiveModule("attempt_monitoring")}
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 text-xs font-bold cursor-pointer transition-colors"
+                  onClick={refresh}
+                  className={`px-3.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer transition-colors ${
+                    isDark
+                      ? "border-white/[0.1] bg-[#0d1016] hover:bg-white/[0.05] text-zinc-100"
+                      : "border-slate-200 bg-white hover:bg-slate-50 text-slate-800"
+                  }`}
                 >
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>
-                    Live: {activeSessionsCount}{" "}
-                    {activeSessionsCount === 1 ? "student" : "students"} testing
-                  </span>
+                  Refresh
                 </button>
               </div>
+            </div>
 
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {/* Horizontal Underline Tab Strip */}
+            <div
+              className={`flex items-center gap-5 border-b overflow-x-auto ${
+                isDark ? "border-white/[0.08]" : "border-slate-200"
+              }`}
+            >
+              {(
+                [
+                  { id: "overview", label: "Overview" },
+                  { id: "questions", label: "Question Bank" },
+                  { id: "ranked_exams", label: "Ranked Exams" },
+                  { id: "attempt_monitoring", label: "Live Monitoring" },
+                  { id: "audit_logs", label: "Audit Logs" },
+                ] as Array<{ id: AdminModule; label: string }>
+              ).map((tab) => {
+                const isTabActive = activeModule === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveModule(tab.id)}
+                    className={`pb-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
+                      isTabActive
+                        ? isDark
+                          ? "border-[#b8f120] text-[#b8f120] font-semibold"
+                          : "border-lime-600 text-lime-900 font-semibold"
+                        : isDark
+                          ? "border-transparent text-zinc-400 hover:text-zinc-200"
+                          : "border-transparent text-slate-500 hover:text-slate-900"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {notice && (
+            <div className="rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 px-4 py-3 text-xs sm:text-sm font-medium">
+              {notice}
+            </div>
+          )}
+          {error && (
+            <div className="rounded-xl bg-red-950/60 border border-red-500/40 px-4 py-3 text-xs sm:text-sm text-red-200 font-semibold">
+              {error}
+            </div>
+          )}
+
+          {/* 1. OVERVIEW — OpenRouter-style Hero Action Card + 5-Column Stat Row + Explorer Panels */}
+          {activeModule === "overview" && (
+            <div className="space-y-5">
+              {/* Centered Hero Action Card */}
+              <section
+                className={`rounded-xl border px-6 py-8 sm:py-10 text-center space-y-4 ${
+                  isDark
+                    ? "bg-[#0d1016] border-white/[0.08]"
+                    : "bg-white border-slate-200 shadow-2xs"
+                }`}
+              >
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>
+                    {activeSessionsCount}{" "}
+                    {activeSessionsCount === 1 ? "candidate" : "candidates"}{" "}
+                    currently testing
+                  </span>
+                </div>
+                <div className="space-y-1.5 max-w-lg mx-auto">
+                  <h2 className="text-lg sm:text-xl font-bold tracking-tight">
+                    Manage examinations &amp; question banks
+                  </h2>
+                  <p className="text-xs sm:text-sm text-zinc-400">
+                    Launch scheduled live ranked exams, upload verified JAMB question sets, or monitor live CBT sittings in real time.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setActiveModule("ranked_exams")}
+                    className="px-4 py-2 rounded-lg bg-[#b8f120] hover:bg-[#c8f742] text-[#090b0f] text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                  >
+                    Create Ranked Exam
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveModule("questions");
+                      setCsvModalOpen(true);
+                    }}
+                    className={`px-4 py-2 rounded-lg border text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                      isDark
+                        ? "border-white/[0.1] bg-[#141923] hover:bg-white/[0.08] text-zinc-100"
+                        : "border-slate-200 bg-slate-100 hover:bg-slate-200/70 text-slate-900"
+                    }`}
+                  >
+                    Import Questions
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveModule("audit_logs")}
+                    className={`text-xs sm:text-sm font-medium underline underline-offset-4 cursor-pointer ${
+                      isDark
+                        ? "text-zinc-300 hover:text-white"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    View audit logs
+                  </button>
+                </div>
+              </section>
+
+              {/* 5-Column KPI Stat Strip (OpenRouter style) */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                 {[
                   {
                     label: "Registered students",
-                    value: platform?.metrics.registeredStudents ?? students.length,
+                    value: (
+                      platform?.metrics.registeredStudents ?? students.length
+                    ).toLocaleString(),
+                    caption: "Active accounts",
                     target: "students" as AdminModule,
                   },
                   {
-                    label: "Available examinations",
-                    value: rankedExams.length,
-                    target: "ranked_exams" as AdminModule,
-                  },
-                  {
                     label: "Question bank",
-                    value: questionsTotal,
+                    value: questionsTotal.toLocaleString(),
+                    caption: `${questionYears.length || 0} exam years`,
                     target: "questions" as AdminModule,
                   },
                   {
-                    label: "Active test sessions",
-                    value: activeSessionsCount,
+                    label: "Ranked exams",
+                    value: rankedExams.length.toLocaleString(),
+                    caption: "Scheduled & live",
+                    target: "ranked_exams" as AdminModule,
+                  },
+                  {
+                    label: "Active sessions",
+                    value: activeSessionsCount.toLocaleString(),
+                    caption: "Live right now",
                     target: "attempt_monitoring" as AdminModule,
+                  },
+                  {
+                    label: "Completed attempts",
+                    value: (
+                      platform?.metrics.completedAttempts ?? 0
+                    ).toLocaleString(),
+                    caption:
+                      platform?.metrics.avgPercentage !== undefined
+                        ? `Avg ${platform.metrics.avgPercentage}%`
+                        : "All sittings",
+                    target: "analytics" as AdminModule,
                   },
                 ].map((stat) => (
                   <button
                     key={stat.label}
                     type="button"
                     onClick={() => setActiveModule(stat.target)}
-                    className="text-left rounded-xl bg-[#0b0f19]/80 hover:bg-[#0b0f19] border border-slate-800 hover:border-[#3b82f6]/60 p-4 transition-colors cursor-pointer"
+                    className={`text-left rounded-xl border p-4 transition-colors cursor-pointer space-y-2.5 ${
+                      isDark
+                        ? "bg-[#0d1016] border-white/[0.08] hover:border-white/20"
+                        : "bg-white border-slate-200 hover:border-slate-300 shadow-2xs"
+                    }`}
                   >
-                    <div className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
-                      {stat.value.toLocaleString()}
-                    </div>
-                    <div className="text-xs font-medium text-slate-400 mt-1">
+                    <div className="text-xs font-medium text-zinc-400 truncate">
                       {stat.label}
                     </div>
-                  </button>
-                ))}
-              </div>
-            </section>
-
-            {/* Admin Shortcuts Row */}
-            <section className="space-y-2.5">
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                Admin Shortcuts
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {[
-                  {
-                    title: "Create Exam",
-                    desc: "Configure ranked or mock exams",
-                    onClick: () => setActiveModule("ranked_exams"),
-                  },
-                  {
-                    title: "Add Questions",
-                    desc: "Manual entry or bulk /data import",
-                    onClick: () => {
-                      setActiveModule("questions");
-                      setCreatingQuestionOpen(true);
-                    },
-                  },
-                  {
-                    title: "Schedule Exam",
-                    desc: "Morning & Evening WAT sittings",
-                    onClick: () => setActiveModule("schedule"),
-                  },
-                  {
-                    title: "Manage Users",
-                    desc: "Students, roles & moderation",
-                    onClick: () => setActiveModule("students"),
-                  },
-                ].map((shortcut) => (
-                  <button
-                    key={shortcut.title}
-                    type="button"
-                    onClick={shortcut.onClick}
-                    className="text-left bg-[#111827] border border-slate-800 hover:border-[#3b82f6] rounded-2xl p-4 sm:p-5 transition-colors flex items-center justify-between gap-3 cursor-pointer"
-                  >
-                    <div className="space-y-0.5 min-w-0">
-                      <div className="text-sm font-extrabold text-white">
-                        {shortcut.title}
-                      </div>
-                      <div className="text-xs text-slate-400 truncate">
-                        {shortcut.desc}
-                      </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xl sm:text-2xl font-bold tabular-nums tracking-tight">
+                        {stat.value}
+                      </span>
+                      <span
+                        className={`h-px flex-1 max-w-[44px] ${
+                          isDark ? "bg-white/15" : "bg-slate-200"
+                        }`}
+                      />
                     </div>
-                    <span className="text-base font-bold text-[#60a5fa] shrink-0">
-                      →
-                    </span>
+                    <div className="text-[11px] text-zinc-500">
+                      — {stat.caption}
+                    </div>
                   </button>
                 ))}
               </div>
-            </section>
 
-            {/* System Alerts & Recent Audit */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-              <div className="bg-[#111827] border border-slate-700/80 rounded-2xl p-5 space-y-3">
-                <h2 className="text-sm font-extrabold text-white">
-                  System Alerts
-                </h2>
-                <div className="space-y-2 text-xs">
-                  <div className="rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 flex items-center justify-between gap-2">
-                    <span className="text-slate-200 font-medium">
-                      {openFlagsCount} open AI disagreement{" "}
-                      {openFlagsCount === 1 ? "flag" : "flags"} awaiting review
-                    </span>
+              {/* 2-Column Bottom Explorer Cards */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div
+                  className={`rounded-xl border p-5 space-y-3 ${
+                    isDark
+                      ? "bg-[#0d1016] border-white/[0.08]"
+                      : "bg-white border-slate-200 shadow-2xs"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <h2 className="text-sm font-bold">System Alerts &amp; AI</h2>
                     <button
                       type="button"
                       onClick={() => setActiveModule("user_reports")}
-                      className="font-bold text-amber-800 hover:underline cursor-pointer"
+                      className="text-xs font-medium text-zinc-400 hover:text-zinc-200 underline underline-offset-4 cursor-pointer"
                     >
-                      Review →
+                      Explore ›
                     </button>
                   </div>
-                  <div className="rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 flex items-center justify-between gap-2">
-                    <span className="text-slate-200 font-medium">
-                      AI Engine: {platform?.aiStatus.model ?? "loading"} (
-                      {platform?.aiStatus.configured
-                        ? "Live API key configured"
-                        : "Local preview mode"}
-                      )
-                    </span>
+                  <div className="space-y-2 text-xs">
+                    <div
+                      className={`rounded-lg border px-3.5 py-2.5 flex items-center justify-between gap-2 ${
+                        isDark
+                          ? "bg-[#090b0f] border-white/[0.06]"
+                          : "bg-slate-50 border-slate-200"
+                      }`}
+                    >
+                      <span className="font-medium">
+                        {openFlagsCount} open AI disagreement{" "}
+                        {openFlagsCount === 1 ? "flag" : "flags"} awaiting review
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setActiveModule("user_reports")}
+                        className="font-semibold text-amber-400 hover:underline cursor-pointer shrink-0"
+                      >
+                        Review →
+                      </button>
+                    </div>
+                    <div
+                      className={`rounded-lg border px-3.5 py-2.5 flex items-center justify-between gap-2 ${
+                        isDark
+                          ? "bg-[#090b0f] border-white/[0.06]"
+                          : "bg-slate-50 border-slate-200"
+                      }`}
+                    >
+                      <span className="font-medium">
+                        AI Engine: {platform?.aiStatus.model ?? "loading"} (
+                        {platform?.aiStatus.configured
+                          ? "Live API configured"
+                          : "Local preview"}
+                        )
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setActiveModule("ai_config")}
+                        className="font-semibold text-[#b8f120] hover:underline cursor-pointer shrink-0"
+                      >
+                        Configure →
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  className={`rounded-xl border p-5 space-y-3 ${
+                    isDark
+                      ? "bg-[#0d1016] border-white/[0.08]"
+                      : "bg-white border-slate-200 shadow-2xs"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <h2 className="text-sm font-bold">Recent Audit Trail</h2>
                     <button
                       type="button"
-                      onClick={() => setActiveModule("ai_config")}
-                      className="font-bold text-[#60a5fa] hover:underline cursor-pointer"
+                      onClick={() => setActiveModule("audit_logs")}
+                      className="text-xs font-medium text-zinc-400 hover:text-zinc-200 underline underline-offset-4 cursor-pointer"
                     >
-                      Configure →
+                      Explore ›
                     </button>
                   </div>
+                  {auditLogs.length === 0 ? (
+                    <p className="text-xs text-zinc-500">
+                      No administrative actions recorded yet.
+                    </p>
+                  ) : (
+                    <div
+                      className={`divide-y ${
+                        isDark ? "divide-white/[0.06]" : "divide-slate-200"
+                      }`}
+                    >
+                      {auditLogs.slice(0, 5).map((log) => (
+                        <div
+                          key={log.id}
+                          className="py-2 flex items-center justify-between gap-2 text-xs"
+                        >
+                          <span className="truncate">
+                            <strong
+                              className={
+                                isDark ? "text-[#b8f120]" : "text-lime-700"
+                              }
+                            >
+                              {log.action}
+                            </strong>{" "}
+                            — {log.reason}
+                          </span>
+                          <span className="text-[11px] text-zinc-500 shrink-0">
+                            {formatLagosDateTime(log.createdAt)}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              </div>
-
-              <div className="bg-[#111827] border border-slate-700/80 rounded-2xl p-5 space-y-3">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-extrabold text-white">
-                    Recent Audit Trail
-                  </h2>
-                  <button
-                    type="button"
-                    onClick={() => setActiveModule("audit_logs")}
-                    className="text-xs font-semibold text-[#60a5fa] hover:underline cursor-pointer"
-                  >
-                    See all →
-                  </button>
-                </div>
-                {auditLogs.length === 0 ? (
-                  <p className="text-xs text-slate-400">
-                    No administrative actions recorded yet.
-                  </p>
-                ) : (
-                  <div className="divide-y divide-slate-800">
-                    {auditLogs.slice(0, 5).map((log) => (
-                      <div
-                        key={log.id}
-                        className="py-2 flex items-center justify-between gap-2 text-xs"
-                      >
-                        <span className="truncate">
-                          <strong className="text-[#60a5fa]">{log.action}</strong>{" "}
-                          — {log.reason}
-                        </span>
-                        <span className="text-[11px] text-slate-500 shrink-0">
-                          {formatLagosDateTime(log.createdAt)}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
               </div>
             </div>
-          </div>
-        )}
+          )}
 
         {/* 2. SUBJECTS */}
         {activeModule === "subjects" && (
@@ -2960,6 +3313,7 @@ export function AdminDashboard({ admin }: { admin: PublicAdmin }) {
           </div>
         )}
       </main>
+      </div>
 
       {/* MODAL: Import Questions via CSV */}
       {csvModalOpen && (

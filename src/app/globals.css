@@ -155,3 +155,101 @@ body {
     animation: none !important;
   }
 }
+
+/* ============================================================================
+   Scrimm Admin Console — OpenRouter-inspired Obsidian Dark & Crisp Light Theme
+   ============================================================================ */
+.admin-console {
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, sans-serif, system-ui;
+}
+
+.admin-console[data-admin-theme="dark"] {
+  background-color: #090b0f;
+  color: #f4f4f5;
+}
+
+.admin-console[data-admin-theme="dark"] .bg-\[\#111827\],
+.admin-console[data-admin-theme="dark"] .bg-slate-900 {
+  background-color: #0d1016;
+}
+
+.admin-console[data-admin-theme="dark"] .bg-\[\#0b0f19\] {
+  background-color: #090b0f;
+}
+
+.admin-console[data-admin-theme="dark"] .bg-slate-800 {
+  background-color: #141923;
+}
+
+.admin-console[data-admin-theme="dark"] .border-slate-800,
+.admin-console[data-admin-theme="dark"] .border-slate-700,
+.admin-console[data-admin-theme="dark"] .border-slate-700\/80 {
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+/* Light theme surface & typography remap across all 17 admin modules */
+.admin-console[data-admin-theme="light"] {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.admin-console[data-admin-theme="light"] .bg-\[\#0b0f19\],
+.admin-console[data-admin-theme="light"] .bg-\[\#090b0f\] {
+  background-color: #f8fafc !important;
+}
+
+.admin-console[data-admin-theme="light"] .bg-\[\#111827\],
+.admin-console[data-admin-theme="light"] .bg-\[\#0d1016\],
+.admin-console[data-admin-theme="light"] .bg-slate-900,
+.admin-console[data-admin-theme="light"] .bg-slate-900\/80 {
+  background-color: #ffffff !important;
+}
+
+.admin-console[data-admin-theme="light"] .bg-slate-800,
+.admin-console[data-admin-theme="light"] .bg-slate-800\/80,
+.admin-console[data-admin-theme="light"] .bg-slate-800\/60,
+.admin-console[data-admin-theme="light"] .bg-slate-800\/50 {
+  background-color: #f1f5f9 !important;
+}
+
+.admin-console[data-admin-theme="light"] .border-slate-800,
+.admin-console[data-admin-theme="light"] .border-slate-700,
+.admin-console[data-admin-theme="light"] .border-slate-700\/80,
+.admin-console[data-admin-theme="light"] .divide-slate-800 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #e2e8f0 !important;
+}
+
+.admin-console[data-admin-theme="light"] .text-white:not(.admin-keep-white):not(.bg-\[\#2563eb\]):not(.bg-blue-600):not(.bg-emerald-600):not(.bg-red-600):not(.bg-amber-600):not(.bg-indigo-600),
+.admin-console[data-admin-theme="light"] .text-slate-100:not(.admin-keep-white),
+.admin-console[data-admin-theme="light"] .text-slate-200:not(.admin-keep-white) {
+  color: #0f172a !important;
+}
+
+.admin-console[data-admin-theme="light"] .text-slate-300 {
+  color: #334155 !important;
+}
+
+.admin-console[data-admin-theme="light"] .text-slate-400,
+.admin-console[data-admin-theme="light"] .text-slate-500 {
+  color: #64748b !important;
+}
+
+.admin-console[data-admin-theme="light"] input,
+.admin-console[data-admin-theme="light"] select,
+.admin-console[data-admin-theme="light"] textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+.admin-console[data-admin-theme="light"] .bg-emerald-950\/60 {
+  background-color: #ecfdf5 !important;
+  border-color: #a7f3d0 !important;
+  color: #065f46 !important;
+}
+
+.admin-console[data-admin-theme="light"] .bg-red-950\/60 {
+  background-color: #fef2f2 !important;
+  border-color: #fecaca !important;
+  color: #991b1b !important;
+}
