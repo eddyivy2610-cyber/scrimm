@@ -19,6 +19,7 @@ import {
   LiveCompetitionsPanel,
   type StartedRankedAttemptPayload,
 } from "@/components/LiveCompetitionsPanel";
+import MaterialsHubView from "@/components/MaterialsHubView";
 import { NextRankedExamCountdown } from "@/components/NextRankedExamCountdown";
 import { NotificationBell } from "@/components/NotificationBell";
 import { NovelHubView } from "@/components/NovelHubView";
@@ -40,7 +41,7 @@ type NavSection =
   | "novel"
   | "results"
   | "leaderboard"
-  | "past_questions"
+  | "materials"
   | "questions"
   | "result_detail"
   | "bookmarks"
@@ -716,9 +717,8 @@ export function HomeDashboard({
       ),
     },
     {
-      id: "past_questions",
-      label: "Past Questions",
-      comingSoon: true,
+      id: "materials",
+      label: "Materials",
       icon: (
         <svg
           viewBox="0 0 24 24"
@@ -727,8 +727,10 @@ export function HomeDashboard({
           strokeWidth="1.9"
           className="w-4 h-4"
         >
-          <rect x="5" y="3.5" width="14" height="17" rx="2" />
-          <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5" strokeLinecap="round" />
+          <path
+            d="M3.5 6.5A2 2 0 0 1 5.5 4.5h4.2l1.8 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11Z"
+            strokeLinejoin="round"
+          />
         </svg>
       ),
     },
@@ -1373,22 +1375,22 @@ export function HomeDashboard({
                         ),
                       },
                       {
-                        title: "Browse Past Questions",
-                        subtitle: "Year-by-year practice bank",
-                        comingSoon: true,
-                        onClick: () => setSection("past_questions"),
+                        title: "Study Materials",
+                        subtitle: "Downloadable guides & summaries",
+                        comingSoon: false,
+                        onClick: () => setSection("materials"),
                         icon: (
                           <div className="w-8 h-8 rounded-lg text-[#1e3a8a] flex items-center justify-center">
                             <svg
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              strokeWidth="2.4"
+                              strokeWidth="2.1"
                               className="w-6 h-6"
                             >
                               <path
-                                d="M4 7h10M4 12h16M4 17h12"
-                                strokeLinecap="round"
+                                d="M3.5 6.5A2 2 0 0 1 5.5 4.5h4.2l1.8 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11Z"
+                                strokeLinejoin="round"
                               />
                             </svg>
                           </div>
@@ -1710,49 +1712,8 @@ export function HomeDashboard({
                 user={user}
                 onBackHome={() => setSection("home")}
               />
-            ) : section === "past_questions" ? (
-              <section className="bg-white border border-gray-200/80 rounded-3xl p-8 sm:p-12 text-center space-y-4 shadow-2xs animate-fade-up">
-                <div className="mx-auto w-14 h-14 rounded-2xl bg-[#eff6ff] border border-[#bfdbfe] text-[#2563eb] flex items-center justify-center">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    className="w-7 h-7"
-                  >
-                    <rect x="5" y="3.5" width="14" height="17" rx="2" />
-                    <path d="M9 8h6M9 12h6M9 16h4" strokeLinecap="round" />
-                  </svg>
-                </div>
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
-                  Coming Soon
-                </span>
-                <h1 className="text-2xl font-extrabold text-gray-900">
-                  Past Questions Practice Bank
-                </h1>
-                <p className="text-sm text-gray-600 max-w-md mx-auto leading-relaxed">
-                  We&apos;re auditing and organizing verified year-by-year past
-                  questions across all subjects so every answer key and
-                  explanation is accurate. Launch a timed mock exam in the
-                  meantime.
-                </p>
-                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setSection("home")}
-                    className="px-5 py-2.5 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-xs sm:text-sm font-semibold text-gray-800 cursor-pointer"
-                  >
-                    ← Back to Home
-                  </button>
-                  <button
-                    type="button"
-                    onClick={openMockSetup}
-                    className="px-5 py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-bold shadow-xs cursor-pointer"
-                  >
-                    Take a JAMB Mock
-                  </button>
-                </div>
-              </section>
+            ) : section === "materials" ? (
+              <MaterialsHubView onBackHome={() => setSection("home")} />
             ) : section === "settings" ? (
               <section className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8">
                 {user ? (
