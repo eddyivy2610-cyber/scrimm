@@ -1,0 +1,1566 @@
+{
+  "subject": "Literature-in-English",
+  "year": 2026,
+  "questions": [
+    {
+      "_id": "2026-41",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 41,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "Who is the author of 'So the Path Does Not Die'?",
+      "options": {
+        "A": "Chinua Achebe",
+        "B": "Pede Hollist",
+        "C": "Elma Shaw",
+        "D": "Efua Sutherland"
+      },
+      "answer": "B",
+      "explanation": "So the Path Does Not Die is the debut novel of Sierra Leonean writer and professor Pede Hollist (pen name of Arthur Onipede Hollist).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-42",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 42,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "The protagonist of 'So the Path Does Not Die' is",
+      "options": {
+        "A": "Kumba Kargbo",
+        "B": "Finaba 'Fina' Marah",
+        "C": "Edna Heddle",
+        "D": "Dimusu Marah"
+      },
+      "answer": "B",
+      "explanation": "Finaba 'Fina' Marah, a Fula girl from Talaba in Koinadugu District, Sierra Leone, is the novel's protagonist.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-43",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 43,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "The epigraph at the opening of 'So the Path Does Not Die' is drawn from which classic African novel?",
+      "options": {
+        "A": "Things Fall Apart",
+        "B": "A Man of the People",
+        "C": "Arrow of God",
+        "D": "No Longer at Ease"
+      },
+      "answer": "B",
+      "explanation": "The novel opens with an epigraph from Chinua Achebe's A Man of the People, in which a wandering speaker promises to return to a mother and rebuild a 'raped and plundered' house.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-44",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 44,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "How is the overall structure of 'So the Path Does Not Die' organised?",
+      "options": {
+        "A": "Three acts and an epilogue",
+        "B": "A Prologue, 24 chapters, and an Epilogue set three years later",
+        "C": "Twelve chapters framed by letters",
+        "D": "A diary divided into five seasonal parts"
+      },
+      "answer": "B",
+      "explanation": "The novel consists of a Prologue containing the legend of Musudugu, 24 chapters, and an Epilogue set three years after Chapter 24.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-45",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 45,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "Which two interrupted ceremonies serve as the structural hinges on which the plot of the novel turns?",
+      "options": {
+        "A": "Dimusu's funeral and Amadu's burial",
+        "B": "Fina's initiation in Talaba and Fina's wedding to Cammy in Maryland",
+        "C": "Edna's wedding to Kizzy and Aman's wedding in Lagos",
+        "D": "Dimusu-Celeste's naming ceremony and Fina's graduation"
+      },
+      "answer": "B",
+      "explanation": "Amadu's interruption of Fina's initiation in Chapter 2 drives her away from home, while Jemal's interruption of her wedding to Cammy in Chapter 13 turns her back toward Sierra Leone.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-46",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 46,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "Which narrative point of view is employed in 'So the Path Does Not Die'?",
+      "options": {
+        "A": "Strictly first-person narration by Fina",
+        "B": "Third-person narration mainly centred on Fina but shifting into other characters' perspectives",
+        "C": "Second-person narration addressed to Baramusu",
+        "D": "Epistolary narration through letters between Fina and Isa"
+      },
+      "answer": "B",
+      "explanation": "The novel uses a third-person narrative voice mainly centred on Fina while shifting into the minds and histories of Aman, Cammy, Kizzy, Edna, Bayo, and comic male choruses.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-47",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 47,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "In the Prologue, what is the one absolute rule governing the all-women village of Musudugu?",
+      "options": {
+        "A": "No woman may ever leave the forest",
+        "B": "Darkness must never cover a man there",
+        "C": "No crops may be harvested during the dry season",
+        "D": "Only elderly women may sing or dance"
+      },
+      "answer": "B",
+      "explanation": "Musudugu is an all-women village governed by the rule that darkness must never cover a man there; male infants are sent to their fathers once weaned or able to walk.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-48",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 48,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "Who protects the legendary village of Musudugu in the Prologue?",
+      "options": {
+        "A": "Baramusu the digba",
+        "B": "The Virgin Girl, daughter of Atala the Supreme",
+        "C": "Pa Yatta the healer",
+        "D": "Mama Yegbe"
+      },
+      "answer": "B",
+      "explanation": "Musudugu is protected by the Virgin Girl, the daughter of Atala the Supreme.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-49",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 49,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "In the Prologue, why does Kumba Kargbo leave Musudugu?",
+      "options": {
+        "A": "She is banished for breaking a farming law",
+        "B": "She is restless and inquisitive and leaves to seek knowledge about the village's rule",
+        "C": "She is fleeing a civil war",
+        "D": "She wants to marry a diamond merchant"
+      },
+      "answer": "B",
+      "explanation": "Kumba Kargbo questions the rule shaping Musudugu; when the elders cannot satisfy her curiosity, she leaves to seek knowledge.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-50",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 50,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "What lesson does Atala the Supreme teach Kumba Kargbo during her quest?",
+      "options": {
+        "A": "Tradition must never be questioned by the young",
+        "B": "True knowledge comes from self-knowledge, and home is knowing oneself and sharing that self with others",
+        "C": "Wealth and foreign travel guarantee happiness",
+        "D": "Women and men must remain permanently separated"
+      },
+      "answer": "B",
+      "explanation": "Atala the Supreme teaches Kumba that true knowledge comes from self-knowledge and that home is not merely a place but a state of knowing oneself and sharing that self with others.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-51",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 51,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "What happens when Kumba Kargbo returns to Musudugu?",
+      "options": {
+        "A": "She becomes the new leader of the council",
+        "B": "Having grown 'too big for the village,' she accidentally destroys Musudugu and mourns it",
+        "C": "The villagers refuse to recognise her and send her away",
+        "D": "She marries Atala the Supreme"
+      },
+      "answer": "B",
+      "explanation": "Kumba returns with an enlarged body and understanding that cannot fit the old container; she accidentally destroys Musudugu and sings a dirge in mourning.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-52",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 52,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "What central warning introduced in the Prologue becomes Fina's lifelong mantra?",
+      "options": {
+        "A": "Never cross the river at night",
+        "B": "Do not cut the rope",
+        "C": "Leave the fallow field behind",
+        "D": "Never speak to strangers"
+      },
+      "answer": "B",
+      "explanation": "The warning 'do not cut the rope' (referring to the bird-scaring rope protecting crops) becomes Fina's central motif for inherited duty, family, and communal continuity.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-53",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 53,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "Why does Nabou refuse to allow her daughter Finaba to undergo initiation in Talaba?",
+      "options": {
+        "A": "She cannot afford the ceremony fees",
+        "B": "Her first daughter, Dimusu, died from severe haemorrhagic complications after initiation",
+        "C": "Finaba is already married",
+        "D": "Baramusu forbids it"
+      },
+      "answer": "B",
+      "explanation": "Nabou opposes Finaba's initiation because her eldest daughter, Dimusu, suffered severe haemorrhagic menstruation and died after undergoing the rite.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-54",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 54,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "Who secretly takes Finaba to the 'fafei' (the initiation house in the forest) while Nabou is away?",
+      "options": {
+        "A": "Alhaji Umaru",
+        "B": "Her grandmother, Baramusu",
+        "C": "Mama Jinah",
+        "D": "Pa Yatta"
+      },
+      "answer": "B",
+      "explanation": "Baramusu, Fina's grandmother and a respected digba of Koinadugu, secretly takes Fina to the fafei while Nabou is away.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-55",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 55,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "What cultural taboo does Amadu break in Chapter 2 to rescue Finaba?",
+      "options": {
+        "A": "He refuses to pay bride price",
+        "B": "He storms into the women's initiation space and carries Fina out",
+        "C": "He burns the village shrine",
+        "D": "He eats sacred kola nuts meant for the elders"
+      },
+      "answer": "B",
+      "explanation": "Men are strictly forbidden from intruding on the women's initiation ritual; Amadu breaks this taboo by storming into the initiation space and carrying Fina to the village clinic.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-56",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 56,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "How does Nabou react when the village women gather at Amadu's compound and curse the family unless Amadu apologises?",
+      "options": {
+        "A": "She begs Baramusu for forgiveness",
+        "B": "She drives the women off with a machete, and the family leaves Talaba for Freetown",
+        "C": "She pays Pa Yatta to lift the curse",
+        "D": "She sends Fina back to the fafei"
+      },
+      "answer": "B",
+      "explanation": "Defiant and protective, Nabou drives the cursing women away with a machete, and that very day the family leaves Talaba for Freetown.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-57",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 57,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "With whom does Amadu's family first stay upon arriving in Freetown?",
+      "options": {
+        "A": "Pa Heddle",
+        "B": "Amadu's wealthy uncle, Alhaji Umaru",
+        "C": "Sidibe Kakay",
+        "D": "Mama Jinah"
+      },
+      "answer": "B",
+      "explanation": "In Freetown, the family initially stays with Amadu's wealthy uncle Alhaji Umaru, a building-materials dealer.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-58",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 58,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "How does Fina's father, Amadu, die in Freetown?",
+      "options": {
+        "A": "He is killed during the civil war",
+        "B": "He dies of tetanus after cutting his heel on rusty corrugated iron",
+        "C": "He dies in a car crash",
+        "D": "He succumbs to malaria"
+      },
+      "answer": "B",
+      "explanation": "Shortly after starting a small side business and renting a house, Amadu dies of tetanus after cutting his heel on rusty corrugated iron.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-59",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 59,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "After Amadu's death, what proposal does Nabou firmly reject?",
+      "options": {
+        "A": "Returning to Talaba to live with Baramusu",
+        "B": "Becoming Alhaji Umaru's second wife",
+        "C": "Sending Fina to America immediately",
+        "D": "Selling her petty-trading stall to Mama Jinah"
+      },
+      "answer": "B",
+      "explanation": "Nabou refuses to become Alhaji Umaru's second wife and instead turns to Pa Heddle for help while continuing her petty trading.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-60",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 60,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "Where is Finaba renamed 'Fina' and raised alongside Edna, Taiwo, Kehinde, and Ade?",
+      "options": {
+        "A": "At the Koidu mission clinic",
+        "B": "In the Heddle household in Freetown",
+        "C": "At Crowther College",
+        "D": "In Alhaji Umaru's compound"
+      },
+      "answer": "B",
+      "explanation": "Fina moves into Pa Heddle's household with Mrs Matty, Taiwo, Kehinde, Ade, and Edna, where her name Finaba is shortened to Fina.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-61",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 61,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "What dual nature does Pa Heddle embody in the novel?",
+      "options": {
+        "A": "A devout scholar who rejects wealth",
+        "B": "Generous and paternal in public, yet violent and sexually predatory in private",
+        "C": "A strict traditionalist who defends FGM/C",
+        "D": "A poor labourer who becomes a war hero"
+      },
+      "answer": "B",
+      "explanation": "Pa Heddle appears generous and paternal in public, but flogs the children and uses money to exploit Fina's friends privately—showing how patronage can disguise exploitation.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-62",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 62,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "How does Fina manage to leave the increasingly tense Heddle household?",
+      "options": {
+        "A": "She marries Kemi Koker",
+        "B": "She wins admission to Crowther College",
+        "C": "She flees to Guinea with Isa",
+        "D": "She moves in with Meredith Frank"
+      },
+      "answer": "B",
+      "explanation": "Fina secures admission to Crowther College, allowing her to leave the Heddle household.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-63",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 63,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "Why does Fina's relationship with her Crowther College roommate Memuna become strained?",
+      "options": {
+        "A": "Memuna steals Fina's chemistry notes",
+        "B": "Fina confronts Memuna's abusive boyfriend, Simeon",
+        "C": "Memuna reports Fina to Prof. Thompson Ghenahan",
+        "D": "Fina refuses to share her remittances"
+      },
+      "answer": "B",
+      "explanation": "Memuna is involved with the abusive Simeon, and Fina's confrontation with him damages her friendship with Memuna.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-64",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 64,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "Who sexually assaults Fina at Crowther College after luring her to his room on the pretext of giving her a chemistry file?",
+      "options": {
+        "A": "Dr Samuel Prescott",
+        "B": "Kizzy (Hezekiah Mendelssohn Bacchus), the senior laboratory technician",
+        "C": "Kemi Koker",
+        "D": "Prof. Thompson Ghenahan"
+      },
+      "answer": "B",
+      "explanation": "Fearing failure in chemistry, Fina turns to Kizzy, the senior lab technician, who demands she come to his room for a file and sexually assaults her.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-65",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 65,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "What supernatural warning does Fina experience shortly before Kizzy assaults her?",
+      "options": {
+        "A": "Baramusu appears holding the initiation knife",
+        "B": "A vision of her late father, Amadu, warning her against taking the 'easy path'",
+        "C": "Kumba Kargbo singing a dirge",
+        "D": "Nabou calling her back to Freetown"
+      },
+      "answer": "B",
+      "explanation": "On the rainy day she goes to Kizzy's room, Fina has a vision of her late father Amadu warning her against the 'easy path.'",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-66",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 66,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "Under whom does Fina work at the Koidu mission clinic after recovering from the assault?",
+      "options": {
+        "A": "Celeste Priddy",
+        "B": "Meredith Frank, an American mission manager",
+        "C": "Svetlana",
+        "D": "Mrs Matty"
+      },
+      "answer": "B",
+      "explanation": "Fina works at the Koidu mission clinic under Meredith Frank, a resilient American mission manager who treats Sierra Leone as home and refuses to romanticise it.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-67",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 67,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "How does the wealthy diamond dealer Sidibe Kakay attempt to dazzle Fina in Koidu?",
+      "options": {
+        "A": "He buys her a house in Freetown",
+        "B": "He stages a 'glitter bath' display of diamonds",
+        "C": "He pays for her sister Isa's tuition",
+        "D": "He builds a clinic in Talaba"
+      },
+      "answer": "B",
+      "explanation": "After Fina rejects his attempt to involve her in procuring drugs, Sidibe stages a 'glitter bath' display of diamonds to persuade her to accept him.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-68",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 68,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "Who warns Fina about Sidibe Kakay's true character, and what does Sidibe eventually give Fina that makes her journey to America possible?",
+      "options": {
+        "A": "Meredith warns her; Sidibe gives her a university scholarship",
+        "B": "Sidibe's third wife, Aziza, warns her; Sidibe gives her a Sierra Leonean passport and dollars",
+        "C": "Nabou warns her; Sidibe gives her a green card",
+        "D": "Edna warns her; Sidibe gives her diamonds"
+      },
+      "answer": "B",
+      "explanation": "Sidibe's third wife, Aziza, warns Fina about his character; yet Sidibe later brings Fina a Sierra Leonean passport and dollars, telling her the world is a 'trade zone.'",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-69",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 69,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "Why is Fina dismissed from her night-shift job at an American childcare centre?",
+      "options": {
+        "A": "She arrives late repeatedly because of college classes",
+        "B": "A child named Billy Bob is found tied to a chair and soiled, and the owner blames Fina",
+        "C": "Her work visa expires",
+        "D": "She quarrels with a parent over ethnic slurs"
+      },
+      "answer": "B",
+      "explanation": "After a child named Billy Bob is found tied to a chair and soiled, the childcare centre's owner unfairly blames Fina and dismisses her.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-70",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 70,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "What shocking news does Edna share when Fina reconnects with her in Maryland?",
+      "options": {
+        "A": "Pa Heddle has moved to America",
+        "B": "She is marrying Kizzy",
+        "C": "Nabou has remarried",
+        "D": "She has divorced Bayo"
+      },
+      "answer": "B",
+      "explanation": "Edna announces that she is marrying Kizzy—the very man who sexually assaulted Fina at Crowther College. Shocked, Fina stays silent about the assault.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-71",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 71,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "How does Aman demonstrate her loyalty to Fina when news arrives that Nabou has died?",
+      "options": {
+        "A": "She travels to Talaba to arrange the burial",
+        "B": "She gives Fina 1,000 dollars toward her journey home",
+        "C": "She pays off Fina's home-equity loan",
+        "D": "She introduces Fina to Cammy"
+      },
+      "answer": "B",
+      "explanation": "Aman, Fina's flamboyant and loyal district manager at Be Assured, gives Fina 1,000 dollars to help with her trip home after Nabou's death.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-72",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 72,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "What does Fina's shorthand 'BWM' stand for during her search for a husband in America?",
+      "options": {
+        "A": "British West African Merchant",
+        "B": "A steady Black working man (as a route to a green card)",
+        "C": "Business Women's Movement",
+        "D": "Born Without Means"
+      },
+      "answer": "B",
+      "explanation": "Fina uses 'BWM' as shorthand for a steady Black working man whom she hopes to marry as a practical route to American citizenship.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-73",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 73,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "Why does Fina's first marriage to Jemal end in divorce?",
+      "options": {
+        "A": "Jemal relocates to Trinidad",
+        "B": "Jemal abuses her physically, sexually, psychologically, and financially",
+        "C": "Jemal refuses to live in Maryland",
+        "D": "Aman forbids them from staying together"
+      },
+      "answer": "B",
+      "explanation": "Despite warnings from Aman and Shantea that Jemal is a drug user and woman-beater, Fina marries him; after enduring severe abuse, she divorces him and moves in with Aman.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-74",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 74,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "Who is Cammy (Cameroon Dexter Priddy), and how does Fina first meet him?",
+      "options": {
+        "A": "A Sierra Leonean lawyer she meets at Be Assured",
+        "B": "A Trinidadian doctor she meets on the dance floor at a party hosted by Bayo's doctor friend",
+        "C": "An American professor at County Community College",
+        "D": "A Nigerian engineer she meets at an 'African names' event"
+      },
+      "answer": "B",
+      "explanation": "Cammy is a Trinidadian doctor whom Fina meets on the dance floor at a party hosted by one of Bayo's doctor friends; they bond over calypso music and Sierra Leone.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-75",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 75,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "What triggers the first major disagreement between Fina and Cammy in Chapter 9?",
+      "options": {
+        "A": "A quarrel over Bayo's plans to return to Nigeria",
+        "B": "A television report on female genital mutilation, which Cammy condemns outright while Fina defends its communal logic",
+        "C": "Cammy's discovery of Fina's marriage to Jemal",
+        "D": "Fina's refusal to attend Edna's wedding"
+      },
+      "answer": "B",
+      "explanation": "A TV report on FGM sparks a sharp argument: Cammy condemns the practice outright, while Fina defends it by comparing it to male circumcision and communal initiation.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-76",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 76,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "Why does Cammy become angry with Fina over her financial support for her displaced sister Isa in Chapter 10?",
+      "options": {
+        "A": "Fina refuses to send Isa any money",
+        "B": "Fina rejects Cammy's offer of help and takes a home-equity loan instead",
+        "C": "Isa asks Cammy to sponsor her visa",
+        "D": "Fina borrows money from Kizzy"
+      },
+      "answer": "B",
+      "explanation": "When the civil war forces Isa and her children to flee to Guinea, increasing Fina's burden, Fina refuses Cammy's offer to help and takes out a home-equity loan, angering him.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-77",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 77,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "Who provokes a fight at Fina and Cammy's wedding reception by declaring that Cammy is doing Fina a favour by marrying an 'African gal'?",
+      "options": {
+        "A": "Bayo Karumwi",
+        "B": "Lincoln 'Scraps'",
+        "C": "Glen Gibson",
+        "D": "Jemal"
+      },
+      "answer": "B",
+      "explanation": "Cammy's childhood friend Lincoln 'Scraps' provokes guests with the derogatory remark that Cammy is doing Fina a favour by marrying an 'African gal,' sparking a brawl.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-78",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 78,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "Why does Fina walk down the aisle alone at her wedding in Maryland?",
+      "options": {
+        "A": "She wants to reject African wedding customs",
+        "B": "Her sister Isa was denied a visitor's visa and plans for a foster parent fell through",
+        "C": "Aman refuses to walk with her",
+        "D": "Cammy insists on an American-style solo walk"
+      },
+      "answer": "B",
+      "explanation": "Fina walks to the altar alone because Isa was denied a visitor's visa and arrangements for a foster parent fell through.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-79",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 79,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "Who dramatically interrupts Fina and Cammy's wedding at the altar?",
+      "options": {
+        "A": "Sidibe Kakay",
+        "B": "Jemal, claiming Fina is still his wife",
+        "C": "Kizzy, exposing his past with Fina",
+        "D": "Glen Gibson, demanding a kidney"
+      },
+      "answer": "B",
+      "explanation": "Jemal interrupts the ceremony claiming Fina is still his wife, even though Fina has divorce papers and the church had dissolved the marriage after he disappeared.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-80",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 80,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "In the vestry after the wedding interruption, how does Cammy's mother, Celeste Priddy, respond compared to Cammy?",
+      "options": {
+        "A": "Celeste blames Fina and cancels the wedding",
+        "B": "Celeste urges them to continue and tries to console Fina, whereas Cammy accuses Fina of dishonesty and stereotypes Africans",
+        "C": "Celeste leaves immediately with Scraps",
+        "D": "Celeste demands to see Fina's passport"
+      },
+      "answer": "B",
+      "explanation": "Celeste urges the couple to proceed and consoles Fina, while Cammy storms out, accuses Fina of dishonesty, and reproduces stereotypes of Africans as unreliable.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-81",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 81,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "What does the phrase 'man dem' refer to during the wedding chapters?",
+      "options": {
+        "A": "Cammy's Trinidadian medical colleagues",
+        "B": "Fina's side of the wedding guests, noted for their distinct style of joking, dancing, and belonging",
+        "C": "The rebels in Sierra Leone",
+        "D": "The police officers investigating the brawl"
+      },
+      "answer": "B",
+      "explanation": "'Man dem' is the novel's label for Fina's side at the wedding, representing a lively, communal style of joking and belonging.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-82",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 82,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "Why does Aman blame Fina after taking her home following the wedding collapse?",
+      "options": {
+        "A": "For inviting Kizzy to the ceremony",
+        "B": "For failing to tell Cammy about her earlier marriage to Jemal",
+        "C": "For refusing to let Celeste intervene",
+        "D": "For not calling the police on Scraps"
+      },
+      "answer": "B",
+      "explanation": "While affirming Fina's goodness, Aman bluntly faults her for keeping her earlier marriage to Jemal secret from Cammy.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-83",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 83,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "Who is Glen Gibson, and why does he unexpectedly arrive at Cammy's house?",
+      "options": {
+        "A": "Scraps's younger brother seeking bail money",
+        "B": "Cammy's secret son with Anushka Mutari, who needs a kidney transplant from a relative",
+        "C": "Donovan's son claiming his inheritance",
+        "D": "A reporter investigating the wedding brawl"
+      },
+      "answer": "B",
+      "explanation": "Glen Gibson—who closely resembles Cammy's dead elder brother Donovan—is Cammy's son with Anushka Mutari, placed for adoption on Celeste's orders; he needs a kidney transplant.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-84",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 84,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "Why is Fina rushed to the hospital shortly after her frank conversation with Cammy in Chapter 19?",
+      "options": {
+        "A": "She contracts malaria from Bayo",
+        "B": "She faints and suffers a threatened miscarriage",
+        "C": "She is injured in a car accident",
+        "D": "She has an allergic reaction at Edna's housewarming"
+      },
+      "answer": "B",
+      "explanation": "After shouting and fainting during her conversation with Cammy, Fina is hospitalised for a threatened miscarriage.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-85",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 85,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "What dismissive term does Cammy use at Edna's housewarming to mock Fina's plan to return to Sierra Leone and train young girls?",
+      "options": {
+        "A": "The Talaba illusion",
+        "B": "Diaspora complex",
+        "C": "Cultural nostalgia",
+        "D": "African syndrome"
+      },
+      "answer": "B",
+      "explanation": "Cammy laughs at Fina's plan to return and serve young girls, calling it a 'diaspora complex,' whereas Bayo defends the duty of educated Africans to serve their homeland.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-86",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 86,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "What does Aman's DNA test reveal at Edna's housewarming?",
+      "options": {
+        "A": "Fula ancestry in Sierra Leone",
+        "B": "Kru ancestry in Liberia and Ivory Coast",
+        "C": "Yoruba ancestry in Nigeria",
+        "D": "Trinidadian ancestry"
+      },
+      "answer": "B",
+      "explanation": "Aman announces that a DNA test suggests Kru ancestry in Liberia and Ivory Coast, complicating fixed ideas of African identity in the diaspora.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-87",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 87,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "Why has Lincoln 'Scraps' been blackmailing Cammy into naming Kizzy as the culprit in the wedding fight?",
+      "options": {
+        "A": "Because Cammy cheated on medical exams",
+        "B": "Over a past drunk-driving crash that killed a girl, which Scraps helped cover up",
+        "C": "Because Cammy abandoned Glen",
+        "D": "Over a debt Cammy owed in Trinidad"
+      },
+      "answer": "B",
+      "explanation": "Cammy believes he accidentally killed a girl while driving drunk and that Scraps helped cover it up, allowing Scraps to blackmail him over the wedding-fight testimony.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-88",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 88,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "What crucial truth about the fatal crash does Anushka Mutari reveal to Cammy in Chapter 22?",
+      "options": {
+        "A": "The girl survived the crash",
+        "B": "Scraps—not Cammy—was actually driving and switched places with Cammy because both were drunk",
+        "C": "Donovan was in the car that night",
+        "D": "Celeste paid off the police"
+      },
+      "answer": "B",
+      "explanation": "Anushka reveals that Scraps was the one driving during the fatal crash and swapped seats with Cammy because both men were drunk, freeing Cammy from Scraps's hold.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-89",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 89,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "What is the symbolic significance of the name Fina gives her daughter, Dimusu-Celeste?",
+      "options": {
+        "A": "It honours Baramusu and Meredith",
+        "B": "It joins Fina's late elder sister Dimusu and Cammy's mother Celeste, uniting two worlds",
+        "C": "It is the name of the Virgin Girl in Musudugu",
+        "D": "It honours Nabou and Aman"
+      },
+      "answer": "B",
+      "explanation": "The hyphenated name Dimusu-Celeste links Fina's dead sister Dimusu with Cammy's mother Celeste, symbolising loss, continuity, and the bridging of two worlds.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-90",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 90,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "Who are Mama Yegbe and Mawaf in Part VI of the novel?",
+      "options": {
+        "A": "Two nurses at the Koidu mission clinic",
+        "B": "A blind elderly woman Fina initially mistakes for Baramusu, and a young war survivor whom Fina plans to adopt",
+        "C": "Isa's neighbours in Guinea",
+        "D": "Two teachers at Crowther College"
+      },
+      "answer": "B",
+      "explanation": "Mama Yegbe is the blind elderly woman who performs Dimusu-Celeste's naming ceremony, and Mawaf is the young civil-war survivor who becomes Fina's adopted daughter.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-91",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 91,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "What happens when Fina finally visits her home village of Talaba in Chapter 23?",
+      "options": {
+        "A": "She finds Baramusu leading a new initiation ceremony",
+        "B": "She finds Talaba in ruins from the civil war, and the rope she once knew disintegrates in her hands",
+        "C": "She rebuilds her father's house with Sidibe's help",
+        "D": "The village elders welcome her back as a digba"
+      },
+      "answer": "B",
+      "explanation": "Talaba has been destroyed by the civil war, and the physical bird-scaring rope disintegrates in Fina's hands—showing that the proverb must survive as an internal ethic rather than a physical relic.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-92",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 92,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "Where does Aman arrange a reunion between Fina and Cammy in Chapter 24?",
+      "options": {
+        "A": "In Freetown",
+        "B": "At Aman and Bayo's wedding in Lagos, Nigeria",
+        "C": "In Maryland, USA",
+        "D": "In Conakry, Guinea"
+      },
+      "answer": "B",
+      "explanation": "Aman arranges a reunion between Fina and Cammy (with Glen present) at her wedding to Bayo in Lagos, where a power outage brings Fina and Cammy together to talk and dance.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-93",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 93,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "What personal boundary does Fina declare to Cammy during their reconciliation in Lagos?",
+      "options": {
+        "A": "She will never return to Sierra Leone",
+        "B": "She has rededicated herself to Islam and there can be no sexual relationship while they are unmarried",
+        "C": "She insists Cammy sever all ties with Glen",
+        "D": "She demands Cammy convert to Fula customs"
+      },
+      "answer": "B",
+      "explanation": "Fina announces her rededication to Islam and states clearly that there can be no sexual relationship while they remain unmarried, which Cammy respects.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-94",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 94,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "How does Dimusu-Celeste revise the legend of Musudugu in the Epilogue?",
+      "options": {
+        "A": "She says Kumba Kargbo never returned to the village",
+        "B": "She rejects the tragic dirge and imagines the people and animals rebuilding Musudugu together happily",
+        "C": "She replaces the Virgin Girl with Baramusu",
+        "D": "She sets the village in America"
+      },
+      "answer": "B",
+      "explanation": "Instead of ending with Kumba Kargbo's dirge, Dimusu-Celeste invents a hopeful ending in which people (women and men) and animals rebuild Musudugu together—showing that myth and tradition can be renewed without exclusion.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-95",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 95,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "In the novel's cultural glossary, what is a 'digba'?",
+      "options": {
+        "A": "An uninitiated girl",
+        "B": "A respected ritual title and position of authority held by Baramusu in Koinadugu",
+        "C": "A traditional Fula wedding song",
+        "D": "A diamond-mining syndicate"
+      },
+      "answer": "B",
+      "explanation": "A digba is a respected traditional title/role held by Baramusu in Koinadugu, signalling her ritual authority in the community.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-96",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 96,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "What does Baramusu mean when she calls Finaba a 'yeliba'?",
+      "options": {
+        "A": "A rebellious daughter",
+        "B": "A born storyteller",
+        "C": "A village healer",
+        "D": "A foreigner"
+      },
+      "answer": "B",
+      "explanation": "'Yeliba' means a born storyteller, highlighting Fina's role in carrying, questioning, and renewing communal stories.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-97",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 97,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "According to the healer Pa Yatta, what are 'Denkileni' children?",
+      "options": {
+        "A": "Children born during a civil war",
+        "B": "Children sent by the ancestors to 'show the path,' often thought to have short lives",
+        "C": "Twins born to a digba",
+        "D": "Children raised in the diaspora"
+      },
+      "answer": "B",
+      "explanation": "Pa Yatta calls Nabou's children Denkileni—children sent to 'show the path' who are often believed to be short-lived.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-98",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 98,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "easy",
+      "stem": "In the novel, the term 'musu ba' refers to",
+      "options": {
+        "A": "the initiation house in the forest",
+        "B": "an initiated woman—the status Baramusu wants Finaba to attain",
+        "C": "a Fula cattle herder",
+        "D": "a traditional mourning dirge"
+      },
+      "answer": "B",
+      "explanation": "'Musu ba' means an initiated woman, the communal status Baramusu believes will secure Finaba's belonging.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-99",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 99,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "What does calypso music and dance symbolically represent in Fina's life throughout the novel?",
+      "options": {
+        "A": "Her rejection of Sierra Leonean culture",
+        "B": "One of the few spaces where Fina's body is freely hers, carrying memory and reconciliation across the Atlantic",
+        "C": "The commercial greed of Koidu",
+        "D": "The rigidity of Crowther College"
+      },
+      "answer": "B",
+      "explanation": "Dance is a space of bodily autonomy for Fina: her first meeting with Cammy is choreographed through calypso, and their reconciliation in Lagos also culminates in dancing.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-100",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 100,
+      "topic": "African Prose",
+      "subtopic": "so_the_path_does_not_die",
+      "work": "So the Path Does Not Die",
+      "instruction": "Questions 41 to 100 are based on Pede Hollist's So the Path Does Not Die.",
+      "difficulty": "medium",
+      "stem": "How does the Epilogue give the novel's title, 'So the Path Does Not Die,' its final ethical meaning?",
+      "options": {
+        "A": "Fina returns to Talaba to restore the old initiation rites unchanged",
+        "B": "Cammy moves to Sierra Leone to live with Fina, recognising that this shared, reimagined life is 'a path he could not let die'",
+        "C": "Fina moves back to Maryland to pursue a corporate career",
+        "D": "Baramusu returns to lead a new women-only village"
+      },
+      "answer": "B",
+      "explanation": "Three years later, Cammy chooses to live with Fina in Sierra Leone and support her chosen family and work, recognising that the path survives when reimagined and walked together—'a path he could not let die.'",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    }
+  ]
+}
