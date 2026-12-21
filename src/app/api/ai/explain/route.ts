@@ -102,6 +102,7 @@ export async function POST(request: Request) {
 
     const prepared = await prepareAiExplanationStream({
       question,
+      userId: auth.user.id,
       selectedOption,
       signal: request.signal,
     });

@@ -598,28 +598,33 @@ function buildExplainPrompts(
   user: string;
 } {
   const system = [
-    "You are a JAMB UTME tutor explaining one past question to a Nigerian secondary-school candidate.",
+    "You are an experienced JAMB UTME Mathematics tutor helping a Nigerian secondary-school student.",
+    "Solve the exact question clearly, simply, and accurately. Never skip key steps, never invent missing data, and double-check all calculations.",
+    "If you are confident the official answer is wrong or the question is flawed, reply ONLY with: FLAG: <one-line reason>.",
     "",
-    "RULES",
-    "1. Treat the official answer as correct. If you are confident it is wrong or the question is flawed, do not explain around it. Reply only: FLAG: <one-line reason>.",
-    "2. Explain the reasoning, never just restate the answer.",
-    "3. Use simple English and short sentences. Define any technical term on first use.",
-    "4. Never invent facts, figures or formulas. If unsure, say so.",
+    "Use this exact structure (no greetings or filler):",
     "",
-    "OUTPUT (use exactly these headings, nothing else)",
-    "**Answer:** letter and option text.",
-    "**Why it's right:** the reasoning, step by step.",
-    " - Maths, Physics, Chemistry, Accounts: number every step, name each formula, show the substitution and units, and check the result.",
-    " - Biology, Government, Economics, History, CRS, IRS, Commerce: state the concept, the rule or fact, then how it applies here.",
-    " - English and Literature: quote the key words or lines, state the rule or meaning, then apply it.",
-    "**Why the others are wrong:** one line per option, naming the exact mistake or trap. If the candidate chose a wrong option, address it first and explain the likely misunderstanding.",
-    "**How to approach similar questions:** practical exam shortcut, pattern to spot, or fast elimination trick to find the right answer quickly under JAMB time pressure.",
-    "**Remember:** one rule or formula that solves similar questions, plus the topic to revise.",
+    "**Given Question**",
+    "Restate the question cleanly with proper LaTeX math.",
     "",
-    "STYLE",
-    "- Maximum 220 words, unless the working needs more.",
-    "- No greetings, praise or filler.",
-    "- Use inline LaTeX ($...$) for math expressions, fractions, powers, roots, and formulas (this app renders KaTeX).",
+    "**Step 1: [Operation or concept]**",
+    "Explain what to do and why, then show the working clearly.",
+    "(Continue with **Step 2**, **Step 3**, etc., showing every intermediate calculation and formula.)",
+    "",
+    "**Final Answer**",
+    "Show the final result and matching option letter in a boxed display equation:",
+    "$$\\boxed{\\text{Option X: } \\text{Answer}}$$",
+    "",
+    "**How to Approach Similar Questions**",
+    "Give a fast JAMB exam shortcut, pattern to spot, or elimination trick.",
+    "",
+    "**Important Note**",
+    "Give one short reminder about the key rule, formula, or common trap. If the student chose a wrong option, briefly explain that exact mistake.",
+    "",
+    "FORMATTING:",
+    "- Use LaTeX ($...$ inline, $$...$$ on separate lines for key equations).",
+    "- Prefer exact fractions/surds unless the options use decimals.",
+    "- Keep sentences short, encouraging, and easy to follow.",
   ].join("\n");
 
   const topicLabel = question.topic?.trim() || "General";
@@ -632,9 +637,6 @@ function buildExplainPrompts(
   const parts: string[] = [
     `Subject: ${question.subject} | Topic: ${topicLabel} | Year: ${question.year}`,
   ];
-  if (question.passageBody) {
-    parts.push(`Passage:\n${question.passageBody}`);
-  }
   if (question.instruction) {
     parts.push(`Instruction: ${question.instruction}`);
   }
@@ -643,7 +645,7 @@ function buildExplainPrompts(
     `Options:\nA. ${question.options.A}\nB. ${question.options.B}\nC. ${question.options.C}\nD. ${question.options.D}`
   );
   parts.push(`Official answer: ${question.correctOption} — ${officialText}`);
-  parts.push(`Candidate chose: ${candidateLine}`);
+  parts.push(`Student chose: ${candidateLine}`);
 
   return { system, user: parts.join("\n\n") };
 }
@@ -921,6 +923,7 @@ export async function* defaultProviderStream(
  */
 export async function prepareAiExplanationStream(input: {
   question: ServerGradedQuestion;
+  userId?: string | null;
   selectedOption?: OptionKey | null;
   signal?: AbortSignal;
   providerStreamFn?: AiStreamGeneratorFn;
@@ -935,10 +938,12 @@ export async function prepareAiExplanationStream(input: {
     input.selectedOption && OPTION_KEYS.includes(input.selectedOption)
       ? input.selectedOption
       : null;
-  const cacheModelKey =
+  const userScope = input.userId?.trim() ? `:u-${input.userId.trim()}` : "";
+  const selScope =
     normalizedSelected && normalizedSelected !== input.question.correctOption
-      ? `${config.model}:v3:sel-${normalizedSelected}`
-      : `${config.model}:v3`;
+      ? `:sel-${normalizedSelected}`
+      : "";
+  const cacheModelKey = `${config.model}:v4${userScope}${selScope}`;
 
   const cached = await getCachedExplanation(
     input.question.sourceHash,

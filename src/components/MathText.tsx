@@ -8,7 +8,8 @@ interface MathTextProps {
   className?: string;
 }
 
-const MATH_TOKEN_REGEX = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g;
+const MATH_TOKEN_REGEX =
+  /(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$[^$\n]+?\$)/g;
 const INLINE_FORMAT_REGEX = /(<u>[^<\n]+?<\/u>|\*\*[^*\n]+?\*\*|\*[^*\n]+?\*)/gi;
 
 /**
@@ -68,7 +69,10 @@ export function MathText({ text, className = "" }: MathTextProps) {
   return (
     <span className={className}>
       {parts.map((part, idx) => {
-        if (part.startsWith("$$") && part.endsWith("$$") && part.length > 4) {
+        if (
+          (part.startsWith("$$") && part.endsWith("$$") && part.length > 4) ||
+          (part.startsWith("\\[") && part.endsWith("\\]") && part.length > 4)
+        ) {
           const expr = part.slice(2, -2);
           const html = katex.renderToString(expr, {
             displayMode: true,
@@ -83,8 +87,13 @@ export function MathText({ text, className = "" }: MathTextProps) {
           );
         }
 
-        if (part.startsWith("$") && part.endsWith("$") && part.length > 2) {
-          const expr = part.slice(1, -1);
+        if (
+          (part.startsWith("$") && part.endsWith("$") && part.length > 2) ||
+          (part.startsWith("\\(") && part.endsWith("\\)") && part.length > 4)
+        ) {
+          const expr = part.startsWith("\\(")
+            ? part.slice(2, -2)
+            : part.slice(1, -1);
           const html = katex.renderToString(expr, {
             displayMode: false,
             throwOnError: false,
