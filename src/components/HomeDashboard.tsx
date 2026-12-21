@@ -919,7 +919,7 @@ export function HomeDashboard({
   return (
     <div className="min-h-screen bg-[#f5f6f8] text-gray-900 flex flex-col lg:flex-row">
       {/* Desktop Left Sidebar */}
-      <aside className="hidden lg:block w-60 xl:w-64 bg-white border-r border-gray-200/80 shrink-0">
+      <aside className="hidden lg:block w-60 xl:w-64 bg-white border-r border-gray-200/80 shrink-0 sticky top-0 h-dvh overflow-y-auto">
         {renderSidebarContent()}
       </aside>
 
@@ -939,7 +939,7 @@ export function HomeDashboard({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Search & Profile Header */}
-        <header className="relative z-30 bg-white/85 backdrop-blur-xs border-b border-gray-200/70 px-4 sm:px-8 py-3.5">
+        <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-gray-200/70 px-4 sm:px-8 py-3.5">
           <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 flex-1 max-w-md">
               <button
