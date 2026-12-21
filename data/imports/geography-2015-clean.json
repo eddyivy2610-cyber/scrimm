@@ -1,0 +1,1870 @@
+{
+  "subject": "Geography",
+  "year": 2015,
+  "passages": [],
+  "questions": [
+    {
+      "_id": "2015-1",
+      "number": 1,
+      "topic": "Natural Resources",
+      "difficulty": "easy",
+      "stem": "The following are natural resources except",
+      "options": {
+        "A": "rubber",
+        "B": "soil",
+        "C": "water",
+        "D": "cellophane"
+      },
+      "answer": "D",
+      "explanation": "Rubber, soil, and water occur naturally, whereas cellophane is a manufactured synthetic/processed product, not a natural resource.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Fixed OCR spelling 'cellphane' -> 'cellophane'.",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-2",
+      "number": 2,
+      "topic": "Mountains & Landforms",
+      "difficulty": "easy",
+      "stem": "All these are examples of fold mountains except",
+      "options": {
+        "A": "Himalayas",
+        "B": "Rockies",
+        "C": "Andes",
+        "D": "Vosges Mountain"
+      },
+      "answer": "D",
+      "explanation": "The Himalayas, Rockies, and Andes are classic fold mountains, whereas the Vosges Mountain (in France) is a block mountain (horst).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Fixed OCR spelling 'Voges' -> 'Vosges'.",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-3",
+      "number": 3,
+      "topic": "Landforms",
+      "difficulty": "easy",
+      "stem": "All the following are fertile plains except",
+      "options": {
+        "A": "loess plains",
+        "B": "alluvial plains",
+        "C": "erosional plains",
+        "D": "flood plain"
+      },
+      "answer": "C",
+      "explanation": "Loess, alluvial, and flood plains are depositional plains rich in fertile sediments, whereas erosional plains are worn down by denudation and lose fertile topsoil.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-4",
+      "number": 4,
+      "topic": "Population Geography",
+      "difficulty": "easy",
+      "stem": "In 2015, the world population was estimated at about",
+      "options": {
+        "A": "2.0 billion",
+        "B": "7.0 billion",
+        "C": "6.0 billion",
+        "D": "4.0 billion"
+      },
+      "answer": "B",
+      "explanation": "In 2015 (when this JAMB question was set), the world population was estimated at just over 7 billion (about 7.3 billion).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Added 2015 historical context to 'current world population'.",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-5",
+      "number": 5,
+      "topic": "Ecosystem & Soils",
+      "difficulty": "easy",
+      "stem": "Soil factors in an ecosystem are referred to as",
+      "options": {
+        "A": "topographic",
+        "B": "climatic",
+        "C": "biotic",
+        "D": "edaphic"
+      },
+      "answer": "D",
+      "explanation": "Edaphic factors are abiotic factors relating to the physical and chemical properties of soil (texture, pH, humus, moisture).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-6",
+      "number": 6,
+      "topic": "Weathering",
+      "difficulty": "medium",
+      "stem": "All of these",
+      "options": {
+        "A": "",
+        "B": "",
+        "C": "",
+        "D": ""
+      },
+      "answer": "C",
+      "explanation": "Truncated in source PDF.",
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "Defective PDF item: stem truncated ('All of thes') and options A-D missing.",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-7",
+      "number": 7,
+      "topic": "Earth & Solar System",
+      "difficulty": "medium",
+      "stem": "[Missing in source PDF]",
+      "options": {
+        "A": "",
+        "B": "",
+        "C": "",
+        "D": ""
+      },
+      "answer": "A",
+      "explanation": "Missing in source PDF.",
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "Defective PDF item: Q7 omitted from question pages (only answer key 7. A present).",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-8",
+      "number": 8,
+      "topic": "Regional Geography (West Africa)",
+      "difficulty": "medium",
+      "stem": "West Africa is located between latitudes ______ and ______ of the equator.",
+      "options": {
+        "A": "$4^\\circ\\text{N}$ and $20^\\circ\\text{N}$",
+        "B": "$3^\\circ\\text{N}$ and $15^\\circ\\text{N}$",
+        "C": "$2^\\circ\\text{N}$ and $10^\\circ\\text{N}$",
+        "D": "$10^\\circ\\text{N}$ and $15^\\circ\\text{N}$"
+      },
+      "answer": "A",
+      "explanation": "West Africa extends approximately from latitude $4^\\circ\\text{N}$ along the Gulf of Guinea to about $20^\\circ\\text{N}$ in the Sahara.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-9",
+      "number": 9,
+      "topic": "Agriculture",
+      "difficulty": "easy",
+      "stem": "All the following crops are involved in plantation agriculture except",
+      "options": {
+        "A": "rubber",
+        "B": "wheat",
+        "C": "cocoa",
+        "D": "oil palm"
+      },
+      "answer": "B",
+      "explanation": "Rubber, cocoa, and oil palm are tropical tree crops grown on large-scale plantations, whereas wheat is a temperate cereal grown mainly by mechanized arable farming.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR garbled Option D as 'Howbell'; restored standard plantation crop 'oil palm'.",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-10",
+      "number": 10,
+      "topic": "Ecosystem",
+      "difficulty": "easy",
+      "stem": "In a food chain, the position occupied by an organism is called",
+      "options": {
+        "A": "the trophic level",
+        "B": "energy level",
+        "C": "the feeding level",
+        "D": "the habitat level"
+      },
+      "answer": "A",
+      "explanation": "Each step or position an organism occupies in a food chain (producer, primary consumer, secondary consumer, etc.) is called its trophic level.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Fixed OCR spelling 'tropic' -> 'trophic'.",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-11",
+      "number": 11,
+      "topic": "Conservation",
+      "difficulty": "easy",
+      "stem": "Tropical rain forest can be conserved by the following practices except",
+      "options": {
+        "A": "agroforestry",
+        "B": "deforestation",
+        "C": "shifting cultivation",
+        "D": "crop rotation"
+      },
+      "answer": "B",
+      "explanation": "Deforestation is the indiscriminate felling/clearing of forest trees, which destroys rather than conserves the tropical rainforest.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-12",
+      "number": 12,
+      "topic": "Population Geography",
+      "difficulty": "medium",
+      "stem": "Population growth rate may be defined as the",
+      "options": {
+        "A": "mortality rate per unit area over a period",
+        "B": "number of times an organism occurs within a given period",
+        "C": "number of particular species per unit area",
+        "D": "net rate of mortality rate per unit area over a period"
+      },
+      "answer": "D",
+      "explanation": "Defective options in PDF (OCR corrupted natality/mortality wording).",
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "Defective PDF options: Option D garbled ('net rate of mortality rate').",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-13",
+      "number": 13,
+      "topic": "Vegetation",
+      "difficulty": "easy",
+      "stem": "Tall trees with buttress roots are associated with",
+      "options": {
+        "A": "rain forest",
+        "B": "Guinea savanna",
+        "C": "Sudan savanna",
+        "D": "Sahel savanna"
+      },
+      "answer": "A",
+      "explanation": "Tropical rainforest trees grow very tall to compete for sunlight and develop large buttress roots to support their massive trunks in shallow, moist soils.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-14",
+      "number": 14,
+      "topic": "Natural Resources",
+      "difficulty": "easy",
+      "stem": "Which of the following resources is renewable?",
+      "options": {
+        "A": "livestock",
+        "B": "mineral",
+        "C": "forest",
+        "D": "soil"
+      },
+      "answer": "B",
+      "explanation": "Defective stem in PDF: original question asked which resource is NON-renewable (mineral), since livestock and forest are both renewable.",
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "Defective PDF stem: omitted 'non-' ('is renewable' vs PDF key B: mineral).",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-15",
+      "number": 15,
+      "topic": "Earth & Solar System",
+      "difficulty": "easy",
+      "stem": "The solar system comprises the sun and its",
+      "options": {
+        "A": "seven planets",
+        "B": "eight planets",
+        "C": "nine planets",
+        "D": "six planets"
+      },
+      "answer": "B",
+      "explanation": "Since the IAU reclassified Pluto as a dwarf planet in 2006, the solar system officially consists of the Sun and eight planets (Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says C (nine planets, pre-2006 textbook); updated to B (eight planets).",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-16",
+      "number": 16,
+      "topic": "Earth Movements",
+      "difficulty": "medium",
+      "stem": "On September 23rd, all towns or cities in the northern hemisphere can never experience",
+      "options": {
+        "A": "equal length of day and night",
+        "B": "complete daylight",
+        "C": "longer nights and shorter nights",
+        "D": "longer days and shorter nights"
+      },
+      "answer": "A",
+      "explanation": "Defective stem/options in PDF: September 23rd is the equinox when all places DO experience equal day and night.",
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "Defective PDF stem ('can never' contradicts PDF key A) and Option C typo.",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-17",
+      "number": 17,
+      "topic": "Population Geography",
+      "difficulty": "easy",
+      "stem": "Density, mortality, and birth rate are factors that affect",
+      "options": {
+        "A": "population",
+        "B": "dominance",
+        "C": "cover",
+        "D": "habitat"
+      },
+      "answer": "A",
+      "explanation": "Population size and structure are directly affected by density, birth rate (natality), and death rate (mortality).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-18",
+      "number": 18,
+      "topic": "Agriculture",
+      "difficulty": "easy",
+      "stem": "The predominant system of agriculture among rural farmers in Nigeria is",
+      "options": {
+        "A": "terrace farming",
+        "B": "irrigation farming",
+        "C": "plantation agriculture",
+        "D": "bush fallowing"
+      },
+      "answer": "D",
+      "explanation": "Bush fallowing (a form of rotational land cultivation where plots are left uncultivated for a few years to regain natural fertility) is the most widespread farming system among rural Nigerian farmers.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-19",
+      "number": 19,
+      "topic": "Mountains & Landforms",
+      "difficulty": "easy",
+      "stem": "What type of mountain is associated with synclines?",
+      "options": {
+        "A": "Block mountain",
+        "B": "Fold mountain",
+        "C": "Volcanic mountain",
+        "D": "Residual mountain"
+      },
+      "answer": "B",
+      "explanation": "Fold mountains are formed by compressional forces bending rock strata into upfolds (anticlines) and downfolds (synclines).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-20",
+      "number": 20,
+      "topic": "Earthquakes & Volcanism",
+      "difficulty": "easy",
+      "stem": "The instrument used for measuring the intensity of an earthquake is called",
+      "options": {
+        "A": "epicenter",
+        "B": "ismograph",
+        "C": "thermometer",
+        "D": "seismograph"
+      },
+      "answer": "D",
+      "explanation": "A seismograph detects and records the seismic waves (vibrations) generated by an earthquake.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-21",
+      "number": 21,
+      "topic": "Regional Geography (Nigeria)",
+      "difficulty": "medium",
+      "stem": "All of these are major industrial zones in Nigeria except",
+      "options": {
+        "A": "the Western industrial zone",
+        "B": "the South-East industrial zone",
+        "C": "the North-Central industrial zone",
+        "D": "the South-South industrial zone"
+      },
+      "answer": "D",
+      "explanation": "In standard JAMB Nigerian Geography classification, the major industrial zones are the Western (Lagos–Ibadan–Abeokuta), North-Central (Kano–Kaduna–Jos), South-East (Onitsha–Nnewi–Aba–Enugu), and South-South/Port Harcourt–Warri oil belt is traditionally treated separately in older WAEC/JAMB texts (PDF key: D).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-22",
+      "number": 22,
+      "topic": "Latitude & Longitude",
+      "difficulty": "easy",
+      "stem": "Lines of longitude can best be described as",
+      "options": {
+        "A": "imaginary lines on the earth's surface joining the North and South Poles",
+        "B": "the distance of a place east or west of the Greenwich meridian",
+        "C": "the angular distance of a place north or south of the equator",
+        "D": "great circles numbered from 0 to 90"
+      },
+      "answer": "A",
+      "explanation": "Lines of longitude (meridians) are imaginary semi-circles running from the North Pole to the South Pole.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-23",
+      "number": 23,
+      "topic": "Earth & Solar System",
+      "difficulty": "medium",
+      "stem": "The planet with rings of circular light and dark bands is called",
+      "options": {
+        "A": "Mercury",
+        "B": "Neptune",
+        "C": "Jupiter",
+        "D": "Mars"
+      },
+      "answer": "C",
+      "explanation": "Jupiter, the largest planet in the solar system, is characterized by prominent alternating light zones and dark cloud bands across its atmosphere.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-24",
+      "number": 24,
+      "topic": "Regional Geography (Nigeria)",
+      "difficulty": "easy",
+      "stem": "______ is the largest river in Nigeria.",
+      "options": {
+        "A": "River Niger",
+        "B": "River Benue",
+        "C": "River Ogun",
+        "D": "River Osun"
+      },
+      "answer": "A",
+      "explanation": "River Niger is the longest and largest river in Nigeria, rising from the Fouta Djallon highlands in Guinea and emptying into the Atlantic Ocean through the Niger Delta.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-25",
+      "number": 25,
+      "topic": "Map Reading",
+      "difficulty": "easy",
+      "stem": "All these are ways of representing relief on maps except",
+      "options": {
+        "A": "contour",
+        "B": "form lines",
+        "C": "dot map",
+        "D": "hachures"
+      },
+      "answer": "C",
+      "explanation": "Contours, form lines, and hachures represent relief (elevation and slope), whereas a dot map is a statistical map used to show spatial distribution of quantities such as population.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Restored missing 'except' in stem (confirmed by PDF key C: dot map).",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-26",
+      "number": 26,
+      "topic": "Regional Geography (West Africa)",
+      "difficulty": "easy",
+      "stem": "______ is the longest river in West Africa.",
+      "options": {
+        "A": "River Benue",
+        "B": "River Niger",
+        "C": "River Volta",
+        "D": "River Senegal"
+      },
+      "answer": "B",
+      "explanation": "At about 4,180 km long, River Niger is the longest river in West Africa and the third longest in Africa.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-27",
+      "number": 27,
+      "topic": "Conservation",
+      "difficulty": "easy",
+      "stem": "Which of the following is not a way of conserving natural resources?",
+      "options": {
+        "A": "adopting good farming practices",
+        "B": "establishing forest reserves",
+        "C": "establishing game reserves",
+        "D": "encouraging poaching"
+      },
+      "answer": "D",
+      "explanation": "Poaching is the illegal hunting or capturing of wild animals, which depletes wildlife rather than conserving natural resources.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-28",
+      "number": 28,
+      "topic": "Denudation & Mass Wasting",
+      "difficulty": "easy",
+      "stem": "______ is the movement of weathered materials under the force of gravity.",
+      "options": {
+        "A": "weathering",
+        "B": "mass movement",
+        "C": "catastrophe",
+        "D": "mountains"
+      },
+      "answer": "B",
+      "explanation": "Mass movement (mass wasting) is the downslope movement of weathered rock debris (regolith) primarily under the pull of gravity.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-29",
+      "number": 29,
+      "topic": "Volcanism & Rocks",
+      "difficulty": "easy",
+      "stem": "An intrusion of magma along a bedding plane is called",
+      "options": {
+        "A": "batholith",
+        "B": "dyke",
+        "C": "lava plain",
+        "D": "sill"
+      },
+      "answer": "D",
+      "explanation": "A sill is a concordant sheet of igneous rock formed when magma intrudes horizontally along the bedding planes of sedimentary rocks (whereas a dyke cuts vertically across bedding planes).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-30",
+      "number": 30,
+      "topic": "Earth Movements",
+      "difficulty": "medium",
+      "stem": "In the southern hemisphere, the autumnal equinox occurs on",
+      "options": {
+        "A": "21st March",
+        "B": "23rd September",
+        "C": "22nd December",
+        "D": "21st June"
+      },
+      "answer": "A",
+      "explanation": "Seasons are opposite in the two hemispheres: 21st March is the spring (vernal) equinox in the Northern Hemisphere and the autumnal equinox in the Southern Hemisphere.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says B (23rd September), which is the Northern Hemisphere autumnal equinox; corrected to A (21st March).",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-31",
+      "number": 31,
+      "topic": "Earth & Solar System",
+      "difficulty": "easy",
+      "stem": "The natural satellite of the earth is",
+      "options": {
+        "A": "the Sun",
+        "B": "the Moon",
+        "C": "Mars",
+        "D": "Saturn"
+      },
+      "answer": "B",
+      "explanation": "The Moon is Earth's only natural satellite, orbiting the Earth approximately once every 27.3 days.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-32",
+      "number": 32,
+      "topic": "Environmental Hazards",
+      "difficulty": "easy",
+      "stem": "The following are effects of overgrazing except",
+      "options": {
+        "A": "depletion of useful fodder crops",
+        "B": "soil and wind erosion of pasture land",
+        "C": "epidemic of cattle diseases",
+        "D": "scarcity of good pasture land"
+      },
+      "answer": "C",
+      "explanation": "Overgrazing strips vegetation cover, depleting fodder crops, causing scarcity of pasture, and exposing soil to wind and water erosion—not directly causing epidemics of cattle diseases.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Fixed OCR typos 'completion' -> 'depletion' and 'folder' -> 'fodder' in Option A.",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-33",
+      "number": 33,
+      "topic": "Karst (Limestone) Landforms",
+      "difficulty": "easy",
+      "stem": "Sharp, slender, and downward-growing pinnacles in underground limestone caves are called",
+      "options": {
+        "A": "limestone gorge",
+        "B": "uvala",
+        "C": "polje",
+        "D": "stalactites"
+      },
+      "answer": "D",
+      "explanation": "Stalactites are icicle-like calcium carbonate formations hanging downward from the roofs of limestone caves (while stalagmites grow upward from the cave floor).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Fixed OCR typo 'george' -> 'gorge' in Option A.",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-34",
+      "number": 34,
+      "topic": "Regional Geography (West Africa)",
+      "difficulty": "easy",
+      "stem": "______ is referred to as a landlocked country.",
+      "options": {
+        "A": "Burkina Faso",
+        "B": "Guinea",
+        "C": "Nigeria",
+        "D": "Ghana"
+      },
+      "answer": "A",
+      "explanation": "Burkina Faso is completely surrounded by land with no direct coastline on the sea, whereas Guinea, Nigeria, and Ghana all border the Atlantic Ocean.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-35",
+      "number": 35,
+      "topic": "Regional Geography (Africa)",
+      "difficulty": "easy",
+      "stem": "The most important cash crop in the irrigated Nile Basin is",
+      "options": {
+        "A": "cotton",
+        "B": "millet",
+        "C": "sugarcane",
+        "D": "groundnut"
+      },
+      "answer": "A",
+      "explanation": "Long-staple cotton is the most important commercial cash crop cultivated under irrigation in the Nile Basin (Egypt and Sudan).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-36",
+      "number": 36,
+      "topic": "Structure of the Earth",
+      "difficulty": "medium",
+      "stem": "The average specific gravity (density) of sial is",
+      "options": {
+        "A": "2",
+        "B": "2.7",
+        "C": "3",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "Sial (the continental crust rich in silica and aluminium) has an average density of about $2.7\\,\\text{g/cm}^3$ (lower than denser sima at $\\approx 3.0\\,\\text{g/cm}^3$).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-37",
+      "number": 37,
+      "topic": "Latitude & Longitude",
+      "difficulty": "easy",
+      "stem": "The angular distance of a point on the earth's surface measured in degrees from the centre of the earth is known as",
+      "options": {
+        "A": "orbit",
+        "B": "latitude",
+        "C": "axis",
+        "D": "longitude"
+      },
+      "answer": "B",
+      "explanation": "Latitude is the angular distance of a place north or south of the Equator, measured in degrees from the centre of the Earth.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-38",
+      "number": 38,
+      "topic": "Regional Geography (West Africa)",
+      "difficulty": "easy",
+      "stem": "Desert conditions in West Africa are found in",
+      "options": {
+        "A": "Southern coast",
+        "B": "northern Mali",
+        "C": "northern Nigeria",
+        "D": "Senegal"
+      },
+      "answer": "B",
+      "explanation": "Northern Mali lies deep within the Sahara Desert, experiencing true arid desert conditions.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-39",
+      "number": 39,
+      "topic": "Weather & Climate",
+      "difficulty": "easy",
+      "stem": "All of these are elements of weather and climate except",
+      "options": {
+        "A": "temperature",
+        "B": "altitude",
+        "C": "rainfall",
+        "D": "sunshine"
+      },
+      "answer": "B",
+      "explanation": "Temperature, rainfall, and sunshine are elements of weather and climate, whereas altitude is a factor (control) affecting climate.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-40",
+      "number": 40,
+      "topic": "Population Geography",
+      "difficulty": "easy",
+      "stem": "______ is one of the reasons for high population density.",
+      "options": {
+        "A": "fertile soil",
+        "B": "unemployment",
+        "C": "unfavourable climate",
+        "D": "presence of some insects"
+      },
+      "answer": "A",
+      "explanation": "Fertile soils (such as alluvial plains) support productive agriculture and food supply, attracting dense human settlement.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-41",
+      "number": 41,
+      "topic": "Map Reading",
+      "difficulty": "medium",
+      "stem": "A given map is enlarged 3 times its original size, whose scale is $1:150{,}000$. What will be the new scale?",
+      "options": {
+        "A": "$1:50{,}000$",
+        "B": "$1:75{,}000$",
+        "C": "$1:100{,}000$",
+        "D": "$1:450{,}000$"
+      },
+      "answer": "A",
+      "explanation": "When a map is enlarged by a factor of $3$, its scale becomes larger (the denominator is divided by $3$): $\\frac{150{,}000}{3} = 50{,}000$, giving a new scale of $1:50{,}000$.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-42",
+      "number": 42,
+      "topic": "Ecosystem",
+      "difficulty": "easy",
+      "stem": "Which of the following is not a biotic factor?",
+      "options": {
+        "A": "parasite",
+        "B": "predator",
+        "C": "grazer",
+        "D": "pressure"
+      },
+      "answer": "D",
+      "explanation": "Biotic factors are living components (parasites, predators, grazers), whereas atmospheric/water pressure is an abiotic (non-living) physical factor.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-43",
+      "number": 43,
+      "topic": "Environmental Hazards",
+      "difficulty": "easy",
+      "stem": "Water pollution is caused by all the following except",
+      "options": {
+        "A": "increased silt load",
+        "B": "sewage deposit",
+        "C": "sand filling",
+        "D": "industrial effluent"
+      },
+      "answer": "C",
+      "explanation": "Increased silt load, sewage deposits, and industrial effluents directly contaminate water bodies, whereas sand filling is a land reclamation method.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-44",
+      "number": 44,
+      "topic": "Denudation & Mass Wasting",
+      "difficulty": "easy",
+      "stem": "Which of the following represents the correct sequence in which denudation occurs?",
+      "options": {
+        "A": "Weathering - deposition - erosion",
+        "B": "Weathering - erosion - deposition",
+        "C": "Erosion - weathering - deposition",
+        "D": "Deposition - erosion - weathering"
+      },
+      "answer": "B",
+      "explanation": "Denudation begins with weathering (breaking down rocks in situ), followed by erosion/transportation of debris, and ends with deposition.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-45",
+      "number": 45,
+      "topic": "Earth & Solar System",
+      "difficulty": "easy",
+      "stem": "Because of its shape, the earth is best described as a",
+      "options": {
+        "A": "geoid",
+        "B": "geosphere",
+        "C": "sphere",
+        "D": "circle"
+      },
+      "answer": "A",
+      "explanation": "The Earth is slightly flattened at the poles and bulges at the Equator, a unique earth-like shape called a geoid (or oblate spheroid).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Fixed OCR typo 'Gerald' -> 'geoid' in Option A (confirmed by PDF explanation).",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-46",
+      "number": 46,
+      "topic": "Ecosystem",
+      "difficulty": "easy",
+      "stem": "The following are abiotic components of the ecosystem except",
+      "options": {
+        "A": "bacteria",
+        "B": "topography",
+        "C": "water",
+        "D": "wind"
+      },
+      "answer": "A",
+      "explanation": "Topography, water, and wind are non-living (abiotic) components, whereas bacteria are living organisms (biotic decomposers).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-47",
+      "number": 47,
+      "topic": "Soils & Conservation",
+      "difficulty": "easy",
+      "stem": "Which of the following human activities has a beneficial effect on soil?",
+      "options": {
+        "A": "overgrazing",
+        "B": "strip-cultivation",
+        "C": "bush burning",
+        "D": "over-cropping"
+      },
+      "answer": "B",
+      "explanation": "Strip-cultivation (planting alternating strips of different crops across slopes) reduces runoff, prevents soil erosion, and helps maintain soil fertility.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-48",
+      "number": 48,
+      "topic": "Oceans & Hydrosphere",
+      "difficulty": "easy",
+      "stem": "The degree of saltiness or concentration of salt solution in oceans or seas is referred to as",
+      "options": {
+        "A": "ocean deep",
+        "B": "ocean ridge",
+        "C": "deep sea plain",
+        "D": "salinity of the ocean"
+      },
+      "answer": "D",
+      "explanation": "Salinity is the measure of the concentration of dissolved salts in seawater, usually expressed in parts per thousand (‰).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-49",
+      "number": 49,
+      "topic": "Rocks",
+      "difficulty": "easy",
+      "stem": "Stratified rocks are",
+      "options": {
+        "A": "metamorphic rocks",
+        "B": "plutonic rocks",
+        "C": "igneous rocks",
+        "D": "sedimentary rocks"
+      },
+      "answer": "D",
+      "explanation": "Sedimentary rocks are formed by the gradual deposition and compaction of sediments in layers (strata), making them stratified rocks.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-50",
+      "number": 50,
+      "topic": "Soils",
+      "difficulty": "medium",
+      "stem": "Which of the following is not important in defining soil?",
+      "options": {
+        "A": "colour",
+        "B": "capillarity",
+        "C": "permeability",
+        "D": "texture"
+      },
+      "answer": "B",
+      "explanation": "Soil profile/type is primarily described by properties such as texture, colour, and permeability, whereas capillarity refers to the upward movement of water through fine pore spaces.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-51",
+      "number": 51,
+      "topic": "Ecosystem",
+      "difficulty": "easy",
+      "stem": "The area around the earth where life activities go on is referred to as",
+      "options": {
+        "A": "biosphere",
+        "B": "lithosphere",
+        "C": "habitat",
+        "D": "ecosystem"
+      },
+      "answer": "A",
+      "explanation": "The biosphere is the narrow zone of the Earth's surface, atmosphere, and hydrosphere that supports living organisms.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-52",
+      "number": 52,
+      "topic": "Regional Geography (Nigeria)",
+      "difficulty": "easy",
+      "stem": "Nigeria is in ______ Africa.",
+      "options": {
+        "A": "East",
+        "B": "North",
+        "C": "West",
+        "D": "South"
+      },
+      "answer": "C",
+      "explanation": "Nigeria is located in West Africa along the Gulf of Guinea.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-53",
+      "number": 53,
+      "topic": "Transportation",
+      "difficulty": "easy",
+      "stem": "The type of transport that is mostly affected by climatic conditions is",
+      "options": {
+        "A": "land transport",
+        "B": "water transport",
+        "C": "road transport",
+        "D": "air transport"
+      },
+      "answer": "D",
+      "explanation": "Air transport is the most sensitive to adverse weather conditions such as fog, Harmattan haze, thunderstorms, and strong winds.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-54",
+      "number": 54,
+      "topic": "Latitude & Longitude",
+      "difficulty": "medium",
+      "stem": "A great circle can best be described as",
+      "options": {
+        "A": "a circle whose plane passes through the centre of the globe",
+        "B": "a line of longitude",
+        "C": "the equator",
+        "D": "the shortest distance between two points"
+      },
+      "answer": "A",
+      "explanation": "By geometric definition, a great circle is any circle on a sphere whose plane passes through the centre of the sphere, dividing it into two equal hemispheres (e.g., the Equator and pairs of opposite meridians).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says D; exact geometric definition is A.",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-55",
+      "number": 55,
+      "topic": "Earthquakes & Volcanism",
+      "difficulty": "hard",
+      "stem": "Earthquake that destroyed about 30,000 people in Turkey happened in the year",
+      "options": {
+        "A": "1755",
+        "B": "1906",
+        "C": "1920",
+        "D": "2003"
+      },
+      "answer": "D",
+      "explanation": "Historically inaccurate stem in source PDF (the 2003 earthquake killing ~30,000 occurred in Bam, Iran, not Turkey).",
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "Historically inaccurate PDF stem (confuses 2003 Bam, Iran earthquake with Turkey).",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-56",
+      "number": 56,
+      "topic": "Regional Geography (Nigeria)",
+      "difficulty": "medium",
+      "stem": "The longitudinal extent of Nigeria is",
+      "options": {
+        "A": "$0^\\circ$",
+        "B": "$11^\\circ$",
+        "C": "$20^\\circ$",
+        "D": "$12^\\circ$"
+      },
+      "answer": "D",
+      "explanation": "Nigeria stretches from approximately longitude $3^\\circ\\text{E}$ to $15^\\circ\\text{E}$, giving a longitudinal extent of $15^\\circ - 3^\\circ = 12^\\circ$.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-57",
+      "number": 57,
+      "topic": "Structure of the Earth",
+      "difficulty": "easy",
+      "stem": "The liquid portion of the earth's crust is called",
+      "options": {
+        "A": "biosphere",
+        "B": "hydrosphere",
+        "C": "mesosphere",
+        "D": "atmosphere"
+      },
+      "answer": "B",
+      "explanation": "The hydrosphere comprises all the water bodies on and near the Earth's surface (oceans, seas, rivers, lakes, and groundwater).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-58",
+      "number": 58,
+      "topic": "Regional Geography (Africa)",
+      "difficulty": "medium",
+      "stem": "In which of the following areas is fruit farming least important?",
+      "options": {
+        "A": "Morocco",
+        "B": "Egypt",
+        "C": "Algeria",
+        "D": "Uganda"
+      },
+      "answer": "D",
+      "explanation": "Morocco, Algeria, and Egypt have Mediterranean/subtropical climates well suited to commercial citrus and orchard fruit farming, whereas commercial orchard fruit farming is least prominent in Uganda.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-59",
+      "number": 59,
+      "topic": "Transportation",
+      "difficulty": "medium",
+      "stem": "The busiest canal in the world is",
+      "options": {
+        "A": "Suez Canal",
+        "B": "Panama Canal",
+        "C": "the North Pacific Route",
+        "D": "Cape Route"
+      },
+      "answer": "A",
+      "explanation": "The Suez Canal links the Mediterranean Sea to the Red Sea and handles the highest international shipping tonnage among the world's major interoceanic canals.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says B (Panama Canal), though Suez Canal carries greater global shipping volume.",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-60",
+      "number": 60,
+      "topic": "Regional Geography (Nigeria)",
+      "difficulty": "easy",
+      "stem": "The most urbanized part of Nigeria is",
+      "options": {
+        "A": "North-Central",
+        "B": "North-East",
+        "C": "South-West",
+        "D": "South-South"
+      },
+      "answer": "C",
+      "explanation": "South-West Nigeria (including Lagos, Ibadan, Abeokuta, Akure, Osogbo, and Ogbomoso) has the highest concentration of urban centres in the country.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-61",
+      "number": 61,
+      "topic": "Regional Geography (Nigeria)",
+      "difficulty": "medium",
+      "stem": "All these are characteristics of Nigerian rivers except",
+      "options": {
+        "A": "seasonal flooding",
+        "B": "development of rapids and cataracts",
+        "C": "shallowness",
+        "D": "presence of misfit"
+      },
+      "answer": "D",
+      "explanation": "Nigerian rivers are characterized by seasonal volume fluctuations/flooding, shallowness, and rapids/cataracts that hinder navigation, rather than being misfit streams.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-62",
+      "number": 62,
+      "topic": "Agriculture",
+      "difficulty": "easy",
+      "stem": "All the following are forms of subsistence farming in West Africa except",
+      "options": {
+        "A": "rotational bush fallowing",
+        "B": "permanent cultivation",
+        "C": "plantation agriculture",
+        "D": "mixed farming"
+      },
+      "answer": "C",
+      "explanation": "Plantation agriculture is large-scale, capital-intensive commercial farming of a single cash crop for export, not subsistence farming.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-63",
+      "number": 63,
+      "topic": "Vegetation",
+      "difficulty": "easy",
+      "stem": "Desert plants are usually called",
+      "options": {
+        "A": "hydrophytes",
+        "B": "mesophytes",
+        "C": "xerophytes",
+        "D": "sporophytes"
+      },
+      "answer": "C",
+      "explanation": "Xerophytes are drought-resistant plants adapted to survive in arid desert environments with very little water (e.g., cacti, acacia).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-64",
+      "number": 64,
+      "topic": "Weather & Climate",
+      "difficulty": "easy",
+      "stem": "Very low annual rainfall, sparse vegetation, high day temperatures, and cold nights are the characteristics of the",
+      "options": {
+        "A": "swamp",
+        "B": "tropical forest",
+        "C": "Southern Guinea savanna",
+        "D": "desert"
+      },
+      "answer": "D",
+      "explanation": "Hot deserts have very low annual rainfall (under 250 mm), sparse xerophytic vegetation, and a wide diurnal temperature range (very hot days and cold nights due to cloudless skies).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Fixed OCR typo 'animal rainfall' -> 'annual rainfall'.",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-65",
+      "number": 65,
+      "topic": "Denudation & Mass Wasting",
+      "difficulty": "easy",
+      "stem": "______ is a type of mass movement or mass wasting.",
+      "options": {
+        "A": "steep slope",
+        "B": "landslides",
+        "C": "hills",
+        "D": "tableland"
+      },
+      "answer": "B",
+      "explanation": "Landslides are a rapid form of mass movement (mass wasting) involving the sudden downslope movement of large masses of rock and soil.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-66",
+      "number": 66,
+      "topic": "Mining & Resources",
+      "difficulty": "easy",
+      "stem": "The method of mining crude oil is",
+      "options": {
+        "A": "open cast",
+        "B": "underground method",
+        "C": "shaft method",
+        "D": "drilling method"
+      },
+      "answer": "D",
+      "explanation": "Crude oil (petroleum) is extracted from underground reservoirs by sinking deep wells using the drilling method with a derrick/drilling rig.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Cleaned duplicated word 'crude method oil' -> 'crude oil'.",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-67",
+      "number": 67,
+      "topic": "Weather & Climate",
+      "difficulty": "easy",
+      "stem": "______ is the instrument used in the measurement of rainfall.",
+      "options": {
+        "A": "rain gauge",
+        "B": "thermometer",
+        "C": "hydrometer",
+        "D": "barometer"
+      },
+      "answer": "A",
+      "explanation": "A rain gauge measures the amount of rainfall in millimetres (or centimetres) over a given period.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-68",
+      "number": 68,
+      "topic": "Vegetation",
+      "difficulty": "medium",
+      "stem": "The factors which determine the type of vegetation a particular habitat will support are related to the following except",
+      "options": {
+        "A": "nature of the soil particles",
+        "B": "amount of rainfall",
+        "C": "farming activities",
+        "D": "depth of the water-table"
+      },
+      "answer": "C",
+      "explanation": "Soil texture, rainfall, and depth of the water-table are natural abiotic determinants of natural vegetation, whereas farming activities are human interventions.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says D; C (farming activities) is the non-natural factor.",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-69",
+      "number": 69,
+      "topic": "Drainage",
+      "difficulty": "easy",
+      "stem": "______ refers to water bodies like rivers and lakes.",
+      "options": {
+        "A": "canal",
+        "B": "ditch",
+        "C": "drainage",
+        "D": "ocean"
+      },
+      "answer": "C",
+      "explanation": "Drainage refers to the natural system of water bodies—such as rivers, streams, and lakes—that remove surface water from a land area.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-70",
+      "number": 70,
+      "topic": "Regional Geography (Africa)",
+      "difficulty": "easy",
+      "stem": "All the following are important timber-producing countries in Africa except",
+      "options": {
+        "A": "Ghana",
+        "B": "Cote d'Ivoire",
+        "C": "Nigeria",
+        "D": "Mauritania"
+      },
+      "answer": "D",
+      "explanation": "Ghana, Cote d'Ivoire, and Nigeria have extensive tropical rainforests supporting timber production, whereas Mauritania is largely arid desert with no significant timber industry.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-71",
+      "number": 71,
+      "topic": "Rivers & Landforms",
+      "difficulty": "easy",
+      "stem": "All of these are features of the lower course of a river except",
+      "options": {
+        "A": "flood plain",
+        "B": "V-shaped valley",
+        "C": "levees",
+        "D": "ox-bow lake"
+      },
+      "answer": "B",
+      "explanation": "A V-shaped valley is an erosional feature of the upper (youthful) course of a river, whereas flood plains, levees, and ox-bow lakes form in the lower course.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Fixed OCR typo 'ox-box lake' -> 'ox-bow lake'.",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-72",
+      "number": 72,
+      "topic": "Earthquakes & Volcanism",
+      "difficulty": "easy",
+      "stem": "The point at which an earthquake shock originates is called",
+      "options": {
+        "A": "focus",
+        "B": "vent",
+        "C": "caldera",
+        "D": "crater"
+      },
+      "answer": "A",
+      "explanation": "The focus (hypocentre) is the underground point where an earthquake originates; the point directly above it on the Earth's surface is the epicentre.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-73",
+      "number": 73,
+      "topic": "Population Geography",
+      "difficulty": "easy",
+      "stem": "Density, mortality, and birth rate are factors that affect",
+      "options": {
+        "A": "population",
+        "B": "dominance",
+        "C": "cover",
+        "D": "habitat"
+      },
+      "answer": "A",
+      "explanation": "Duplicate of Q17 in source PDF.",
+      "parseStatus": "failed",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Duplicate of Q17 in source PDF.",
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-74",
+      "number": 74,
+      "topic": "Karst (Limestone) Landforms",
+      "difficulty": "easy",
+      "stem": "A spring is an outlet for",
+      "options": {
+        "A": "streams in karst region",
+        "B": "rain water",
+        "C": "underground water in limestone",
+        "D": "rivers"
+      },
+      "answer": "C",
+      "explanation": "A spring is a natural point where underground water (such as water moving through permeable limestone rock) emerges onto the Earth's surface.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-75",
+      "number": 75,
+      "topic": "Soils",
+      "difficulty": "easy",
+      "stem": "Loam is the best type of soil for crop production because",
+      "options": {
+        "A": "it has a high percentage of clay which prevents leaching",
+        "B": "it has a high humus content and good water retention capacity",
+        "C": "it is porous and has good water retention capacity",
+        "D": "gravels which obstruct implements are absent from it"
+      },
+      "answer": "B",
+      "explanation": "Loamy soil combines sand, silt, clay, and rich organic humus, providing abundant nutrients alongside balanced aeration and moisture retention.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-76",
+      "number": 76,
+      "topic": "Earth & Solar System",
+      "difficulty": "easy",
+      "stem": "Which of the following planets has no satellite?",
+      "options": {
+        "A": "Venus",
+        "B": "Uranus",
+        "C": "Neptune",
+        "D": "Jupiter"
+      },
+      "answer": "A",
+      "explanation": "Among the eight planets, only Mercury and Venus have no natural satellites (moons).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-77",
+      "number": 77,
+      "topic": "Latitude & Longitude",
+      "difficulty": "medium",
+      "stem": "When it is 9:00am in Munich, Western Germany (longitude $11^\\circ\\text{E}$), the time in Calcutta, India (longitude $96^\\circ\\text{E}$) is",
+      "options": {
+        "A": "4:20am",
+        "B": "2:40am",
+        "C": "2:40pm",
+        "D": "5:40pm"
+      },
+      "answer": "C",
+      "explanation": "Longitude difference $= 96^\\circ\\text{E} - 11^\\circ\\text{E} = 85^\\circ$ east. Since $15^\\circ = 1\\text{ hour}$ ($1^\\circ = 4\\text{ minutes}$), time difference $= 85 \\times 4 = 340\\text{ mins} = 5\\text{ hrs } 40\\text{ mins}$. Because Calcutta is east of Munich, add $5\\text{ hrs } 40\\text{ mins}$ to $9{:}00\\text{am} \\Rightarrow 2{:}40\\text{pm}$.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-78",
+      "number": 78,
+      "topic": "Earth & Solar System",
+      "difficulty": "easy",
+      "stem": "Which of the following statements is not true about the solar system?",
+      "options": {
+        "A": "The rays of the sun give energy to the system",
+        "B": "All the planets rotate round the sun",
+        "C": "The planets revolve around the sun",
+        "D": "The sun is at the centre of the system"
+      },
+      "answer": "B",
+      "explanation": "Planets revolve around the Sun in orbits, whereas rotation is the spinning of a planet on its own axis—so saying planets 'rotate round the sun' is incorrect.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-79",
+      "number": 79,
+      "topic": "Earth Movements",
+      "difficulty": "easy",
+      "stem": "The earth's movement from west to east on its own axis is known as",
+      "options": {
+        "A": "friction",
+        "B": "revolution",
+        "C": "gravitation",
+        "D": "rotation"
+      },
+      "answer": "D",
+      "explanation": "Rotation is the spinning of the Earth on its own axis from west to east once every 24 hours, causing day and night.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-80",
+      "number": 80,
+      "topic": "Weather & Climate",
+      "difficulty": "easy",
+      "stem": "Which of the following instruments is used to measure wind speed?",
+      "options": {
+        "A": "thermometer",
+        "B": "barometer",
+        "C": "hygrometer",
+        "D": "anemometer"
+      },
+      "answer": "D",
+      "explanation": "An anemometer measures wind speed (thermometer measures temperature, barometer measures atmospheric pressure, and hygrometer measures relative humidity).",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    },
+    {
+      "_id": "2015-81",
+      "number": 81,
+      "topic": "Settlement Geography",
+      "difficulty": "easy",
+      "stem": "All these are examples of urban settlements except",
+      "options": {
+        "A": "towns",
+        "B": "village",
+        "C": "conurbation",
+        "D": "megalopolis"
+      },
+      "answer": "B",
+      "explanation": "Towns, conurbations, and megalopolises are urban settlements, whereas a village is a rural settlement.",
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null,
+      "subject": "Geography",
+      "year": 2015,
+      "imageUrl": null
+    }
+  ]
+}

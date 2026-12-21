@@ -103,6 +103,17 @@ const DEFAULT_SUBJECTS: StoredSubject[] = [
     createdAt: "2026-01-01T00:00:00.000Z",
   },
   {
+    id: "subj-geography",
+    name: "Geography",
+    code: "GEO",
+    field: "all",
+    isCompulsory: false,
+    isArchived: false,
+    description:
+      "Physical geography, map reading, climate, population, and Nigerian & African regional geography.",
+    createdAt: "2026-01-01T00:00:00.000Z",
+  },
+  {
     id: "subj-lekki-headmaster",
     name: "The Lekki Headmaster",
     code: "TLH",
