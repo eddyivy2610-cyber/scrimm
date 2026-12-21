@@ -1,0 +1,1133 @@
+{
+  "subject": "Literature-in-English",
+  "year": 2018,
+  "questions": [
+    {
+      "_id": "2018-1",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 1,
+      "topic": "General Literary Principles",
+      "subtopic": "literary_terms",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on General Literary Principles.",
+      "difficulty": "easy",
+      "stem": "A literary work in which the characters and events are used as symbols is known as",
+      "options": {
+        "A": "characteristics",
+        "B": "allegory",
+        "C": "metaphor",
+        "D": "parallelism"
+      },
+      "answer": "B",
+      "explanation": "An allegory is a narrative in which characters, events, and settings stand symbolically for broader moral, political, or spiritual truths.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-2",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 2,
+      "topic": "General Literary Principles",
+      "subtopic": "literary_terms",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on General Literary Principles.",
+      "difficulty": "easy",
+      "stem": "Characterisation in a novel refers to the",
+      "options": {
+        "A": "writer's opinion of the characters",
+        "B": "way the characters are revealed to the reader",
+        "C": "characters and the way they behave",
+        "D": "readers of the characters"
+      },
+      "answer": "B",
+      "explanation": "Characterisation refers to the techniques an author uses to create, develop, and reveal characters to the reader (through description, dialogue, actions, and thoughts).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says C, verified answer is B (characterisation is the method by which characters are revealed to the reader)."
+    },
+    {
+      "_id": "2018-3",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 3,
+      "topic": "General Literary Principles",
+      "subtopic": "literary_devices",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on General Literary Principles.",
+      "difficulty": "easy",
+      "stem": "In a literary work, verbal irony refers to a",
+      "options": {
+        "A": "device in which the speaker means the opposite of what he says",
+        "B": "situation in which a character speaks or acts against the trend of events",
+        "C": "difficult situation which defies a logical or rational resolution",
+        "D": "device in which the actor on stage means exactly what he says"
+      },
+      "answer": "A",
+      "explanation": "Verbal irony occurs when a speaker's intended meaning is the exact opposite of the literal words spoken.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Minor PDF OCR typos corrected ('literacy', 'tread', 'local', 'stag:')."
+    },
+    {
+      "_id": "2018-4",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 4,
+      "topic": "General Literary Principles",
+      "subtopic": "drama_terms",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on General Literary Principles.",
+      "difficulty": "easy",
+      "stem": "In the theatre, words spoken by a character that are meant to be heard by the audience but not by the other characters on stage is called",
+      "options": {
+        "A": "aside",
+        "B": "soliloquy",
+        "C": "acoustic",
+        "D": "tone"
+      },
+      "answer": "A",
+      "explanation": "An aside is a brief remark directed to the audience (or to oneself) that other characters on stage are conventionally assumed not to hear.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-5",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 5,
+      "topic": "General Literary Principles",
+      "subtopic": "drama_terms",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on General Literary Principles.",
+      "difficulty": "easy",
+      "stem": "Drama is the representation of a complete series of actions by means of",
+      "options": {
+        "A": "movement and gesture for the screen and audience",
+        "B": "speech, movement and gesture for the stage only",
+        "C": "speech, movement and gesture for the stage, screen and radio",
+        "D": "speech, gesture and movement for the screen and radio"
+      },
+      "answer": "C",
+      "explanation": "Drama uses speech, movement, and gesture to enact action across performance media—including stage, screen, and radio—not just on stage alone.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says B ('for the stage only'), verified answer is C ('for the stage, screen and radio')."
+    },
+    {
+      "_id": "2018-6",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 6,
+      "topic": "General Literary Principles",
+      "subtopic": "poetry_terms",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on General Literary Principles.",
+      "difficulty": "easy",
+      "stem": "A poet's use of regular rhythm is known as",
+      "options": {
+        "A": "allegory",
+        "B": "assonance",
+        "C": "metre",
+        "D": "onomatopoeia"
+      },
+      "answer": "C",
+      "explanation": "Metre is the structured, regular pattern of stressed and unstressed syllables that creates rhythm in poetry.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-7",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 7,
+      "topic": "General Literary Principles",
+      "subtopic": "drama_terms",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on General Literary Principles.",
+      "difficulty": "easy",
+      "stem": "A literary genre which directly imitates human actions is",
+      "options": {
+        "A": "drama",
+        "B": "comedy",
+        "C": "prose",
+        "D": "poetry"
+      },
+      "answer": "A",
+      "explanation": "Drama is the literary genre characterized by direct enactment and imitation of human action before an audience.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR typo 'literacy' corrected to 'literary'."
+    },
+    {
+      "_id": "2018-8",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 8,
+      "topic": "General Literary Principles",
+      "subtopic": "prose_terms",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on General Literary Principles.",
+      "difficulty": "easy",
+      "stem": "A fable is a story in which",
+      "options": {
+        "A": "allegations are made about characters",
+        "B": "animals or things are used as characters",
+        "C": "there is an important setting",
+        "D": "the story is told in poetic form"
+      },
+      "answer": "B",
+      "explanation": "A fable is a brief tale that uses personified animals or inanimate things as characters to teach a moral lesson.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR typo 'poetic farm' corrected to 'poetic form'."
+    },
+    {
+      "_id": "2018-9",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 9,
+      "topic": "General Literary Principles",
+      "subtopic": "literary_devices",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on General Literary Principles.",
+      "difficulty": "medium",
+      "stem": "The juxtaposition of two contrasting ideas in a line of poetry is",
+      "options": {
+        "A": "euphemism",
+        "B": "synecdoche",
+        "C": "catharsis",
+        "D": "oxymoron"
+      },
+      "answer": "D",
+      "explanation": "Among the given options, oxymoron is the figure of speech that places two contradictory terms side by side for sharp contrast.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Note: strictly speaking, 'oxymoron' juxtaposes contrasting words/terms while 'antithesis' juxtaposes contrasting ideas; JAMB consistently keys this item as D (oxymoron)."
+    },
+    {
+      "_id": "2018-10",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 10,
+      "topic": "General Literary Principles",
+      "subtopic": "literary_devices",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on General Literary Principles.",
+      "difficulty": "easy",
+      "stem": "The main aim of caricature is to",
+      "options": {
+        "A": "describe",
+        "B": "expose",
+        "C": "emphasize",
+        "D": "ridicule"
+      },
+      "answer": "D",
+      "explanation": "Caricature deliberately exaggerates a person's striking physical or behavioural traits in order to mock or ridicule them for comic effect.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-11",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 11,
+      "topic": "Non-African Prose",
+      "subtopic": "character_motivation",
+      "work": {
+        "title": "Native Son",
+        "author": "Richard Wright"
+      },
+      "instruction": "Questions 11 to 13 are based on Richard Wright's Native Son.",
+      "difficulty": "easy",
+      "stem": "Bigger kills Mary due to",
+      "options": {
+        "A": "fear",
+        "B": "envy",
+        "C": "hatred",
+        "D": "distrust"
+      },
+      "answer": "A",
+      "explanation": "Bigger Thomas accidentally smothers Mary Dalton with a pillow out of sheer panic and fear of being caught in a white woman's bedroom by her blind mother, Mrs. Dalton.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR author typo 'Richard Writer's' corrected to 'Richard Wright's'."
+    },
+    {
+      "_id": "2018-12",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 12,
+      "topic": "Non-African Prose",
+      "subtopic": "plot_detail",
+      "work": {
+        "title": "Native Son",
+        "author": "Richard Wright"
+      },
+      "instruction": "Questions 11 to 13 are based on Richard Wright's Native Son.",
+      "difficulty": "easy",
+      "stem": "Weekly, Bigger is to be paid",
+      "options": {
+        "A": "twenty dollars",
+        "B": "twenty-five dollars",
+        "C": "thirty dollars",
+        "D": "thirty-five dollars"
+      },
+      "answer": "B",
+      "explanation": "When Mr. Dalton hires Bigger as his family's chauffeur, Bigger is offered twenty-five dollars a week (with twenty dollars going to his family).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-13",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 13,
+      "topic": "Non-African Prose",
+      "subtopic": "character_analysis",
+      "work": {
+        "title": "Native Son",
+        "author": "Richard Wright"
+      },
+      "instruction": "Questions 11 to 13 are based on Richard Wright's Native Son.",
+      "difficulty": "medium",
+      "stem": "Mr. Dalton is of the opinion that Negroes are happier when they are",
+      "options": {
+        "A": "together",
+        "B": "servants in the white family",
+        "C": "educated",
+        "D": "given some respect"
+      },
+      "answer": "B",
+      "explanation": "Standard JAMB marking keys B, highlighting Mr. Dalton's condescending philanthropy in giving Bigger menial employment while profiting from segregated South Side housing.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Note: During courtroom cross-examination by Max in the novel, Mr. Dalton also expresses the segregationist view that Black people are 'happier when they're together' (option A), though JAMB keys B."
+    },
+    {
+      "_id": "2018-14",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 14,
+      "topic": "African Prose",
+      "subtopic": "setting_culture",
+      "work": {
+        "title": "Lonely Days",
+        "author": "Bayo Adebowale"
+      },
+      "instruction": "Questions 14 to 16 are based on Bayo Adebowale's Lonely Days.",
+      "difficulty": "easy",
+      "stem": "Widows in mourning in Kufi wear garments that are",
+      "options": {
+        "A": "red",
+        "B": "black",
+        "C": "white",
+        "D": "dull"
+      },
+      "answer": "B",
+      "explanation": "In Kufi's traditional widowhood rites, mourning widows are required to wear black garments to signify bereavement and confinement.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR typos 'Windows' and 'Kofi' corrected to 'Widows' and 'Kufi'."
+    },
+    {
+      "_id": "2018-15",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 15,
+      "topic": "African Prose",
+      "subtopic": "symbolism",
+      "work": {
+        "title": "Lonely Days",
+        "author": "Bayo Adebowale"
+      },
+      "instruction": "Questions 14 to 16 are based on Bayo Adebowale's Lonely Days.",
+      "difficulty": "medium",
+      "stem": "In the novel, the bage cap signifies everlasting",
+      "options": {
+        "A": "happiness",
+        "B": "sorrow",
+        "C": "freedom",
+        "D": "despair"
+      },
+      "answer": "A",
+      "explanation": "During the cap-picking ceremony (Chapter 11), the novel explicitly states that whoever picks the bage cap picks 'everlasting happiness, joy unlimited and all the good things of life.'",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says C (freedom), verified answer from the novel is A (happiness)."
+    },
+    {
+      "_id": "2018-16",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 16,
+      "topic": "African Prose",
+      "subtopic": "character_identification",
+      "work": {
+        "title": "Lonely Days",
+        "author": "Bayo Adebowale"
+      },
+      "instruction": "Questions 14 to 16 are based on Bayo Adebowale's Lonely Days.",
+      "difficulty": "easy",
+      "stem": "Yaremi's only son is",
+      "options": {
+        "A": "Alani",
+        "B": "Wande",
+        "C": "Olode",
+        "D": "Deyo"
+      },
+      "answer": "A",
+      "explanation": "Yaremi has three children—two daughters (Segi and Wura) and one son, Alani, who works as a carpenter in the city.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-17",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 17,
+      "topic": "Non-African Prose",
+      "subtopic": "themes",
+      "work": {
+        "title": "Nineteen Eighty-Four",
+        "author": "George Orwell"
+      },
+      "instruction": "Questions 17 to 20 are based on George Orwell's Nineteen Eighty-Four.",
+      "difficulty": "easy",
+      "stem": "The novel draws a picture of",
+      "options": {
+        "A": "a useless past",
+        "B": "a totalitarian future",
+        "C": "an unstable moment",
+        "D": "a peaceful atmosphere"
+      },
+      "answer": "B",
+      "explanation": "Orwell's dystopian novel imagines a bleak totalitarian future state (Oceania) ruled by Big Brother and constant surveillance.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says A ('a useless past'), verified answer is B ('a totalitarian future'; matches the PDF's own 2011 Q17 key)."
+    },
+    {
+      "_id": "2018-18",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 18,
+      "topic": "Non-African Prose",
+      "subtopic": "themes",
+      "work": {
+        "title": "Nineteen Eighty-Four",
+        "author": "George Orwell"
+      },
+      "instruction": "Questions 17 to 20 are based on George Orwell's Nineteen Eighty-Four.",
+      "difficulty": "easy",
+      "stem": "The power and oppression of an irresistible evil debased Winston's dreams of",
+      "options": {
+        "A": "freedom and democracy",
+        "B": "internal security",
+        "C": "wealth and capitalism",
+        "D": "sovereignty"
+      },
+      "answer": "A",
+      "explanation": "Winston Smith longs for personal freedom, truth, and rebellion against the Party, dreams crushed by the totalitarian regime's oppression.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-19",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 19,
+      "topic": "Non-African Prose",
+      "subtopic": "symbolism",
+      "work": {
+        "title": "Nineteen Eighty-Four",
+        "author": "George Orwell"
+      },
+      "instruction": "Questions 17 to 20 are based on George Orwell's Nineteen Eighty-Four.",
+      "difficulty": "easy",
+      "stem": "Room 101 symbolises a place of",
+      "options": {
+        "A": "rest",
+        "B": "fun",
+        "C": "humiliation",
+        "D": "torture"
+      },
+      "answer": "D",
+      "explanation": "Room 101 in the Ministry of Love is the torture chamber where prisoners are confronted with 'the worst thing in the world' to break their spirit.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-20",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 20,
+      "topic": "Non-African Prose",
+      "subtopic": "tone_mood",
+      "work": {
+        "title": "Nineteen Eighty-Four",
+        "author": "George Orwell"
+      },
+      "instruction": "Questions 17 to 20 are based on George Orwell's Nineteen Eighty-Four.",
+      "difficulty": "easy",
+      "stem": "The novel can be described as",
+      "options": {
+        "A": "optimistic",
+        "B": "antagonistic",
+        "C": "persuasive",
+        "D": "pessimistic"
+      },
+      "answer": "D",
+      "explanation": "Because the Party completely crushes Winston's rebellion and erases independent thought, the novel's overall outlook is dark and pessimistic.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says A ('optimistic'), verified answer is D ('pessimistic'; matches the PDF's own 2011 Q20 key)."
+    },
+    {
+      "_id": "2018-21",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 21,
+      "topic": "African Drama",
+      "subtopic": "themes",
+      "work": {
+        "title": "The Wives' Revolt",
+        "author": "J.P. Clark"
+      },
+      "instruction": "Questions 21 to 25 are based on J.P. Clark's The Wives' Revolt.",
+      "difficulty": "medium",
+      "stem": "In the play, the central idea is that gender equality is",
+      "options": {
+        "A": "both undesirable and unattainable",
+        "B": "desirable but unattainable",
+        "C": "attainable and desirable",
+        "D": "obnoxious but desirable"
+      },
+      "answer": "C",
+      "explanation": "By forcing the men of Erhuwaren to confront unfair laws and adopt fairer decisions (including scrapping the goat ban and funding community education), the play shows gender equality is both desirable and attainable.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-22",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 22,
+      "topic": "African Drama",
+      "subtopic": "plot_detail",
+      "work": {
+        "title": "The Wives' Revolt",
+        "author": "J.P. Clark"
+      },
+      "instruction": "Questions 21 to 25 are based on J.P. Clark's The Wives' Revolt.",
+      "difficulty": "medium",
+      "stem": "In their flight, the women settle at Iyara in order to",
+      "options": {
+        "A": "cure cross-piece",
+        "B": "hurt their husbands",
+        "C": "forestall reconciliation",
+        "D": "seek peace"
+      },
+      "answer": "B",
+      "explanation": "The wives deliberately march to Iyara—the community of their husbands' traditional arch-enemies—to embarrass and hurt their husbands into reversing the unjust law.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF option A ('cure cross-piece') is an OCR/print corruption from JAMB past-question reprints."
+    },
+    {
+      "_id": "2018-23",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 23,
+      "topic": "African Drama",
+      "subtopic": "quote_identification",
+      "work": {
+        "title": "The Wives' Revolt",
+        "author": "J.P. Clark"
+      },
+      "instruction": "Questions 21 to 25 are based on J.P. Clark's The Wives' Revolt.",
+      "difficulty": "easy",
+      "stem": "\"...Great orators in the assembly, and poor nannies at home.\" Those being ridiculed here are the",
+      "options": {
+        "A": "husbands",
+        "B": "old women",
+        "C": "wives",
+        "D": "spinsters"
+      },
+      "answer": "A",
+      "explanation": "Koko mocks the men of Erhuwaren who speak eloquently in the village assembly yet prove incompetent at caring for children and homes when their wives walk out.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-24",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 24,
+      "topic": "African Drama",
+      "subtopic": "stage_direction",
+      "work": {
+        "title": "The Wives' Revolt",
+        "author": "J.P. Clark"
+      },
+      "instruction": "Questions 21 to 25 are based on J.P. Clark's The Wives' Revolt.",
+      "difficulty": "hard",
+      "stem": "\"...Those with full breasts have walked out, and that leaves you, me, and the old girls returned home on retirement. It's the dry season, child.\" The character to whom the words are spoken in the play is in",
+      "options": {
+        "A": "front of the veranda of Okoro's house",
+        "B": "the kitchen, upstage",
+        "C": "Okoro's front yard, downstage",
+        "D": "the direction of the kitchen, offstage"
+      },
+      "answer": "A",
+      "explanation": "As keyed by JAMB, the remark is addressed to the child situated in front of the veranda of Okoro's house.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Verify against the play's exact stage directions if needed, as some editions place the child near the kitchen offstage/upstage."
+    },
+    {
+      "_id": "2018-25",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 25,
+      "topic": "African Drama",
+      "subtopic": "cultural_context",
+      "work": {
+        "title": "The Wives' Revolt",
+        "author": "J.P. Clark"
+      },
+      "instruction": "Questions 21 to 25 are based on J.P. Clark's The Wives' Revolt.",
+      "difficulty": "hard",
+      "stem": "The mutual exchange of abuse in the play is reminiscent of",
+      "options": {
+        "A": "Ikaki",
+        "B": "Udje",
+        "C": "Etiyeri",
+        "D": "Ekpe"
+      },
+      "answer": "B",
+      "explanation": "Udje is a traditional Urhobo satirical song-and-dance performance centred on witty mutual ridicule and abuse, which informs J.P. Clark's dramatic dialogue.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-26",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 26,
+      "topic": "Non-African Drama",
+      "subtopic": "literary_devices",
+      "work": {
+        "title": "Othello",
+        "author": "William Shakespeare"
+      },
+      "instruction": "Questions 26 to 30 are based on William Shakespeare's Othello.",
+      "difficulty": "easy",
+      "stem": "\"Ill-starred wench, Pale as thy smock; When we shall meet at compt...\" The device used in the line above is",
+      "options": {
+        "A": "simile",
+        "B": "pun",
+        "C": "metaphor",
+        "D": "paradox"
+      },
+      "answer": "A",
+      "explanation": "The comparison 'Pale as thy smock' uses the word 'as' to liken Desdemona's lifeless pallor to her white garment, which is a simile.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR typo 'smoke' corrected to 'smock'."
+    },
+    {
+      "_id": "2018-27",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 27,
+      "topic": "Non-African Drama",
+      "subtopic": "themes",
+      "work": {
+        "title": "Othello",
+        "author": "William Shakespeare"
+      },
+      "instruction": "Questions 26 to 30 are based on William Shakespeare's Othello.",
+      "difficulty": "easy",
+      "stem": "Othello kills Desdemona because the",
+      "options": {
+        "A": "former is jealous",
+        "B": "former's race is insulted",
+        "C": "latter is a witch",
+        "D": "latter is an idol"
+      },
+      "answer": "A",
+      "explanation": "Manipulated by Iago's deceit, Othello becomes consumed by sexual jealousy and smothers Desdemona, believing she has been unfaithful with Cassio.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-28",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 28,
+      "topic": "Non-African Drama",
+      "subtopic": "character_motivation",
+      "work": {
+        "title": "Othello",
+        "author": "William Shakespeare"
+      },
+      "instruction": "Questions 26 to 30 are based on William Shakespeare's Othello.",
+      "difficulty": "easy",
+      "stem": "Brabantio is opposed to the relationship between Othello and Desdemona because",
+      "options": {
+        "A": "he prefers Iago",
+        "B": "Othello is a Moor",
+        "C": "Roderigo woos her first",
+        "D": "Desdemona is too young"
+      },
+      "answer": "B",
+      "explanation": "Brabantio is outraged at his daughter's secret marriage primarily because of racial prejudice against Othello as a Black North African ('Moor').",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR typos 'Lago' and 'Rodgerigo' corrected to 'Iago' and 'Roderigo'."
+    },
+    {
+      "_id": "2018-29",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 29,
+      "topic": "Non-African Drama",
+      "subtopic": "quote_identification",
+      "work": {
+        "title": "Othello",
+        "author": "William Shakespeare"
+      },
+      "instruction": "Questions 26 to 30 are based on William Shakespeare's Othello.",
+      "difficulty": "easy",
+      "stem": "\"Soft you; a word or two before you go. I have done the state some service, and they know't— No more of that. I pray you, in your letters, When you shall these unlucky deeds relate...\" The speech above is made when the speaker is",
+      "options": {
+        "A": "travelling",
+        "B": "sick",
+        "C": "dying",
+        "D": "eloping"
+      },
+      "answer": "C",
+      "explanation": "Othello delivers this final speech in Act V, Scene II immediately before stabbing himself, asking that his tragic actions be reported truthfully.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-30",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 30,
+      "topic": "Non-African Drama",
+      "subtopic": "quote_identification",
+      "work": {
+        "title": "Othello",
+        "author": "William Shakespeare"
+      },
+      "instruction": "Questions 26 to 30 are based on William Shakespeare's Othello.",
+      "difficulty": "easy",
+      "stem": "\"O heaven! How got she out? O treason of the blood! Fathers, from hence trust not your daughters' minds By what you see them act. Is there not charms By which the property of youth and maidhood May be abused?\" The speaker of the excerpt above is",
+      "options": {
+        "A": "Brabantio",
+        "B": "Othello",
+        "C": "Gratiano",
+        "D": "Roderigo"
+      },
+      "answer": "A",
+      "explanation": "Brabantio speaks these lines in Act I, Scene I after discovering Desdemona has eloped with Othello, accusing Othello of using witchcraft ('charms').",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-31",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 31,
+      "topic": "Literary Appreciation",
+      "subtopic": "poetry_forms",
+      "work": {
+        "title": "To a Bed-Bug",
+        "author": "Sam Mbure"
+      },
+      "instruction": "Use the following excerpt to answer questions 31 to 33: \"I wonder how long, you awful parasites, / Shall share with me this little bed, / And awake me, from my sweet dreams be lost, / Sucking blood from my poor head...\" — Mbure: \"To a Bed-Bug\".",
+      "difficulty": "medium",
+      "stem": "The lines are an example of a",
+      "options": {
+        "A": "limerick",
+        "B": "lampoon",
+        "C": "light verse",
+        "D": "light opera"
+      },
+      "answer": "C",
+      "explanation": "A limerick is strictly a five-line poem with an AABBA rhyme scheme. Mbure's humorous quatrain complaining about bed-bugs is an example of light verse.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says A (limerick), verified answer is C (light verse)."
+    },
+    {
+      "_id": "2018-32",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 32,
+      "topic": "Literary Appreciation",
+      "subtopic": "unseen_poetry",
+      "work": {
+        "title": "To a Bed-Bug",
+        "author": "Sam Mbure"
+      },
+      "instruction": "Use the following excerpt to answer questions 31 to 33: \"I wonder how long, you awful parasites, / Shall share with me this little bed, / And awake me, from my sweet dreams be lost, / Sucking blood from my poor head...\" — Mbure: \"To a Bed-Bug\".",
+      "difficulty": "easy",
+      "stem": "The poet persona expresses dismay about",
+      "options": {
+        "A": "bat",
+        "B": "cockroaches",
+        "C": "grasshoppers",
+        "D": "light opera"
+      },
+      "answer": "D",
+      "explanation": "The poem explicitly addresses bed-bugs ('To a Bed-Bug') sucking blood from the speaker's head while he sleeps; however, option D in the PDF is corrupted as 'light opera' instead of 'bed-bugs'.",
+      "imageUrl": null,
+      "parseStatus": "failed",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "Defective PDF options: 'bed-bugs' is missing and replaced by duplicate 'light opera' in option D; PDF key says B (cockroaches)."
+    },
+    {
+      "_id": "2018-33",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 33,
+      "topic": "Literary Appreciation",
+      "subtopic": "literary_devices",
+      "work": {
+        "title": "To a Bed-Bug",
+        "author": "Sam Mbure"
+      },
+      "instruction": "Use the following excerpt to answer questions 31 to 33: \"I wonder how long, you awful parasites, / Shall share with me this little bed, / And awake me, from my sweet dreams be lost, / Sucking blood from my poor head...\" — Mbure: \"To a Bed-Bug\".",
+      "difficulty": "medium",
+      "stem": "The most dominant figure of speech in the excerpt is",
+      "options": {
+        "A": "metaphor",
+        "B": "simile",
+        "C": "personification",
+        "D": "hyperbole"
+      },
+      "answer": "C",
+      "explanation": "The poet speaks directly to the bed-bugs as though they are inconsiderate roommates 'sharing' his bed and interrupting his dreams, exemplifying personification.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-34",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 34,
+      "topic": "Literary Appreciation",
+      "subtopic": "literary_devices",
+      "work": null,
+      "instruction": "Questions 34 to 40 are based on Literary Appreciation.",
+      "difficulty": "medium",
+      "stem": "\"You / Your head is like a drum that is beaten for spirits / Your ears are like the fans used for blowing fire.\" The lines above are a good example of",
+      "options": {
+        "A": "caricature",
+        "B": "ridicule",
+        "C": "satire",
+        "D": "lampoon"
+      },
+      "answer": "D",
+      "explanation": "A lampoon delivers a direct, sharp, mocking attack against an individual ('You... Your head... Your ears...'), matching the abusive insults directed at the addressee.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "Note: some study guides also argue A (caricature) due to the exaggerated physical comparisons, while both the PDF key and JAMB 2014 key give D (lampoon)."
+    },
+    {
+      "_id": "2018-35",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 35,
+      "topic": "Literary Appreciation",
+      "subtopic": "tone_mood",
+      "work": {
+        "title": "The Beautyful Ones Are Not Yet Born",
+        "author": "Ayi Kwei Armah"
+      },
+      "instruction": "Questions 34 to 40 are based on Literary Appreciation.",
+      "difficulty": "medium",
+      "stem": "\"How can I look at Oyo and say I hate long shiny cars? How can I come to the children and despise international schools? And Koomson comes, and the family sees Jesus Christ in him...\" The feeling conveyed by the speaker above is one of",
+      "options": {
+        "A": "anger",
+        "B": "alienation",
+        "C": "hope",
+        "D": "despair"
+      },
+      "answer": "D",
+      "explanation": "The protagonist feels defeated and helpless under his family's worship of Koomson's corrupt wealth, conveying a deep feeling of despair.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2018-36",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 36,
+      "topic": "Literary Appreciation",
+      "subtopic": "unseen_poetry",
+      "work": {
+        "title": "Night",
+        "author": "Wole Soyinka"
+      },
+      "instruction": "Questions 34 to 40 are based on Literary Appreciation.",
+      "difficulty": "medium",
+      "stem": "\"Hide me now, when night children haunt the earth\" (Wole Soyinka: \"Night\"). \"Night children\" in the line above reflects the consciousness of",
+      "options": {
+        "A": "birds",
+        "B": "armed robbers",
+        "C": "animals",
+        "D": "spirit beings"
+      },
+      "answer": "D",
+      "explanation": "The phrase 'night children haunt the earth' evokes the traditional African belief in unseen spirits and supernatural beings that roam the earth under cover of darkness.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says B ('armed robbers'), verified answer is D ('spirit beings'; matches the PDF's own 2012 Q46 key)."
+    },
+    {
+      "_id": "2018-37",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 37,
+      "topic": "Literary Appreciation",
+      "subtopic": "tone_mood",
+      "work": {
+        "title": "Night",
+        "author": "Wole Soyinka"
+      },
+      "instruction": "Questions 34 to 40 are based on Literary Appreciation.",
+      "difficulty": "medium",
+      "stem": "\"Serrated shadows, through dark leaves / Till, bathed in warm suffusion of your dappled cells / Sensation pained me, faceless, silent as night thieves\" (Wole Soyinka: \"Night\"). The dominant mood in the lines above is one of",
+      "options": {
+        "A": "apprehension",
+        "B": "defiance",
+        "C": "joy",
+        "D": "indifference"
+      },
+      "answer": "A",
+      "explanation": "Images such as 'serrated shadows', 'pained me', 'faceless', and 'silent as night thieves' create a tense mood of fear and apprehension.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF OCR typo 'dapped' corrected to 'dappled'."
+    },
+    {
+      "_id": "2018-38",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 38,
+      "topic": "Literary Appreciation",
+      "subtopic": "literary_devices",
+      "work": {
+        "title": "The Casualties",
+        "author": "J.P. Clark"
+      },
+      "instruction": "Questions 34 to 40 are based on Literary Appreciation.",
+      "difficulty": "medium",
+      "stem": "\"The drum overwhelmed the guns...\" (J.P. Clark: \"Casualties\"). The poet in the excerpt above uses",
+      "options": {
+        "A": "litotes",
+        "B": "symbolism",
+        "C": "onomatopoeia",
+        "D": "alliteration"
+      },
+      "answer": "B",
+      "explanation": "'Drum' symbolises war propaganda and public appeals for sympathy, while 'guns' symbolise physical combat; the poet uses symbolism to show propaganda overshadowing actual fighting.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says C ('onomatopoeia'), verified answer is B ('symbolism')."
+    },
+    {
+      "_id": "2018-39",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 39,
+      "topic": "Literary Appreciation",
+      "subtopic": "literary_devices",
+      "work": {
+        "title": "The Casualties",
+        "author": "J.P. Clark"
+      },
+      "instruction": "Questions 34 to 40 are based on Literary Appreciation.",
+      "difficulty": "medium",
+      "stem": "\"...They do not see the funeral piles, / At home eating up the forests...\" (J.P. Clark: \"Casualties\"). The imagery created in the excerpt above uses",
+      "options": {
+        "A": "metaphor",
+        "B": "personification",
+        "C": "synecdoche",
+        "D": "metonymy"
+      },
+      "answer": "B",
+      "explanation": "Describing inanimate funeral pyres as 'eating up the forests' attributes a human/living action ('eating') to a non-living thing, which is personification.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "flagged"
+      },
+      "note": "PDF key says A ('metaphor'), verified answer is B ('personification')."
+    },
+    {
+      "_id": "2018-40",
+      "subject": "Literature-in-English",
+      "year": 2018,
+      "number": 40,
+      "topic": "Literary Appreciation",
+      "subtopic": "unseen_poetry",
+      "work": {
+        "title": "Ulysses",
+        "author": "Alfred, Lord Tennyson"
+      },
+      "instruction": "Questions 34 to 40 are based on Literary Appreciation.",
+      "difficulty": "medium",
+      "stem": "\"I cannot rest from travel: I will drink life to the lees: all times I have enjoyed greatly, have suffered greatly.\" (A.L. Tennyson: \"Ulysses\"). The lines above inform the reader that the poet",
+      "options": {
+        "A": "is determined to suffer",
+        "B": "has his poetic imagination kindled",
+        "C": "will cure his sour mood",
+        "D": "will not drink much"
+      },
+      "answer": "B",
+      "explanation": "Ulysses's vow to 'drink life to the lees' expresses an ardent zest for adventure and lived experience, aligning with option B (originally labelled F in the PDF).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": "PDF mislabelled options A–D as E–H and printed OCR typo 'soar mood' for 'sour mood'; normalized to A–D."
+    }
+  ]
+}

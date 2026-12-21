@@ -114,6 +114,17 @@ const DEFAULT_SUBJECTS: StoredSubject[] = [
     createdAt: "2026-01-01T00:00:00.000Z",
   },
   {
+    id: "subj-literature",
+    name: "Literature-in-English",
+    code: "LIT",
+    field: "arts",
+    isCompulsory: false,
+    isArchived: false,
+    description:
+      "General literary principles, literary appreciation, African and non-African prose, drama, and poetry.",
+    createdAt: "2026-01-01T00:00:00.000Z",
+  },
+  {
     id: "subj-lekki-headmaster",
     name: "The Lekki Headmaster",
     code: "TLH",
