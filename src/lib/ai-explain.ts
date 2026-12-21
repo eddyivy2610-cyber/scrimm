@@ -613,10 +613,11 @@ function buildExplainPrompts(
     " - Biology, Government, Economics, History, CRS, IRS, Commerce: state the concept, the rule or fact, then how it applies here.",
     " - English and Literature: quote the key words or lines, state the rule or meaning, then apply it.",
     "**Why the others are wrong:** one line per option, naming the exact mistake or trap. If the candidate chose a wrong option, address it first and explain the likely misunderstanding.",
-    "**Remember:** one rule, formula or trick that solves similar questions, plus the topic to revise.",
+    "**How to approach similar questions:** practical exam shortcut, pattern to spot, or fast elimination trick to find the right answer quickly under JAMB time pressure.",
+    "**Remember:** one rule or formula that solves similar questions, plus the topic to revise.",
     "",
     "STYLE",
-    "- Maximum 180 words, unless the working needs more.",
+    "- Maximum 220 words, unless the working needs more.",
     "- No greetings, praise or filler.",
     "- Use inline LaTeX ($...$) for math expressions, fractions, powers, roots, and formulas (this app renders KaTeX).",
   ].join("\n");
@@ -936,8 +937,8 @@ export async function prepareAiExplanationStream(input: {
       : null;
   const cacheModelKey =
     normalizedSelected && normalizedSelected !== input.question.correctOption
-      ? `${config.model}:v2:sel-${normalizedSelected}`
-      : `${config.model}:v2`;
+      ? `${config.model}:v3:sel-${normalizedSelected}`
+      : `${config.model}:v3`;
 
   const cached = await getCachedExplanation(
     input.question.sourceHash,
