@@ -1278,6 +1278,9 @@ export function Phase1Preview({
                               sessionMode === "review" ? "review" : "practice"
                             }
                             attemptId={attemptId}
+                            selectedOption={
+                              selectedByHash[currentQuestion.sourceHash] ?? null
+                            }
                             isAuthenticated={isAuthenticated}
                             explanationText={storedExplanation}
                           />

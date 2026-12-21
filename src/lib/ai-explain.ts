@@ -585,30 +585,64 @@ export async function resolveQuestionFlag(input: {
   return store.flags[idx];
 }
 
-function buildExplainPrompts(question: ServerGradedQuestion): {
+export function parseAiFlagReason(rawText: string): string | null {
+  const match = rawText.trim().match(/^FLAG\s*:\s*(.+)$/im);
+  return match ? match[1].trim() : null;
+}
+
+function buildExplainPrompts(
+  question: ServerGradedQuestion,
+  selectedOption?: OptionKey | null
+): {
   system: string;
   user: string;
 } {
   const system = [
-    "You are an expert JAMB UTME tutor for Scrimm Educational.",
-    "Solve the question independently, step-by-step, in clear, concise prose suitable for a Nigerian secondary-school candidate.",
-    "Use standard LaTeX math ($...$) for formulas when helpful.",
-    "Explain why the best option is right and briefly why distractors are wrong.",
-    "On the VERY LAST LINE of your response, output ONLY: FINAL_OPTION: X (where X is A, B, C, or D).",
-  ].join(" ");
+    "You are a JAMB UTME tutor explaining one past question to a Nigerian secondary-school candidate.",
+    "",
+    "RULES",
+    "1. Treat the official answer as correct. If you are confident it is wrong or the question is flawed, do not explain around it. Reply only: FLAG: <one-line reason>.",
+    "2. Explain the reasoning, never just restate the answer.",
+    "3. Use simple English and short sentences. Define any technical term on first use.",
+    "4. Never invent facts, figures or formulas. If unsure, say so.",
+    "",
+    "OUTPUT (use exactly these headings, nothing else)",
+    "**Answer:** letter and option text.",
+    "**Why it's right:** the reasoning, step by step.",
+    " - Maths, Physics, Chemistry, Accounts: number every step, name each formula, show the substitution and units, and check the result.",
+    " - Biology, Government, Economics, History, CRS, IRS, Commerce: state the concept, the rule or fact, then how it applies here.",
+    " - English and Literature: quote the key words or lines, state the rule or meaning, then apply it.",
+    "**Why the others are wrong:** one line per option, naming the exact mistake or trap. If the candidate chose a wrong option, address it first and explain the likely misunderstanding.",
+    "**Remember:** one rule, formula or trick that solves similar questions, plus the topic to revise.",
+    "",
+    "STYLE",
+    "- Maximum 180 words, unless the working needs more.",
+    "- No greetings, praise or filler.",
+    "- Use inline LaTeX ($...$) for math expressions, fractions, powers, roots, and formulas (this app renders KaTeX).",
+  ].join("\n");
+
+  const topicLabel = question.topic?.trim() || "General";
+  const officialText = question.options[question.correctOption];
+  const candidateLine =
+    selectedOption && OPTION_KEYS.includes(selectedOption)
+      ? `${selectedOption} — ${question.options[selectedOption]}`
+      : "none";
 
   const parts: string[] = [
-    `Subject: ${question.subject} (${question.year})`,
+    `Subject: ${question.subject} | Topic: ${topicLabel} | Year: ${question.year}`,
   ];
-  if (question.topic) parts.push(`Topic: ${question.topic}`);
   if (question.passageBody) {
     parts.push(`Passage:\n${question.passageBody}`);
   }
-  if (question.instruction) parts.push(`Instruction: ${question.instruction}`);
+  if (question.instruction) {
+    parts.push(`Instruction: ${question.instruction}`);
+  }
   parts.push(`Question: ${question.prompt}`);
   parts.push(
     `Options:\nA. ${question.options.A}\nB. ${question.options.B}\nC. ${question.options.C}\nD. ${question.options.D}`
   );
+  parts.push(`Official answer: ${question.correctOption} — ${officialText}`);
+  parts.push(`Candidate chose: ${candidateLine}`);
 
   return { system, user: parts.join("\n\n") };
 }
@@ -796,7 +830,8 @@ async function* streamLocalPreview(
 export type AiStreamGeneratorFn = (
   question: ServerGradedQuestion,
   config: AiProviderConfig,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  selectedOption?: OptionKey | null
 ) => AsyncGenerator<string>;
 
 async function* streamFromProviderChain(
@@ -842,7 +877,8 @@ async function* streamFromProviderChain(
 export async function* defaultProviderStream(
   question: ServerGradedQuestion,
   config: AiProviderConfig,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  selectedOption?: OptionKey | null
 ): AsyncGenerator<string> {
   if (config.provider === "local-preview") {
     if (process.env.NODE_ENV === "production") {
@@ -858,7 +894,7 @@ export async function* defaultProviderStream(
 
   const chain = resolveAiProviderChain();
   const providers = chain.length > 0 ? chain : [config];
-  const { system, user } = buildExplainPrompts(question);
+  const { system, user } = buildExplainPrompts(question, selectedOption);
 
   try {
     yield* streamFromProviderChain(providers, system, user, signal);
@@ -884,6 +920,7 @@ export async function* defaultProviderStream(
  */
 export async function prepareAiExplanationStream(input: {
   question: ServerGradedQuestion;
+  selectedOption?: OptionKey | null;
   signal?: AbortSignal;
   providerStreamFn?: AiStreamGeneratorFn;
 }): Promise<{
@@ -893,9 +930,18 @@ export async function prepareAiExplanationStream(input: {
   stream: ReadableStream<Uint8Array>;
 }> {
   const config = resolveAiConfig();
+  const normalizedSelected =
+    input.selectedOption && OPTION_KEYS.includes(input.selectedOption)
+      ? input.selectedOption
+      : null;
+  const cacheModelKey =
+    normalizedSelected && normalizedSelected !== input.question.correctOption
+      ? `${config.model}:v2:sel-${normalizedSelected}`
+      : `${config.model}:v2`;
+
   const cached = await getCachedExplanation(
     input.question.sourceHash,
-    config.model
+    cacheModelKey
   );
 
   const encoder = new TextEncoder();
@@ -952,7 +998,12 @@ export async function prepareAiExplanationStream(input: {
   }
 
   const streamFn = input.providerStreamFn ?? defaultProviderStream;
-  const iterator = streamFn(input.question, config, input.signal);
+  const iterator = streamFn(
+    input.question,
+    config,
+    input.signal,
+    normalizedSelected
+  );
 
   // Prime the first chunk BEFORE returning HTTP 200 so upstream provider failures
   // return a clean structured 502/503 JSON error instead of crashing a started stream into 500.
@@ -1011,17 +1062,19 @@ export async function prepareAiExplanationStream(input: {
         }
 
         const { cleanText, suggestedOption } = parseAiSuggestedOption(fullRaw);
+        const flagReason = parseAiFlagReason(cleanText);
         if (cleanText.length > emittedLength) {
           controller.enqueue(encoder.encode(cleanText.slice(emittedLength)));
         }
 
         const disagreesWithStored = Boolean(
-          suggestedOption && suggestedOption !== input.question.correctOption
+          flagReason ||
+            (suggestedOption && suggestedOption !== input.question.correctOption)
         );
 
         await saveCachedExplanation({
           sourceHash: input.question.sourceHash,
-          aiModel: config.model,
+          aiModel: cacheModelKey,
           explanation: cleanText,
           storedOption: input.question.correctOption,
           aiSuggestedOption: suggestedOption,
@@ -1029,15 +1082,19 @@ export async function prepareAiExplanationStream(input: {
         });
 
         if (disagreesWithStored) {
+          const fallbackAltOption =
+            suggestedOption ??
+            OPTION_KEYS.find((k) => k !== input.question.correctOption) ??
+            "A";
           await flagAiDisagreementIfNeeded({
             question: input.question,
-            aiSuggestedOption: suggestedOption,
+            aiSuggestedOption: fallbackAltOption,
             aiModel: config.model,
-            explanationText: cleanText,
+            explanationText: flagReason ? `FLAG: ${flagReason}` : cleanText,
           });
           controller.enqueue(
             encoder.encode(
-              "\n\n[Note: AI suggested a different option than the stored key — this question has been flagged for admin review.]"
+              "\n\n[Note: AI flagged a possible issue with this question or answer key — this question has been flagged for admin review.]"
             )
           );
         }

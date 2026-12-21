@@ -5,8 +5,10 @@ import {
   verifyExplainAccess,
 } from "@/lib/ai-explain";
 import { requireAuth } from "@/lib/auth-guard";
+import { getAttemptById } from "@/lib/exam-store";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { assertSameOrigin, noStoreJson } from "@/lib/security";
+import { OPTION_KEYS, type OptionKey } from "@/models/Question";
 
 const AI_RATE_LIMIT_MAX = 20;
 const AI_RATE_LIMIT_WINDOW_SECONDS = 15 * 60;
@@ -39,12 +41,14 @@ export async function POST(request: Request) {
     sourceHash?: unknown;
     context?: unknown;
     attemptId?: unknown;
+    selectedOption?: unknown;
   };
   try {
     body = (await request.json()) as {
       sourceHash?: unknown;
       context?: unknown;
       attemptId?: unknown;
+      selectedOption?: unknown;
     };
   } catch {
     return noStoreJson({ error: "Invalid request payload." }, { status: 400 });
@@ -57,6 +61,15 @@ export async function POST(request: Request) {
     typeof body.attemptId === "string" && body.attemptId.trim()
       ? body.attemptId.trim()
       : null;
+  const rawSelected =
+    typeof body.selectedOption === "string"
+      ? body.selectedOption.trim().toUpperCase()
+      : "";
+  let selectedOption: OptionKey | null = OPTION_KEYS.includes(
+    rawSelected as OptionKey
+  )
+    ? (rawSelected as OptionKey)
+    : null;
 
   if (!sourceHash) {
     return noStoreJson(
@@ -79,8 +92,17 @@ export async function POST(request: Request) {
       attemptId,
     });
 
+    if (!selectedOption && attemptId) {
+      const attempt = await getAttemptById(attemptId);
+      const fromAttempt = attempt?.answers[sourceHash];
+      if (fromAttempt && OPTION_KEYS.includes(fromAttempt)) {
+        selectedOption = fromAttempt;
+      }
+    }
+
     const prepared = await prepareAiExplanationStream({
       question,
+      selectedOption,
       signal: request.signal,
     });
 

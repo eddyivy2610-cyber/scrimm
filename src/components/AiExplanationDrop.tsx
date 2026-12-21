@@ -8,6 +8,7 @@ interface AiExplanationDropProps {
   questionKey: string;
   context: "practice" | "review";
   attemptId?: string | null;
+  selectedOption?: string | null;
   explanationText?: string;
   isAuthenticated?: boolean;
 }
@@ -30,6 +31,7 @@ export function AiExplanationDrop({
   questionKey,
   context,
   attemptId = null,
+  selectedOption = null,
   explanationText,
   isAuthenticated = false,
 }: AiExplanationDropProps) {
@@ -83,6 +85,7 @@ export function AiExplanationDrop({
           sourceHash: questionKey,
           context,
           attemptId: attemptId ?? undefined,
+          selectedOption: selectedOption ?? undefined,
         }),
         signal: controller.signal,
       });
