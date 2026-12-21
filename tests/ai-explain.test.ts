@@ -11,6 +11,11 @@ import {
   verifyExplainAccess,
 } from "@/lib/ai-explain";
 import {
+  buildLayeredExplainPrompt,
+  detectTutorQuestionType,
+  resolveSubjectAgentConfig,
+} from "@/lib/ai-tutor-config";
+import {
   createRankedExamWithWindows,
   startMockExamAttempt,
   startRankedExamAttempt,
@@ -118,15 +123,14 @@ describe("Phase 4: Live Streaming AI Explanations, Caching, Rate Limits & Disagr
     });
     expect(unlockedMockQ.sourceHash).toBe(mockHash);
 
-    // Non-Mathematics questions are blocked from AI explanations
-    await expect(
-      verifyExplainAccess({
-        userId: "u-1",
-        sourceHash: mockEnglishQ.sourceHash,
-        context: "review",
-        attemptId: mock.attempt.id,
-      })
-    ).rejects.toMatchObject({ status: 403, code: "AI_SUBJECT_UNSUPPORTED" });
+    // Non-Mathematics subjects (e.g. English) are also supported via the 4-layer question-type-aware tutor
+    const unlockedEnglishQ = await verifyExplainAccess({
+      userId: "u-1",
+      sourceHash: mockEnglishQ.sourceHash,
+      context: "review",
+      attemptId: mock.attempt.id,
+    });
+    expect(unlockedEnglishQ.sourceHash).toBe(mockEnglishQ.sourceHash);
 
     // 3. Blocked for open ranked exam questions (both in practice and even after student submits, until exam closes)
     const { exam } = await createRankedExamWithWindows({
@@ -365,5 +369,67 @@ describe("Phase 4: Live Streaming AI Explanations, Caching, Rate Limits & Disagr
         message: "Fourth question should be blocked",
       })
     ).rejects.toMatchObject({ status: 400, code: "FOLLOWUP_LIMIT_REACHED" });
+  });
+
+  it("composes the 4-layer question-type-aware tutor config across subjects", async () => {
+    const mathCfg = resolveSubjectAgentConfig("Mathematics");
+    expect(mathCfg).toEqual({
+      profile: "mathematics",
+      temperature: 0.1,
+      preferStrongerModel: true,
+    });
+    expect(resolveSubjectAgentConfig("Physics").temperature).toBe(0.1);
+    expect(resolveSubjectAgentConfig("Chemistry").preferStrongerModel).toBe(true);
+    expect(resolveSubjectAgentConfig("Biology").temperature).toBe(0.2);
+    expect(resolveSubjectAgentConfig("English").preferStrongerModel).toBe(false);
+
+    const baseQ = {
+      sourceHash: "h-1",
+      subject: "English",
+      year: 2018,
+      topic: "Comprehension",
+      questionType: "comprehension" as const,
+      passageBody: "A short comprehension passage.",
+      instruction: "Read the passage.",
+      prompt: "What is the main idea?",
+      imageUrl: null,
+      options: { A: "One", B: "Two", C: "Three", D: "Four" },
+      correctOption: "A" as const,
+      explanation: "",
+    };
+
+    expect(detectTutorQuestionType(baseQ)).toBe("comprehension");
+    expect(
+      detectTutorQuestionType({
+        ...baseQ,
+        subject: "Physics",
+        questionType: "objective",
+        passageBody: undefined,
+        imageUrl: "/images/physics/2014/2014-5.png",
+      })
+    ).toBe("diagram");
+    expect(
+      detectTutorQuestionType({
+        ...baseQ,
+        subject: "Biology",
+        questionType: "objective",
+        passageBody: undefined,
+      })
+    ).toBe("theoretical");
+
+    const simplified = buildLayeredExplainPrompt({
+      question: {
+        ...baseQ,
+        subject: "Chemistry",
+        questionType: "objective",
+        passageBody: undefined,
+        prompt: "Calculate the mass of 2 moles of NaCl.",
+      },
+      mode: "simplify",
+    });
+    expect(simplified.questionType).toBe("calculation");
+    expect(simplified.system).toContain("SUBJECT INSTRUCTIONS (CHEMISTRY)");
+    expect(simplified.system).toContain("VERIFICATION RULES:");
+    expect(simplified.system).toContain("SIMPLIFY MORE");
   });
 });

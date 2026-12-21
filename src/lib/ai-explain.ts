@@ -1,6 +1,11 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import {
+  buildLayeredExplainPrompt,
+  buildLayeredFollowUpPrompt,
+  resolveSubjectAgentConfig,
+} from "@/lib/ai-tutor-config";
 import { connectDB } from "@/lib/db";
 import {
   canReviewAttempt,
@@ -335,14 +340,6 @@ export async function verifyExplainAccess(input: {
     throw new AiExplainError("Question not found.", 404, "QUESTION_NOT_FOUND");
   }
 
-  if (!isAiExplainSupportedSubject(questions[0].subject)) {
-    throw new AiExplainError(
-      "AI explanations are currently available for Mathematics questions only.",
-      403,
-      "AI_SUBJECT_UNSUPPORTED"
-    );
-  }
-
   return questions[0];
 }
 
@@ -628,84 +625,6 @@ export function parseAiFlagReason(rawText: string): string | null {
 
 export type AiExplainMode = "standard" | "simplify";
 
-function buildExplainPrompts(
-  question: ServerGradedQuestion,
-  selectedOption?: OptionKey | null,
-  mode: AiExplainMode = "standard"
-): {
-  system: string;
-  user: string;
-} {
-  const simplifyDirective =
-    mode === "simplify"
-      ? [
-          "",
-          "SIMPLIFY MODE:",
-          "Re-explain for a weaker student using an everyday example.",
-          "Break every arithmetic or algebra step into tiny, gentle steps with simple Nigerian everyday analogies where helpful.",
-        ]
-      : [];
-
-  const system = [
-    "You are an experienced JAMB UTME Mathematics tutor helping a Nigerian secondary-school student.",
-    "Solve the exact question clearly, simply, and accurately. Never skip key steps and never invent missing data.",
-    "Verify every numeric answer by recomputing each arithmetic step independently before writing the Final Answer.",
-    "If you are confident the official answer is wrong or the question is flawed, reply ONLY with: FLAG: <one-line reason>.",
-    ...simplifyDirective,
-    "",
-    "Use this exact structure (no greetings or filler):",
-    "",
-    "**Given Question**",
-    "Restate the question cleanly with proper LaTeX math.",
-    "",
-    "**Step 1: [Operation or concept]**",
-    "Explain what to do and why, then show the working clearly.",
-    "(Continue with **Step 2**, **Step 3**, etc., showing every intermediate calculation and formula.)",
-    "",
-    "**Final Answer**",
-    "Show the final result and matching option letter in a boxed display equation:",
-    "$$\\boxed{\\text{Option X: } \\text{Answer}}$$",
-    "",
-    "**How to Approach Similar Questions**",
-    "Give a fast JAMB exam shortcut, pattern to spot, or elimination trick.",
-    "",
-    "**Important Note**",
-    "Give one short reminder about the key rule, formula, or common trap. If the student chose a wrong option, briefly explain that exact mistake.",
-    "",
-    "FORMATTING:",
-    "- Use LaTeX ($...$ inline, $$...$$ on separate lines for key equations).",
-    "- Prefer exact fractions/surds unless the options use decimals.",
-    "- Keep sentences short, encouraging, and easy to follow.",
-  ].join("\n");
-
-  const topicLabel = question.topic?.trim() || "General";
-  const officialText = question.options[question.correctOption];
-  const candidateLine =
-    selectedOption && OPTION_KEYS.includes(selectedOption)
-      ? `${selectedOption} — ${question.options[selectedOption]}`
-      : "none";
-
-  const parts: string[] = [
-    `Subject: ${question.subject} | Topic: ${topicLabel} | Year: ${question.year}`,
-  ];
-  if (question.instruction) {
-    parts.push(`Instruction: ${question.instruction}`);
-  }
-  parts.push(`Question: ${question.prompt}`);
-  parts.push(
-    `Options:\nA. ${question.options.A}\nB. ${question.options.B}\nC. ${question.options.C}\nD. ${question.options.D}`
-  );
-  parts.push(`Official answer: ${question.correctOption} — ${officialText}`);
-  parts.push(`Student chose: ${candidateLine}`);
-  if (mode === "simplify") {
-    parts.push(
-      "Student request: Re-explain for a weaker student using an everyday example."
-    );
-  }
-
-  return { system, user: parts.join("\n\n") };
-}
-
 async function readProviderErrorSnippet(res: Response): Promise<string> {
   try {
     const text = (await res.text()).trim();
@@ -740,7 +659,8 @@ async function* streamOpenAiCompatible(
   config: AiProviderConfig,
   system: string,
   user: string,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  temperature = 0.1
 ): AsyncGenerator<string> {
   const url = `${(config.baseUrl ?? "https://api.openai.com/v1").replace(/\/+$/, "")}/chat/completions`;
   const res = await fetch(url, {
@@ -752,7 +672,7 @@ async function* streamOpenAiCompatible(
     body: JSON.stringify({
       model: config.model,
       stream: true,
-      temperature: 0.1,
+      temperature,
       messages: [
         { role: "system", content: system },
         { role: "user", content: user },
@@ -804,7 +724,8 @@ async function* streamGemini(
   config: AiProviderConfig,
   system: string,
   user: string,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  temperature = 0.1
 ): AsyncGenerator<string> {
   const modelId = encodeURIComponent(config.model);
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:streamGenerateContent?alt=sse&key=${encodeURIComponent(config.apiKey ?? "")}`;
@@ -815,7 +736,7 @@ async function* streamGemini(
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: system }] },
       contents: [{ role: "user", parts: [{ text: user }] }],
-      generationConfig: { temperature: 0.1 },
+      generationConfig: { temperature },
     }),
     signal,
   });
@@ -898,7 +819,8 @@ async function* streamFromProviderChain(
   providers: AiProviderConfig[],
   system: string,
   user: string,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  temperature = 0.1
 ): AsyncGenerator<string> {
   const failures: string[] = [];
 
@@ -907,8 +829,8 @@ async function* streamFromProviderChain(
     try {
       const gen =
         cfg.provider === "gemini"
-          ? streamGemini(cfg, system, user, signal)
-          : streamOpenAiCompatible(cfg, system, user, signal);
+          ? streamGemini(cfg, system, user, signal, temperature)
+          : streamOpenAiCompatible(cfg, system, user, signal, temperature);
       for await (const chunk of gen) {
         yieldedAny = true;
         yield chunk;
@@ -953,14 +875,24 @@ export async function* defaultProviderStream(
     return;
   }
 
+  const layered = buildLayeredExplainPrompt({
+    question,
+    selectedOption,
+    mode,
+  });
   const chain = resolveAiProviderChain({
-    preferStrongerModel: isStemReasoningSubject(question.subject),
+    preferStrongerModel: layered.agentConfig.preferStrongerModel,
   });
   const providers = chain.length > 0 ? chain : [config];
-  const { system, user } = buildExplainPrompts(question, selectedOption, mode);
 
   try {
-    yield* streamFromProviderChain(providers, system, user, signal);
+    yield* streamFromProviderChain(
+      providers,
+      layered.system,
+      layered.user,
+      signal,
+      layered.agentConfig.temperature
+    );
   } catch (err) {
     const storedExplanation = question.explanation?.trim();
     if (storedExplanation && !signal?.aborted) {
@@ -994,8 +926,10 @@ export async function prepareAiExplanationStream(input: {
   disagreesWithStored: boolean | null;
   stream: ReadableStream<Uint8Array>;
 }> {
-  const preferStrong = isStemReasoningSubject(input.question.subject);
-  const chain = resolveAiProviderChain({ preferStrongerModel: preferStrong });
+  const agentConfig = resolveSubjectAgentConfig(input.question.subject);
+  const chain = resolveAiProviderChain({
+    preferStrongerModel: agentConfig.preferStrongerModel,
+  });
   const config = chain.length > 0 ? chain[0] : resolveAiConfig();
   const mode: AiExplainMode = input.mode === "simplify" ? "simplify" : "standard";
   const normalizedSelected =
@@ -1008,7 +942,7 @@ export async function prepareAiExplanationStream(input: {
       ? `:sel-${normalizedSelected}`
       : "";
   const modeScope = mode === "simplify" ? ":simplify" : "";
-  const cacheModelKey = `${config.model}:v4${userScope}${selScope}${modeScope}`;
+  const cacheModelKey = `${config.model}:v5${userScope}${selScope}${modeScope}`;
 
   const cached = await getCachedExplanation(
     input.question.sourceHash,
@@ -1413,57 +1347,6 @@ export interface FollowUpMessage {
   content: string;
 }
 
-function buildFollowUpPrompts(input: {
-  question: ServerGradedQuestion;
-  selectedOption?: OptionKey | null;
-  previousExplanation?: string;
-  history: FollowUpMessage[];
-  message: string;
-}): { system: string; user: string } {
-  const system = [
-    "You are a JAMB UTME Mathematics tutor answering a student's follow-up question about ONE specific past question.",
-    "Stay strictly focused on this exact question and the math concepts needed to solve it. If the student asks about an unrelated topic, politely redirect them back to this question.",
-    "Verify any numeric calculation by recomputing it independently.",
-    "Use simple English, short steps, and LaTeX math ($...$ inline, $$...$$ display).",
-    "Keep your reply concise (under 180 words unless working requires more) with no filler.",
-  ].join("\n");
-
-  const q = input.question;
-  const officialText = q.options[q.correctOption];
-  const candidateLine =
-    input.selectedOption && OPTION_KEYS.includes(input.selectedOption)
-      ? `${input.selectedOption} — ${q.options[input.selectedOption]}`
-      : "none";
-
-  const blocks: string[] = [
-    `Subject: ${q.subject} | Topic: ${q.topic?.trim() || "General"} | Year: ${q.year}`,
-    `Question: ${q.prompt}`,
-    `Options:\nA. ${q.options.A}\nB. ${q.options.B}\nC. ${q.options.C}\nD. ${q.options.D}`,
-    `Official answer: ${q.correctOption} — ${officialText}`,
-    `Student chose: ${candidateLine}`,
-  ];
-
-  if (input.previousExplanation?.trim()) {
-    blocks.push(
-      `Previous explanation shown to student:\n${input.previousExplanation.trim().slice(0, 2000)}`
-    );
-  }
-
-  if (input.history.length > 0) {
-    const transcript = input.history
-      .map(
-        (m) =>
-          `${m.role === "user" ? "Student" : "Tutor"}: ${m.content.trim().slice(0, 800)}`
-      )
-      .join("\n");
-    blocks.push(`Follow-up conversation so far:\n${transcript}`);
-  }
-
-  blocks.push(`Student's new follow-up question: ${input.message.trim()}`);
-
-  return { system, user: blocks.join("\n\n") };
-}
-
 /**
  * Streams a single-question follow-up reply, strictly capped at MAX_FOLLOWUP_MESSAGES (3) user turns.
  */
@@ -1512,8 +1395,17 @@ export async function prepareFollowUpStream(input: {
     );
   }
 
-  const preferStrong = isStemReasoningSubject(input.question.subject);
-  const chain = resolveAiProviderChain({ preferStrongerModel: preferStrong });
+  const layered = buildLayeredFollowUpPrompt({
+    question: input.question,
+    selectedOption: input.selectedOption,
+    previousExplanation: input.previousExplanation,
+    history: sanitizedHistory,
+    message: trimmedMessage,
+  });
+
+  const chain = resolveAiProviderChain({
+    preferStrongerModel: layered.agentConfig.preferStrongerModel,
+  });
   const config = chain.length > 0 ? chain[0] : resolveAiConfig();
   const encoder = new TextEncoder();
 
@@ -1525,7 +1417,7 @@ export async function prepareFollowUpStream(input: {
         "AI_NOT_CONFIGURED"
       );
     }
-    const localReply = `For this ${input.question.subject} (${input.question.year}) question, remember the verified answer is Option ${input.question.correctOption} (${input.question.options[input.question.correctOption]}). Focus on checking each substitution step carefully.`;
+    const localReply = `For this ${input.question.subject} (${input.question.year}) question, remember the verified answer is Option ${input.question.correctOption} (${input.question.options[input.question.correctOption]}). Focus on checking each step carefully.`;
     const stream = new ReadableStream<Uint8Array>({
       start(controller) {
         controller.enqueue(encoder.encode(localReply));
@@ -1535,20 +1427,13 @@ export async function prepareFollowUpStream(input: {
     return { model: config.model, stream };
   }
 
-  const { system, user } = buildFollowUpPrompts({
-    question: input.question,
-    selectedOption: input.selectedOption,
-    previousExplanation: input.previousExplanation,
-    history: sanitizedHistory,
-    message: trimmedMessage,
-  });
-
   const providers = chain.length > 0 ? chain : [config];
   const iterator = streamFromProviderChain(
     providers,
-    system,
-    user,
-    input.signal
+    layered.system,
+    layered.user,
+    input.signal,
+    layered.agentConfig.temperature
   );
 
   // Prime the first chunk before returning HTTP 200 so upstream failures return clean 502 JSON

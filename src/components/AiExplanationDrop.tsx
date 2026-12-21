@@ -556,7 +556,7 @@ export function AiExplanationDrop({
                 <span className="text-xs text-gray-600">
                   {explanationText
                     ? "Need a deeper step-by-step walkthrough?"
-                    : "Click below to generate a step-by-step Math explanation."}
+                    : "Click below to generate a step-by-step AI explanation."}
                 </span>
                 <button
                   type="button"
