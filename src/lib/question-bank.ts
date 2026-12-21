@@ -36,6 +36,7 @@ function isDbConfigured(): boolean {
 export async function getPracticeQuestions(filters?: {
   subject?: string;
   year?: number | "all";
+  topic?: string;
   excludeHashes?: Set<string>;
 }): Promise<{
   questions: ClientQuestion[];
@@ -52,6 +53,9 @@ export async function getPracticeQuestions(filters?: {
     }
     if (filters?.year && filters.year !== "all") {
       query.year = filters.year;
+    }
+    if (filters?.topic && filters.topic !== "all") {
+      query.topic = filters.topic;
     }
     if (excluded && excluded.size > 0) {
       query.sourceHash = { $nin: [...excluded] };
@@ -166,9 +170,20 @@ export async function getPracticeQuestions(filters?: {
     (a, b) => b - a
   );
 
-  const filtered = matchingSubject.filter((q) =>
-    filters?.year && filters.year !== "all" ? q.year === filters.year : true
-  );
+  const filtered = matchingSubject.filter((q) => {
+    if (filters?.year && filters.year !== "all" && q.year !== filters.year) {
+      return false;
+    }
+    if (
+      filters?.topic &&
+      filters.topic !== "all" &&
+      (q.topic ?? "").trim().toLowerCase() !==
+        filters.topic.trim().toLowerCase()
+    ) {
+      return false;
+    }
+    return true;
+  });
 
   return {
     questions: filtered,

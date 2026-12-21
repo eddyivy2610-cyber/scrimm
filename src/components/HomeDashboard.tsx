@@ -21,6 +21,7 @@ import {
 } from "@/components/LiveCompetitionsPanel";
 import { NextRankedExamCountdown } from "@/components/NextRankedExamCountdown";
 import { NotificationBell } from "@/components/NotificationBell";
+import { NovelHubView } from "@/components/NovelHubView";
 import {
   Phase1Preview,
   type PreviewQuestion,
@@ -36,6 +37,7 @@ import type { OptionKey } from "@/models/Question";
 
 type NavSection =
   | "home"
+  | "novel"
   | "results"
   | "leaderboard"
   | "past_questions"
@@ -160,11 +162,17 @@ export function HomeDashboard({
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
+  const [customPractice, setCustomPractice] = useState<{
+    label: string;
+    questions: PreviewQuestion[];
+  } | null>(null);
+
   const returnToDashboard = () => {
     setExamEndedModalOpen(false);
     setExamEndedLoading(false);
     setSelectedResult(null);
     setActiveExam(null);
+    setCustomPractice(null);
     setSection("home");
     void refreshAttempts();
   };
@@ -597,12 +605,16 @@ export function HomeDashboard({
   }
 
   if (section === "questions") {
-    const activeQs = activeExam?.questionsBySubject ?? questionsBySubject;
-    const activeSubjs = activeExam?.subjects ?? examSubjects;
+    const activeQs = customPractice
+      ? { [customPractice.label]: customPractice.questions }
+      : (activeExam?.questionsBySubject ?? questionsBySubject);
+    const activeSubjs = customPractice
+      ? [customPractice.label]
+      : (activeExam?.subjects ?? examSubjects);
     return (
       <>
         <Phase1Preview
-          key={`${activeExam?.attemptId ?? "practice"}-${testMode}-${selectedSubject}-${selectedQuestionIndex}`}
+          key={`${activeExam?.attemptId ?? customPractice?.label ?? "practice"}-${testMode}-${selectedSubject}-${selectedQuestionIndex}`}
           questionsBySubject={activeQs}
           subjects={activeSubjs}
           initialSubject={selectedSubject}
@@ -650,6 +662,7 @@ export function HomeDashboard({
   const navItems: Array<{
     id: NavSection;
     label: string;
+    badge?: string;
     comingSoon?: boolean;
     icon: React.ReactNode;
   }> = [
@@ -659,6 +672,30 @@ export function HomeDashboard({
       icon: (
         <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
           <path d="M12 3.17 3.29 10.6a1 1 0 0 0 .65 1.76H6v7.14a1 1 0 0 0 1 1h3.5v-5.5h3v5.5H17a1 1 0 0 0 1-1v-7.14h2.06a1 1 0 0 0 .65-1.76L12 3.17Z" />
+        </svg>
+      ),
+    },
+    {
+      id: "novel",
+      label: "2027 Novel",
+      badge: "2027",
+      icon: (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          className="w-4 h-4"
+        >
+          <path
+            d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+            strokeLinejoin="round"
+          />
         </svg>
       ),
     },
@@ -804,6 +841,11 @@ export function HomeDashboard({
                   </span>
                   <span className="truncate">{item.label}</span>
                 </span>
+                {item.badge && (
+                  <span className="px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[#2563eb] text-[10px] font-bold shrink-0">
+                    {item.badge}
+                  </span>
+                )}
                 {item.comingSoon && (
                   <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-bold shrink-0">
                     Soon
@@ -1646,6 +1688,23 @@ export function HomeDashboard({
                   onStartTest={openMockSetup}
                 />
               </div>
+            ) : section === "novel" ? (
+              <NovelHubView
+                onStartPractice={(novelQuestions, label) => {
+                  setActiveExam(null);
+                  setCustomPractice({
+                    label,
+                    questions: novelQuestions as PreviewQuestion[],
+                  });
+                  setExamSubjects([label]);
+                  setSelectedSubject(label);
+                  setSelectedQuestionIndex(0);
+                  setExamFieldLabel("2027 JAMB Novel");
+                  setTestMode("practice");
+                  setSection("questions");
+                }}
+                onBackHome={() => setSection("home")}
+              />
             ) : section === "help" ? (
               <HelpCenterView
                 user={user}

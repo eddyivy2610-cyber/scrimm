@@ -102,6 +102,17 @@ const DEFAULT_SUBJECTS: StoredSubject[] = [
     description: "Cell biology, genetics, ecology, and human physiology.",
     createdAt: "2026-01-01T00:00:00.000Z",
   },
+  {
+    id: "subj-lekki-headmaster",
+    name: "The Lekki Headmaster",
+    code: "TLH",
+    field: "all",
+    isCompulsory: false,
+    isArchived: false,
+    description:
+      "2027 JAMB UTME Compulsory Novel by Kabir Alabi Garba (Front Matter & Chapters 1–12).",
+    createdAt: "2026-01-01T00:00:00.000Z",
+  },
 ];
 
 const DEFAULT_CONFIG: PlatformConfig = {
