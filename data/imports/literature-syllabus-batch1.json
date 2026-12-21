@@ -1,0 +1,1046 @@
+{
+  "subject": "Literature-in-English",
+  "year": 2026,
+  "questions": [
+    {
+      "_id": "2026-1",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 1,
+      "topic": "Drama",
+      "subtopic": "types_of_drama",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on Drama Types and Dramatic Techniques.",
+      "difficulty": "easy",
+      "stem": "A play that evokes pity and fear in the audience and ends in the downfall of a noble protagonist is a",
+      "options": {
+        "A": "comedy",
+        "B": "tragedy",
+        "C": "farce",
+        "D": "melodrama"
+      },
+      "answer": "B",
+      "explanation": "Tragedy centres on a noble protagonist whose tragic flaw or fate leads to downfall, arousing pity and fear (catharsis) in the audience.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-2",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 2,
+      "topic": "Drama",
+      "subtopic": "types_of_drama",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on Drama Types and Dramatic Techniques.",
+      "difficulty": "easy",
+      "stem": "A light-hearted play that relies heavily on exaggerated situations, slapstick, and improbable coincidences purely to provoke laughter is called a",
+      "options": {
+        "A": "tragicomedy",
+        "B": "farce",
+        "C": "opera",
+        "D": "morality play"
+      },
+      "answer": "B",
+      "explanation": "Farce is a sub-genre of comedy that uses absurd situations, physical humour (slapstick), and exaggeration primarily for laughter.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-3",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 3,
+      "topic": "Drama",
+      "subtopic": "types_of_drama",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on Drama Types and Dramatic Techniques.",
+      "difficulty": "medium",
+      "stem": "Which dramatic form is characterised by sensational plots, stock characters, heightened emotional appeal, and a clear moral triumph of good over evil?",
+      "options": {
+        "A": "Melodrama",
+        "B": "Satire",
+        "C": "Burlesque",
+        "D": "Tragedy"
+      },
+      "answer": "A",
+      "explanation": "Melodrama uses exaggerated emotions, stereotypical heroes and villains, and sensational events, typically ending with virtue rewarded and evil punished.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-4",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 4,
+      "topic": "Drama",
+      "subtopic": "types_of_drama",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on Drama Types and Dramatic Techniques.",
+      "difficulty": "easy",
+      "stem": "A play in which serious, potentially tragic events are blended with comic elements and resolved happily is a",
+      "options": {
+        "A": "farce",
+        "B": "tragicomedy",
+        "C": "mime",
+        "D": "dirge"
+      },
+      "answer": "B",
+      "explanation": "Tragicomedy combines serious or tragic tension with humorous elements and usually avoids a catastrophic ending.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-5",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 5,
+      "topic": "Drama",
+      "subtopic": "types_of_drama",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on Drama Types and Dramatic Techniques.",
+      "difficulty": "easy",
+      "stem": "A dramatic work in which the dialogue is entirely or mostly sung to orchestral accompaniment is known as",
+      "options": {
+        "A": "an opera",
+        "B": "a masque",
+        "C": "a soliloquy",
+        "D": "an interlude"
+      },
+      "answer": "A",
+      "explanation": "Opera is a dramatic art form combining theatre and music where performers sing their lines with instrumental accompaniment.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-6",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 6,
+      "topic": "Drama",
+      "subtopic": "dramatic_techniques",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on Drama Types and Dramatic Techniques.",
+      "difficulty": "easy",
+      "stem": "When a character stands alone on stage and speaks his or her private thoughts aloud to the audience, the dramatic device used is",
+      "options": {
+        "A": "aside",
+        "B": "dialogue",
+        "C": "soliloquy",
+        "D": "flashback"
+      },
+      "answer": "C",
+      "explanation": "A soliloquy is a speech delivered by a character alone on stage to reveal inner thoughts and feelings directly to the audience.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-7",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 7,
+      "topic": "Drama",
+      "subtopic": "dramatic_techniques",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on Drama Types and Dramatic Techniques.",
+      "difficulty": "easy",
+      "stem": "A brief remark made by a character on stage directly to the audience, presumed unheard by other characters present, is an",
+      "options": {
+        "A": "epilogue",
+        "B": "aside",
+        "C": "apostrophe",
+        "D": "exposition"
+      },
+      "answer": "B",
+      "explanation": "An aside is a short comment directed to the audience (or another selected character) that other characters on stage are convention-bound not to hear.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-8",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 8,
+      "topic": "Drama",
+      "subtopic": "dramatic_techniques",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on Drama Types and Dramatic Techniques.",
+      "difficulty": "easy",
+      "stem": "The theatrical technique of conveying action, emotion, or story purely through gestures and facial expressions without spoken words is",
+      "options": {
+        "A": "mime",
+        "B": "chorus",
+        "C": "catharsis",
+        "D": "farce"
+      },
+      "answer": "A",
+      "explanation": "Mime relies solely on body movement, posture, and facial expressions to communicate meaning without dialogue.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-9",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 9,
+      "topic": "Drama",
+      "subtopic": "dramatic_techniques",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on Drama Types and Dramatic Techniques.",
+      "difficulty": "medium",
+      "stem": "In drama, the interruption of the present chronological sequence to enact an earlier event that clarifies current conflict is called",
+      "options": {
+        "A": "foreshadowing",
+        "B": "flashback",
+        "C": "denouement",
+        "D": "catastrophe"
+      },
+      "answer": "B",
+      "explanation": "Flashback (analepsis) shifts the action back to a past event to provide background or explain present motives and tensions.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-10",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 10,
+      "topic": "Drama",
+      "subtopic": "dramatic_techniques",
+      "work": null,
+      "instruction": "Questions 1 to 10 are based on Drama Types and Dramatic Techniques.",
+      "difficulty": "medium",
+      "stem": "In a play, the physical arrangement of stage furniture, backdrops, lighting, and props used to establish the environment is referred to as",
+      "options": {
+        "A": "costume",
+        "B": "décor",
+        "C": "prologue",
+        "D": "dialogue"
+      },
+      "answer": "B",
+      "explanation": "Décor (scenery/stage design) encompasses the visual elements on stage that establish the spatial and temporal setting of the play.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-11",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 11,
+      "topic": "Prose",
+      "subtopic": "types_of_prose",
+      "work": null,
+      "instruction": "Questions 11 to 20 are based on Prose Types, Narrative Techniques, and Characterisation.",
+      "difficulty": "easy",
+      "stem": "A prose work that blends real historical events and actual people with imaginative storytelling is called",
+      "options": {
+        "A": "autobiography",
+        "B": "faction",
+        "C": "memoir",
+        "D": "novelette"
+      },
+      "answer": "B",
+      "explanation": "Faction (a blend of 'fact' and 'fiction') combines verifiable historical or real-life events with fictionalised narrative techniques.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-12",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 12,
+      "topic": "Prose",
+      "subtopic": "types_of_prose",
+      "work": null,
+      "instruction": "Questions 11 to 20 are based on Prose Types, Narrative Techniques, and Characterisation.",
+      "difficulty": "easy",
+      "stem": "How does an autobiography differ primarily from a memoir?",
+      "options": {
+        "A": "An autobiography is written by another person, whereas a memoir is self-written",
+        "B": "An autobiography covers the writer's entire life chronologically, whereas a memoir focuses on specific memories or periods",
+        "C": "An autobiography is always fictional, whereas a memoir is factual",
+        "D": "A memoir is written in verse, whereas an autobiography is in prose"
+      },
+      "answer": "B",
+      "explanation": "Both are self-written non-fiction, but an autobiography traces the author's whole life story while a memoir centres on particular themes, moments, or phases of life.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-13",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 13,
+      "topic": "Prose",
+      "subtopic": "types_of_prose",
+      "work": null,
+      "instruction": "Questions 11 to 20 are based on Prose Types, Narrative Techniques, and Characterisation.",
+      "difficulty": "easy",
+      "stem": "A work of prose fiction that is longer than a short story but shorter and less complex than a full-length novel is a",
+      "options": {
+        "A": "biography",
+        "B": "novella",
+        "C": "fable",
+        "D": "chronicle"
+      },
+      "answer": "B",
+      "explanation": "A novella (or novelette) sits between a short story and a full novel in length and scope, usually focusing on a single main plot.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-14",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 14,
+      "topic": "Prose",
+      "subtopic": "narrative_techniques",
+      "work": null,
+      "instruction": "Questions 11 to 20 are based on Prose Types, Narrative Techniques, and Characterisation.",
+      "difficulty": "easy",
+      "stem": "A narrative point of view in which the narrator knows and reveals the private thoughts, feelings, and motives of all characters is",
+      "options": {
+        "A": "first-person point of view",
+        "B": "second-person point of view",
+        "C": "omniscient point of view",
+        "D": "dramatic point of view"
+      },
+      "answer": "C",
+      "explanation": "An omniscient (all-knowing) third-person narrator has unlimited access to every character's inner life and events across time and space.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-15",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 15,
+      "topic": "Prose",
+      "subtopic": "narrative_techniques",
+      "work": null,
+      "instruction": "Questions 11 to 20 are based on Prose Types, Narrative Techniques, and Characterisation.",
+      "difficulty": "medium",
+      "stem": "The narrative technique that presents a character's continuous, unfiltered flow of thoughts, perceptions, and associations as they occur in the mind is",
+      "options": {
+        "A": "epiphany",
+        "B": "stream of consciousness",
+        "C": "flashback",
+        "D": "suspense"
+      },
+      "answer": "B",
+      "explanation": "Stream of consciousness mimics the natural, often non-linear flow of a character's internal thoughts and sensory impressions.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-16",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 16,
+      "topic": "Prose",
+      "subtopic": "narrative_techniques",
+      "work": null,
+      "instruction": "Questions 11 to 20 are based on Prose Types, Narrative Techniques, and Characterisation.",
+      "difficulty": "medium",
+      "stem": "In prose fiction, a sudden moment of profound spiritual or intellectual realization that alters a character's understanding of life is called",
+      "options": {
+        "A": "catharsis",
+        "B": "epiphany",
+        "C": "climax",
+        "D": "hubris"
+      },
+      "answer": "B",
+      "explanation": "An epiphany is a sudden flash of insight or revelation triggered by an ordinary event or observation, transforming the character's awareness.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-17",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 17,
+      "topic": "Prose",
+      "subtopic": "characterisation",
+      "work": null,
+      "instruction": "Questions 11 to 20 are based on Prose Types, Narrative Techniques, and Characterisation.",
+      "difficulty": "easy",
+      "stem": "A character whose contrasting qualities highlight and emphasise the traits of the protagonist is known as a",
+      "options": {
+        "A": "flat character",
+        "B": "foil",
+        "C": "villain",
+        "D": "stock character"
+      },
+      "answer": "B",
+      "explanation": "A foil is a character designed to contrast with another character (usually the protagonist) in order to throw the latter's qualities into sharper relief.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-18",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 18,
+      "topic": "Prose",
+      "subtopic": "characterisation",
+      "work": null,
+      "instruction": "Questions 11 to 20 are based on Prose Types, Narrative Techniques, and Characterisation.",
+      "difficulty": "easy",
+      "stem": "A complex, multi-dimensional character who grows, changes, and surprises the reader convincingly as the story unfolds is a",
+      "options": {
+        "A": "flat character",
+        "B": "static character",
+        "C": "round character",
+        "D": "caricature"
+      },
+      "answer": "C",
+      "explanation": "A round character displays realistic psychological depth and capacity for development, unlike a flat character built around a single trait.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-19",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 19,
+      "topic": "Prose",
+      "subtopic": "characterisation",
+      "work": null,
+      "instruction": "Questions 11 to 20 are based on Prose Types, Narrative Techniques, and Characterisation.",
+      "difficulty": "medium",
+      "stem": "A central character in a novel who lacks traditional heroic virtues such as courage, idealism, or nobility is best described as",
+      "options": {
+        "A": "an antagonist",
+        "B": "an antihero",
+        "C": "a tragic hero",
+        "D": "a foil"
+      },
+      "answer": "B",
+      "explanation": "An antihero serves as the protagonist of a narrative yet lacks conventional heroic attributes like bravery, honesty, or moral greatness.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-20",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 20,
+      "topic": "Prose",
+      "subtopic": "textual_analysis",
+      "work": null,
+      "instruction": "Questions 11 to 20 are based on Prose Types, Narrative Techniques, and Characterisation.",
+      "difficulty": "easy",
+      "stem": "In textual analysis, the distinction between 'spatial setting' and 'temporal setting' refers respectively to",
+      "options": {
+        "A": "plot and theme",
+        "B": "place and time",
+        "C": "character and conflict",
+        "D": "mood and tone"
+      },
+      "answer": "B",
+      "explanation": "Spatial setting refers to the geographical or physical place where the story occurs, while temporal setting refers to the historical period or time.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-21",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 21,
+      "topic": "Poetry",
+      "subtopic": "types_of_poetry",
+      "work": null,
+      "instruction": "Questions 21 to 30 are based on Poetry Types and Poetic Devices.",
+      "difficulty": "easy",
+      "stem": "A fourteen-line lyric poem usually written in iambic pentameter with a strict rhyme scheme is a",
+      "options": {
+        "A": "ballad",
+        "B": "sonnet",
+        "C": "ode",
+        "D": "elegy"
+      },
+      "answer": "B",
+      "explanation": "A sonnet is a fixed poetic form consisting of fourteen lines, typically in iambic pentameter, following Shakespearean (English) or Petrarchan (Italian) rhyme patterns.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-22",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 22,
+      "topic": "Poetry",
+      "subtopic": "types_of_poetry",
+      "work": null,
+      "instruction": "Questions 21 to 30 are based on Poetry Types and Poetic Devices.",
+      "difficulty": "easy",
+      "stem": "A solemn, mournful poem written to lament the death of a person or meditate on mortality is an",
+      "options": {
+        "A": "epic",
+        "B": "ode",
+        "C": "elegy",
+        "D": "panegyric"
+      },
+      "answer": "C",
+      "explanation": "An elegy is a reflective poem expressing grief, sorrow, and tribute over the loss of someone or something dear.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-23",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 23,
+      "topic": "Poetry",
+      "subtopic": "types_of_poetry",
+      "work": null,
+      "instruction": "Questions 21 to 30 are based on Poetry Types and Poetic Devices.",
+      "difficulty": "easy",
+      "stem": "A poem composed in formal, elevated language specifically to praise a hero, ruler, or notable achievement is a",
+      "options": {
+        "A": "panegyric",
+        "B": "satire",
+        "C": "elegy",
+        "D": "limerick"
+      },
+      "answer": "A",
+      "explanation": "A panegyric is a praise poem celebrating the virtues, lineage, or exploits of an individual or group (common in African oral praise poetry).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-24",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 24,
+      "topic": "Poetry",
+      "subtopic": "types_of_poetry",
+      "work": null,
+      "instruction": "Questions 21 to 30 are based on Poetry Types and Poetic Devices.",
+      "difficulty": "easy",
+      "stem": "A long narrative poem written in grand style that recounts the heroic deeds of a legendary figure of national significance is an",
+      "options": {
+        "A": "ode",
+        "B": "epic",
+        "C": "ballad",
+        "D": "lyric"
+      },
+      "answer": "B",
+      "explanation": "An epic is a lengthy, dignified narrative poem celebrating extraordinary heroic exploits central to a culture or nation.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-25",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 25,
+      "topic": "Poetry",
+      "subtopic": "types_of_poetry",
+      "work": null,
+      "instruction": "Questions 21 to 30 are based on Poetry Types and Poetic Devices.",
+      "difficulty": "medium",
+      "stem": "Unrhymed poetry written in regular iambic pentameter is known as",
+      "options": {
+        "A": "free verse",
+        "B": "blank verse",
+        "C": "terza rima",
+        "D": "heroic couplet"
+      },
+      "answer": "B",
+      "explanation": "Blank verse has regular meter (iambic pentameter) but no end rhyme, whereas free verse has neither regular meter nor a fixed rhyme scheme.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-26",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 26,
+      "topic": "Poetry",
+      "subtopic": "types_of_poetry",
+      "work": null,
+      "instruction": "Questions 21 to 30 are based on Poetry Types and Poetic Devices.",
+      "difficulty": "hard",
+      "stem": "A poetic stanza form made up of interlocking three-line stanzas (tercets) following the rhyme scheme aba, bcb, cdc is called",
+      "options": {
+        "A": "ottava rima",
+        "B": "terza rima",
+        "C": "quatrain",
+        "D": "villanelle"
+      },
+      "answer": "B",
+      "explanation": "Terza rima consists of interlocking tercets (aba bcb cdc...) famously used by Dante in The Divine Comedy and Shelley in 'Ode to the West Wind'.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-27",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 27,
+      "topic": "Poetry",
+      "subtopic": "types_of_poetry",
+      "work": null,
+      "instruction": "Questions 21 to 30 are based on Poetry Types and Poetic Devices.",
+      "difficulty": "easy",
+      "stem": "A traditional narrative poem originally meant to be sung, usually arranged in quatrains and telling a dramatic folk story, is a",
+      "options": {
+        "A": "ballad",
+        "B": "sonnet",
+        "C": "ode",
+        "D": "pastoral"
+      },
+      "answer": "A",
+      "explanation": "A ballad is a song-like narrative poem that tells a folk or dramatic tale, traditionally in simple four-line stanzas (ballad metre).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-28",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 28,
+      "topic": "Poetry",
+      "subtopic": "poetic_devices",
+      "work": null,
+      "instruction": "Questions 21 to 30 are based on Poetry Types and Poetic Devices.",
+      "difficulty": "easy",
+      "stem": "The voice or fictional speaker adopted by a poet to speak in a poem—distinct from the poet's own biographical self—is the",
+      "options": {
+        "A": "diction",
+        "B": "persona",
+        "C": "tone",
+        "D": "refrain"
+      },
+      "answer": "B",
+      "explanation": "The persona is the assumed voice or character through whom the poem speaks; it should not be automatically equated with the poet.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-29",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 29,
+      "topic": "Poetry",
+      "subtopic": "poetic_devices",
+      "work": null,
+      "instruction": "Questions 21 to 30 are based on Poetry Types and Poetic Devices.",
+      "difficulty": "easy",
+      "stem": "A humorous play on words that exploits two or more meanings of a word or similar-sounding words is a",
+      "options": {
+        "A": "pun",
+        "B": "paradox",
+        "C": "simile",
+        "D": "litotes"
+      },
+      "answer": "A",
+      "explanation": "A pun (paronomasia) plays on multiple meanings of a single word or on words that sound alike to create wit or layered meaning.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-30",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 30,
+      "topic": "Poetry",
+      "subtopic": "poetic_devices",
+      "work": null,
+      "instruction": "Questions 21 to 30 are based on Poetry Types and Poetic Devices.",
+      "difficulty": "easy",
+      "stem": "The use of words such as 'buzz', 'hiss', and 'clang' whose sounds imitate the actual noises they describe is called",
+      "options": {
+        "A": "assonance",
+        "B": "alliteration",
+        "C": "onomatopoeia",
+        "D": "consonance"
+      },
+      "answer": "C",
+      "explanation": "Onomatopoeia forms or uses words that phonetically imitate or resemble the natural sound associated with the object or action.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-31",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 31,
+      "topic": "General Literary Principles",
+      "subtopic": "literary_terms",
+      "work": null,
+      "instruction": "Questions 31 to 40 are based on General Literary Terms and Figures of Speech.",
+      "difficulty": "easy",
+      "stem": "The technique of planting subtle clues or hints early in a story to prepare the reader for events that will occur later is",
+      "options": {
+        "A": "flashback",
+        "B": "foreshadowing",
+        "C": "denouement",
+        "D": "digression"
+      },
+      "answer": "B",
+      "explanation": "Foreshadowing gives advance hints about upcoming developments in the plot, building anticipation and coherence.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-32",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 32,
+      "topic": "General Literary Principles",
+      "subtopic": "literary_terms",
+      "work": null,
+      "instruction": "Questions 31 to 40 are based on General Literary Terms and Figures of Speech.",
+      "difficulty": "easy",
+      "stem": "A literary work that ridicules human follies, vices, or societal corruption with the intention of prompting reform is",
+      "options": {
+        "A": "eulogy",
+        "B": "satire",
+        "C": "elegy",
+        "D": "romance"
+      },
+      "answer": "B",
+      "explanation": "Satire uses irony, humour, exaggeration, or ridicule to expose and criticise human or institutional shortcomings in order to encourage correction.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-33",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 33,
+      "topic": "General Literary Principles",
+      "subtopic": "figures_of_speech",
+      "work": null,
+      "instruction": "Questions 31 to 40 are based on General Literary Terms and Figures of Speech.",
+      "difficulty": "medium",
+      "stem": "In the sentence 'All hands must be on deck to finish the project', the word 'hands' illustrates",
+      "options": {
+        "A": "metonymy",
+        "B": "synecdoche",
+        "C": "personification",
+        "D": "hyperbole"
+      },
+      "answer": "B",
+      "explanation": "Synecdoche uses a part of something ('hands') to represent the whole ('workers/people'), or the whole to represent a part.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-34",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 34,
+      "topic": "General Literary Principles",
+      "subtopic": "figures_of_speech",
+      "work": null,
+      "instruction": "Questions 31 to 40 are based on General Literary Terms and Figures of Speech.",
+      "difficulty": "medium",
+      "stem": "In the expression 'The crown has refused to sign the bill', the substitution of 'the crown' for the monarch is an example of",
+      "options": {
+        "A": "synecdoche",
+        "B": "metonymy",
+        "C": "oxymoron",
+        "D": "apostrophe"
+      },
+      "answer": "B",
+      "explanation": "Metonymy replaces the name of a thing with the name of something closely associated with it ('crown' is associated with royalty, not a physical part of the monarch).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-35",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 35,
+      "topic": "General Literary Principles",
+      "subtopic": "literary_terms",
+      "work": null,
+      "instruction": "Questions 31 to 40 are based on General Literary Terms and Figures of Speech.",
+      "difficulty": "easy",
+      "stem": "The state of anxious uncertainty and eager curiosity created in the reader about what will happen next in a story is called",
+      "options": {
+        "A": "climax",
+        "B": "suspense",
+        "C": "irony",
+        "D": "catharsis"
+      },
+      "answer": "B",
+      "explanation": "Suspense keeps the audience or reader tense and eager to discover the outcome of unfolding events or conflicts.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-36",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 36,
+      "topic": "General Literary Principles",
+      "subtopic": "literary_terms",
+      "work": null,
+      "instruction": "Questions 31 to 40 are based on General Literary Terms and Figures of Speech.",
+      "difficulty": "easy",
+      "stem": "In a play or novel, the character or force that directly opposes the protagonist and creates the central conflict is the",
+      "options": {
+        "A": "narrator",
+        "B": "antagonist",
+        "C": "confidant",
+        "D": "heroine"
+      },
+      "answer": "B",
+      "explanation": "The antagonist is the primary opponent of the protagonist—whether a person, society, or internal force—driving the main conflict.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-37",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 37,
+      "topic": "General Literary Principles",
+      "subtopic": "literary_terms",
+      "work": null,
+      "instruction": "Questions 31 to 40 are based on General Literary Terms and Figures of Speech.",
+      "difficulty": "medium",
+      "stem": "When an object, colour, or action in a literary text consistently represents an abstract idea beyond its literal meaning, the writer is using",
+      "options": {
+        "A": "symbolism",
+        "B": "euphemism",
+        "C": "allusion",
+        "D": "hyperbole"
+      },
+      "answer": "A",
+      "explanation": "Symbolism uses concrete objects, colours, or actions (e.g., a dove for peace or darkness for ignorance) to stand for deeper abstract meanings.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-38",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 38,
+      "topic": "General Literary Principles",
+      "subtopic": "figures_of_speech",
+      "work": null,
+      "instruction": "Questions 31 to 40 are based on General Literary Terms and Figures of Speech.",
+      "difficulty": "medium",
+      "stem": "Which figure of speech is used in the phrase 'a deafening silence'?",
+      "options": {
+        "A": "Paradox",
+        "B": "Oxymoron",
+        "C": "Antithesis",
+        "D": "Irony"
+      },
+      "answer": "B",
+      "explanation": "An oxymoron places two directly contradictory words side by side ('deafening' and 'silence') to create a striking effect.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-39",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 39,
+      "topic": "General Literary Principles",
+      "subtopic": "figures_of_speech",
+      "work": null,
+      "instruction": "Questions 31 to 40 are based on General Literary Terms and Figures of Speech.",
+      "difficulty": "medium",
+      "stem": "The statement 'The child is father of the man' is an example of",
+      "options": {
+        "A": "simile",
+        "B": "paradox",
+        "C": "euphemism",
+        "D": "onomatopoeia"
+      },
+      "answer": "B",
+      "explanation": "A paradox is a seemingly self-contradictory statement that reveals a deeper truth upon reflection (childhood experiences shape the adult).",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    },
+    {
+      "_id": "2026-40",
+      "subject": "Literature-in-English",
+      "year": 2026,
+      "number": 40,
+      "topic": "General Literary Principles",
+      "subtopic": "literary_terms",
+      "work": null,
+      "instruction": "Questions 31 to 40 are based on General Literary Terms and Figures of Speech.",
+      "difficulty": "medium",
+      "stem": "How does a dramatic monologue differ from a soliloquy?",
+      "options": {
+        "A": "A monologue is always humorous, while a soliloquy is tragic",
+        "B": "A monologue is delivered in the presence of other characters or a silent listener, whereas a soliloquy is spoken when the character is alone",
+        "C": "A monologue is written in prose, while a soliloquy is always in rhyme",
+        "D": "A soliloquy is shorter than an aside, whereas a monologue lasts an entire act"
+      },
+      "answer": "B",
+      "explanation": "Both are extended speeches by one speaker, but a monologue addresses other characters or an implied listener, whereas a soliloquy is delivered alone on stage.",
+      "imageUrl": null,
+      "parseStatus": "ok",
+      "verification": {
+        "status": "verified"
+      },
+      "note": null
+    }
+  ]
+}
