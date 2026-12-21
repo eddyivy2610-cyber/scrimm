@@ -42,6 +42,7 @@ export async function POST(request: Request) {
     context?: unknown;
     attemptId?: unknown;
     selectedOption?: unknown;
+    mode?: unknown;
   };
   try {
     body = (await request.json()) as {
@@ -49,6 +50,7 @@ export async function POST(request: Request) {
       context?: unknown;
       attemptId?: unknown;
       selectedOption?: unknown;
+      mode?: unknown;
     };
   } catch {
     return noStoreJson({ error: "Invalid request payload." }, { status: 400 });
@@ -57,6 +59,7 @@ export async function POST(request: Request) {
   const sourceHash =
     typeof body.sourceHash === "string" ? body.sourceHash.trim() : "";
   const context = body.context;
+  const mode = body.mode === "simplify" ? "simplify" : "standard";
   const attemptId =
     typeof body.attemptId === "string" && body.attemptId.trim()
       ? body.attemptId.trim()
@@ -104,6 +107,7 @@ export async function POST(request: Request) {
       question,
       userId: auth.user.id,
       selectedOption,
+      mode,
       signal: request.signal,
     });
 

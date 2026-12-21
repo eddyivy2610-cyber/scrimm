@@ -6,6 +6,7 @@ import {
   listQuestionFlags,
   parseAiSuggestedOption,
   prepareAiExplanationStream,
+  prepareFollowUpStream,
   prepareTopicLessonStream,
   verifyExplainAccess,
 } from "@/lib/ai-explain";
@@ -293,5 +294,76 @@ describe("Phase 4: Live Streaming AI Explanations, Caching, Rate Limits & Disagr
     }
     expect(text).toContain(firstQ.subject);
     expect(text).toContain(topic);
+  });
+
+  it("isolates cache per user, supports simplify mode, and caps follow-up chat at 3 messages", async () => {
+    const { questions } = await getPracticeQuestions({ subject: "Mathematics" });
+    const q = await verifyExplainAccess({
+      userId: "u-a",
+      sourceHash: questions[0].sourceHash,
+      context: "practice",
+    });
+
+    const spy = vi.fn(async function* () {
+      yield "Step 1: Working it out clearly.";
+    });
+
+    // User A generates standard explanation
+    const runA = await prepareAiExplanationStream({
+      question: q,
+      userId: "u-a",
+      providerStreamFn: spy,
+    });
+    await readStreamToString(runA.stream);
+    expect(runA.cacheHit).toBe(false);
+    expect(spy).toHaveBeenCalledTimes(1);
+
+    // User B must NOT receive User A's cached explanation
+    const runB = await prepareAiExplanationStream({
+      question: q,
+      userId: "u-b",
+      providerStreamFn: spy,
+    });
+    await readStreamToString(runB.stream);
+    expect(runB.cacheHit).toBe(false);
+    expect(spy).toHaveBeenCalledTimes(2);
+
+    // User A clicking "Simplify more" triggers a fresh simplified run
+    const runASimple = await prepareAiExplanationStream({
+      question: q,
+      userId: "u-a",
+      mode: "simplify",
+      providerStreamFn: spy,
+    });
+    await readStreamToString(runASimple.stream);
+    expect(runASimple.cacheHit).toBe(false);
+    expect(spy).toHaveBeenCalledTimes(3);
+
+    // Follow-up chat succeeds within 3 user turns and blocks on the 4th
+    const okFollowUp = await prepareFollowUpStream({
+      question: q,
+      history: [
+        { role: "user", content: "Why did we factor?" },
+        { role: "assistant", content: "To find the roots cleanly." },
+      ],
+      message: "Can you check step 2?",
+    });
+    const followUpText = await readStreamToString(okFollowUp.stream);
+    expect(followUpText.length).toBeGreaterThan(10);
+
+    await expect(
+      prepareFollowUpStream({
+        question: q,
+        history: [
+          { role: "user", content: "Q1" },
+          { role: "assistant", content: "A1" },
+          { role: "user", content: "Q2" },
+          { role: "assistant", content: "A2" },
+          { role: "user", content: "Q3" },
+          { role: "assistant", content: "A3" },
+        ],
+        message: "Fourth question should be blocked",
+      })
+    ).rejects.toMatchObject({ status: 400, code: "FOLLOWUP_LIMIT_REACHED" });
   });
 });

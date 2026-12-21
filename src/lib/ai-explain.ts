@@ -105,13 +105,23 @@ export interface AiProviderConfig {
   baseUrl: string | null;
 }
 
+export function isStemReasoningSubject(subject: string): boolean {
+  const s = subject.trim().toLowerCase();
+  return s.includes("math") || s.includes("physic") || s.includes("chem");
+}
+
 /**
  * Builds the ordered list of configured live AI providers for automatic failover:
  * Custom (AI_API_KEY+AI_API_BASE_URL) -> Gemini -> Groq -> OpenRouter -> OpenAI.
+ * For STEM subjects (Maths, Physics, Chemistry), prioritizes stronger reasoning
+ * models first with fast fallbacks right behind them in the chain.
  * API keys are NEVER exposed to the browser.
  */
-export function resolveAiProviderChain(): AiProviderConfig[] {
+export function resolveAiProviderChain(options?: {
+  preferStrongerModel?: boolean;
+}): AiProviderConfig[] {
   const chain: AiProviderConfig[] = [];
+  const preferStrong = Boolean(options?.preferStrongerModel);
   const envModel = process.env.AI_MODEL?.trim() || "";
   const customKey = process.env.AI_API_KEY?.trim() || "";
   const customBaseUrl = process.env.AI_API_BASE_URL?.trim() || "";
@@ -123,7 +133,7 @@ export function resolveAiProviderChain(): AiProviderConfig[] {
   if (customKey && customBaseUrl) {
     chain.push({
       apiKey: customKey,
-      model: envModel || "gpt-4o-mini",
+      model: envModel || (preferStrong ? "gpt-4o" : "gpt-4o-mini"),
       provider: "openai",
       baseUrl: customBaseUrl,
     });
@@ -135,14 +145,25 @@ export function resolveAiProviderChain(): AiProviderConfig[] {
       ? customKey
       : "");
   if (resolvedGeminiKey) {
-    const geminiModel =
+    const geminiFlashModel =
       process.env.GEMINI_MODEL?.trim() ||
       (envModel.toLowerCase().startsWith("gemini")
         ? envModel
         : "gemini-2.5-flash");
+    const geminiStrongModel =
+      process.env.GEMINI_STEM_MODEL?.trim() || "gemini-2.5-pro";
+
+    if (preferStrong && geminiStrongModel !== geminiFlashModel) {
+      chain.push({
+        apiKey: resolvedGeminiKey,
+        model: geminiStrongModel,
+        provider: "gemini",
+        baseUrl: null,
+      });
+    }
     chain.push({
       apiKey: resolvedGeminiKey,
-      model: geminiModel,
+      model: geminiFlashModel,
       provider: "gemini",
       baseUrl: null,
     });
@@ -151,7 +172,10 @@ export function resolveAiProviderChain(): AiProviderConfig[] {
   if (groqKey) {
     chain.push({
       apiKey: groqKey,
-      model: process.env.GROQ_MODEL?.trim() || "llama-3.3-70b-versatile",
+      model:
+        (preferStrong ? process.env.GROQ_STEM_MODEL?.trim() : "") ||
+        process.env.GROQ_MODEL?.trim() ||
+        "llama-3.3-70b-versatile",
       provider: "openai",
       baseUrl: "https://api.groq.com/openai/v1",
     });
@@ -161,6 +185,7 @@ export function resolveAiProviderChain(): AiProviderConfig[] {
     chain.push({
       apiKey: openRouterKey,
       model:
+        (preferStrong ? process.env.OPENROUTER_STEM_MODEL?.trim() : "") ||
         process.env.OPENROUTER_MODEL?.trim() ||
         "meta-llama/llama-3.3-70b-instruct:free",
       provider: "openai",
@@ -174,14 +199,25 @@ export function resolveAiProviderChain(): AiProviderConfig[] {
       ? customKey
       : "");
   if (resolvedOpenAiKey) {
-    const openAiModel =
+    const openAiBaseModel =
       process.env.OPENAI_MODEL?.trim() ||
       (envModel && !envModel.toLowerCase().startsWith("gemini")
         ? envModel
         : "gpt-4o-mini");
+    const openAiStrongModel =
+      process.env.OPENAI_STEM_MODEL?.trim() || "gpt-4o";
+
+    if (preferStrong && openAiStrongModel !== openAiBaseModel) {
+      chain.push({
+        apiKey: resolvedOpenAiKey,
+        model: openAiStrongModel,
+        provider: "openai",
+        baseUrl: "https://api.openai.com/v1",
+      });
+    }
     chain.push({
       apiKey: resolvedOpenAiKey,
-      model: openAiModel,
+      model: openAiBaseModel,
       provider: "openai",
       baseUrl: "https://api.openai.com/v1",
     });
@@ -590,17 +626,32 @@ export function parseAiFlagReason(rawText: string): string | null {
   return match ? match[1].trim() : null;
 }
 
+export type AiExplainMode = "standard" | "simplify";
+
 function buildExplainPrompts(
   question: ServerGradedQuestion,
-  selectedOption?: OptionKey | null
+  selectedOption?: OptionKey | null,
+  mode: AiExplainMode = "standard"
 ): {
   system: string;
   user: string;
 } {
+  const simplifyDirective =
+    mode === "simplify"
+      ? [
+          "",
+          "SIMPLIFY MODE:",
+          "Re-explain for a weaker student using an everyday example.",
+          "Break every arithmetic or algebra step into tiny, gentle steps with simple Nigerian everyday analogies where helpful.",
+        ]
+      : [];
+
   const system = [
     "You are an experienced JAMB UTME Mathematics tutor helping a Nigerian secondary-school student.",
-    "Solve the exact question clearly, simply, and accurately. Never skip key steps, never invent missing data, and double-check all calculations.",
+    "Solve the exact question clearly, simply, and accurately. Never skip key steps and never invent missing data.",
+    "Verify every numeric answer by recomputing each arithmetic step independently before writing the Final Answer.",
     "If you are confident the official answer is wrong or the question is flawed, reply ONLY with: FLAG: <one-line reason>.",
+    ...simplifyDirective,
     "",
     "Use this exact structure (no greetings or filler):",
     "",
@@ -646,6 +697,11 @@ function buildExplainPrompts(
   );
   parts.push(`Official answer: ${question.correctOption} — ${officialText}`);
   parts.push(`Student chose: ${candidateLine}`);
+  if (mode === "simplify") {
+    parts.push(
+      "Student request: Re-explain for a weaker student using an everyday example."
+    );
+  }
 
   return { system, user: parts.join("\n\n") };
 }
@@ -696,7 +752,7 @@ async function* streamOpenAiCompatible(
     body: JSON.stringify({
       model: config.model,
       stream: true,
-      temperature: 0.2,
+      temperature: 0.1,
       messages: [
         { role: "system", content: system },
         { role: "user", content: user },
@@ -759,7 +815,7 @@ async function* streamGemini(
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: system }] },
       contents: [{ role: "user", parts: [{ text: user }] }],
-      generationConfig: { temperature: 0.2 },
+      generationConfig: { temperature: 0.1 },
     }),
     signal,
   });
@@ -834,7 +890,8 @@ export type AiStreamGeneratorFn = (
   question: ServerGradedQuestion,
   config: AiProviderConfig,
   signal?: AbortSignal,
-  selectedOption?: OptionKey | null
+  selectedOption?: OptionKey | null,
+  mode?: AiExplainMode
 ) => AsyncGenerator<string>;
 
 async function* streamFromProviderChain(
@@ -881,7 +938,8 @@ export async function* defaultProviderStream(
   question: ServerGradedQuestion,
   config: AiProviderConfig,
   signal?: AbortSignal,
-  selectedOption?: OptionKey | null
+  selectedOption?: OptionKey | null,
+  mode: AiExplainMode = "standard"
 ): AsyncGenerator<string> {
   if (config.provider === "local-preview") {
     if (process.env.NODE_ENV === "production") {
@@ -895,9 +953,11 @@ export async function* defaultProviderStream(
     return;
   }
 
-  const chain = resolveAiProviderChain();
+  const chain = resolveAiProviderChain({
+    preferStrongerModel: isStemReasoningSubject(question.subject),
+  });
   const providers = chain.length > 0 ? chain : [config];
-  const { system, user } = buildExplainPrompts(question, selectedOption);
+  const { system, user } = buildExplainPrompts(question, selectedOption, mode);
 
   try {
     yield* streamFromProviderChain(providers, system, user, signal);
@@ -925,6 +985,7 @@ export async function prepareAiExplanationStream(input: {
   question: ServerGradedQuestion;
   userId?: string | null;
   selectedOption?: OptionKey | null;
+  mode?: AiExplainMode;
   signal?: AbortSignal;
   providerStreamFn?: AiStreamGeneratorFn;
 }): Promise<{
@@ -933,7 +994,10 @@ export async function prepareAiExplanationStream(input: {
   disagreesWithStored: boolean | null;
   stream: ReadableStream<Uint8Array>;
 }> {
-  const config = resolveAiConfig();
+  const preferStrong = isStemReasoningSubject(input.question.subject);
+  const chain = resolveAiProviderChain({ preferStrongerModel: preferStrong });
+  const config = chain.length > 0 ? chain[0] : resolveAiConfig();
+  const mode: AiExplainMode = input.mode === "simplify" ? "simplify" : "standard";
   const normalizedSelected =
     input.selectedOption && OPTION_KEYS.includes(input.selectedOption)
       ? input.selectedOption
@@ -943,7 +1007,8 @@ export async function prepareAiExplanationStream(input: {
     normalizedSelected && normalizedSelected !== input.question.correctOption
       ? `:sel-${normalizedSelected}`
       : "";
-  const cacheModelKey = `${config.model}:v4${userScope}${selScope}`;
+  const modeScope = mode === "simplify" ? ":simplify" : "";
+  const cacheModelKey = `${config.model}:v4${userScope}${selScope}${modeScope}`;
 
   const cached = await getCachedExplanation(
     input.question.sourceHash,
@@ -1008,7 +1073,8 @@ export async function prepareAiExplanationStream(input: {
     input.question,
     config,
     input.signal,
-    normalizedSelected
+    normalizedSelected,
+    mode
   );
 
   // Prime the first chunk BEFORE returning HTTP 200 so upstream provider failures
@@ -1338,4 +1404,174 @@ export async function prepareTopicLessonStream(input: {
     missedCount: missed.length,
     stream,
   };
+}
+
+export const MAX_FOLLOWUP_MESSAGES = 3;
+
+export interface FollowUpMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+function buildFollowUpPrompts(input: {
+  question: ServerGradedQuestion;
+  selectedOption?: OptionKey | null;
+  previousExplanation?: string;
+  history: FollowUpMessage[];
+  message: string;
+}): { system: string; user: string } {
+  const system = [
+    "You are a JAMB UTME Mathematics tutor answering a student's follow-up question about ONE specific past question.",
+    "Stay strictly focused on this exact question and the math concepts needed to solve it. If the student asks about an unrelated topic, politely redirect them back to this question.",
+    "Verify any numeric calculation by recomputing it independently.",
+    "Use simple English, short steps, and LaTeX math ($...$ inline, $$...$$ display).",
+    "Keep your reply concise (under 180 words unless working requires more) with no filler.",
+  ].join("\n");
+
+  const q = input.question;
+  const officialText = q.options[q.correctOption];
+  const candidateLine =
+    input.selectedOption && OPTION_KEYS.includes(input.selectedOption)
+      ? `${input.selectedOption} — ${q.options[input.selectedOption]}`
+      : "none";
+
+  const blocks: string[] = [
+    `Subject: ${q.subject} | Topic: ${q.topic?.trim() || "General"} | Year: ${q.year}`,
+    `Question: ${q.prompt}`,
+    `Options:\nA. ${q.options.A}\nB. ${q.options.B}\nC. ${q.options.C}\nD. ${q.options.D}`,
+    `Official answer: ${q.correctOption} — ${officialText}`,
+    `Student chose: ${candidateLine}`,
+  ];
+
+  if (input.previousExplanation?.trim()) {
+    blocks.push(
+      `Previous explanation shown to student:\n${input.previousExplanation.trim().slice(0, 2000)}`
+    );
+  }
+
+  if (input.history.length > 0) {
+    const transcript = input.history
+      .map(
+        (m) =>
+          `${m.role === "user" ? "Student" : "Tutor"}: ${m.content.trim().slice(0, 800)}`
+      )
+      .join("\n");
+    blocks.push(`Follow-up conversation so far:\n${transcript}`);
+  }
+
+  blocks.push(`Student's new follow-up question: ${input.message.trim()}`);
+
+  return { system, user: blocks.join("\n\n") };
+}
+
+/**
+ * Streams a single-question follow-up reply, strictly capped at MAX_FOLLOWUP_MESSAGES (3) user turns.
+ */
+export async function prepareFollowUpStream(input: {
+  question: ServerGradedQuestion;
+  selectedOption?: OptionKey | null;
+  previousExplanation?: string;
+  history: FollowUpMessage[];
+  message: string;
+  signal?: AbortSignal;
+}): Promise<{
+  model: string;
+  stream: ReadableStream<Uint8Array>;
+}> {
+  const trimmedMessage = input.message.trim();
+  if (!trimmedMessage) {
+    throw new AiExplainError(
+      "Please type a follow-up question.",
+      400,
+      "EMPTY_MESSAGE"
+    );
+  }
+  if (trimmedMessage.length > 500) {
+    throw new AiExplainError(
+      "Follow-up question is too long (max 500 characters).",
+      400,
+      "MESSAGE_TOO_LONG"
+    );
+  }
+
+  const sanitizedHistory = input.history
+    .filter(
+      (m): m is FollowUpMessage =>
+        (m.role === "user" || m.role === "assistant") &&
+        typeof m.content === "string" &&
+        m.content.trim().length > 0
+    )
+    .slice(0, MAX_FOLLOWUP_MESSAGES * 2);
+
+  const priorUserTurns = sanitizedHistory.filter((m) => m.role === "user").length;
+  if (priorUserTurns >= MAX_FOLLOWUP_MESSAGES) {
+    throw new AiExplainError(
+      `Follow-up chat is limited to ${MAX_FOLLOWUP_MESSAGES} messages for this question.`,
+      400,
+      "FOLLOWUP_LIMIT_REACHED"
+    );
+  }
+
+  const preferStrong = isStemReasoningSubject(input.question.subject);
+  const chain = resolveAiProviderChain({ preferStrongerModel: preferStrong });
+  const config = chain.length > 0 ? chain[0] : resolveAiConfig();
+  const encoder = new TextEncoder();
+
+  if (config.provider === "local-preview") {
+    if (process.env.NODE_ENV === "production") {
+      throw new AiExplainError(
+        "Live AI follow-up chat is not configured on this server.",
+        503,
+        "AI_NOT_CONFIGURED"
+      );
+    }
+    const localReply = `For this ${input.question.subject} (${input.question.year}) question, remember the verified answer is Option ${input.question.correctOption} (${input.question.options[input.question.correctOption]}). Focus on checking each substitution step carefully.`;
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(encoder.encode(localReply));
+        controller.close();
+      },
+    });
+    return { model: config.model, stream };
+  }
+
+  const { system, user } = buildFollowUpPrompts({
+    question: input.question,
+    selectedOption: input.selectedOption,
+    previousExplanation: input.previousExplanation,
+    history: sanitizedHistory,
+    message: trimmedMessage,
+  });
+
+  const providers = chain.length > 0 ? chain : [config];
+  const iterator = streamFromProviderChain(
+    providers,
+    system,
+    user,
+    input.signal
+  );
+
+  // Prime the first chunk before returning HTTP 200 so upstream failures return clean 502 JSON
+  const firstChunk = await iterator.next();
+
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      try {
+        if (!firstChunk.done && firstChunk.value) {
+          controller.enqueue(encoder.encode(firstChunk.value));
+        }
+        if (!firstChunk.done) {
+          for await (const chunk of iterator) {
+            controller.enqueue(encoder.encode(chunk));
+          }
+        }
+        controller.close();
+      } catch (err) {
+        console.error("[ai-explain-followup] stream error:", err);
+        controller.error(err);
+      }
+    },
+  });
+
+  return { model: config.model, stream };
 }
