@@ -105,6 +105,14 @@ const UserSchema = new Schema(
       type: Boolean,
       default: false,
     },
+    emailUpdatesConsent: {
+      type: Boolean,
+      default: false,
+    },
+    emailUpdatesPromptedAt: {
+      type: Date,
+      default: null,
+    },
     bookmarkedQuestionIds: {
       type: [String],
       default: [],

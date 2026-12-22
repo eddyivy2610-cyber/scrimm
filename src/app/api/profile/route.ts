@@ -24,6 +24,8 @@ export async function PATCH(request: Request) {
       subjectCombination?: string[];
       targetScore?: number | null;
       leaderboardOptOut?: boolean;
+      emailUpdatesConsent?: boolean;
+      emailUpdatesPrompted?: boolean;
     };
 
     const updates: Parameters<typeof updateUserProfile>[1] = {};
@@ -92,6 +94,13 @@ export async function PATCH(request: Request) {
 
     if (typeof body.leaderboardOptOut === "boolean") {
       updates.leaderboardOptOut = body.leaderboardOptOut;
+    }
+
+    if (typeof body.emailUpdatesConsent === "boolean") {
+      updates.emailUpdatesConsent = body.emailUpdatesConsent;
+      updates.emailUpdatesPromptedAt = new Date();
+    } else if (body.emailUpdatesPrompted === true) {
+      updates.emailUpdatesPromptedAt = new Date();
     }
 
     const updated = await updateUserProfile(auth.user.id, updates);

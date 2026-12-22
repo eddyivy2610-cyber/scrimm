@@ -99,16 +99,8 @@ export function HomeDashboard({
     subjects[0] ?? "English"
   );
   const [selectedQuestionIndex, setSelectedQuestionIndex] = useState<number>(0);
-  const [heroSlide, setHeroSlide] = useState<0 | 1>(0);
-  const [heroPaused, setHeroPaused] = useState(false);
-
-  useEffect(() => {
-    if (section !== "home" || heroPaused) return;
-    const id = window.setInterval(() => {
-      setHeroSlide((prev) => (prev === 0 ? 1 : 0));
-    }, 6000);
-    return () => window.clearInterval(id);
-  }, [section, heroPaused]);
+  const [emailConsentSaving, setEmailConsentSaving] = useState(false);
+  const [emailConsentDismissed, setEmailConsentDismissed] = useState(false);
   const [examSubjects, setExamSubjects] = useState<string[]>(subjects);
   const [examFieldLabel, setExamFieldLabel] = useState<string | undefined>(
     undefined
@@ -1113,222 +1105,6 @@ export function HomeDashboard({
                   </section>
                 )}
 
-                {/* Hero Banner Carousel (Compact Fixed Height + Smooth Crossfade) */}
-                <section
-                  onMouseEnter={() => setHeroPaused(true)}
-                  onMouseLeave={() => setHeroPaused(false)}
-                  className="relative overflow-hidden rounded-2xl shadow-xs border border-[#bfdbfe]/80 h-[168px] sm:h-[176px]"
-                >
-                  {/* Slide 1: Practice / Mock */}
-                  <div
-                    aria-hidden={heroSlide !== 0}
-                    className={`absolute inset-0 px-5 sm:px-8 py-5 flex items-center transition-all duration-700 ease-out ${
-                      heroSlide === 0
-                        ? "opacity-100 translate-x-0 pointer-events-auto"
-                        : "opacity-0 -translate-x-4 pointer-events-none"
-                    }`}
-                    style={{
-                      background:
-                        "linear-gradient(115deg, #f0f7ff 0%, #dbeafe 58%, #bfdbfe 100%)",
-                    }}
-                  >
-                    <div className="relative z-10 max-w-md space-y-2 pb-3">
-                      <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-gray-900 leading-snug">
-                        {user
-                          ? `Hello ${getFirstName(user.fullName, user.displayName)}, ready for your next challenge?`
-                          : "Welcome to Scrimm Educational"}
-                      </h1>
-                      <p className="text-xs sm:text-sm text-gray-700">
-                        Let&apos;s get you ready for your next exam.
-                      </p>
-                      <div className="pt-0.5">
-                        <button
-                          type="button"
-                          onClick={openMockSetup}
-                          className="inline-flex items-center gap-1.5 bg-[#2563eb] hover:bg-[#1d4ed8] transition-colors text-white font-bold text-xs px-5 py-2 rounded-full shadow-xs cursor-pointer"
-                        >
-                          <span>Start a Practice Test</span>
-                          <span aria-hidden="true">›</span>
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Checklist & Pencil Illustration */}
-                    <div className="hidden md:block absolute right-7 lg:right-12 top-1/2 -translate-y-1/2 pointer-events-none">
-                      <svg
-                        viewBox="0 0 240 165"
-                        className="w-44 h-28"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M28 56 L12 44 M24 72 L6 72 M32 88 L16 100"
-                          stroke="#3b82f6"
-                          strokeWidth="4.5"
-                          strokeLinecap="round"
-                        />
-                        <g transform="rotate(8 135 82)">
-                          <rect
-                            x="68"
-                            y="14"
-                            width="124"
-                            height="140"
-                            rx="12"
-                            fill="#ffffff"
-                            opacity="0.96"
-                          />
-                          {[36, 70, 104].map((y, idx) => (
-                            <g key={y}>
-                              <rect
-                                x="84"
-                                y={y}
-                                width="20"
-                                height="20"
-                                rx="4"
-                                fill="#dbeafe"
-                              />
-                              <path
-                                d={`M89 ${y + 10} l4 4 l7 -8`}
-                                fill="none"
-                                stroke="#1d4ed8"
-                                strokeWidth="2.8"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              />
-                              <rect
-                                x="114"
-                                y={y + 6}
-                                width={idx === 1 ? 58 : 64}
-                                height="7"
-                                rx="3.5"
-                                fill="#e5e7eb"
-                              />
-                            </g>
-                          ))}
-                        </g>
-                        <g transform="rotate(-44 190 95)">
-                          <rect
-                            x="145"
-                            y="84"
-                            width="74"
-                            height="15"
-                            rx="3"
-                            fill="#2563eb"
-                          />
-                          <rect
-                            x="212"
-                            y="84"
-                            width="14"
-                            height="15"
-                            rx="2"
-                            fill="#1e293b"
-                          />
-                          <polygon points="145,84 130,91.5 145,99" fill="#bfdbfe" />
-                          <polygon points="135,89 130,91.5 135,94" fill="#1e293b" />
-                        </g>
-                      </svg>
-                    </div>
-                  </div>
-
-                  {/* Slide 2: Live Competitions */}
-                  <div
-                    aria-hidden={heroSlide !== 1}
-                    className={`absolute inset-0 px-5 sm:px-8 py-5 flex items-center transition-all duration-700 ease-out ${
-                      heroSlide === 1
-                        ? "opacity-100 translate-x-0 pointer-events-auto"
-                        : "opacity-0 translate-x-4 pointer-events-none"
-                    }`}
-                    style={{
-                      background:
-                        "linear-gradient(115deg, #eef2ff 0%, #dbeafe 55%, #c7d2fe 100%)",
-                    }}
-                  >
-                    <div className="relative z-10 max-w-md space-y-1.5 pb-3">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/85 border border-[#bfdbfe] text-[#1d4ed8] text-[10px] font-extrabold tracking-wide uppercase">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        Live Competitions
-                      </span>
-                      <h2 className="text-lg sm:text-xl font-extrabold tracking-tight text-gray-900 leading-snug">
-                        Challenge other candidates for the best scores
-                      </h2>
-                      <p className="text-xs sm:text-sm text-gray-700 line-clamp-1">
-                        Join timed live sittings and climb overall &amp; subject leaderboards.
-                      </p>
-                      <div className="pt-0.5">
-                        <button
-                          type="button"
-                          onClick={() => setSection("leaderboard")}
-                          className="inline-flex items-center gap-1.5 bg-[#1d4ed8] hover:bg-[#1e40af] transition-colors text-white font-bold text-xs px-5 py-2 rounded-full shadow-xs cursor-pointer"
-                        >
-                          <span>Explore Live Competitions</span>
-                          <span aria-hidden="true">›</span>
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Trophy & Podium Illustration */}
-                    <div className="hidden md:block absolute right-7 lg:right-12 top-1/2 -translate-y-1/2 pointer-events-none">
-                      <svg
-                        viewBox="0 0 240 165"
-                        className="w-44 h-28"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M36 46 L22 36 M32 68 L14 68 M206 42 L220 32"
-                          stroke="#4f46e5"
-                          strokeWidth="4"
-                          strokeLinecap="round"
-                          opacity="0.7"
-                        />
-                        <rect x="44" y="106" width="44" height="44" rx="8" fill="#ffffff" opacity="0.9" />
-                        <rect x="96" y="88" width="48" height="62" rx="8" fill="#ffffff" />
-                        <rect x="152" y="114" width="44" height="36" rx="8" fill="#ffffff" opacity="0.85" />
-                        <text x="66" y="133" textAnchor="middle" fill="#64748b" fontSize="14" fontWeight="800">2</text>
-                        <text x="120" y="122" textAnchor="middle" fill="#1d4ed8" fontSize="16" fontWeight="900">1</text>
-                        <text x="174" y="137" textAnchor="middle" fill="#64748b" fontSize="14" fontWeight="800">3</text>
-                        <path
-                          d="M100 32 h40 v20 a20 20 0 0 1 -40 0 Z"
-                          fill="#2563eb"
-                        />
-                        <path
-                          d="M100 38 h-10 v8 a10 10 0 0 0 10 10 M140 38 h10 v8 a10 10 0 0 1 -10 10"
-                          fill="none"
-                          stroke="#1d4ed8"
-                          strokeWidth="4"
-                          strokeLinecap="round"
-                        />
-                        <rect x="116" y="70" width="8" height="12" rx="2" fill="#1d4ed8" />
-                        <rect x="104" y="80" width="32" height="7" rx="3.5" fill="#1e293b" />
-                      </svg>
-                    </div>
-                  </div>
-
-                  {/* Subtle Indicator Dots */}
-                  <div
-                    className="absolute bottom-3 left-5 sm:left-8 z-20 flex items-center gap-1.5"
-                    role="tablist"
-                    aria-label="Featured banners"
-                  >
-                    {[
-                      { idx: 0 as const, label: "Practice Mock Exam" },
-                      { idx: 1 as const, label: "Live Competitions" },
-                    ].map((dot) => (
-                      <button
-                        key={dot.idx}
-                        type="button"
-                        role="tab"
-                        aria-selected={heroSlide === dot.idx}
-                        aria-label={dot.label}
-                        onClick={() => setHeroSlide(dot.idx)}
-                        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                          heroSlide === dot.idx
-                            ? "w-6 bg-[#2563eb]"
-                            : "w-1.5 bg-[#2563eb]/30 hover:bg-[#2563eb]/55"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </section>
-
                 {/* JAMB UTME Hub */}
                 <section className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1931,6 +1707,110 @@ export function HomeDashboard({
         onClose={() => setSetupModalOpen(false)}
         onStart={(sel) => void handleStartConfiguredMock(sel)}
       />
+      {user &&
+        user.role !== "admin" &&
+        !user.emailUpdatesPromptedAt &&
+        !emailConsentDismissed && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="email-updates-consent-title"
+          >
+            <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-gray-200 space-y-4">
+              <div className="w-11 h-11 rounded-2xl bg-[#eff6ff] border border-[#bfdbfe] text-[#2563eb] flex items-center justify-center">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  className="w-5 h-5"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                  <path d="m4 7 8 6 8-6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </div>
+              <div className="space-y-1.5">
+                <h2
+                  id="email-updates-consent-title"
+                  className="text-lg font-extrabold text-gray-900"
+                >
+                  Hi {getFirstName(user.fullName, user.displayName)}, get email
+                  updates for new subjects?
+                </h2>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  Would you like us to email{" "}
+                  <span className="font-semibold text-gray-800">
+                    {user.email}
+                  </span>{" "}
+                  whenever a new subject, past-question pack, or study material
+                  is added to Scrimm Educational? You can change this anytime in
+                  Settings.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row sm:justify-end gap-2.5 pt-1">
+                <button
+                  type="button"
+                  disabled={emailConsentSaving}
+                  onClick={async () => {
+                    setEmailConsentSaving(true);
+                    try {
+                      const res = await fetch("/api/profile", {
+                        method: "PATCH",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ emailUpdatesConsent: false }),
+                      });
+                      const data = (await res.json().catch(() => ({}))) as {
+                        user?: PublicUser;
+                      };
+                      if (res.ok && data.user) {
+                        setUser(data.user);
+                      } else {
+                        setEmailConsentDismissed(true);
+                      }
+                    } catch {
+                      setEmailConsentDismissed(true);
+                    } finally {
+                      setEmailConsentSaving(false);
+                    }
+                  }}
+                  className="px-4 py-2.5 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs sm:text-sm font-semibold text-gray-700 cursor-pointer disabled:opacity-50"
+                >
+                  No thanks
+                </button>
+                <button
+                  type="button"
+                  disabled={emailConsentSaving}
+                  onClick={async () => {
+                    setEmailConsentSaving(true);
+                    try {
+                      const res = await fetch("/api/profile", {
+                        method: "PATCH",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ emailUpdatesConsent: true }),
+                      });
+                      const data = (await res.json().catch(() => ({}))) as {
+                        user?: PublicUser;
+                      };
+                      if (res.ok && data.user) {
+                        setUser(data.user);
+                      } else {
+                        setEmailConsentDismissed(true);
+                      }
+                    } catch {
+                      setEmailConsentDismissed(true);
+                    } finally {
+                      setEmailConsentSaving(false);
+                    }
+                  }}
+                  className="px-5 py-2.5 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-bold shadow-xs cursor-pointer disabled:opacity-50"
+                >
+                  {emailConsentSaving ? "Saving..." : "Yes, notify me by email"}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       {authPromptModal}
     </div>
   );

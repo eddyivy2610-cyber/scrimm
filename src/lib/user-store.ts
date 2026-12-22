@@ -35,6 +35,8 @@ export interface PublicUser {
   subjectCombination: string[];
   targetScore: number | null;
   leaderboardOptOut: boolean;
+  emailUpdatesConsent: boolean;
+  emailUpdatesPromptedAt: string | null;
   bookmarkedQuestionIds: string[];
   createdAt: string;
 }
@@ -121,6 +123,8 @@ function sanitizeDevUser(u: StoredDevUser): PublicUser {
     subjectCombination: u.subjectCombination,
     targetScore: u.targetScore,
     leaderboardOptOut: u.leaderboardOptOut,
+    emailUpdatesConsent: Boolean(u.emailUpdatesConsent),
+    emailUpdatesPromptedAt: u.emailUpdatesPromptedAt ?? null,
     bookmarkedQuestionIds: u.bookmarkedQuestionIds,
     createdAt: u.createdAt,
   };
@@ -141,6 +145,8 @@ function sanitizeMongoUser(doc: {
   subjectCombination?: string[];
   targetScore?: number | null;
   leaderboardOptOut?: boolean;
+  emailUpdatesConsent?: boolean;
+  emailUpdatesPromptedAt?: Date | string | null;
   bookmarkedQuestionIds?: string[];
   createdAt?: Date;
 }): PublicUser {
@@ -169,6 +175,10 @@ function sanitizeMongoUser(doc: {
       : [],
     targetScore: typeof doc.targetScore === "number" ? doc.targetScore : null,
     leaderboardOptOut: Boolean(doc.leaderboardOptOut),
+    emailUpdatesConsent: Boolean(doc.emailUpdatesConsent),
+    emailUpdatesPromptedAt: doc.emailUpdatesPromptedAt
+      ? new Date(doc.emailUpdatesPromptedAt).toISOString()
+      : null,
     bookmarkedQuestionIds: Array.isArray(doc.bookmarkedQuestionIds)
       ? doc.bookmarkedQuestionIds
       : [],
@@ -224,6 +234,8 @@ export async function createUserAccount(input: {
     subjectCombination: [],
     targetScore: null,
     leaderboardOptOut: false,
+    emailUpdatesConsent: false,
+    emailUpdatesPromptedAt: null,
     bookmarkedQuestionIds: [],
     createdAt: now.toISOString(),
     passwordHash,
@@ -293,6 +305,8 @@ export async function promoteOrCreateAdminAccount(input: {
     subjectCombination: [],
     targetScore: null,
     leaderboardOptOut: true,
+    emailUpdatesConsent: false,
+    emailUpdatesPromptedAt: now.toISOString(),
     bookmarkedQuestionIds: [],
     createdAt: now.toISOString(),
     passwordHash: hashPassword(input.password),
@@ -492,6 +506,8 @@ export async function updateUserProfile(
     subjectCombination?: string[];
     targetScore?: number | null;
     leaderboardOptOut?: boolean;
+    emailUpdatesConsent?: boolean;
+    emailUpdatesPromptedAt?: Date | string | null;
   }
 ): Promise<PublicUser | null> {
   ensureDevFallbackAllowed();
@@ -509,9 +525,17 @@ export async function updateUserProfile(
   const users = readDevUsers();
   const idx = users.findIndex((u) => u.id === userId);
   if (idx < 0) return null;
+  const { emailUpdatesPromptedAt, ...restUpdates } = updates;
   users[idx] = {
     ...users[idx],
-    ...updates,
+    ...restUpdates,
+    ...(emailUpdatesPromptedAt !== undefined
+      ? {
+          emailUpdatesPromptedAt: emailUpdatesPromptedAt
+            ? new Date(emailUpdatesPromptedAt).toISOString()
+            : null,
+        }
+      : {}),
   };
   writeDevUsers(users);
   return sanitizeDevUser(users[idx]);
@@ -902,6 +926,8 @@ export async function findOrCreateGoogleUser(input: {
     subjectCombination: [],
     targetScore: null,
     leaderboardOptOut: false,
+    emailUpdatesConsent: false,
+    emailUpdatesPromptedAt: null,
     bookmarkedQuestionIds: [],
     createdAt: now.toISOString(),
     passwordHash: hashPassword(crypto.randomBytes(32).toString("hex")),

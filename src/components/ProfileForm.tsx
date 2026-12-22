@@ -44,6 +44,9 @@ export function ProfileForm({
   const [leaderboardOptOut, setLeaderboardOptOut] = useState<boolean>(
     Boolean(user.leaderboardOptOut)
   );
+  const [emailUpdatesConsent, setEmailUpdatesConsent] = useState<boolean>(
+    Boolean(user.emailUpdatesConsent)
+  );
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
@@ -165,6 +168,7 @@ export function ProfileForm({
           subjectCombination: combination,
           targetScore: parsedScore,
           leaderboardOptOut,
+          emailUpdatesConsent,
         }),
       });
       const data = (await res.json()) as { user?: PublicUser; error?: string };
@@ -375,6 +379,25 @@ export function ProfileForm({
           <p className="text-[11px] text-gray-500">
             Your scores remain private in My Results and will not be displayed
             publicly.
+          </p>
+        </div>
+      </label>
+
+      {/* Email updates consent */}
+      <label className="flex items-start gap-3 p-3.5 rounded-xl border border-gray-200 bg-gray-50/60 cursor-pointer">
+        <input
+          type="checkbox"
+          checked={emailUpdatesConsent}
+          onChange={(e) => setEmailUpdatesConsent(e.target.checked)}
+          className="mt-0.5 w-4 h-4 accent-[#2563eb] rounded cursor-pointer"
+        />
+        <div>
+          <div className="text-xs sm:text-sm font-semibold text-gray-900">
+            Email notifications for new subjects &amp; updates
+          </div>
+          <p className="text-[11px] text-gray-500">
+            Get a short email whenever a new subject, past-question pack, or
+            study material is added.
           </p>
         </div>
       </label>
