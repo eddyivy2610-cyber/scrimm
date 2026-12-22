@@ -8,7 +8,7 @@ interface MaterialsHubViewProps {
 }
 
 type ViewMode = "grid" | "list";
-type SortMode = "newest" | "name";
+type SortMode = "newest" | "oldest" | "subject" | "name";
 
 function PdfFileGlyph({ size = "lg" }: { size?: "sm" | "lg" }) {
   const dims = size === "lg" ? "w-10 h-12" : "w-7 h-8";
@@ -45,24 +45,46 @@ export default function MaterialsHubView({
 }: MaterialsHubViewProps) {
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [sortMode, setSortMode] = useState<SortMode>("newest");
+  const [subjectFilter, setSubjectFilter] = useState<string>("all");
   const [search, setSearch] = useState("");
+
+  const subjects = useMemo(
+    () => Array.from(new Set(STUDY_MATERIALS.map((m) => m.subject))).sort(),
+    [],
+  );
 
   const visibleItems = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const filtered = q
-      ? STUDY_MATERIALS.filter(
-          (item) =>
-            item.title.toLowerCase().includes(q) ||
-            item.subject.toLowerCase().includes(q),
-        )
-      : STUDY_MATERIALS;
+    const filtered = STUDY_MATERIALS.filter((item) => {
+      if (subjectFilter !== "all" && item.subject !== subjectFilter) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        item.title.toLowerCase().includes(q) ||
+        item.subject.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q) ||
+        String(item.year).includes(q)
+      );
+    });
 
     const sorted = [...filtered];
-    if (sortMode === "name") {
+    if (sortMode === "newest") {
+      sorted.sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
+    } else if (sortMode === "oldest") {
+      sorted.sort((a, b) => a.year - b.year || a.title.localeCompare(b.title));
+    } else if (sortMode === "subject") {
+      sorted.sort(
+        (a, b) =>
+          a.subject.localeCompare(b.subject) ||
+          b.year - a.year ||
+          a.title.localeCompare(b.title),
+      );
+    } else if (sortMode === "name") {
       sorted.sort((a, b) => a.title.localeCompare(b.title));
     }
     return sorted;
-  }, [search, sortMode]);
+  }, [search, sortMode, subjectFilter]);
 
   return (
     <div className="space-y-4 animate-fade-up">
@@ -83,7 +105,7 @@ export default function MaterialsHubView({
           </span>
         </div>
 
-        {/* Right Controls: Search + Sort + Grid/List Toggle */}
+        {/* Right Controls: Search + Subject + Sort + Grid/List Toggle */}
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="relative">
             <svg
@@ -101,9 +123,23 @@ export default function MaterialsHubView({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Find material..."
-              className="w-40 sm:w-52 pl-8 pr-3 py-1.5 rounded-lg border border-gray-200 bg-white focus:border-[#2563eb] focus:outline-none text-xs text-gray-900 placeholder:text-gray-400"
+              className="w-36 sm:w-48 pl-8 pr-3 py-1.5 rounded-lg border border-gray-200 bg-white focus:border-[#2563eb] focus:outline-none text-xs text-gray-900 placeholder:text-gray-400"
             />
           </div>
+
+          <select
+            aria-label="Filter by subject"
+            value={subjectFilter}
+            onChange={(e) => setSubjectFilter(e.target.value)}
+            className="px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs font-semibold text-gray-700 focus:border-[#2563eb] focus:outline-none cursor-pointer"
+          >
+            <option value="all">All Subjects</option>
+            {subjects.map((subject) => (
+              <option key={subject} value={subject}>
+                {subject}
+              </option>
+            ))}
+          </select>
 
           <label className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-600">
             <svg
@@ -122,6 +158,8 @@ export default function MaterialsHubView({
               className="bg-transparent text-xs font-semibold text-gray-900 focus:outline-none cursor-pointer pr-1"
             >
               <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="subject">Subject (A–Z)</option>
               <option value="name">Name (A–Z)</option>
             </select>
           </label>
@@ -187,14 +225,17 @@ export default function MaterialsHubView({
       {visibleItems.length === 0 ? (
         <div className="bg-white border border-gray-200/80 rounded-2xl py-12 text-center space-y-2">
           <p className="text-sm font-semibold text-gray-700">
-            No materials match &ldquo;{search}&rdquo;
+            No materials found
           </p>
           <button
             type="button"
-            onClick={() => setSearch("")}
+            onClick={() => {
+              setSearch("");
+              setSubjectFilter("all");
+            }}
             className="text-xs font-semibold text-[#2563eb] hover:underline cursor-pointer"
           >
-            Clear search
+            Reset filters
           </button>
         </div>
       ) : viewMode === "grid" ? (
@@ -227,7 +268,7 @@ export default function MaterialsHubView({
                     {item.title}
                   </a>
                   <p className="mt-0.5 text-xs text-gray-400 truncate">
-                    {item.subject} · {item.pages} pages · {item.fileSize}
+                    {item.subject} · {item.year} · {item.pages}p · {item.fileSize}
                   </p>
                 </div>
 
@@ -277,7 +318,8 @@ export default function MaterialsHubView({
                     {item.title}
                   </p>
                   <p className="text-xs text-gray-400 truncate">
-                    {item.subject} · {item.pages} pages · {item.fileSize}
+                    {item.subject} · {item.year} · {item.pages} pages ·{" "}
+                    {item.fileSize}
                   </p>
                 </div>
               </a>
