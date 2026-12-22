@@ -5,6 +5,7 @@ import { STUDY_MATERIALS } from "@/lib/study-materials";
 
 interface MaterialsHubViewProps {
   onBackHome: () => void;
+  onOpenNovel?: () => void;
 }
 
 type ViewMode = "grid" | "list";
@@ -42,6 +43,7 @@ function PdfFileGlyph({ size = "lg" }: { size?: "sm" | "lg" }) {
 
 export default function MaterialsHubView({
   onBackHome,
+  onOpenNovel,
 }: MaterialsHubViewProps) {
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [sortMode, setSortMode] = useState<SortMode>("newest");
@@ -221,6 +223,52 @@ export default function MaterialsHubView({
           </div>
         </div>
       </div>
+
+      {onOpenNovel && (
+        <div className="bg-white border border-gray-200/80 rounded-2xl px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-[#eff6ff] border border-[#bfdbfe] text-[#2563eb] flex items-center justify-center shrink-0">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                className="w-4 h-4"
+              >
+                <path
+                  d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-bold text-gray-900 truncate">
+                  Prescribed Reading: The Lekki Headmaster
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-[#eff6ff] border border-[#bfdbfe] text-[#1d4ed8] text-[10px] font-bold shrink-0">
+                  2027 Novel
+                </span>
+              </div>
+              <p className="text-xs text-gray-500 truncate">
+                Chapter-by-chapter study &amp; interactive CBT practice (240 questions)
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenNovel}
+            className="px-3.5 py-1.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+          >
+            Open Reading Hub →
+          </button>
+        </div>
+      )}
 
       {visibleItems.length === 0 ? (
         <div className="bg-white border border-gray-200/80 rounded-2xl py-12 text-center space-y-2">

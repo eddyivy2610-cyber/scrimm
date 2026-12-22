@@ -78,6 +78,42 @@ function getUserInitials(name: string): string {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
+type ExamCategoryId = "all" | "jamb_utme" | "general_cbt";
+
+interface ExamCategoryOption {
+  id: ExamCategoryId;
+  label: string;
+  description: string;
+  supported: boolean;
+}
+
+const SUPPORTED_EXAM_CATEGORIES: ExamCategoryOption[] = [
+  {
+    id: "all",
+    label: "All",
+    description: "Browse practice tests, timed CBTs, study materials, and live competitions.",
+    supported: true,
+  },
+  {
+    id: "jamb_utme",
+    label: "JAMB UTME",
+    description: "UTME subjects, 4-subject timed mocks, past questions, and prescribed reading.",
+    supported: true,
+  },
+  {
+    id: "general_cbt",
+    label: "General CBT",
+    description: "Flexible subject practice and timed computer-based tests across available topics.",
+    supported: true,
+  },
+];
+
+function formatAttemptExamType(att: GradedAttemptSummary): string {
+  if (att.mode === "ranked") return "Ranked Competition";
+  if (att.category === "full_mock") return "Timed CBT Mock";
+  return "Practice Test";
+}
+
 function getFirstName(fullName: string, fallback: string): string {
   const first = fullName.trim().split(/\s+/)[0];
   return first || fallback;
@@ -98,6 +134,8 @@ export function HomeDashboard({
   const [selectedSubject, setSelectedSubject] = useState<string>(
     subjects[0] ?? "English"
   );
+  const [selectedExamCategory, setSelectedExamCategory] =
+    useState<ExamCategoryId>("all");
   const [selectedQuestionIndex, setSelectedQuestionIndex] = useState<number>(0);
   const [emailConsentSaving, setEmailConsentSaving] = useState(false);
   const [emailConsentDismissed, setEmailConsentDismissed] = useState(false);
@@ -669,30 +707,6 @@ export function HomeDashboard({
       ),
     },
     {
-      id: "novel",
-      label: "2027 Novel",
-      badge: "2027",
-      icon: (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.9"
-          className="w-4 h-4"
-        >
-          <path
-            d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
-            strokeLinejoin="round"
-          />
-        </svg>
-      ),
-    },
-    {
       id: "leaderboard",
       label: "Leaderboard",
       icon: (
@@ -710,7 +724,7 @@ export function HomeDashboard({
     },
     {
       id: "materials",
-      label: "Materials",
+      label: "Study Materials",
       icon: (
         <svg
           viewBox="0 0 24 24"
@@ -1105,37 +1119,128 @@ export function HomeDashboard({
                   </section>
                 )}
 
-                {/* JAMB UTME Hub */}
+                {/* Compact Welcome Banner */}
+                <section className="rounded-2xl bg-gradient-to-r from-[#eff6ff] via-white to-[#f0f7ff] border border-[#bfdbfe]/80 px-5 sm:px-7 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
+                  <div className="space-y-1 max-w-2xl">
+                    {user && (
+                      <p className="text-xs font-semibold text-[#2563eb]">
+                        Welcome back, {getFirstName(user.fullName, user.displayName)}
+                      </p>
+                    )}
+                    <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-gray-900">
+                      Learn. Practise. Compete.
+                    </h1>
+                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                      Sharpen your readiness with practice tests, timed computer-based
+                      exams, downloadable study materials, and live competitive
+                      examinations.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={openMockSetup}
+                      className="inline-flex items-center gap-1.5 bg-[#2563eb] hover:bg-[#1d4ed8] transition-colors text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-xs cursor-pointer"
+                    >
+                      <span>Take a Test</span>
+                      <span aria-hidden="true">›</span>
+                    </button>
+                  </div>
+                </section>
+
+                {/* Explore & Prepare */}
                 <section className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <h2 className="text-base sm:text-lg font-extrabold text-gray-900">
-                        JAMB UTME Hub
-                      </h2>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#eff6ff] border border-[#bfdbfe] text-[#1d4ed8] text-[11px] font-bold">
-                        {subjects.length} Subjects
-                      </span>
+                  <div className="flex flex-col gap-3">
+                    <div className="flex flex-wrap items-end justify-between gap-3">
+                      <div>
+                        <h2 className="text-base sm:text-lg font-extrabold text-gray-900">
+                          Explore &amp; Prepare
+                        </h2>
+                        <p className="text-xs text-gray-500 mt-0.5">
+                          {
+                            SUPPORTED_EXAM_CATEGORIES.find(
+                              (cat) => cat.id === selectedExamCategory
+                            )?.description
+                          }
+                        </p>
+                      </div>
+
+                      {/* Examination Category Selector (only supported categories) */}
+                      <div
+                        className="inline-flex flex-wrap items-center gap-1.5 bg-white border border-gray-200/80 rounded-full p-1 shadow-2xs"
+                        role="tablist"
+                        aria-label="Examination categories"
+                      >
+                        {SUPPORTED_EXAM_CATEGORIES.filter((c) => c.supported).map(
+                          (cat) => {
+                            const active = selectedExamCategory === cat.id;
+                            return (
+                              <button
+                                key={cat.id}
+                                type="button"
+                                role="tab"
+                                aria-selected={active}
+                                onClick={() => setSelectedExamCategory(cat.id)}
+                                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                                  active
+                                    ? "bg-[#2563eb] text-white shadow-2xs"
+                                    : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+                                }`}
+                              >
+                                {cat.label}
+                              </button>
+                            );
+                          }
+                        )}
+                      </div>
                     </div>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {subjects.map((subj) => (
-                        <button
-                          key={subj}
-                          type="button"
-                          onClick={openMockSetup}
-                          className="px-3 py-1 rounded-full bg-white hover:bg-[#eff6ff] border border-gray-200 hover:border-[#93c5fd] text-xs font-semibold text-gray-700 hover:text-[#1d4ed8] transition-colors cursor-pointer"
-                        >
-                          {subj}
-                        </button>
-                      ))}
-                    </div>
+
+                    {/* Contextual Subject Chips (only shown when a specific exam category is chosen) */}
+                    {selectedExamCategory !== "all" && (
+                      <div className="rounded-2xl bg-white border border-gray-200/80 p-4 space-y-2.5 shadow-2xs">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-xs font-bold text-gray-700">
+                            {selectedExamCategory === "jamb_utme"
+                              ? `JAMB UTME Subjects (${subjects.length})`
+                              : `Available CBT Subjects (${subjects.length})`}
+                          </span>
+                          {selectedExamCategory === "jamb_utme" && (
+                            <button
+                              type="button"
+                              onClick={() => setSection("novel")}
+                              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eff6ff] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#1d4ed8] text-xs font-bold transition-colors cursor-pointer"
+                            >
+                              <span>2027 Prescribed Novel</span>
+                              <span aria-hidden="true">›</span>
+                            </button>
+                          )}
+                        </div>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {subjects.map((subj) => (
+                            <button
+                              key={subj}
+                              type="button"
+                              onClick={() =>
+                                selectedExamCategory === "jamb_utme"
+                                  ? openMockSetup()
+                                  : openQuestionsPreview(subj)
+                              }
+                              className="px-3 py-1 rounded-full bg-[#f8fafc] hover:bg-[#eff6ff] border border-gray-200 hover:border-[#93c5fd] text-xs font-semibold text-gray-700 hover:text-[#1d4ed8] transition-colors cursor-pointer"
+                            >
+                              {subj}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   {/* 4 Quick Action Cards */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {[
                       {
-                        title: "Take a JAMB Mock",
-                        subtitle: "Choose field & up to 4 subjects",
+                        title: "Take a Test",
+                        subtitle: "Timed CBT & custom practice tests",
                         comingSoon: false,
                         onClick: openMockSetup,
                         icon: (
@@ -1152,7 +1257,7 @@ export function HomeDashboard({
                       },
                       {
                         title: "Study Materials",
-                        subtitle: "Downloadable guides & summaries",
+                        subtitle: "Guides, syllabuses & question packs",
                         comingSoon: false,
                         onClick: () => setSection("materials"),
                         icon: (
@@ -1173,8 +1278,8 @@ export function HomeDashboard({
                         ),
                       },
                       {
-                        title: "View Results",
-                        subtitle: "Track your UTME progress",
+                        title: "My Performance",
+                        subtitle: "Track scores, accuracy & progress",
                         comingSoon: false,
                         onClick: () => setSection("results"),
                         icon: (
@@ -1199,7 +1304,7 @@ export function HomeDashboard({
                       },
                       {
                         title: "My Bookmarks",
-                        subtitle: "Saved revision questions",
+                        subtitle: "Saved questions for revision",
                         comingSoon: false,
                         onClick: () => setSection("bookmarks"),
                         icon: (
@@ -1312,10 +1417,8 @@ export function HomeDashboard({
                                 </div>
                                 <div className="min-w-0">
                                   <div className="text-sm sm:text-base font-bold text-gray-900 truncate">
-                                    {att.mode === "ranked"
-                                      ? "Ranked Exam"
-                                      : "Mock Exam"}{" "}
-                                    · {att.subjects.join(", ")}
+                                    {formatAttemptExamType(att)} ·{" "}
+                                    {att.subjects.join(", ")}
                                   </div>
                                   <div className="text-xs text-gray-500 mt-0.5">
                                     {att.status === "auto_submitted"
@@ -1341,11 +1444,11 @@ export function HomeDashboard({
                         <div className="w-full bg-white border border-gray-200/80 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
                           <div>
                             <div className="text-sm font-bold text-gray-900">
-                              No completed exams yet
+                              No completed tests yet
                             </div>
                             <div className="text-xs text-gray-500 mt-0.5">
-                              Take your first timed mock exam to see per-subject
-                              scores and review answers here.
+                              Take your first practice test or timed CBT to see
+                              per-subject scores and review answers here.
                             </div>
                           </div>
                           <button
@@ -1353,7 +1456,7 @@ export function HomeDashboard({
                             onClick={openMockSetup}
                             className="px-5 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold shrink-0 cursor-pointer"
                           >
-                            Start a Mock Exam
+                            Take a Test
                           </button>
                         </div>
                       )
@@ -1361,11 +1464,11 @@ export function HomeDashboard({
                       <div className="w-full bg-white border border-gray-200/80 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
                         <div>
                           <div className="text-sm font-bold text-gray-900">
-                            Track your UTME mock &amp; practice scores
+                            Track your practice &amp; examination scores
                           </div>
                           <div className="text-xs text-gray-500 mt-0.5">
                             Sign in to save your test history, bookmarks, and
-                            personal results.
+                            performance analytics.
                           </div>
                         </div>
                         <Link
@@ -1378,7 +1481,7 @@ export function HomeDashboard({
                     )}
                   </div>
 
-                  {/* Keep Going! / Leaderboards Coming Soon Card */}
+                  {/* Keep Going! / Leaderboards Card */}
                   <div className="lg:col-span-4 rounded-2xl bg-[#eff6ff] border border-[#bfdbfe]/80 p-5 flex flex-col justify-between gap-3">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
@@ -1396,7 +1499,7 @@ export function HomeDashboard({
                             Leaderboards
                           </h3>
                           <p className="text-[11px] text-gray-600">
-                            Weekly ranked exams &amp; rankings
+                            Ranked exams, competitions &amp; prizes
                           </p>
                         </div>
                       </div>
@@ -1431,7 +1534,9 @@ export function HomeDashboard({
                         </div>
                       ) : (
                         <p className="text-xs text-gray-600 leading-relaxed">
-                          Compete in timed ranked sittings to appear on Official &amp; Subject leaderboards.
+                          Compete in scheduled ranked examinations to climb the
+                          overall &amp; subject leaderboards and qualify for
+                          competition prizes.
                         </p>
                       )}
                       <button
@@ -1489,7 +1594,10 @@ export function HomeDashboard({
                 onBackHome={() => setSection("home")}
               />
             ) : section === "materials" ? (
-              <MaterialsHubView onBackHome={() => setSection("home")} />
+              <MaterialsHubView
+                onBackHome={() => setSection("home")}
+                onOpenNovel={() => setSection("novel")}
+              />
             ) : section === "settings" ? (
               <section className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8">
                 {user ? (
